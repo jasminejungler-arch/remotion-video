@@ -1,4 +1,11 @@
 import { Composition, Folder } from "remotion";
+import { V12EngineShowcase } from "./V12Engine/V12EngineShowcase";
+import {
+  V12_FPS,
+  V12_HEIGHT,
+  V12_TOTAL_FRAMES,
+  V12_WIDTH,
+} from "./V12Engine/choreography";
 import { ParisDiorama } from "./ParisDiorama";
 import { RomeTimelapse } from "./RomeTimelapse/RomeTimelapse";
 import {
@@ -16,6 +23,14 @@ import { Title } from "./HelloWorld/Title";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="V12EngineShowcase"
+        component={V12EngineShowcase}
+        durationInFrames={V12_TOTAL_FRAMES}
+        fps={V12_FPS}
+        width={V12_WIDTH}
+        height={V12_HEIGHT}
+      />
       <Composition
         id="RomeEternalEvolution"
         component={RomeTimelapse}
