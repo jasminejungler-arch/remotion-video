@@ -23,7 +23,7 @@ on:
       concurrency:
         description: "Parallel Chromium render workers"
         required: false
-        default: "4"
+        default: "2"
         type: string
       publish_release:
         description: "Also publish MP4 to GitHub Releases"
@@ -94,9 +94,11 @@ jobs:
         env:
           COMP_ID: ${{ github.event.inputs.composition_id }}
           CRF_VAL: ${{ github.event.inputs.crf || '20' }}
-          CONC_VAL: ${{ github.event.inputs.concurrency || '4' }}
+          CONC_VAL: ${{ github.event.inputs.concurrency || '2' }}
         run: |
           mkdir -p out
+          MAX_CORES=$(nproc)
+          if (( CONC_VAL > MAX_CORES )); then CONC_VAL="$MAX_CORES"; fi
           pnpm exec remotion render src/index.ts "$COMP_ID" "out/${COMP_ID}_raw.mp4" \
             --crf="$CRF_VAL" \
             --concurrency="$CONC_VAL"
