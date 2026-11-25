@@ -1,0 +1,223 @@
+{
+  "size": [
+    1080,
+    1920
+  ],
+  "fps": 30,
+  "tempo": 1.12,
+  "lead": 0.1,
+  "vo_lead": 0.2,
+  "gap": 0.12,
+  "tail": 0.52,
+  "total_sec": 59.928,
+  "total_frames": 1798,
+  "scenes": [
+    {
+      "n": 1,
+      "raw_start": 0.0,
+      "raw_end": 5.92,
+      "start": 0.2,
+      "end": 5.486,
+      "duration": 5.286,
+      "editorial_title": "MITOS KERUNTUHAN",
+      "sentence": "Bagaimana kalau kerajaan terbesar di Nusantara ternyata tidak hancur karena serangan musuh dari luar?",
+      "image": "majapahit/images/scene-001.png"
+    },
+    {
+      "n": 2,
+      "raw_start": 6.76,
+      "raw_end": 11.96,
+      "start": 5.606,
+      "end": 10.249,
+      "duration": 4.643,
+      "editorial_title": "SERANGAN MENDADAK",
+      "sentence": "Selama ini banyak orang mengira Majapahit tumbang dalam satu malam akibat serbuan kerajaan lain.",
+      "image": "majapahit/images/scene-002.png"
+    },
+    {
+      "n": 3,
+      "raw_start": 12.72,
+      "raw_end": 18.96,
+      "start": 10.369,
+      "end": 15.94,
+      "duration": 5.571,
+      "editorial_title": "PUNCAK KEJAYAAN",
+      "sentence": "Padahal, di puncak kejayaannya di abad keempat belas, pengaruh Majapahit membentang dari Sumatra hingga Papua.",
+      "image": "majapahit/images/scene-003.png"
+    },
+    {
+      "n": 4,
+      "raw_start": 19.68,
+      "raw_end": 23.58,
+      "start": 16.06,
+      "end": 19.542,
+      "duration": 3.482,
+      "editorial_title": "PENGUASA LAUTAN",
+      "sentence": "Armada lautnya ditakuti, dan perdagangannya menguasai Asia Tenggara.",
+      "image": "majapahit/images/scene-004.png"
+    },
+    {
+      "n": 5,
+      "raw_start": 24.28,
+      "raw_end": 30.42,
+      "start": 19.662,
+      "end": 25.144,
+      "duration": 5.482,
+      "editorial_title": "RETAKNYA FONDASI",
+      "sentence": "Namun setelah Raja Hayam Wuruk wafat pada tahun 1389, fondasi raksasa itu mulai retak.",
+      "image": "majapahit/images/scene-005.png"
+    },
+    {
+      "n": 6,
+      "raw_start": 30.98,
+      "raw_end": 35.12,
+      "start": 25.264,
+      "end": 28.961,
+      "duration": 3.696,
+      "editorial_title": "PERANG PAREGREG",
+      "sentence": "Perebutan takhta memicu perang saudara berdarah yang dikenal sebagai Perang Paregreg.",
+      "image": "majapahit/images/scene-006.png"
+    },
+    {
+      "n": 7,
+      "raw_start": 36.0,
+      "raw_end": 39.7,
+      "start": 29.081,
+      "end": 32.384,
+      "duration": 3.304,
+      "editorial_title": "HANCUR DARI DALAM",
+      "sentence": "Selama bertahun-tahun, keluarga kerajaan saling menghancurkan kekuatan sendiri.",
+      "image": "majapahit/images/scene-007.png"
+    },
+    {
+      "n": 8,
+      "raw_start": 40.4,
+      "raw_end": 44.46,
+      "start": 32.504,
+      "end": 36.129,
+      "duration": 3.625,
+      "editorial_title": "JALUR BERGESER",
+      "sentence": "Di saat yang sama, jalur perdagangan laut mulai bergeser ke Kesultanan Malaka.",
+      "image": "majapahit/images/scene-008.png"
+    },
+    {
+      "n": 9,
+      "raw_start": 45.26,
+      "raw_end": 48.58,
+      "start": 36.249,
+      "end": 39.214,
+      "duration": 2.964,
+      "editorial_title": "PESISIR MEMISAH",
+      "sentence": "Pelabuhan-pelabuhan pesisir yang dulu setia perlahan melepaskan diri.",
+      "image": "majapahit/images/scene-009.png"
+    },
+    {
+      "n": 10,
+      "raw_start": 49.32,
+      "raw_end": 53.76,
+      "start": 39.334,
+      "end": 43.298,
+      "duration": 3.964,
+      "editorial_title": "BUKAN SATU PERANG",
+      "sentence": "Kejutan terbesarnya, Majapahit tidak pernah benar-benar kalah dalam satu pertempuran besar.",
+      "image": "majapahit/images/scene-010.png"
+    },
+    {
+      "n": 11,
+      "raw_start": 54.46,
+      "raw_end": 61.06,
+      "start": 43.418,
+      "end": 49.311,
+      "duration": 5.893,
+      "editorial_title": "KAS KOSONG",
+      "sentence": "Kerajaannya lebih dulu kehabisan napas karena kas kosong, konflik keluarga, dan wilayah yang tercerai-berai dari dalam.",
+      "image": "majapahit/images/scene-011.png"
+    },
+    {
+      "n": 12,
+      "raw_start": 61.72,
+      "raw_end": 66.56,
+      "start": 49.431,
+      "end": 53.752,
+      "duration": 4.321,
+      "editorial_title": "POLA SEJARAH",
+      "sentence": "Pola ini terus berulang dalam sejarah, bahkan pada perusahaan dan negara modern hari ini.",
+      "image": "majapahit/images/scene-012.png"
+    },
+    {
+      "n": 13,
+      "raw_start": 67.22,
+      "raw_end": 73.42,
+      "start": 53.872,
+      "end": 59.408,
+      "duration": 5.536,
+      "editorial_title": "RETAK DARI DALAM",
+      "sentence": "Imperium terbesar jarang runtuh oleh pukulan dari luar—mereka hampir selalu roboh oleh retakan dari dalam.",
+      "image": "majapahit/images/scene-013.png"
+    }
+  ],
+  "clips": [
+    {
+      "id": "001",
+      "type": 1,
+      "scenes": [
+        1
+      ],
+      "transition": "paper-drop"
+    },
+    {
+      "id": "002",
+      "type": 2,
+      "scenes": [
+        2,
+        3
+      ],
+      "transition": "paper-wipe-left"
+    },
+    {
+      "id": "003",
+      "type": 2,
+      "scenes": [
+        4,
+        5
+      ],
+      "transition": "paper-slide-up"
+    },
+    {
+      "id": "004",
+      "type": 2,
+      "scenes": [
+        6,
+        7
+      ],
+      "transition": "paper-unfold"
+    },
+    {
+      "id": "005",
+      "type": 2,
+      "scenes": [
+        8,
+        9
+      ],
+      "transition": "paper-wipe-right"
+    },
+    {
+      "id": "006",
+      "type": 2,
+      "scenes": [
+        10,
+        11
+      ],
+      "transition": "paper-slide-up"
+    },
+    {
+      "id": "007",
+      "type": 2,
+      "scenes": [
+        12,
+        13
+      ],
+      "transition": "paper-wipe-left"
+    }
+  ]
+}

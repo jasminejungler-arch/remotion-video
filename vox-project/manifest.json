@@ -1,0 +1,46 @@
+{
+  "title": "Kenapa Majapahit Runtuh",
+  "topic": "kenapa Majapahit runtuh",
+  "target_duration_min": 1,
+  "actual_duration_sec": 59.93,
+  "format": {
+    "type": "shorts",
+    "aspect_ratio": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "stage": 5,
+  "script_file": "vox-project/script.md",
+  "scenes_file": "vox-project/scenes.json",
+  "timeline_file": "vox-project/timeline.json",
+  "scenes_count": 13,
+  "images": {
+    "completed": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13],
+    "pending_quota": [],
+    "directory": "public/majapahit/images",
+    "style_reference": "public/majapahit/images/scene-001.png"
+  },
+  "clips": [
+    { "id": "001", "type": 1, "scenes": [1], "renderer": "remotion:MajapahitVoxShort" },
+    { "id": "002", "type": 2, "scenes": [2, 3], "renderer": "remotion:MajapahitVoxShort" },
+    { "id": "003", "type": 2, "scenes": [4, 5], "renderer": "remotion:MajapahitVoxShort" },
+    { "id": "004", "type": 2, "scenes": [6, 7], "renderer": "remotion:MajapahitVoxShort" },
+    { "id": "005", "type": 2, "scenes": [8, 9], "renderer": "remotion:MajapahitVoxShort" },
+    { "id": "006", "type": 2, "scenes": [10, 11], "renderer": "remotion:MajapahitVoxShort" },
+    { "id": "007", "type": 2, "scenes": [12, 13], "renderer": "remotion:MajapahitVoxShort" }
+  ],
+  "vo_status": "generated_clean_synced",
+  "vo_file": "public/majapahit/vo/vo-clean.wav",
+  "vo_config": {
+    "model": "gemini-3.8-flash-lite-tts",
+    "voice": "Charon",
+    "languageCode": "id-ID",
+    "tempo": 1.12
+  },
+  "audio_mix": {
+    "mood": "history",
+    "source": "synthetic_pad_ambience_paper_sfx"
+  },
+  "composition_id": "MajapahitVoxShort"
+}
