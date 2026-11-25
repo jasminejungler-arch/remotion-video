@@ -1,0 +1,133 @@
+name: Kaz Documentary Cloud Render
+
+on:
+  workflow_dispatch:
+    inputs:
+      project_dir:
+        description: "Project folder containing render_all.sh"
+        required: true
+        type: string
+      force_regenerate_vo:
+        description: "Regenerate voiceover in cloud using edge-tts"
+        required: false
+        default: true
+        type: boolean
+      publish_release:
+        description: "Also publish MP4 to GitHub Releases (direct download link)"
+        required: false
+        default: false
+        type: boolean
+      upload_gdrive:
+        description: "Also upload MP4 to Google Drive (requires RCLONE_GDRIVE_CONF secret)"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: kaz-render-${{ github.event.inputs.project_dir || 'phoebus-cartel-short' }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  render-kaz:
+    name: Render Kaz Documentary (Ubuntu Cloud)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg & documentary fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg \
+            fonts-freefont-ttf \
+            fonts-crosextra-caladea \
+            fonts-dejavu-core \
+            fonts-liberation
+          ffmpeg -version | head -n 2
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Python dependencies (numpy, pillow, edge-tts)
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy pillow edge-tts
+
+      - name: Run full Kaz Documentary pipeline in cloud
+        env:
+          PROJECT_DIR: ${{ github.event.inputs.project_dir || 'phoebus-cartel-short' }}
+          FORCE_VO: ${{ github.event.inputs.force_regenerate_vo == false && '0' || '1' }}
+        run: |
+          if [[ ! -d "$PROJECT_DIR" ]]; then
+            echo "Error: Project directory '$PROJECT_DIR' not found!"
+            exit 1
+          fi
+          chmod +x "$PROJECT_DIR/render_all.sh" .agents/skills/kaz-documentary/scripts/*.sh
+          bash "$PROJECT_DIR/render_all.sh"
+
+      - name: Locate rendered outputs
+        id: outputs
+        env:
+          PROJECT_DIR: ${{ github.event.inputs.project_dir || 'phoebus-cartel-short' }}
+        run: |
+          MP4_FILE=$(find "$PROJECT_DIR" -maxdepth 1 -name "*.mp4" ! -name "master_video.mp4" ! -name "vintage.mp4" | head -n 1)
+          echo "mp4_path=$MP4_FILE" >> "$GITHUB_OUTPUT"
+          echo "mp4_name=$(basename "$MP4_FILE")" >> "$GITHUB_OUTPUT"
+          echo "project_dir=$PROJECT_DIR" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Kaz Documentary Cloud Render Complete"
+            echo "- **Project:** \`$PROJECT_DIR\`"
+            echo "- **Output:** \`$MP4_FILE\`"
+            echo "- **Size:** $(du -h "$MP4_FILE" | cut -f1)"
+            echo "- **Specs:**"
+            echo '```'
+            ffprobe -v error -show_entries format=duration,size,bit_rate -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 "$MP4_FILE"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload video & QC artifacts to GitHub Actions
+        uses: actions/upload-artifact@v4
+        with:
+          name: kaz-${{ steps.outputs.outputs.project_dir }}-run-${{ github.run_number }}
+          retention-days: 30
+          path: |
+            ${{ steps.outputs.outputs.mp4_path }}
+            ${{ steps.outputs.outputs.project_dir }}/qc_final.jpg
+            ${{ steps.outputs.outputs.project_dir }}/qc_splice.jpg
+            ${{ steps.outputs.outputs.project_dir }}/vo_timing.json
+
+      - name: Publish to GitHub Releases (optional)
+        if: ${{ github.event.inputs.publish_release == 'true' }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: render-${{ steps.outputs.outputs.project_dir }}-v${{ github.run_number }}
+          name: "${{ steps.outputs.outputs.project_dir }} (Cloud Render #${{ github.run_number }})"
+          files: |
+            ${{ steps.outputs.outputs.mp4_path }}
+            ${{ steps.outputs.outputs.project_dir }}/qc_final.jpg
+
+      - name: Upload to Google Drive via rclone (optional)
+        if: ${{ github.event.inputs.upload_gdrive == 'true' }}
+        env:
+          RCLONE_GDRIVE_CONF: ${{ secrets.RCLONE_GDRIVE_CONF }}
+          GDRIVE_DEST: ${{ secrets.GDRIVE_DEST || 'gdrive:KazDocumentaryRenders' }}
+          MP4_PATH: ${{ steps.outputs.outputs.mp4_path }}
+        run: |
+          if [[ -z "$RCLONE_GDRIVE_CONF" ]]; then
+            echo "::warning::upload_gdrive was enabled, but RCLONE_GDRIVE_CONF secret is empty. Skipping Google Drive upload."
+            exit 0
+          fi
+          curl -fsSL https://rclone.org/install.sh | sudo bash
+          mkdir -p ~/.config/rclone
+          printf '%s\n' "$RCLONE_GDRIVE_CONF" > ~/.config/rclone/rclone.conf
+          rclone copy "$MP4_PATH" "$GDRIVE_DEST" --progress
+          echo "Uploaded $(basename "$MP4_PATH") to $GDRIVE_DEST" >> "$GITHUB_STEP_SUMMARY"

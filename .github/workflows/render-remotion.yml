@@ -1,0 +1,130 @@
+name: Remotion Cloud Render
+
+on:
+  workflow_dispatch:
+    inputs:
+      composition_id:
+        description: "Remotion Composition ID (from src/Root.tsx)"
+        required: true
+        default: "RomeEternalEvolution"
+        type: choice
+        options:
+          - RomeEternalEvolution
+          - ParisPaperDiorama
+          - HelloWorld
+          - Logo
+          - Title
+      crf:
+        description: "Video quality CRF (lower = higher quality, 18-24 recommended)"
+        required: false
+        default: "20"
+        type: string
+      concurrency:
+        description: "Parallel Chromium render workers"
+        required: false
+        default: "4"
+        type: string
+      publish_release:
+        description: "Also publish MP4 to GitHub Releases"
+        required: false
+        default: false
+        type: boolean
+      upload_gdrive:
+        description: "Also upload MP4 to Google Drive (requires RCLONE_GDRIVE_CONF secret)"
+        required: false
+        default: false
+        type: boolean
+
+concurrency:
+  group: remotion-render-${{ github.event.inputs.composition_id || 'default' }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  render-remotion:
+    name: Render Remotion Composition (Ubuntu Cloud)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install system deps for Chromium & FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 \
+            libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+            libxrandr2 libgbm1 libasound2t64 || \
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 \
+            libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+            libxrandr2 libgbm1 libasound2
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Ensure Remotion headless browser
+        run: pnpm exec remotion browser ensure
+
+      - name: Render ${{ github.event.inputs.composition_id }}
+        env:
+          COMP_ID: ${{ github.event.inputs.composition_id }}
+          CRF_VAL: ${{ github.event.inputs.crf || '20' }}
+          CONC_VAL: ${{ github.event.inputs.concurrency || '4' }}
+        run: |
+          mkdir -p out
+          pnpm exec remotion render src/index.ts "$COMP_ID" "out/${COMP_ID}.mp4" \
+            --crf="$CRF_VAL" \
+            --concurrency="$CONC_VAL"
+          ls -lh "out/${COMP_ID}.mp4"
+          {
+            echo "## Remotion Cloud Render Complete"
+            echo "- **Composition:** \`$COMP_ID\`"
+            echo "- **Size:** $(du -h "out/${COMP_ID}.mp4" | cut -f1)"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload rendered MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: remotion-${{ github.event.inputs.composition_id }}-run-${{ github.run_number }}
+          retention-days: 30
+          path: out/${{ github.event.inputs.composition_id }}.mp4
+
+      - name: Publish to GitHub Releases (optional)
+        if: ${{ github.event.inputs.publish_release == 'true' }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: remotion-${{ github.event.inputs.composition_id }}-v${{ github.run_number }}
+          name: "Remotion ${{ github.event.inputs.composition_id }} (#${{ github.run_number }})"
+          files: out/${{ github.event.inputs.composition_id }}.mp4
+
+      - name: Upload to Google Drive via rclone (optional)
+        if: ${{ github.event.inputs.upload_gdrive == 'true' }}
+        env:
+          RCLONE_GDRIVE_CONF: ${{ secrets.RCLONE_GDRIVE_CONF }}
+          GDRIVE_DEST: ${{ secrets.GDRIVE_DEST || 'gdrive:RemotionRenders' }}
+          COMP_ID: ${{ github.event.inputs.composition_id }}
+        run: |
+          if [[ -z "$RCLONE_GDRIVE_CONF" ]]; then
+            echo "::warning::upload_gdrive was enabled, but RCLONE_GDRIVE_CONF secret is empty. Skipping Google Drive upload."
+            exit 0
+          fi
+          curl -fsSL https://rclone.org/install.sh | sudo bash
+          mkdir -p ~/.config/rclone
+          printf '%s\n' "$RCLONE_GDRIVE_CONF" > ~/.config/rclone/rclone.conf
+          rclone copy "out/${COMP_ID}.mp4" "$GDRIVE_DEST" --progress
