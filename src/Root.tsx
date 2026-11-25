@@ -1,11 +1,4 @@
 import { Composition, Folder } from "remotion";
-import { MajapahitVoxShort } from "./MajapahitVox/MajapahitVoxShort";
-import {
-  MAJAPAHIT_FPS,
-  MAJAPAHIT_HEIGHT,
-  MAJAPAHIT_TOTAL_FRAMES,
-  MAJAPAHIT_WIDTH,
-} from "./MajapahitVox/timelineData";
 import { ParisDiorama } from "./ParisDiorama";
 import { RomeTimelapse } from "./RomeTimelapse/RomeTimelapse";
 import {
@@ -23,14 +16,6 @@ import { Title } from "./HelloWorld/Title";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <Composition
-        id="MajapahitVoxShort"
-        component={MajapahitVoxShort}
-        durationInFrames={MAJAPAHIT_TOTAL_FRAMES}
-        fps={MAJAPAHIT_FPS}
-        width={MAJAPAHIT_WIDTH}
-        height={MAJAPAHIT_HEIGHT}
-      />
       <Composition
         id="RomeEternalEvolution"
         component={RomeTimelapse}

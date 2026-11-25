@@ -12,6 +12,5 @@ public/*.mp4
 **/assets/
 **/*.mp4
 **/*.wav
-!public/majapahit/vo/vo-clean.wav
 **/*.jpg
 !**/qc_sample.jpg
