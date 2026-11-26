@@ -71,7 +71,7 @@ export const V12EngineShowcase: React.FC = () => {
     renderer.toneMappingExposure = 1.2;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
 
     const handle = buildV12Scene(renderer, width / height);
     rendererRef.current = renderer;
@@ -210,11 +210,10 @@ export const V12EngineShowcase: React.FC = () => {
             alignItems: "center",
             gap: 10,
             padding: "8px 16px",
-            backgroundColor: "rgba(13, 17, 24, 0.78)",
+            backgroundColor: "rgba(11, 15, 22, 0.88)",
             border: "1px solid rgba(217, 176, 90, 0.35)",
             borderRadius: 4,
             width: "fit-content",
-            backdropFilter: "blur(8px)",
           }}
         >
           <span
@@ -264,10 +263,9 @@ export const V12EngineShowcase: React.FC = () => {
           right: 52,
           width: 356,
           padding: "16px 20px",
-          backgroundColor: "rgba(11, 15, 22, 0.78)",
+          backgroundColor: "rgba(10, 14, 21, 0.88)",
           border: "1px solid rgba(135, 165, 210, 0.22)",
           borderRadius: 6,
-          backdropFilter: "blur(8px)",
         }}
       >
         <div
@@ -405,10 +403,9 @@ export const V12EngineShowcase: React.FC = () => {
           left: 52,
           width: 560,
           padding: "18px 22px",
-          backgroundColor: "rgba(11, 15, 22, 0.8)",
+          backgroundColor: "rgba(10, 14, 21, 0.88)",
           border: "1px solid rgba(135, 165, 210, 0.22)",
           borderRadius: 6,
-          backdropFilter: "blur(8px)",
         }}
       >
         <div

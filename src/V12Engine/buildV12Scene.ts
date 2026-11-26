@@ -219,8 +219,8 @@ function createCounterweightGeometry(): THREE.ExtrudeGeometry {
  */
 function createValveSpringGeometry(): THREE.TubeGeometry {
   const pts: THREE.Vector3[] = [];
-  const turns = 5.5;
-  const steps = 44;
+  const turns = 5.0;
+  const steps = 18;
   const r = 0.068;
   const h = 0.34;
   for (let i = 0; i <= steps; i++) {
@@ -229,7 +229,7 @@ function createValveSpringGeometry(): THREE.TubeGeometry {
     pts.push(new THREE.Vector3(Math.cos(ang) * r, t * h, Math.sin(ang) * r));
   }
   const curve = new THREE.CatmullRomCurve3(pts);
-  return new THREE.TubeGeometry(curve, 44, 0.014, 6, false);
+  return new THREE.TubeGeometry(curve, 18, 0.014, 4, false);
 }
 
 /**
@@ -259,7 +259,7 @@ export function buildV12Scene(
   const keyLight = new THREE.DirectionalLight("#fff6eb", 2.4);
   keyLight.position.set(7, 13, 8);
   keyLight.castShadow = true;
-  keyLight.shadow.mapSize.set(2048, 2048);
+  keyLight.shadow.mapSize.set(1024, 1024);
   keyLight.shadow.camera.near = 2;
   keyLight.shadow.camera.far = 32;
   keyLight.shadow.camera.left = -8;
@@ -325,8 +325,8 @@ export function buildV12Scene(
     opacity: 0.85,
   });
 
-  // Cutaway-reactive exterior materials
-  const matCastBlock = new THREE.MeshPhysicalMaterial({
+  // Cutaway-reactive exterior materials (MeshStandardMaterial for fast PBR + RoomEnvironment IBL)
+  const matCastBlock = new THREE.MeshStandardMaterial({
     color: "#88919c",
     metalness: 0.78,
     roughness: 0.42,
@@ -336,7 +336,7 @@ export function buildV12Scene(
     opacity: 1,
     depthWrite: true,
   });
-  const matCylinderHead = new THREE.MeshPhysicalMaterial({
+  const matCylinderHead = new THREE.MeshStandardMaterial({
     color: "#a7b0ba",
     metalness: 0.84,
     roughness: 0.3,
@@ -346,26 +346,22 @@ export function buildV12Scene(
     opacity: 1,
     depthWrite: true,
   });
-  const matRossoCover = new THREE.MeshPhysicalMaterial({
-    color: "#b8141c",
-    metalness: 0.22,
-    roughness: 0.56,
-    clearcoat: 0.35,
-    clearcoatRoughness: 0.45,
+  const matRossoCover = new THREE.MeshStandardMaterial({
+    color: "#c4161e",
+    metalness: 0.34,
+    roughness: 0.38,
     bumpMap: textures.crinkleBump,
-    bumpScale: 0.018,
+    bumpScale: 0.016,
     transparent: true,
     opacity: 1,
     depthWrite: true,
   });
-  const matCarbonFiber = new THREE.MeshPhysicalMaterial({
+  const matCarbonFiber = new THREE.MeshStandardMaterial({
     map: textures.carbonAlbedo,
     bumpMap: textures.carbonBump,
     bumpScale: 0.012,
-    metalness: 0.25,
-    roughness: 0.26,
-    clearcoat: 0.9,
-    clearcoatRoughness: 0.12,
+    metalness: 0.42,
+    roughness: 0.22,
     transparent: true,
     opacity: 1,
     depthWrite: true,
@@ -1160,7 +1156,7 @@ export function buildV12Scene(
         p4,
       ]);
       const tube = new THREE.Mesh(
-        new THREE.TubeGeometry(tubeCurve, 32, 0.115, 14, false),
+        new THREE.TubeGeometry(tubeCurve, 22, 0.115, 10, false),
         matInconelExhaust,
       );
       tube.castShadow = true;
