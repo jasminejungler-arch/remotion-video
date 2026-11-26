@@ -23,9 +23,9 @@ html,body{margin:0;height:100%;background:#0a0a0a;overflow:hidden}
 .cut img{display:block;width:100%;height:auto}
 .card{position:absolute;background:#FFFBF0;border:5px solid var(--ink);border-radius:26px;padding:28px 32px;box-shadow:0 22px 32px rgba(34,30,27,.18);opacity:0;box-sizing:border-box;will-change:transform,filter}
 .line{position:absolute;left:120px;right:120px;font-weight:800;font-size:94px;line-height:1.02;letter-spacing:-.02em;color:var(--ink);opacity:0}
-.hl{position:relative;display:inline-block;padding:.02em .20em;border-radius:.18em;color:#fff}
+.hl{position:relative;display:inline-block;padding:.02em .20em;border-radius:.18em;color:#fff;isolation:isolate}
 .hl i{position:absolute;inset:0;border-radius:inherit;transform:scaleX(0);transform-origin:0 50%;z-index:-1;background:var(--orange)}
-.hl.t i{background:var(--teal)} .hl.r i{background:var(--red)}
+.hl.teal i{background:var(--teal)} .hl.red i{background:var(--red)}
 .name{position:absolute;font-weight:700;font-size:34px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);opacity:0;white-space:nowrap}
 .hand{position:absolute;font-family:"Caveat",cursive;font-weight:700;font-size:58px;color:var(--teal);opacity:0;white-space:nowrap}
 .ghost{position:absolute;font-weight:800;font-size:380px;line-height:.85;letter-spacing:-.04em;color:rgba(34,30,27,.08);white-space:nowrap;opacity:0}
@@ -48,9 +48,9 @@ html,body{margin:0;height:100%;background:#0a0a0a;overflow:hidden}
     <svg class="anno" style="position:absolute;left:1040px;top:135px;width:700px;height:660px;overflow:visible" viewBox="0 0 700 660">
       <path id="hexRing" d="M350 38 L610 185 L610 475 L350 620 L90 475 L90 185 Z"/>
     </svg>
-    <div class="name" id="nameA" style="left:210px;top:760px">SUDUT 120° · TANPA CELAH</div>
+    <div class="name" id="nameA" style="left:210px;top:790px">SUDUT 120° · TANPA CELAH</div>
     <div class="hand" id="handA" style="left:1180px;top:775px">paling hemat lilin!</div>
-    <div class="line t" id="line1" style="left:140px;top:855px">Bentuk paling <span class="hl"><i></i>hemat lilin</span> di alam</div>
+    <div class="line t" id="line1" style="left:140px;top:865px">Bentuk paling <span class="hl"><i></i>hemat lilin</span> di alam</div>
 
     <!-- ADEGAN 2 (pusat 2920, 540): Push-through kanan — Perbandingan Geometri + 0% Celah -->
     <div class="ghost" id="ghost2" style="left:2520px;top:80px">0%</div>
@@ -86,7 +86,7 @@ html,body{margin:0;height:100%;background:#0a0a0a;overflow:hidden}
       <path id="checkAnno" stroke="#1F9E95" d="M22 140 C18 45 110 12 162 18 C242 26 274 105 262 190 C248 272 166 298 92 284 C36 272 16 210 22 140 Z"/>
     </svg>
     <div class="hand" id="handB" style="left:2175px;top:760px;color:var(--orange)">matematika sempurna</div>
-    <div class="line t" id="line2" style="left:2120px;top:855px;right:auto;width:1620px">Nol ruang yang <span class="hl t"><i></i>terbuang</span></div>
+    <div class="line t" id="line2" style="left:2120px;top:865px;right:auto;width:1620px">Nol ruang yang <span class="hl teal"><i></i>terbuang</span></div>
   </div>
   <div class="vig"></div>
   <div id="dbg"><button id="dPlay">Pause</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
