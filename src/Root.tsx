@@ -1,4 +1,11 @@
 import { Composition, Folder } from "remotion";
+import { EJ200EngineShowcase } from "./EJ200Engine/EJ200EngineShowcase";
+import {
+  EJ200_FPS,
+  EJ200_HEIGHT,
+  EJ200_TOTAL_FRAMES,
+  EJ200_WIDTH,
+} from "./EJ200Engine/choreography";
 import { V12EngineShowcase } from "./V12Engine/V12EngineShowcase";
 import {
   V12_FPS,
@@ -23,6 +30,14 @@ import { Title } from "./HelloWorld/Title";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="EJ200EngineShowcase"
+        component={EJ200EngineShowcase}
+        durationInFrames={EJ200_TOTAL_FRAMES}
+        fps={EJ200_FPS}
+        width={EJ200_WIDTH}
+        height={EJ200_HEIGHT}
+      />
       <Composition
         id="V12EngineShowcase"
         component={V12EngineShowcase}
