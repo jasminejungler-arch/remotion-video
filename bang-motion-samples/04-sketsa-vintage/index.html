@@ -1,30 +1,46 @@
 <!doctype html>
 <html lang="id">
-<!-- Made with the Bang Motion skill v1.19.0 by Bang Tutorial (https://youtube.com/bangtutorial) - MIT -->
+<!-- Made with the Bang Motion skill v1.19.0 — Pro Animator Edition -->
 <head>
 <meta charset="utf-8">
-<title>Bang Motion Sample 04 — Sketsa Vintage: Mesin Uap 1769</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+<title>Bang Motion Pro 04 — Sketsa Vintage: Mesin Uap James Watt 1769</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#2E2115;--ink2:#5B4634;--rust:#9A3B22;--gold:#B8862B;--paper:#EFE4CC;--accent:#9A3B22}
+:root{--ink:#2B1E12;--ink2:#5C4633;--rust:#9A3B22;--gold:#B8862B;--paper:#EFE4CC;--paper2:#E3D2B1;--accent:#9A3B22}
 html,body{margin:0;height:100%;background:#0a0a0a;overflow:hidden}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;background:var(--paper);font-family:"EB Garamond",Georgia,serif;color:var(--ink)}
 #world{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
 #filters{position:fixed;width:0;height:0;opacity:0;pointer-events:none}
 .t{position:absolute;opacity:0}
 .w{display:inline-block;white-space:nowrap;margin:0 .1em;opacity:0;will-change:transform,opacity}
-.paper{position:absolute;inset:-1400px;width:7200px;height:4200px;background:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .42 0 0 0 0 .25 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");background-size:800px 800px,300px 300px}
+/* Kertas perkamen vintage ringan (tanpa feTurbulence berat) + garis serat halus + noda usia */
+.paper{position:absolute;inset:-1400px;width:7200px;height:4200px;background-color:var(--paper);
+  background-image:
+    radial-gradient(ellipse 920px 620px at 2200px 1800px,rgba(184,134,43,.14),transparent 70%),
+    radial-gradient(ellipse 1100px 700px at 4300px 2100px,rgba(154,59,34,.09),transparent 72%),
+    radial-gradient(ellipse 800px 550px at 3100px 1500px,rgba(165,120,62,.12),transparent 68%),
+    repeating-linear-gradient(0deg,rgba(43,30,18,.024) 0px,rgba(43,30,18,.024) 1px,transparent 1px,transparent 7px);
+}
+#grainLive{position:absolute;inset:-64px;width:2048px;height:1208px;pointer-events:none;opacity:.14;mix-blend-mode:multiply;will-change:transform}
 .cut{position:absolute;opacity:0;will-change:transform,filter;mix-blend-mode:multiply}
 .cut img{display:block;width:100%;height:auto}
-.plate{position:absolute;border:4px double var(--ink2);padding:26px 34px;background:rgba(239,228,204,.55);opacity:0;box-sizing:border-box;will-change:transform,filter}
-.line{position:absolute;left:140px;right:140px;font-family:"Playfair Display",serif;font-weight:900;font-size:98px;line-height:.98;letter-spacing:-.01em;color:var(--ink);opacity:0}
-.hl{position:relative;display:inline-block;padding:0 .08em}
-.hl i{position:absolute;left:0;right:0;top:.60em;bottom:0;background:rgba(184,134,43,.45);transform:scaleX(0);transform-origin:0 50%;z-index:-1}
-.name{position:absolute;font-family:"Cinzel",serif;font-weight:700;font-size:34px;letter-spacing:.16em;color:var(--ink);opacity:0;white-space:nowrap}
-.hand{position:absolute;font-style:italic;font-size:52px;color:var(--rust);opacity:0;white-space:nowrap}
-.ghost{position:absolute;font-family:"Playfair Display",serif;font-weight:900;font-size:340px;line-height:.85;letter-spacing:-.04em;color:rgba(154,59,34,.20);white-space:nowrap;opacity:0}
+.plate{position:absolute;border:5px double var(--ink2);padding:26px 36px 28px;background:rgba(242,232,211,.78);box-shadow:0 24px 36px rgba(43,30,18,.12),inset 0 0 28px rgba(184,134,43,.12);opacity:0;box-sizing:border-box;will-change:transform,filter}
+.line{position:absolute;left:130px;right:130px;font-family:"Playfair Display",serif;font-weight:900;font-size:96px;line-height:.98;letter-spacing:-.01em;color:var(--ink);opacity:0}
+.hl{position:relative;display:inline-block;padding:0 .10em;isolation:isolate}
+.hl i{position:absolute;left:0;right:0;top:.58em;bottom:0;background:rgba(184,134,43,.46);transform:scaleX(0);transform-origin:0 50%;z-index:-1}
+.name{position:absolute;font-family:"Cinzel",serif;font-weight:700;font-size:32px;letter-spacing:.18em;color:var(--ink);opacity:0;white-space:nowrap}
+.hand{position:absolute;font-style:italic;font-weight:600;font-size:50px;color:var(--rust);opacity:0;white-space:nowrap}
+.ghost{position:absolute;font-family:"Playfair Display",serif;font-weight:900;font-size:350px;line-height:.85;letter-spacing:-.04em;color:rgba(154,59,34,.16);white-space:nowrap;opacity:0;will-change:transform}
 .anno *{fill:none;stroke:var(--rust);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 62% at 50% 50%,transparent 55%,rgba(60,40,20,.28) 100%)}
+/* Cap lilin paten vintage */
+.seal{position:absolute;width:184px;height:184px;opacity:0;will-change:transform,filter}
+/* Bingkai arsip folio halus di atas panggung */
+#folioFrame{position:absolute;inset:28px;border:2px solid rgba(43,30,18,.24);pointer-events:none}
+#folioFrame::after{content:"";position:absolute;inset:7px;border:1px solid rgba(43,30,18,.15)}
+.folioTop{position:absolute;top:40px;left:64px;right:64px;display:flex;justify-content:space-between;font-family:"Cinzel",serif;font-size:21px;font-weight:700;letter-spacing:.22em;color:rgba(43,30,18,.52);pointer-events:none}
+/* Light leak sepia-emas saat transisi push-through */
+#leak{position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:screen;background:radial-gradient(62% 85% at 72% 50%,rgba(232,168,76,.62),rgba(176,82,36,.24) 48%,transparent 76%)}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(72% 65% at 50% 50%,transparent 52%,rgba(55,34,16,.34) 100%)}
 #dbg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:none;gap:12px;align-items:center;padding:10px 16px;border-radius:14px;background:rgba(14,16,22,.9);color:#cfd5e3;font:13px system-ui;z-index:50}
 #dbg input{width:360px}#dbg span{font-variant-numeric:tabular-nums;min-width:6ch}
 </style>
@@ -35,36 +51,113 @@ html,body{margin:0;height:100%;background:#0a0a0a;overflow:hidden}
   <div id="world">
     <div class="paper"></div>
 
-    <!-- ADEGAN 1 (pusat 960, 540): Ukiran Potret Insinyur + Ukiran Mesin Uap -->
-    <div class="ghost" id="ghost1" style="left:540px;top:70px">1769</div>
-    <div class="cut" id="cutA" style="left:195px;top:125px;width:590px"><img src="img/engineer.png" alt="Ukiran Insinyur"></div>
-    <div class="cut" id="cutB" style="left:1045px;top:170px;width:680px"><img src="img/steam_engine.png" alt="Ukiran Mesin Uap"></div>
-    <svg class="anno" style="position:absolute;left:1010px;top:145px;width:740px;height:620px;overflow:visible" viewBox="0 0 740 620">
-      <path id="ring" d="M35 585 L705 585 M35 597 L705 597"/>
+    <!-- Watermark ukiran roda gigi & kompas berputar halus di latar -->
+    <svg id="bgGear1" style="position:absolute;left:700px;top:90px;width:540px;height:540px;opacity:.11;pointer-events:none" viewBox="-220 -220 440 440">
+      <g id="gearSpin1" fill="none" stroke="#5C4633" stroke-width="3">
+        <circle r="196" stroke-dasharray="14 10"/>
+        <circle r="164" stroke-width="4"/>
+        <circle r="142" stroke-width="2"/>
+        <circle r="44" stroke-width="4"/>
+        <path d="M-164 0 L164 0 M0 -164 L0 164 M-116 -116 L116 116 M-116 116 L116 -116" stroke-width="2.5"/>
+        <path d="M-14 -164 L-10 -202 L10 -202 L14 -164 M-14 164 L-10 202 L10 202 L14 164 M-164 -14 L-202 -10 L-202 10 L-164 14 M164 -14 L202 -10 L202 10 L164 14" stroke-width="3.5"/>
+        <path d="M106 -125 L136 -150 L150 -136 L125 -106 M-106 125 L-136 150 L-150 136 L-125 106 M125 106 L150 136 L136 150 L106 125 M-125 -106 L-150 -136 L-136 -150 L-106 -125" stroke-width="3.5"/>
+      </g>
     </svg>
-    <div class="name" id="nameA" style="left:210px;top:755px">GLASGOW · 1769</div>
-    <div class="hand" id="handA" style="left:1070px;top:750px">ilustrasi gaya ukiran</div>
-    <div class="line t" id="line1" style="left:140px;top:855px">Satu paten yang <span class="hl"><i></i>mengubah abad</span></div>
+    <svg id="bgGear2" style="position:absolute;left:2590px;top:110px;width:580px;height:580px;opacity:.10;pointer-events:none" viewBox="-220 -220 440 440">
+      <g id="gearSpin2" fill="none" stroke="#5C4633" stroke-width="3">
+        <circle r="192" stroke-dasharray="6 10"/>
+        <circle r="158" stroke-width="4"/>
+        <circle r="122" stroke-dasharray="20 8"/>
+        <circle r="38" stroke-width="4"/>
+        <polygon points="0,-195 16,-45 0,-28 -16,-45" fill="rgba(92,70,51,.18)"/>
+        <polygon points="0,195 16,45 0,28 -16,45" fill="none"/>
+        <polygon points="-195,0 -45,16 -28,0 -45,-16" fill="none"/>
+        <polygon points="195,0 45,16 28,0 45,-16" fill="rgba(92,70,51,.18)"/>
+      </g>
+    </svg>
 
-    <!-- ADEGAN 2 (pusat 2920, 540): Push-through kanan — Diagram Efisiensi 4x + Mesin Uap -->
-    <div class="ghost" id="ghost2" style="left:2610px;top:65px">4×</div>
-    <div class="cut" id="cutC" style="left:2100px;top:150px;width:720px"><img src="img/steam_engine.png" alt="Mesin Uap"></div>
-    <div class="plate" id="plateB" style="left:2940px;top:210px;width:760px">
-      <div style="font-family:'Cinzel',serif;font-size:30px;letter-spacing:.18em;color:var(--rust);margin-bottom:14px">PATEN NO. 913 · KONDENSOR TERPISAH</div>
-      <div style="font-family:'Playfair Display',serif;font-weight:900;font-size:112px;line-height:1;color:var(--ink)">-75%</div>
-      <div style="font-style:italic;font-size:48px;color:var(--ink2);margin-top:8px">hemat bahan bakar batu bara</div>
-      <svg viewBox="0 0 680 90" style="width:100%;margin-top:20px;display:block">
-        <rect x="0" y="14" width="660" height="22" fill="rgba(46,33,21,.16)" stroke="#2E2115" stroke-width="3"/>
-        <rect id="coalBar" x="0" y="14" width="165" height="22" fill="#9A3B22"/>
-        <text x="0" y="76" font-family="Cinzel,serif" font-size="26" fill="#2E2115">MESIN LAMA 100%  ·  WATT 25%</text>
+    <!-- ADEGAN 1 (pusat 960, 540): Ukiran Potret James Watt + Cap Paten 913 + Ukiran Mesin Uap + Uap Hidup -->
+    <div class="ghost" id="ghost1" style="left:520px;top:58px">1769</div>
+    <div class="cut" id="cutA" style="left:175px;top:112px;width:490px"><img src="img/engineer.png" alt="Ukiran James Watt"></div>
+
+    <!-- Medali / Cap Paten No. 913 di koridor tengah -->
+    <svg class="seal" id="sealA" style="left:728px;top:195px" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="90" fill="rgba(154,59,34,.11)" stroke="#9A3B22" stroke-width="5"/>
+      <circle cx="100" cy="100" r="78" fill="none" stroke="#9A3B22" stroke-width="2" stroke-dasharray="5 5"/>
+      <circle cx="100" cy="100" r="66" fill="none" stroke="#9A3B22" stroke-width="2"/>
+      <text x="100" y="76" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="20" letter-spacing="3" fill="#9A3B22">PATEN</text>
+      <text x="100" y="114" text-anchor="middle" font-family="Playfair Display,serif" font-weight="900" font-size="40" fill="#9A3B22">913</text>
+      <text x="100" y="142" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="18" letter-spacing="3" fill="#9A3B22">ANNO 1769</text>
+    </svg>
+
+    <!-- Uap deterministik mengepul lembut dari katup & cerobong boiler (Adegan 1) -->
+    <svg id="steam1" style="position:absolute;left:1495px;top:40px;width:280px;height:360px;overflow:visible;pointer-events:none" viewBox="0 0 280 360"></svg>
+
+    <div class="cut" id="cutB" style="left:970px;top:185px;width:770px"><img src="img/steam_engine.png" alt="Ukiran Mesin Uap"></div>
+
+    <!-- Anotasi tinta karat: garis hias ganda + panah melengkung ke kondensor -->
+    <svg class="anno" style="position:absolute;left:710px;top:150px;width:1050px;height:640px;overflow:visible" viewBox="0 0 1050 640">
+      <path id="arrow1" d="M112 248 C118 395 190 480 285 488 M264 470 L290 488 L266 507"/>
+      <path id="ring" d="M275 612 L1015 612 M275 623 L1015 623"/>
+    </svg>
+
+    <!-- Label Glasgow bersih jauh di bawah potret oval (bottom cutA = 743px) -->
+    <div class="name" id="nameA" style="left:230px;top:766px">GLASGOW · 1769</div>
+    <div class="hand" id="handA" style="left:1050px;top:764px">mesin uap berkondensor terpisah</div>
+    <div class="line t" id="line1" style="left:130px;top:870px">Satu paten yang <span class="hl"><i></i>mengubah abad</span></div>
+
+    <!-- ADEGAN 2 (pusat 2920, 540): Push-through kanan — Mesin Uap + Plat Efisiensi 4x + Counter -75% -->
+    <div class="ghost" id="ghost2" style="left:2550px;top:52px">4×</div>
+    <svg id="steam2" style="position:absolute;left:2580px;top:25px;width:280px;height:340px;overflow:visible;pointer-events:none" viewBox="0 0 280 340"></svg>
+    <div class="cut" id="cutC" style="left:2085px;top:162px;width:710px"><img src="img/steam_engine.png" alt="Mesin Uap Watt"></div>
+
+    <div class="plate" id="plateB" style="left:2870px;top:148px;width:855px">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid rgba(43,30,18,.22);padding-bottom:12px;margin-bottom:16px">
+        <div style="font-family:'Cinzel',serif;font-size:28px;font-weight:700;letter-spacing:.16em;color:var(--rust)">PATEN NO. 913 · EFISIENSI</div>
+        <!-- Roda gigi ukiran kecil berputar hidup di sudut plat -->
+        <svg viewBox="-36 -36 72 72" style="width:52px;height:52px;flex-shrink:0">
+          <g id="plateGear" fill="none" stroke="#9A3B22" stroke-width="3">
+            <circle r="22"/><circle r="8"/>
+            <path d="M-22 0 L22 0 M0 -22 L0 22 M-15 -15 L15 15 M-15 15 L15 -15" stroke-width="2"/>
+            <path d="M-4 -22 L-3 -31 L3 -31 L4 -22 M-4 22 L-3 31 L3 31 L4 22 M-22 -4 L-31 -3 L-31 3 L-22 4 M22 -4 L31 -3 L31 3 L22 4"/>
+          </g>
+        </svg>
+      </div>
+      <div style="display:flex;align-items:baseline;gap:26px">
+        <div style="font-family:'Playfair Display',serif;font-weight:900;font-size:122px;line-height:.92;color:var(--ink);font-variant-numeric:tabular-nums">-<span id="pctVal">0</span>%</div>
+        <div style="font-style:italic;font-size:46px;line-height:1.1;color:var(--ink2)">hemat bahan bakar<br>batu bara</div>
+      </div>
+
+      <!-- Perbandingan 2 batang efisiensi (Newcomen 1712 vs Watt 1769) -->
+      <svg viewBox="0 0 775 185" style="width:100%;margin-top:24px;display:block">
+        <text x="0" y="24" font-family="Cinzel,serif" font-weight="700" font-size="23" letter-spacing="2" fill="#5C4633">MESIN NEWCOMEN (1712) · 100% BATU BARA</text>
+        <rect x="0" y="36" width="760" height="28" fill="rgba(43,30,18,.18)" stroke="#2B1E12" stroke-width="2.5"/>
+        <rect id="barOld" x="0" y="36" width="0" height="28" fill="rgba(92,70,51,.55)"/>
+
+        <text x="0" y="108" font-family="Cinzel,serif" font-weight="700" font-size="24" letter-spacing="2" fill="#9A3B22">MESIN WATT (1769) · HANYA 25% BATU BARA</text>
+        <rect x="0" y="120" width="760" height="32" fill="rgba(43,30,18,.10)" stroke="#2B1E12" stroke-width="2.5"/>
+        <rect id="coalBar" x="0" y="120" width="760" height="32" fill="#9A3B22"/>
+        <!-- Garis putus penanda penghematan 75% -->
+        <line x1="190" y1="112" x2="190" y2="164" stroke="#2B1E12" stroke-width="3" stroke-dasharray="6 5"/>
+        <text x="475" y="144" text-anchor="middle" font-family="EB Garamond,serif" font-style="italic" font-weight="600" font-size="28" fill="#5C4633">← 75% lebih hemat energi →</text>
       </svg>
     </div>
-    <svg class="anno" style="position:absolute;left:2915px;top:185px;width:810px;height:490px;overflow:visible" viewBox="0 0 810 490">
-      <path id="cornerMark" d="M0 40 L0 0 L40 0 M770 0 L810 0 L810 40 M0 450 L0 490 L40 490 M770 490 L810 490 L810 450"/>
+
+    <svg class="anno" style="position:absolute;left:2846px;top:124px;width:903px;height:575px;overflow:visible" viewBox="0 0 903 575">
+      <path id="cornerMark" d="M0 44 L0 0 L44 0 M859 0 L903 0 L903 44 M0 531 L0 575 L44 575 M859 575 L903 575 L903 531"/>
     </svg>
-    <div class="name" id="nameB" style="left:2120px;top:760px">REVOLUSI INDUSTRI · INGGRIS</div>
-    <div class="line t" id="line2" style="left:2120px;top:855px;right:auto;width:1620px">Lahirnya era <span class="hl"><i></i>tenaga uap</span></div>
+    <div class="name" id="nameB" style="left:2100px;top:750px">REVOLUSI INDUSTRI · INGGRIS</div>
+    <div class="line t" id="line2" style="left:2100px;top:870px;right:auto;width:1640px">Lahirnya era <span class="hl"><i></i>tenaga uap</span></div>
   </div>
+
+  <!-- Grain perkamen 12fps deterministik + bingkai folio + light leak sepia + vinyet -->
+  <canvas id="grainLive" width="256" height="256"></canvas>
+  <div id="folioFrame"></div>
+  <div class="folioTop">
+    <span>ARSIP TEKNIK · GLASGOW</span>
+    <span id="folioSec">PLAT I · PATEN 1769</span>
+  </div>
+  <div id="leak"></div>
   <div class="vig"></div>
   <div id="dbg"><button id="dPlay">Pause</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
 </div>
@@ -72,12 +165,57 @@ html,body{margin:0;height:100%;background:#0a0a0a;overflow:hidden}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const W=1920,H=1080,DUR=10;
+const W=1920,H=1080,DUR=10,NS='http://www.w3.org/2000/svg';
 function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
 addEventListener('resize',fit);fit();
 
+/* 1. Grain perkamen 256x256 deterministik (cepat, nol feTurbulence berat!) */
+const gc=$('#grainLive'),gctx=gc.getContext('2d'),gimg=gctx.createImageData(256,256);
+let seed=1769;
+for(let i=0;i<gimg.data.length;i+=4){
+  seed=(seed*1664525+1013904223)>>>0;
+  const v=(seed>>>24);
+  gimg.data[i]=v;gimg.data[i+1]=Math.round(v*.86);gimg.data[i+2]=Math.round(v*.66);gimg.data[i+3]=92;
+}
+gctx.putImageData(gimg,0,0);
+gc.style.backgroundImage=`url(${gc.toDataURL()})`;
+gc.style.backgroundSize='256px 256px';
+gctx.clearRect(0,0,256,256);
+const grainAt=t=>{const f=Math.floor(t*12);gc.style.transform=`translate(${((f*53)%64)-32}px,${((f*89)%64)-32}px)`;};
+
+/* 2. Uap deterministik mengepul lembut dari cerobong & katup boiler */
+function buildSteam(svgId,seedOff){
+  const root=$(svgId),arr=[];
+  for(let i=0;i<14;i++){
+    const c=document.createElementNS(NS,'circle');
+    c.setAttribute('fill','rgba(92,70,51,.18)');
+    c.setAttribute('stroke','rgba(92,70,51,.26)');
+    c.setAttribute('stroke-width','1.8');
+    root.appendChild(c);
+    arr.push({el:c,phase:(i/14)+seedOff,bx:110+((i*37)%44)-22,drift:((i%3)-1)*26,baseR:10+(i%4)*5});
+  }
+  return arr;
+}
+const st1=buildSteam('#steam1',0), st2=buildSteam('#steam2',.37);
+function steamAt(t){
+  const upd=(arr,on)=>{
+    for(const p of arr){
+      const u=(t*0.36+p.phase)%1;
+      const y=320-u*285;
+      const x=p.bx+Math.sin(u*6.2+p.phase*9)*18+u*p.drift;
+      const r=p.baseR*(0.65+u*2.1);
+      const a=on*Math.sin(u*Math.PI)*0.68;
+      p.el.setAttribute('cx',x.toFixed(1));p.el.setAttribute('cy',y.toFixed(1));
+      p.el.setAttribute('r',r.toFixed(1));p.el.setAttribute('opacity',a.toFixed(3));
+    }
+  };
+  upd(st1,t>1.45&&t<5.6?1:0);
+  upd(st2,t>5.75?1:0);
+}
+
+/* 3. Motion blur arah (SVG feGaussianBlur hanya selama tween) */
 const defs=$('#filters defs');let fc=0;
-function makeBlur(){const id='mb'+(fc++),NS='http://www.w3.org/2000/svg';const f=document.createElementNS(NS,'filter');f.id=id;
+function makeBlur(){const id='mb'+(fc++),f=document.createElementNS(NS,'filter');f.id=id;
   f.setAttribute('x','-70%');f.setAttribute('y','-70%');f.setAttribute('width','240%');f.setAttribute('height','240%');
   const g=document.createElementNS(NS,'feGaussianBlur');g.setAttribute('stdDeviation','0 0');f.appendChild(g);defs.appendChild(f);return {url:`url(#${id})`,node:g};}
 function blurTween(tl,targets,at,from,to,dur,{ease='power3.out',ax=1,ay=.08}={}){const b=makeBlur(),o={v:from};tl.set(targets,{filter:b.url},at);
@@ -89,53 +227,79 @@ $$('.line').forEach(el=>{const out=[];el.childNodes.forEach(n=>{if(n.nodeType===
 
 const tl=gsap.timeline({paused:true});const rig=$('#world');
 const words=el=>$$('.w',el);
-const say=(sel,at,{dur=.5,st=.065}={})=>{const el=$(sel),ws=words(el);tl.set(el,{opacity:1},at);
-  tl.fromTo(ws,{opacity:0,yPercent:60,scaleY:1.25},{opacity:1,yPercent:0,scaleY:1,duration:dur,ease:'power4.out',stagger:st,immediateRender:false},at);
-  blurTween(tl,el,at,22,0,dur+st*ws.length,VERT);
-  $$('.hl i',el).forEach((h,i)=>tl.fromTo(h,{scaleX:0},{scaleX:1,duration:.38,ease:'power3.out',immediateRender:false},at+st*ws.length+.12+i*.16));};
-const unsay=(sel,at,{dur=.26}={})=>{const el=$(sel),ws=words(el);tl.to(ws,{opacity:0,yPercent:-50,duration:dur,ease:'power2.in',stagger:.02},at);
-  blurTween(tl,el,at,0,28,dur+.08,{ease:'power2.in',...VERT});tl.set(el,{opacity:0},at+dur+.1);};
-const fly=(sel,at,{from={x:0,y:120,rotate:0,scale:.94},dur=.75,ease='power4.out',float=true,rot=0}={})=>{const el=$(sel);
+const say=(sel,at,{dur=.48,st=.062}={})=>{const el=$(sel),ws=words(el);tl.set(el,{opacity:1},at);
+  tl.fromTo(ws,{opacity:0,yPercent:58,scaleY:1.22},{opacity:1,yPercent:0,scaleY:1,duration:dur,ease:'power4.out',stagger:st,immediateRender:false},at);
+  blurTween(tl,el,at,20,0,dur+st*ws.length,VERT);
+  $$('.hl i',el).forEach((h,i)=>tl.fromTo(h,{scaleX:0},{scaleX:1,duration:.38,ease:'power3.out',immediateRender:false},at+st*ws.length+.10+i*.16));};
+const unsay=(sel,at,{dur=.24}={})=>{const el=$(sel),ws=words(el);tl.to(ws,{opacity:0,yPercent:-48,duration:dur,ease:'power2.in',stagger:.02},at);
+  blurTween(tl,el,at,0,26,dur+.08,{ease:'power2.in',...VERT});tl.set(el,{opacity:0},at+dur+.08);};
+const fly=(sel,at,{from={x:0,y:150,rotate:0,scale:.93},dur=.70,ease='power4.out',float=true,rot=0}={})=>{const el=$(sel);
   tl.fromTo(el,{opacity:0,...from},{opacity:1,x:0,y:0,rotate:rot,scale:1,duration:dur,ease,immediateRender:false},at);
-  blurTween(tl,el,at,28,0,dur*.65,Math.abs(from.x||0)>Math.abs(from.y||0)?HORZ:VERT);
-  if(float)tl.to(el,{y:-22,rotate:rot+1.3,scale:1.03,duration:1.5+((at*7)%1)*.25,ease:'sine.inOut',yoyo:true,repeat:-1},at+dur);};
-const draw=(sel,at,dur=.6)=>{const p=$(sel);tl.set(p,{opacity:0},0);tl.set(p,{opacity:1},at);const o={v:0};
+  blurTween(tl,el,at,24,0,dur*.65,Math.abs(from.x||0)>Math.abs(from.y||0)?HORZ:VERT);
+  if(float)tl.to(el,{y:-18,rotate:rot+1.1,scale:1.025,duration:1.55+((at*7)%1)*.25,ease:'sine.inOut',yoyo:true,repeat:-1},at+dur);};
+const draw=(sel,at,dur=.58)=>{const p=$(sel);tl.set(p,{opacity:0},0);tl.set(p,{opacity:1},at);const o={v:0};
   tl.to(o,{v:1,duration:dur,ease:'power2.inOut',onUpdate(){p.style.clipPath=`inset(-300px ${(1-o.v)*100}% -300px -300px)`;}},at);};
 const label=(sel,at)=>tl.fromTo($(sel),{opacity:0,y:14},{opacity:1,y:0,duration:.35,ease:'power3.out',immediateRender:false},at);
 const unlabel=(sel,at)=>tl.to($(sel),{opacity:0,duration:.22},at);
 
-const C={x:960,y:540,z:1};
-function applyCam(){rig.style.transform=`translate(${960-C.x*C.z}px,${540-C.y*C.z}px) scale(${C.z})`;}
-const look=(at,x,y,z,dur=1.1,ease='sine.inOut')=>tl.to(C,{x,y,z,duration:dur,ease,onUpdate:applyCam},at);
-const home=(at,x=960,y=540,dur=.9)=>look(at,x,y,1,dur,'power2.inOut');
-const into=(cutAt,x,y,z)=>tl.to(C,{x,y,z,duration:.75,ease:'power2.in',onUpdate:applyCam},cutAt-.75);
-const settle=(cutAt,x,y,z)=>tl.to(C,{x,y,z:z*.94,duration:.75,ease:'power3.out',onUpdate:applyCam},cutAt);
+/* 4. Kamera 2.5D + parallax + roda gigi ukiran + uap + grain deterministik */
+const C={x:960,y:540,z:1,r:0};
+function applyCam(){
+  const t=tl.time();
+  rig.style.transform=`translate(${(960-C.x*C.z).toFixed(2)}px,${(540-C.y*C.z).toFixed(2)}px) scale(${C.z.toFixed(4)}) rotate(${C.r.toFixed(3)}deg)`;
+  $('#ghost1').style.transform=`translate(${((C.x-960)*.14).toFixed(1)}px,0)`;
+  $('#ghost2').style.transform=`translate(${((C.x-2920)*.14).toFixed(1)}px,0)`;
+  $('#gearSpin1').setAttribute('transform',`rotate(${(t*7.5).toFixed(2)})`);
+  $('#gearSpin2').setAttribute('transform',`rotate(${(-t*6.5).toFixed(2)})`);
+  $('#plateGear').setAttribute('transform',`rotate(${(t*28).toFixed(2)})`);
+  $('#folioSec').textContent=t<5.45?'PLAT I · PATEN 1769':'PLAT II · EFISIENSI 4×';
+  grainAt(t);
+  steamAt(t);
+}
+const look=(at,x,y,z,dur=1.0,ease='sine.inOut',r=0)=>tl.to(C,{x,y,z,r,duration:dur,ease,onUpdate:applyCam},at);
+const home=(at,x=960,y=540,dur=.84)=>look(at,x,y,1,dur,'power2.inOut',0);
+const into=(cutAt,x,y,z,r=-1.6)=>tl.to(C,{x,y,z,r,duration:.74,ease:'power2.in',onUpdate:applyCam},cutAt-.74);
+const settle=(cutAt,x,y,z,r=.6)=>tl.to(C,{x,y,z:z*.93,r,duration:.74,ease:'power3.out',onUpdate:applyCam},cutAt);
 const breath=(a,b,z)=>tl.to(C,{z,duration:b-a,ease:'sine.inOut',onUpdate:applyCam},a);
 
-/* ---------- Koreografi 10 Detik ---------- */
-tl.set(C,{x:490,y:445,z:1.65,onUpdate:applyCam},0);
-tl.fromTo('#ghost1',{opacity:0,y:35},{opacity:1,y:0,duration:.9,ease:'power2.out'},.15);
-fly('#cutA',.12,{from:{x:-180,y:180,scale:.92},dur:.7});
-look(1.15,1380,460,1.45,.95);
-fly('#cutB',1.30,{from:{x:300,y:0,scale:.92},dur:.7});
-home(2.25,960,540,.85);                                         // zoom out selesai di 3.10s
-say('#line1',3.20);
-draw('#ring',3.70,.55);
-label('#nameA',3.85);label('#handA',4.05);
-breath(3.15,4.85,1.03);
-unsay('#line1',4.70);unlabel('#nameA',4.70);unlabel('#handA',4.70);tl.to('#ring',{opacity:0,duration:.2},4.70);
+/* ---------- KOREOGRAFI PRO 10 DETIK ---------- */
+tl.set(C,{x:445,y:420,z:1.68,r:-1.6,onUpdate:applyCam},0);
+tl.fromTo('#ghost1',{opacity:0,y:36},{opacity:1,y:0,duration:.88,ease:'power2.out'},.12);
+fly('#cutA',.10,{from:{x:-200,y:190,rotate:-5,scale:.90},dur:.68});
 
-/* Push-through ke Adegan 2 di kanan dunia */
-into(5.55,2540,510,1.52);settle(5.55,2780,450,1.45);
-tl.fromTo('#ghost2',{opacity:0,y:35},{opacity:1,y:0,duration:.8,ease:'power2.out'},5.55);
-fly('#cutC',5.60,{from:{x:-200,y:180,scale:.92},dur:.65});
-fly('#plateB',5.90,{from:{x:280,y:90,scale:.94},dur:.65,float:false});
-tl.fromTo('#coalBar',{attr:{width:660}},{attr:{width:165},duration:.9,ease:'power3.out'},6.50);
-home(6.45,2920,540,.75);                                        // zoom out selesai di 7.20s
-say('#line2',7.30);
-draw('#cornerMark',7.80,.55);
-label('#nameB',8.00);
-breath(7.25,DUR,1.03);
+look(1.08,1310,455,1.42,.95,'power2.inOut',1.3);
+fly('#cutB',1.22,{from:{x:310,y:20,scale:.92},dur:.68});
+// Cap paten 913 menghantam dengan elegan di koridor tengah
+tl.fromTo('#sealA',{opacity:0,scale:1.9,rotate:-24},{opacity:1,scale:1,rotate:-7,duration:.34,ease:'back.out(1.6)',immediateRender:false},1.85);
+
+home(2.22,960,540,.84);                                          // zoom out selesai di 3.06s
+say('#line1',3.16);
+draw('#arrow1',3.55,.52);
+draw('#ring',3.68,.50);
+label('#nameA',3.82);label('#handA',3.98);
+breath(3.10,4.78,1.035);
+
+/* Keluar beririsan + light leak sepia-emas + push-through ke Adegan 2 */
+unsay('#line1',4.66);unlabel('#nameA',4.66);unlabel('#handA',4.66);
+tl.to('#ring,#arrow1',{opacity:0,duration:.22},4.66);
+tl.fromTo('#leak',{opacity:0,scale:1.08},{opacity:.76,scale:1,duration:.42,ease:'power2.out'},4.96);
+tl.to('#leak',{opacity:0,duration:.48,ease:'power2.in'},5.38);
+
+into(5.50,2520,505,1.52,-1.8);settle(5.50,2750,450,1.43,.6);
+tl.fromTo('#ghost2',{opacity:0,y:36},{opacity:1,y:0,duration:.8,ease:'power2.out'},5.50);
+fly('#cutC',5.54,{from:{x:-210,y:190,rotate:-4,scale:.91},dur:.64});
+fly('#plateB',5.82,{from:{x:290,y:95,scale:.94},dur:.64,float:false});
+// Counter -75% & perbandingan batang batu bara bergerak hidup
+const pctObj={v:0};
+tl.to(pctObj,{v:75,duration:1.05,ease:'power3.out',onUpdate(){$('#pctVal').textContent=Math.round(pctObj.v);}},6.35);
+tl.fromTo('#barOld',{attr:{width:0}},{attr:{width:760},duration:.62,ease:'power2.out'},6.25);
+tl.fromTo('#coalBar',{attr:{width:760}},{attr:{width:190},duration:1.05,ease:'power3.inOut'},6.45);
+
+home(6.42,2920,540,.78);                                         // zoom out selesai di 7.20s
+say('#line2',7.28);
+draw('#cornerMark',7.74,.54);
+label('#nameB',7.94);
+breath(7.24,DUR,1.035);
 tl.to({},{duration:.01},DUR);
 
 const q=new URLSearchParams(location.search);

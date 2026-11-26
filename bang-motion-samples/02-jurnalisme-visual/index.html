@@ -1,35 +1,46 @@
 <!doctype html>
 <html lang="id">
-<!-- Made with the Bang Motion skill v1.19.0 by Bang Tutorial (https://youtube.com/bangtutorial) - MIT -->
+<!-- Made with the Bang Motion skill v1.19.0 — Pro Animator Edition -->
 <head>
 <meta charset="utf-8">
-<title>Bang Motion Sample 02 — Jurnalisme Visual: 99% Internet di Dasar Laut</title>
+<title>Bang Motion Pro 02 — Jurnalisme Visual: 99% Internet di Dasar Laut</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0B0B0C;--ink:#F5F2EA;--yel:#FFD400;--red:#E8402F;--mute:#B9B3A6;--accent:#FFD400}
-html,body{margin:0;height:100%;background:#0a0a0a;overflow:hidden}
+:root{--bg:#090A0D;--ink:#F5F2EA;--yel:#FFD400;--red:#E8402F;--cyan:#3AC2D9;--mute:#B9B3A6;--accent:#FFD400}
+html,body{margin:0;height:100%;background:#050608;overflow:hidden}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:"Barlow Condensed",system-ui,sans-serif;color:var(--ink)}
 #world{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
 #filters{position:fixed;width:0;height:0;opacity:0;pointer-events:none}
 .t{position:absolute;opacity:0}
 .w{display:inline-block;white-space:nowrap;margin:0 .1em;opacity:0;will-change:transform,opacity}
-.paper{position:absolute;inset:-1400px;width:7200px;height:4200px;background:var(--bg)}
-.grain{position:absolute;inset:-1400px;width:7200px;height:4200px;pointer-events:none;opacity:.14;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E")}
-.cut{position:absolute;opacity:0;overflow:hidden;will-change:transform,filter;border:2px solid rgba(245,242,234,.18)}
+.paper{position:absolute;inset:-1400px;width:7200px;height:4200px;background:
+  radial-gradient(1200px 700px at 2360px 2350px,rgba(58,194,217,.10),transparent 65%),
+  radial-gradient(1100px 680px at 4320px 2350px,rgba(232,64,47,.12),transparent 65%),
+  linear-gradient(180deg,#08090C,#0D1016 65%,#090A0D)}
+.gridbg{position:absolute;inset:-1400px;width:7200px;height:4200px;opacity:.08;pointer-events:none;
+  background-image:linear-gradient(rgba(245,242,234,.35) 1px,transparent 1px),linear-gradient(90deg,rgba(245,242,234,.35) 1px,transparent 1px);
+  background-size:160px 160px}
+.cut{position:absolute;opacity:0;overflow:hidden;will-change:transform,filter;border:2px solid rgba(245,242,234,.22);box-shadow:0 32px 64px rgba(0,0,0,.65)}
 .cut img{display:block;width:100%;height:100%;object-fit:cover}
-.cut::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(11,11,12,.86))}
-.panel{position:absolute;background:rgba(20,22,26,.92);border:2px solid rgba(245,242,234,.22);padding:26px 30px;opacity:0;box-sizing:border-box;will-change:transform,filter}
-.line{position:absolute;left:100px;right:100px;font-weight:700;font-size:112px;line-height:.98;letter-spacing:-.01em;color:var(--ink);opacity:0;text-wrap:balance}
-.hl{position:relative;display:inline-block;color:#111;padding:0 .14em;margin-left:-.04em}
+.cut::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,10,13,.15) 0%,transparent 35%,rgba(9,10,13,.88) 100%)}
+.panel{position:absolute;background:rgba(16,19,26,.94);border:2px solid rgba(245,242,234,.24);padding:26px 30px;opacity:0;box-sizing:border-box;box-shadow:0 28px 54px rgba(0,0,0,.6);will-change:transform,filter}
+.line{position:absolute;left:100px;right:100px;font-weight:700;font-size:112px;line-height:.98;letter-spacing:-.01em;color:var(--ink);opacity:0;text-wrap:balance;text-shadow:0 6px 26px rgba(0,0,0,.75)}
+.hl{position:relative;display:inline-block;color:#111;padding:0 .14em;margin-left:-.04em;isolation:isolate}
 .hl i{position:absolute;left:0;right:0;top:.06em;bottom:.02em;background:var(--yel);transform:scaleX(0);transform-origin:0 50%;z-index:-1}
-.hl.r{color:var(--ink)} .hl.r i{background:var(--red)}
-.name{position:absolute;font-family:"IBM Plex Mono",monospace;font-size:30px;letter-spacing:.10em;color:var(--ink);padding:10px 18px;background:rgba(11,11,12,.82);border-left:5px solid var(--yel);opacity:0;white-space:nowrap}
+.hl.red{color:var(--ink)} .hl.red i{background:var(--red)}
+.name{position:absolute;font-family:"IBM Plex Mono",monospace;font-size:30px;letter-spacing:.10em;color:var(--ink);padding:10px 18px;background:rgba(11,13,18,.88);border-left:5px solid var(--yel);opacity:0;white-space:nowrap}
 .name.r{border-left-color:var(--red)}
-.hand{position:absolute;font-weight:700;font-size:52px;letter-spacing:.04em;color:var(--yel);opacity:0;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ghost{position:absolute;font-weight:800;font-size:380px;line-height:.85;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:3px rgba(245,242,234,.22);white-space:nowrap;opacity:0}
+.hand{position:absolute;font-weight:700;font-size:50px;letter-spacing:.04em;color:var(--yel);opacity:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ghost{position:absolute;font-weight:800;font-size:390px;line-height:.85;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:3px rgba(245,242,234,.22);white-space:nowrap;opacity:0;will-change:transform}
 .anno *{fill:none;stroke:var(--yel);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:18 14}
 .anno.r *{stroke:var(--red)}
-.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(80% 70% at 50% 50%,transparent 50%,rgba(0,0,0,.55) 100%)}
+/* HUD layar siaran dokumenter tipis */
+#hudTop{position:absolute;left:64px;right:64px;top:36px;display:flex;justify-content:space-between;align-items:center;pointer-events:none;font-family:"IBM Plex Mono",monospace;font-size:26px;letter-spacing:.14em;color:rgba(245,242,234,.68);font-variant-numeric:tabular-nums}
+.dotLive{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--red);margin-right:12px;vertical-align:middle}
+#grainLive{position:absolute;inset:-60px;pointer-events:none;opacity:.14;mix-blend-mode:overlay}
+#leak{position:absolute;left:-400px;top:-600px;width:2500px;height:2100px;border-radius:50%;pointer-events:none;opacity:0;mix-blend-mode:screen;
+  background:radial-gradient(circle,rgba(255,212,0,.55) 0%,rgba(232,64,47,.26) 40%,transparent 70%);filter:blur(64px)}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(80% 72% at 50% 50%,transparent 48%,rgba(0,0,0,.62) 100%)}
 #dbg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:none;gap:12px;align-items:center;padding:10px 16px;border-radius:14px;background:rgba(14,16,22,.9);color:#cfd5e3;font:13px system-ui;z-index:50}
 #dbg input{width:360px}#dbg span{font-variant-numeric:tabular-nums;min-width:6ch}
 </style>
@@ -38,52 +49,110 @@ html,body{margin:0;height:100%;background:#0a0a0a;overflow:hidden}
 <svg id="filters"><defs></defs></svg>
 <div id="stage">
   <div id="world">
-    <div class="paper"></div><div class="grain"></div>
+    <div class="paper"></div><div class="gridbg" id="gridbg"></div>
 
-    <!-- ADEGAN 1 (pusat 960, 540): Kapal Kabel + Peta Rute Kabel Transatlantik -->
-    <div class="ghost" id="ghost1" style="left:600px;top:60px">99%</div>
-    <div class="cut" id="cutA" style="left:110px;top:125px;width:960px;height:600px"><img id="imgA" src="img/cable_ship.png" alt="Kapal kabel bawah laut"></div>
-    <div class="panel" id="routeCard" style="left:1120px;top:185px;width:690px;height:520px">
-      <div style="font-family:'IBM Plex Mono',monospace;font-size:28px;letter-spacing:.14em;color:var(--yel);margin-bottom:14px">RUTE DATA GLOBAL</div>
-      <svg viewBox="0 0 620 350" style="width:100%;display:block">
-        <rect x="0" y="0" width="620" height="350" fill="#10151d" stroke="rgba(245,242,234,.15)" stroke-width="2"/>
-        <!-- Grid koordinat -->
-        <g stroke="rgba(245,242,234,.08)" stroke-width="1">
-          <line x1="0" y1="88" x2="620" y2="88"/><line x1="0" y1="175" x2="620" y2="175"/><line x1="0" y1="262" x2="620" y2="262"/>
-          <line x1="155" y1="0" x2="155" y2="350"/><line x1="310" y1="0" x2="310" y2="350"/><line x1="465" y1="0" x2="465" y2="350"/>
+    <!-- ADEGAN 1 (pusat 960, 540): Kapal Kabel + Peta Jaringan Serat Optik Hidup (paket cahaya mengalir) -->
+    <div class="ghost" id="ghost1" style="left:580px;top:45px">99%</div>
+    <div class="cut" id="cutA" style="left:100px;top:120px;width:935px;height:595px">
+      <img id="imgA" src="img/cable_ship.png" alt="Kapal kabel bawah laut">
+    </div>
+
+    <div class="panel" id="routeCard" style="left:1085px;top:120px;width:735px;height:595px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:26px;letter-spacing:.14em;color:var(--yel)">RUTE SERAT OPTIK GLOBAL</div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:var(--cyan)">500+ JALUR</div>
+      </div>
+      <svg viewBox="0 0 670 365" style="width:100%;display:block">
+        <rect x="0" y="0" width="670" height="365" fill="#0B1018" stroke="rgba(245,242,234,.16)" stroke-width="2"/>
+        <g stroke="rgba(58,194,217,.11)" stroke-width="1">
+          <line x1="0" y1="91" x2="670" y2="91"/><line x1="0" y1="182" x2="670" y2="182"/><line x1="0" y1="273" x2="670" y2="273"/>
+          <line x1="167" y1="0" x2="167" y2="365"/><line x1="335" y1="0" x2="335" y2="365"/><line x1="502" y1="0" x2="502" y2="365"/>
         </g>
-        <!-- Siluet benua minimal -->
-        <path d="M10 90 L130 70 L165 160 L95 250 L10 230 Z" fill="#232c38"/>
-        <path d="M445 65 L595 85 L610 220 L485 260 L435 170 Z" fill="#232c38"/>
-        <!-- Jalur kabel putus-putus -->
-        <path id="mapCable1" d="M145 140 C260 95 360 110 460 140" fill="none" stroke="#FFD400" stroke-width="5" stroke-dasharray="14 10"/>
-        <path id="mapCable2" d="M135 170 C275 215 380 210 470 175" fill="none" stroke="#E8402F" stroke-width="5" stroke-dasharray="12 10"/>
-        <circle cx="142" cy="152" r="9" fill="#FFD400"/>
-        <circle cx="462" cy="155" r="9" fill="#FFD400"/>
-        <text x="32" y="325" font-family="IBM Plex Mono,monospace" font-size="24" fill="#B9B3A6">500+ KABEL SERAT OPTIK AKTIF</text>
+        <!-- Siluet benua Amerika Utara, Eropa, Afrika, Asia -->
+        <path d="M12 65 L145 55 L178 135 L132 195 L88 220 L12 185 Z" fill="#1d2736" stroke="#2d3b52" stroke-width="2"/>
+        <path d="M310 52 L430 48 L452 130 L385 160 L305 135 Z" fill="#1d2736" stroke="#2d3b52" stroke-width="2"/>
+        <path d="M325 182 L435 190 L422 315 L350 320 L312 245 Z" fill="#1d2736" stroke="#2d3b52" stroke-width="2"/>
+        <path d="M465 65 L655 72 L658 228 L545 255 L465 185 Z" fill="#1d2736" stroke="#2d3b52" stroke-width="2"/>
+        <!-- Kabel serat optik antar benua -->
+        <path id="c1" d="M158 128 C225 84 275 82 325 108" fill="none" stroke="#FFD400" stroke-width="5"/>
+        <path id="c2" d="M148 158 C235 204 295 195 335 145" fill="none" stroke="#3AC2D9" stroke-width="4" stroke-dasharray="10 8"/>
+        <path id="c3" d="M365 148 C430 220 490 230 578 210" fill="none" stroke="#E8402F" stroke-width="5"/>
+        <!-- Paket cahaya bergerak di sepanjang kabel -->
+        <circle id="pkt1" r="7" fill="#FFF" stroke="#FFD400" stroke-width="4"/>
+        <circle id="pkt2" r="7" fill="#FFF" stroke="#E8402F" stroke-width="4"/>
+        <!-- Titik stasiun pendaratan + ring denyut -->
+        <circle cx="155" cy="140" r="8" fill="#FFD400"/><circle id="ping1" cx="155" cy="140" r="18" fill="none" stroke="#FFD400" stroke-width="3"/>
+        <circle cx="332" cy="126" r="8" fill="#FFD400"/>
+        <circle cx="578" cy="210" r="8" fill="#E8402F"/><circle id="ping2" cx="578" cy="210" r="18" fill="none" stroke="#E8402F" stroke-width="3"/>
+        <text x="18" y="346" font-family="IBM Plex Mono,monospace" font-size="22" fill="#B9B3A6">NY · LONDON · SINGAPURA · JAKARTA</text>
       </svg>
+      <!-- Perbandingan Bar Data Hidup -->
+      <div style="margin-top:20px;font-family:'IBM Plex Mono',monospace;font-size:24px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+          <span style="color:var(--yel)">KABEL BAWAH LAUT</span><span style="color:var(--yel)"><span id="cntA">0</span>%</span>
+        </div>
+        <div style="height:18px;background:rgba(245,242,234,.12)"><div id="barSub" style="height:100%;width:0%;background:var(--yel)"></div></div>
+        <div style="display:flex;justify-content:space-between;margin-top:14px;color:var(--mute)">
+          <span>SATELIT LUAR ANGKASA</span><span>&lt; 1%</span>
+        </div>
+      </div>
     </div>
-    <svg class="anno" style="position:absolute;left:95px;top:110px;width:990px;height:630px;overflow:visible" viewBox="0 0 990 630">
-      <path id="cableArc" d="M25 605 L25 25 L965 25"/>
-    </svg>
-    <div class="name" id="nameA" style="left:110px;top:745px">ILUSTRASI · KAPAL PENANAM KABEL</div>
-    <div class="hand" id="pctA" style="left:1120px;top:735px">SATELIT &lt; 1% · KABEL <span id="cntA">0</span>%</div>
-    <div class="line t" id="line1" style="left:110px;top:850px">Internet dunia tidak hidup <span class="hl"><i></i>di awan</span></div>
 
-    <!-- ADEGAN 2 (pusat 2920, 540): Push-through kanan — Kabel Laut Dalam + Peringatan Merah -->
-    <div class="ghost" id="ghost2" style="left:2560px;top:55px">1,4 JT KM</div>
-    <div class="cut" id="cutC" style="left:2070px;top:125px;width:1080px;height:600px"><img id="imgC" src="img/ocean_cable.png" alt="Kabel serat optik dasar laut"></div>
-    <div class="panel" id="statCard" style="left:3200px;top:210px;width:580px">
-      <div style="font-family:'IBM Plex Mono',monospace;font-size:28px;letter-spacing:.14em;color:var(--red)">DIAMETER KABEL</div>
-      <div style="font-size:132px;font-weight:800;line-height:1;color:var(--ink);margin:10px 0">21 mm</div>
-      <div style="font-family:'IBM Plex Mono',monospace;font-size:30px;color:var(--mute);line-height:1.35">SEUKURAN SELANG TAMAN<br>DI KEDALAMAN 8.000 M</div>
+    <svg class="anno" style="position:absolute;left:86px;top:106px;width:965px;height:625px;overflow:visible" viewBox="0 0 965 625">
+      <path id="cableArc" d="M22 605 L22 22 L945 22"/>
+    </svg>
+    <div class="name" id="nameA" style="left:100px;top:736px">ILUSTRASI · KAPAL PENANAM KABEL</div>
+    <div class="line t" id="line1" style="left:100px;top:852px">Internet dunia tidak hidup <span class="hl"><i></i>di awan</span></div>
+
+    <!-- ADEGAN 2 (pusat 2920, 540): Kabel Laut Dalam + Diagram Penampang 21 mm + Peringatan Merah -->
+    <div class="ghost" id="ghost2" style="left:2510px;top:40px">1,4 JT KM</div>
+    <div class="cut" id="cutC" style="left:2060px;top:120px;width:1050px;height:595px">
+      <img id="imgC" src="img/ocean_cable.png" alt="Kabel serat optik dasar laut">
     </div>
-    <svg class="anno r" style="position:absolute;left:2390px;top:220px;width:480px;height:410px;overflow:visible" viewBox="0 0 480 410">
+
+    <div class="panel" id="statCard" style="left:3155px;top:120px;width:635px;height:595px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:26px;letter-spacing:.14em;color:var(--red)">PENAMPANG KABEL · 21 MM</div>
+      <!-- Penampang konsentris kabel serat optik dengan inti menyala -->
+      <svg viewBox="0 0 560 270" style="width:100%;margin:16px 0 10px;display:block">
+        <g transform="translate(155 135)">
+          <circle r="112" fill="#181b21" stroke="#646d7d" stroke-width="8"/>
+          <circle r="86" fill="#2c3340" stroke="#9aa4b5" stroke-width="6" stroke-dasharray="14 6"/>
+          <circle r="56" fill="#9c5a2b" stroke="#d99a5b" stroke-width="5"/>
+          <circle id="coreGlow" r="24" fill="#FFD400" opacity=".88"/>
+          <circle r="10" fill="#fff"/>
+        </g>
+        <g font-family="IBM Plex Mono,monospace" font-size="22" fill="#F5F2EA">
+          <line x1="262" y1="62" x2="328" y2="62" stroke="#9aa4b5" stroke-width="2"/><text x="340" y="69">BAJA PELINDUNG</text>
+          <line x1="210" y1="135" x2="328" y2="135" stroke="#d99a5b" stroke-width="2"/><text x="340" y="142">TEMBAGA DAYA</text>
+          <line x1="178" y1="150" x2="328" y2="208" stroke="#FFD400" stroke-width="3"/><text x="340" y="215" fill="#FFD400">INTI SERAT KACA</text>
+        </g>
+      </svg>
+      <div style="border-top:2px solid rgba(245,242,234,.16);padding-top:16px;display:flex;justify-content:space-between;align-items:baseline">
+        <div>
+          <div style="font-size:88px;font-weight:800;line-height:.95;color:var(--ink)">8.000 m</div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;color:var(--mute);margin-top:6px">KEDALAMAN PALUNG LAUT</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-size:56px;font-weight:800;color:var(--red);line-height:1">21 mm</div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:22px;color:var(--mute)">SEUKURAN SELANG</div>
+        </div>
+      </div>
+    </div>
+
+    <svg class="anno r" style="position:absolute;left:2375px;top:210px;width:480px;height:415px;overflow:visible" viewBox="0 0 480 415">
       <path id="warnRing" d="M40 205 C35 90 135 28 245 30 C360 32 450 105 445 215 C440 325 340 382 230 380 C115 378 45 310 40 205 Z"/>
     </svg>
-    <div class="name r" id="nameB" style="left:2070px;top:745px">ILUSTRASI · SERAT OPTIK LAUT DALAM</div>
-    <div class="line t" id="line2" style="left:2070px;top:850px;right:auto;width:1700px">99% data melintas di <span class="hl r"><i></i>dasar laut</span></div>
+    <div class="name r" id="nameB" style="left:2060px;top:736px">ILUSTRASI · SERAT OPTIK LAUT DALAM</div>
+    <div class="line t" id="line2" style="left:2060px;top:852px;right:auto;width:1740px">99% data melintas di <span class="hl red"><i></i>dasar laut</span></div>
   </div>
+
+  <!-- HUD Siaran + Light Leak + Grain 12fps -->
+  <div id="hudTop">
+    <div><span class="dotLive"></span>LAPORAN INFRASTRUKTUR GLOBAL</div>
+    <div id="coordTxt">47°14'N · 28°40'W · 00:00</div>
+  </div>
+  <div id="leak"></div>
+  <div id="grainLive"></div>
   <div class="vig"></div>
   <div id="dbg"><button id="dPlay">Pause</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
 </div>
@@ -91,12 +160,21 @@ html,body{margin:0;height:100%;background:#0a0a0a;overflow:hidden}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const W=1920,H=1080,DUR=10;
+const W=1920,H=1080,DUR=10,NS='http://www.w3.org/2000/svg';
 function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
 addEventListener('resize',fit);fit();
 
+(function makeGrain(){
+  const cv=document.createElement('canvas');cv.width=cv.height=256;
+  const ctx=cv.getContext('2d'),im=ctx.createImageData(256,256),d=im.data;
+  let seed=7331;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
+  for(let i=0;i<d.length;i+=4){const v=Math.floor(rnd()*255);d[i]=d[i+1]=d[i+2]=v;d[i+3]=140;}
+  ctx.putImageData(im,0,0);
+  $('#grainLive').style.backgroundImage=`url(${cv.toDataURL()})`;
+})();
+
 const defs=$('#filters defs');let fc=0;
-function makeBlur(){const id='mb'+(fc++),NS='http://www.w3.org/2000/svg';const f=document.createElementNS(NS,'filter');f.id=id;
+function makeBlur(){const id='mb'+(fc++),f=document.createElementNS(NS,'filter');f.id=id;
   f.setAttribute('x','-70%');f.setAttribute('y','-70%');f.setAttribute('width','240%');f.setAttribute('height','240%');
   const g=document.createElementNS(NS,'feGaussianBlur');g.setAttribute('stdDeviation','0 0');f.appendChild(g);defs.appendChild(f);return {url:`url(#${id})`,node:g};}
 function blurTween(tl,targets,at,from,to,dur,{ease='power3.out',ax=1,ay=.08}={}){const b=makeBlur(),o={v:from};tl.set(targets,{filter:b.url},at);
@@ -111,53 +189,79 @@ const words=el=>$$('.w',el);
 const say=(sel,at,{dur=.46,st=.06}={})=>{const el=$(sel),ws=words(el);tl.set(el,{opacity:1},at);
   tl.fromTo(ws,{opacity:0,yPercent:60,scaleY:1.25},{opacity:1,yPercent:0,scaleY:1,duration:dur,ease:'power4.out',stagger:st,immediateRender:false},at);
   blurTween(tl,el,at,22,0,dur+st*ws.length,VERT);
-  $$('.hl i',el).forEach((h,i)=>tl.fromTo(h,{scaleX:0},{scaleX:1,duration:.36,ease:'power3.out',immediateRender:false},at+st*ws.length+.12+i*.16));};
-const unsay=(sel,at,{dur=.26}={})=>{const el=$(sel),ws=words(el);tl.to(ws,{opacity:0,yPercent:-50,duration:dur,ease:'power2.in',stagger:.02},at);
-  blurTween(tl,el,at,0,28,dur+.08,{ease:'power2.in',...VERT});tl.set(el,{opacity:0},at+dur+.1);};
-const fly=(sel,at,{from={x:0,y:80,scale:1.05},dur=.75,ease='power4.out'}={})=>{const el=$(sel);
+  $$('.hl i',el).forEach((h,i)=>tl.fromTo(h,{scaleX:0},{scaleX:1,duration:.36,ease:'power3.out',immediateRender:false},at+st*ws.length+.10+i*.15));};
+const unsay=(sel,at,{dur=.24}={})=>{const el=$(sel),ws=words(el);tl.to(ws,{opacity:0,yPercent:-50,duration:dur,ease:'power2.in',stagger:.02},at);
+  blurTween(tl,el,at,0,28,dur+.08,{ease:'power2.in',...VERT});tl.set(el,{opacity:0},at+dur+.08);};
+const fly=(sel,at,{from={x:0,y:70,scale:1.05},dur=.72,ease='power4.out'}={})=>{const el=$(sel);
   tl.fromTo(el,{opacity:0,...from},{opacity:1,x:0,y:0,scale:1,duration:dur,ease,immediateRender:false},at);
-  blurTween(tl,el,at,30,0,dur*.65,Math.abs(from.x||0)>Math.abs(from.y||0)?HORZ:VERT);};
-const draw=(sel,at,dur=.6)=>{const p=$(sel);tl.set(p,{opacity:0},0);tl.set(p,{opacity:1},at);const o={v:0};
+  blurTween(tl,el,at,28,0,dur*.65,Math.abs(from.x||0)>Math.abs(from.y||0)?HORZ:VERT);};
+const draw=(sel,at,dur=.58)=>{const p=$(sel);tl.set(p,{opacity:0},0);tl.set(p,{opacity:1},at);const o={v:0};
   tl.to(o,{v:1,duration:dur,ease:'power2.inOut',onUpdate(){p.style.clipPath=`inset(-300px ${(1-o.v)*100}% -300px -300px)`;}},at);};
-const label=(sel,at)=>tl.fromTo($(sel),{opacity:0,y:14},{opacity:1,y:0,duration:.35,ease:'power3.out',immediateRender:false},at);
-const unlabel=(sel,at)=>tl.to($(sel),{opacity:0,duration:.22},at);
+const label=(sel,at)=>tl.fromTo($(sel),{opacity:0,y:14},{opacity:1,y:0,duration:.34,ease:'power3.out',immediateRender:false},at);
 
-const C={x:960,y:540,z:1};
-function applyCam(){rig.style.transform=`translate(${960-C.x*C.z}px,${540-C.y*C.z}px) scale(${C.z})`;}
-const look=(at,x,y,z,dur=1.1,ease='sine.inOut')=>tl.to(C,{x,y,z,duration:dur,ease,onUpdate:applyCam},at);
-const home=(at,x=960,y=540,dur=.9)=>look(at,x,y,1,dur,'power2.inOut');
-const into=(cutAt,x,y,z)=>tl.to(C,{x,y,z,duration:.75,ease:'power2.in',onUpdate:applyCam},cutAt-.75);
-const settle=(cutAt,x,y,z)=>tl.to(C,{x,y,z:z*.94,duration:.75,ease:'power3.out',onUpdate:applyCam},cutAt);
+const c1=$('#c1'),c3=$('#c3'),L1=c1.getTotalLength(),L3=c3.getTotalLength();
+const C={x:960,y:540,z:1,r:0};
+function applyCam(){
+  const t=tl.time();
+  rig.style.transform=`translate(${(960-C.x*C.z).toFixed(2)}px,${(540-C.y*C.z).toFixed(2)}px) scale(${C.z.toFixed(4)}) rotate(${C.r.toFixed(3)}deg)`;
+  $('#ghost1').style.transform=`translate(${((C.x-960)*.14).toFixed(1)}px,0)`;
+  $('#ghost2').style.transform=`translate(${((C.x-2920)*.14).toFixed(1)}px,0)`;
+  const k=Math.floor(t*12);
+  $('#grainLive').style.transform=`translate(${(k*37)%60-30}px,${(k*61)%60-30}px)`;
+  // Paket cahaya mengalir deterministik sepanjang kabel serat optik
+  const p1=c1.getPointAtLength(L1*((t*.75)%1));
+  $('#pkt1').setAttribute('cx',p1.x.toFixed(1));$('#pkt1').setAttribute('cy',p1.y.toFixed(1));
+  const p2=c3.getPointAtLength(L3*(((t*.62)+.35)%1));
+  $('#pkt2').setAttribute('cx',p2.x.toFixed(1));$('#pkt2').setAttribute('cy',p2.y.toFixed(1));
+  // Ring ping radar stasiun + denyut inti serat optik
+  const rp=(t%1.2)/1.2;
+  $('#ping1').setAttribute('r',(10+rp*26).toFixed(1));$('#ping1').setAttribute('opacity',(1-rp).toFixed(2));
+  const rp2=((t+.6)%1.2)/1.2;
+  $('#ping2').setAttribute('r',(10+rp2*26).toFixed(1));$('#ping2').setAttribute('opacity',(1-rp2).toFixed(2));
+  $('#coreGlow').setAttribute('r',(22+Math.sin(t*7)*4).toFixed(1));
+  // HUD koordinat & waktu hidup
+  const lat=t<5.4?"47°14'N · 28°40'W":"06°12'S · 105°48'E";
+  $('#coordTxt').textContent=`${lat} · ${t.toFixed(2).padStart(5,'0')}S`;
+}
+const look=(at,x,y,z,dur=1.0,ease='sine.inOut',r=0)=>tl.to(C,{x,y,z,r,duration:dur,ease,onUpdate:applyCam},at);
+const home=(at,x=960,y=540,dur=.82)=>look(at,x,y,1,dur,'power2.inOut',0);
+const into=(cutAt,x,y,z,r=1.8)=>tl.to(C,{x,y,z,r,duration:.72,ease:'power2.in',onUpdate:applyCam},cutAt-.72);
+const settle=(cutAt,x,y,z,r=-.6)=>tl.to(C,{x,y,z:z*.93,r,duration:.74,ease:'power3.out',onUpdate:applyCam},cutAt);
 const breath=(a,b,z)=>tl.to(C,{z,duration:b-a,ease:'sine.inOut',onUpdate:applyCam},a);
 
-/* ---------- Koreografi 10 Detik ---------- */
-tl.set(C,{x:590,y:425,z:1.58,onUpdate:applyCam},0);
-tl.fromTo('#ghost1',{opacity:0,y:35},{opacity:1,y:0,duration:.9,ease:'power2.out'},.15);
-fly('#cutA',.10);
-tl.fromTo('#imgA',{scale:1},{scale:1.14,x:-18,duration:5.2,ease:'none'},.10);
-look(1.15,1460,445,1.42,.95);
-fly('#routeCard',1.30,{from:{x:320,y:0,scale:.96},dur:.65});
-draw('#mapCable1',1.65,.6);draw('#mapCable2',1.95,.6);
-home(2.25,960,540,.85);                                         // zoom out selesai di 3.10s
-say('#line1',3.20);
-draw('#cableArc',3.65,.55);
-label('#nameA',3.75);label('#pctA',3.90);
-const cntObj={v:0};
-tl.to(cntObj,{v:99,duration:.8,ease:'power2.out',onUpdate(){$('#cntA').textContent=Math.round(cntObj.v);}},3.90);
-breath(3.15,4.85,1.03);
-unsay('#line1',4.70);unlabel('#nameA',4.70);unlabel('#pctA',4.70);tl.to('#cableArc',{opacity:0,duration:.2},4.70);
+/* ---------- KOREOGRAFI PRO 10 DETIK ---------- */
+tl.set(C,{x:560,y:410,z:1.62,r:1.6,onUpdate:applyCam},0);
+tl.fromTo('#ghost1',{opacity:0,y:40},{opacity:1,y:0,duration:.9,ease:'power2.out'},.10);
+fly('#cutA',.08);
+tl.fromTo('#imgA',{scale:1},{scale:1.15,x:-20,duration:5.2,ease:'none'},.08);
 
-/* Push-through ke Adegan 2 di kanan dunia */
-into(5.55,2580,500,1.52);settle(5.55,2680,440,1.46);
-tl.fromTo('#ghost2',{opacity:0,y:35},{opacity:1,y:0,duration:.8,ease:'power2.out'},5.55);
-fly('#cutC',5.58);
-tl.fromTo('#imgC',{scale:1},{scale:1.15,x:18,duration:4.4,ease:'none'},5.58);
-fly('#statCard',5.90,{from:{x:280,y:60,scale:.95},dur:.65});
-home(6.45,2920,540,.75);                                        // zoom out selesai di 7.20s
-say('#line2',7.30);
-draw('#warnRing',7.80,.55);
-label('#nameB',7.95);
-breath(7.25,DUR,1.03);
+look(1.08,1450,415,1.44,.95,'power2.inOut',-1.2);
+fly('#routeCard',1.22,{from:{x:300,y:0,scale:.96},dur:.64});
+draw('#c1',1.52,.55);draw('#c2',1.72,.55);draw('#c3',1.92,.55);
+const cntObj={v:0};
+tl.to(cntObj,{v:99,duration:.95,ease:'power2.out',onUpdate(){$('#cntA').textContent=Math.round(cntObj.v);$('#barSub').style.width=`${cntObj.v.toFixed(1)}%`;}},1.80);
+
+home(2.22,960,540,.84);                                        // zoom out selesai di 3.06s
+say('#line1',3.16);
+draw('#cableArc',3.60,.52);
+label('#nameA',3.72);
+breath(3.10,4.78,1.035);
+
+unsay('#line1',4.66);tl.to('#nameA,#cableArc',{opacity:0,duration:.22},4.66);
+into(5.48,2560,480,1.56,2.0);settle(5.48,2660,435,1.46,-.7);
+tl.fromTo('#leak',{opacity:0,x:320},{opacity:.62,x:-120,duration:.34,ease:'sine.in'},5.14);
+tl.to('#leak',{opacity:0,x:-540,duration:.55,ease:'sine.out'},5.48);
+
+/* ADEGAN 2: Dasar Laut + Diagram Penampang 21 mm */
+tl.fromTo('#ghost2',{opacity:0,y:40},{opacity:1,y:0,duration:.8,ease:'power2.out'},5.48);
+fly('#cutC',5.52);
+tl.fromTo('#imgC',{scale:1},{scale:1.15,x:20,duration:4.4,ease:'none'},5.52);
+fly('#statCard',5.82,{from:{x:280,y:60,scale:.95},dur:.64});
+home(6.42,2920,540,.78);                                       // zoom out selesai di 7.20s
+say('#line2',7.28);
+draw('#warnRing',7.78,.52);
+label('#nameB',7.92);
+breath(7.24,DUR,1.035);
 tl.to({},{duration:.01},DUR);
 
 const q=new URLSearchParams(location.search);
