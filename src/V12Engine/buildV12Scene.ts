@@ -431,6 +431,30 @@ export function buildV12Scene(
   floor.receiveShadow = true;
   scene.add(floor);
 
+  // Subtle studio softbox contact-shadow oval under engine (zero shadow-pass cost!)
+  const aoCanvas = document.createElement("canvas");
+  aoCanvas.width = 256;
+  aoCanvas.height = 256;
+  const aoCtx = aoCanvas.getContext("2d")!;
+  const aoGrad = aoCtx.createRadialGradient(128, 128, 12, 128, 128, 124);
+  aoGrad.addColorStop(0, "rgba(0, 0, 0, 0.78)");
+  aoGrad.addColorStop(0.55, "rgba(0, 0, 0, 0.34)");
+  aoGrad.addColorStop(1, "rgba(0, 0, 0, 0.0)");
+  aoCtx.fillStyle = aoGrad;
+  aoCtx.fillRect(0, 0, 256, 256);
+  const aoTex = new THREE.CanvasTexture(aoCanvas);
+  const contactShadow = new THREE.Mesh(
+    new THREE.PlaneGeometry(7.2, 10.6),
+    new THREE.MeshBasicMaterial({
+      map: aoTex,
+      transparent: true,
+      depthWrite: false,
+    }),
+  );
+  contactShadow.rotation.x = -Math.PI / 2;
+  contactShadow.position.y = -2.24;
+  scene.add(contactShadow);
+
   // Subtle glowing plinth ring beneath engine
   const plinthRing = new THREE.Mesh(
     new THREE.TorusGeometry(4.6, 0.02, 12, 96),

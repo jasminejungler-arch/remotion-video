@@ -101,7 +101,7 @@ jobs:
             pnpm exec remotion render src/index.ts "$COMP_ID" "out/${COMP_ID}_raw.mp4" \
               --gl=swangle \
               --crf="$CRF_VAL" \
-              --concurrency="$CONC_VAL"
+              --concurrency=1
             ffmpeg -y -v error -i "out/${COMP_ID}_raw.mp4" \
               -c:v copy -c:a aac -b:a 192k -af "loudnorm=I=-16:TP=-1.5:LRA=11" \
               -movflags +faststart "out/${COMP_ID}.mp4"

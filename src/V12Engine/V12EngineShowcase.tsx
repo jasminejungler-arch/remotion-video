@@ -53,6 +53,10 @@ export const V12EngineShowcase: React.FC = () => {
     ).sort((a, b) => a.id - b.id);
   }, [state.crankAngleRad]);
 
+  // Internal 3D WebGL buffer sized for fast, crisp software-WebGL cloud rendering (upscaled cleanly to 1920x1080 while HUD stays native 1080p)
+  const webglWidth = 1280;
+  const webglHeight = 720;
+
   // Initialize Three.js WebGLRenderer + full procedural 60° V12 scene once
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -60,18 +64,17 @@ export const V12EngineShowcase: React.FC = () => {
 
     const renderer = new THREE.WebGLRenderer({
       canvas,
-      antialias: true,
+      antialias: false,
       alpha: false,
       powerPreference: "high-performance",
       preserveDrawingBuffer: true,
     });
     renderer.setPixelRatio(1);
-    renderer.setSize(width, height, false);
+    renderer.setSize(webglWidth, webglHeight, false);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.2;
+    renderer.toneMappingExposure = 1.22;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFShadowMap;
+    renderer.shadowMap.enabled = false;
 
     const handle = buildV12Scene(renderer, width / height);
     rendererRef.current = renderer;
@@ -138,8 +141,8 @@ export const V12EngineShowcase: React.FC = () => {
       {/* Three.js Real-Time 3D WebGL Viewport */}
       <canvas
         ref={canvasRef}
-        width={width}
-        height={height}
+        width={webglWidth}
+        height={webglHeight}
         style={{
           width: "100%",
           height: "100%",
