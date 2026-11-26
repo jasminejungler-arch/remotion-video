@@ -144,8 +144,8 @@ html,body{margin:0;height:100%;background:#0a0f1e;overflow:hidden}
           <polygon points="-7,16 7,16 2,-148 -2,-148" fill="#ef4444"/>
           <circle r="18" fill="#e2e8f0" stroke="#0f172a" stroke-width="5"/>
         </g>
-        <text id="spdNum" x="0" y="84" text-anchor="middle" class="big" font-size="72" fill="#ffffff">350</text>
-        <text x="0" y="122" text-anchor="middle" font-size="24" font-weight="800" letter-spacing="5" fill="#94b3db">KM / JAM</text>
+        <text id="spdNum" x="0" y="88" text-anchor="middle" class="big" font-size="58" fill="#ffffff">350</text>
+        <text x="0" y="124" text-anchor="middle" font-size="22" font-weight="800" letter-spacing="5" fill="#94b3db">KM / JAM</text>
       </g>
 
       <!-- Sayap Kanan: Telemetri Sinyal & Jarak -->
@@ -330,9 +330,9 @@ for(let i=0;i<11;i++){
 /* ---------- 4. OBJEK DUNIA (Belakang & Depan Kereta!) ---------- */
 // Belakang kereta: Angka monumental 350 km/jam
 {
-  const g=wobj($('#deepObjs'),.76,W+90,0.12,1550,3.2);
+  const g=wobj($('#deepObjs'),.76,W+90,0.12,1650,3.2);
   T('350',0,530,{class:'big','font-size':410,fill:'var(--ink)','letter-spacing':'-.04em',opacity:.93},g);
-  T('km/jam',925,524,{'font-size':92,'font-weight':800,fill:'var(--accent)'},g);
+  T('km/jam',1020,524,{'font-size':92,'font-weight':800,fill:'var(--accent)'},g);
   T('KECEPATAN OPERASIONAL',12,205,{'font-size':40,'font-weight':800,'letter-spacing':'.22em',fill:'#273d66'},g);
 }
 // DEPAN KERETA: Pilar baja jembatan melengkung melesat cepat di foreground (kedalaman 3D instan!)
@@ -356,9 +356,9 @@ for(let i=0;i<11;i++){
   T('STASIUN AKHIR',170,424,{'font-size':34,'font-weight':800,'letter-spacing':'.2em',fill:'#fcd34d'},g);
   T('BANDUNG',168,494,{class:'big','font-size':76,fill:'#ffffff'},g);
 }
-// Depan kereta di Beat 4: tiang kaca peron melintas halus
+// Depan kereta di Beat 4: tiang kaca peron melintas halus saat masuk, agar akhir bersih
 {
-  const g=wobj($('#frontObjs'),1.45,W+180,8.55,240,10.2);
+  const g=wobj($('#frontObjs'),1.52,W+180,8.05,240,9.2);
   S('rect',{x:0,y:-80,width:48,height:1240,fill:'#17223a',opacity:.78},g);
   S('rect',{x:48,y:-80,width:10,height:1240,fill:'#f59e0b',opacity:.55},g);
 }
@@ -383,9 +383,9 @@ for(let v=0;v<=400;v+=25){
   const r1=v%50===0?142:154, r2=168;
   S('line',{x1:Math.cos(rad)*r1,y1:Math.sin(rad)*r1,x2:Math.cos(rad)*r2,y2:Math.sin(rad)*r2,
     stroke:v>=325?'#ef4444':'#cbd5e1','stroke-width':v%50===0?5:3,'stroke-linecap':'round'},$('#dialTicks'));
-  if(v%100===0){
-    const rt=116;
-    T(String(v),Math.cos(rad)*rt,Math.sin(rad)*rt+8,{'text-anchor':'middle','font-size':22,'font-weight':800,fill:'#94b3db'},$('#dialTicks'));
+  if(v%100===0&&v>0&&v<400){
+    const rt=122;
+    T(String(v),Math.cos(rad)*rt,Math.sin(rad)*rt+8,{'text-anchor':'middle','font-size':21,'font-weight':800,fill:'#94b3db'},$('#dialTicks'));
   }
 }
 const spdArc=$('#spdArc'), ARC_LEN=spdArc.getTotalLength();
@@ -467,8 +467,8 @@ S('polygon',{points:'24,0 -14,-14 -6,0 -14,14',fill:'#d7262c',stroke:'#ffffff','
 const STATIONS=[
   {f:0.0,x:420,y:350,lbl:'HALIM · JAKARTA',dx:-30,dy:-44},
   {f:0.46,x:960,y:525,lbl:'KARAWANG',dx:22,dy:-34},
-  {f:0.82,x:1350,y:730,lbl:'PADALARANG',dx:-180,dy:64},
-  {f:1.0,x:1540,y:770,lbl:'TEGALLUAR · BANDUNG',dx:-225,dy:-48},
+  {f:0.80,x:1350,y:730,lbl:'PADALARANG',dx:-195,dy:66},
+  {f:0.92,x:1540,y:770,lbl:'TEGALLUAR · BANDUNG',dx:-200,dy:-54},
 ];
 const stEls=STATIONS.map(st=>{
   const g=S('g',{transform:`translate(${st.x} ${st.y}) scale(0)`},mapArt);
@@ -488,7 +488,7 @@ function renderMap(t){
   marker.setAttribute('transform',`translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)}) rotate(${ang.toFixed(1)})`);
   mkRing.setAttribute('r',(22+Math.sin(t*10)*8).toFixed(1));
   stEls.forEach(({g,rip,st})=>{
-    const p=smooth((q-st.f+0.08)/0.16);
+    const p=smooth((q-st.f+0.12)/0.16);
     const sc=p===0?0:p<1?p*(1.22-0.22*p):1;
     g.setAttribute('transform',`translate(${st.x} ${st.y}) scale(${sc.toFixed(3)})`);
     const rw=smooth((q-st.f)/0.28);
