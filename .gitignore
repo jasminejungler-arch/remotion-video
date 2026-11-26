@@ -14,3 +14,4 @@ public/*.mp4
 **/*.wav
 **/*.jpg
 !**/qc_sample.jpg
+!bang-motion-samples/**/img/*.png

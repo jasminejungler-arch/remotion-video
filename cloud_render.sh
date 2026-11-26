@@ -39,10 +39,19 @@ elif [[ "$MODE" == "remotion" ]]; then
     -f composition_id="$COMP_ID" \
     -f publish_release="$RELEASE" \
     -f upload_gdrive="$GDRIVE"
+elif [[ "$MODE" == "bang-motion" ]]; then
+  SAMPLES="${TARGET:-all}"
+  WF="render-bang-motion.yml"
+  echo ">>> Memicu GitHub Cloud Render (Bang Motion: $SAMPLES)..."
+  gh workflow run "$WF" \
+    -f samples="$SAMPLES" \
+    -f fps=30 \
+    -f crf=18
 else
   echo "Pemakaian:"
   echo "  ./cloud_render.sh kaz [project_dir] [--release] [--gdrive]"
   echo "  ./cloud_render.sh remotion [CompositionId] [--release] [--gdrive]"
+  echo "  ./cloud_render.sh bang-motion [all|sample_name]"
   exit 1
 fi
 

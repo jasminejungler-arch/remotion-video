@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="id">
+<!-- Made with the Bang Motion skill v1.19.0 by Bang Tutorial (https://youtube.com/bangtutorial) - MIT -->
+<head>
+<meta charset="utf-8">
+<title>Bang Motion Sample 04 — Sketsa Vintage: Mesin Uap 1769</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Cinzel:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2E2115;--ink2:#5B4634;--rust:#9A3B22;--gold:#B8862B;--paper:#EFE4CC;--accent:#9A3B22}
+html,body{margin:0;height:100%;background:#0a0a0a;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;background:var(--paper);font-family:"EB Garamond",Georgia,serif;color:var(--ink)}
+#world{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+#filters{position:fixed;width:0;height:0;opacity:0;pointer-events:none}
+.t{position:absolute;opacity:0}
+.w{display:inline-block;white-space:nowrap;margin:0 .1em;opacity:0;will-change:transform,opacity}
+.paper{position:absolute;inset:-1400px;width:7200px;height:4200px;background:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .42 0 0 0 0 .25 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E"),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");background-size:800px 800px,300px 300px}
+.cut{position:absolute;opacity:0;will-change:transform,filter;mix-blend-mode:multiply}
+.cut img{display:block;width:100%;height:auto}
+.plate{position:absolute;border:4px double var(--ink2);padding:26px 34px;background:rgba(239,228,204,.55);opacity:0;box-sizing:border-box;will-change:transform,filter}
+.line{position:absolute;left:140px;right:140px;font-family:"Playfair Display",serif;font-weight:900;font-size:98px;line-height:.98;letter-spacing:-.01em;color:var(--ink);opacity:0}
+.hl{position:relative;display:inline-block;padding:0 .08em}
+.hl i{position:absolute;left:0;right:0;top:.60em;bottom:0;background:rgba(184,134,43,.45);transform:scaleX(0);transform-origin:0 50%;z-index:-1}
+.name{position:absolute;font-family:"Cinzel",serif;font-weight:700;font-size:34px;letter-spacing:.16em;color:var(--ink);opacity:0;white-space:nowrap}
+.hand{position:absolute;font-style:italic;font-size:52px;color:var(--rust);opacity:0;white-space:nowrap}
+.ghost{position:absolute;font-family:"Playfair Display",serif;font-weight:900;font-size:340px;line-height:.85;letter-spacing:-.04em;color:rgba(154,59,34,.20);white-space:nowrap;opacity:0}
+.anno *{fill:none;stroke:var(--rust);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 62% at 50% 50%,transparent 55%,rgba(60,40,20,.28) 100%)}
+#dbg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:none;gap:12px;align-items:center;padding:10px 16px;border-radius:14px;background:rgba(14,16,22,.9);color:#cfd5e3;font:13px system-ui;z-index:50}
+#dbg input{width:360px}#dbg span{font-variant-numeric:tabular-nums;min-width:6ch}
+</style>
+</head>
+<body>
+<svg id="filters"><defs></defs></svg>
+<div id="stage">
+  <div id="world">
+    <div class="paper"></div>
+
+    <!-- ADEGAN 1 (pusat 960, 540): Ukiran Potret Insinyur + Ukiran Mesin Uap -->
+    <div class="ghost" id="ghost1" style="left:540px;top:70px">1769</div>
+    <div class="cut" id="cutA" style="left:195px;top:125px;width:590px"><img src="img/engineer.png" alt="Ukiran Insinyur"></div>
+    <div class="cut" id="cutB" style="left:1045px;top:170px;width:680px"><img src="img/steam_engine.png" alt="Ukiran Mesin Uap"></div>
+    <svg class="anno" style="position:absolute;left:1010px;top:145px;width:740px;height:620px;overflow:visible" viewBox="0 0 740 620">
+      <path id="ring" d="M35 585 L705 585 M35 597 L705 597"/>
+    </svg>
+    <div class="name" id="nameA" style="left:210px;top:755px">GLASGOW · 1769</div>
+    <div class="hand" id="handA" style="left:1070px;top:750px">ilustrasi gaya ukiran</div>
+    <div class="line t" id="line1" style="left:140px;top:855px">Satu paten yang <span class="hl"><i></i>mengubah abad</span></div>
+
+    <!-- ADEGAN 2 (pusat 2920, 540): Push-through kanan — Diagram Efisiensi 4x + Mesin Uap -->
+    <div class="ghost" id="ghost2" style="left:2610px;top:65px">4×</div>
+    <div class="cut" id="cutC" style="left:2100px;top:150px;width:720px"><img src="img/steam_engine.png" alt="Mesin Uap"></div>
+    <div class="plate" id="plateB" style="left:2940px;top:210px;width:760px">
+      <div style="font-family:'Cinzel',serif;font-size:30px;letter-spacing:.18em;color:var(--rust);margin-bottom:14px">PATEN NO. 913 · KONDENSOR TERPISAH</div>
+      <div style="font-family:'Playfair Display',serif;font-weight:900;font-size:112px;line-height:1;color:var(--ink)">-75%</div>
+      <div style="font-style:italic;font-size:48px;color:var(--ink2);margin-top:8px">hemat bahan bakar batu bara</div>
+      <svg viewBox="0 0 680 90" style="width:100%;margin-top:20px;display:block">
+        <rect x="0" y="14" width="660" height="22" fill="rgba(46,33,21,.16)" stroke="#2E2115" stroke-width="3"/>
+        <rect id="coalBar" x="0" y="14" width="165" height="22" fill="#9A3B22"/>
+        <text x="0" y="76" font-family="Cinzel,serif" font-size="26" fill="#2E2115">MESIN LAMA 100%  ·  WATT 25%</text>
+      </svg>
+    </div>
+    <svg class="anno" style="position:absolute;left:2915px;top:185px;width:810px;height:490px;overflow:visible" viewBox="0 0 810 490">
+      <path id="cornerMark" d="M0 40 L0 0 L40 0 M770 0 L810 0 L810 40 M0 450 L0 490 L40 490 M770 490 L810 490 L810 450"/>
+    </svg>
+    <div class="name" id="nameB" style="left:2120px;top:760px">REVOLUSI INDUSTRI · INGGRIS</div>
+    <div class="line t" id="line2" style="left:2120px;top:855px;right:auto;width:1620px">Lahirnya era <span class="hl"><i></i>tenaga uap</span></div>
+  </div>
+  <div class="vig"></div>
+  <div id="dbg"><button id="dPlay">Pause</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1920,H=1080,DUR=10;
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+
+const defs=$('#filters defs');let fc=0;
+function makeBlur(){const id='mb'+(fc++),NS='http://www.w3.org/2000/svg';const f=document.createElementNS(NS,'filter');f.id=id;
+  f.setAttribute('x','-70%');f.setAttribute('y','-70%');f.setAttribute('width','240%');f.setAttribute('height','240%');
+  const g=document.createElementNS(NS,'feGaussianBlur');g.setAttribute('stdDeviation','0 0');f.appendChild(g);defs.appendChild(f);return {url:`url(#${id})`,node:g};}
+function blurTween(tl,targets,at,from,to,dur,{ease='power3.out',ax=1,ay=.08}={}){const b=makeBlur(),o={v:from};tl.set(targets,{filter:b.url},at);
+  tl.to(o,{v:to,duration:dur,ease,onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v*ax).toFixed(2)} ${(o.v*ay).toFixed(2)}`);}},at);tl.set(targets,{filter:'none'},at+dur);}
+const VERT={ax:.1,ay:1},HORZ={ax:1,ay:.1};
+
+$$('.line').forEach(el=>{const out=[];el.childNodes.forEach(n=>{if(n.nodeType===3){n.textContent.split(/\s+/).filter(Boolean).forEach(w=>{const s=document.createElement('span');s.className='w';s.textContent=w;out.push(s);});}
+  else{const s=document.createElement('span');s.className='w';s.appendChild(n.cloneNode(true));out.push(s);}});el.textContent='';out.forEach(s=>el.appendChild(s));});
+
+const tl=gsap.timeline({paused:true});const rig=$('#world');
+const words=el=>$$('.w',el);
+const say=(sel,at,{dur=.5,st=.065}={})=>{const el=$(sel),ws=words(el);tl.set(el,{opacity:1},at);
+  tl.fromTo(ws,{opacity:0,yPercent:60,scaleY:1.25},{opacity:1,yPercent:0,scaleY:1,duration:dur,ease:'power4.out',stagger:st,immediateRender:false},at);
+  blurTween(tl,el,at,22,0,dur+st*ws.length,VERT);
+  $$('.hl i',el).forEach((h,i)=>tl.fromTo(h,{scaleX:0},{scaleX:1,duration:.38,ease:'power3.out',immediateRender:false},at+st*ws.length+.12+i*.16));};
+const unsay=(sel,at,{dur=.26}={})=>{const el=$(sel),ws=words(el);tl.to(ws,{opacity:0,yPercent:-50,duration:dur,ease:'power2.in',stagger:.02},at);
+  blurTween(tl,el,at,0,28,dur+.08,{ease:'power2.in',...VERT});tl.set(el,{opacity:0},at+dur+.1);};
+const fly=(sel,at,{from={x:0,y:120,rotate:0,scale:.94},dur=.75,ease='power4.out',float=true,rot=0}={})=>{const el=$(sel);
+  tl.fromTo(el,{opacity:0,...from},{opacity:1,x:0,y:0,rotate:rot,scale:1,duration:dur,ease,immediateRender:false},at);
+  blurTween(tl,el,at,28,0,dur*.65,Math.abs(from.x||0)>Math.abs(from.y||0)?HORZ:VERT);
+  if(float)tl.to(el,{y:-22,rotate:rot+1.3,scale:1.03,duration:1.5+((at*7)%1)*.25,ease:'sine.inOut',yoyo:true,repeat:-1},at+dur);};
+const draw=(sel,at,dur=.6)=>{const p=$(sel);tl.set(p,{opacity:0},0);tl.set(p,{opacity:1},at);const o={v:0};
+  tl.to(o,{v:1,duration:dur,ease:'power2.inOut',onUpdate(){p.style.clipPath=`inset(-300px ${(1-o.v)*100}% -300px -300px)`;}},at);};
+const label=(sel,at)=>tl.fromTo($(sel),{opacity:0,y:14},{opacity:1,y:0,duration:.35,ease:'power3.out',immediateRender:false},at);
+const unlabel=(sel,at)=>tl.to($(sel),{opacity:0,duration:.22},at);
+
+const C={x:960,y:540,z:1};
+function applyCam(){rig.style.transform=`translate(${960-C.x*C.z}px,${540-C.y*C.z}px) scale(${C.z})`;}
+const look=(at,x,y,z,dur=1.1,ease='sine.inOut')=>tl.to(C,{x,y,z,duration:dur,ease,onUpdate:applyCam},at);
+const home=(at,x=960,y=540,dur=.9)=>look(at,x,y,1,dur,'power2.inOut');
+const into=(cutAt,x,y,z)=>tl.to(C,{x,y,z,duration:.75,ease:'power2.in',onUpdate:applyCam},cutAt-.75);
+const settle=(cutAt,x,y,z)=>tl.to(C,{x,y,z:z*.94,duration:.75,ease:'power3.out',onUpdate:applyCam},cutAt);
+const breath=(a,b,z)=>tl.to(C,{z,duration:b-a,ease:'sine.inOut',onUpdate:applyCam},a);
+
+/* ---------- Koreografi 10 Detik ---------- */
+tl.set(C,{x:490,y:445,z:1.65,onUpdate:applyCam},0);
+tl.fromTo('#ghost1',{opacity:0,y:35},{opacity:1,y:0,duration:.9,ease:'power2.out'},.15);
+fly('#cutA',.12,{from:{x:-180,y:180,scale:.92},dur:.7});
+look(1.15,1380,460,1.45,.95);
+fly('#cutB',1.30,{from:{x:300,y:0,scale:.92},dur:.7});
+home(2.25,960,540,.85);                                         // zoom out selesai di 3.10s
+say('#line1',3.20);
+draw('#ring',3.70,.55);
+label('#nameA',3.85);label('#handA',4.05);
+breath(3.15,4.85,1.03);
+unsay('#line1',4.70);unlabel('#nameA',4.70);unlabel('#handA',4.70);tl.to('#ring',{opacity:0,duration:.2},4.70);
+
+/* Push-through ke Adegan 2 di kanan dunia */
+into(5.55,2540,510,1.52);settle(5.55,2780,450,1.45);
+tl.fromTo('#ghost2',{opacity:0,y:35},{opacity:1,y:0,duration:.8,ease:'power2.out'},5.55);
+fly('#cutC',5.60,{from:{x:-200,y:180,scale:.92},dur:.65});
+fly('#plateB',5.90,{from:{x:280,y:90,scale:.94},dur:.65,float:false});
+tl.fromTo('#coalBar',{attr:{width:660}},{attr:{width:165},duration:.9,ease:'power3.out'},6.50);
+home(6.45,2920,540,.75);                                        // zoom out selesai di 7.20s
+say('#line2',7.30);
+draw('#cornerMark',7.80,.55);
+label('#nameB',8.00);
+breath(7.25,DUR,1.03);
+tl.to({},{duration:.01},DUR);
+
+const q=new URLSearchParams(location.search);
+function start(){tl.play(0);}
+tl.eventCallback('onComplete',()=>start());
+window.OPENER={W,H,DURATION:DUR,tl,ready:false,seek(t){tl.pause(t,false);applyCam();if(gsap.ticker.tick)gsap.ticker.tick();},play:start};
+addEventListener('keydown',e=>{if(/^[rR]$/.test(e.key))start();if(e.code==='Space'){e.preventDefault();tl.paused()?tl.play():tl.pause();}});
+if(q.has('debug')){const dbg=$('#dbg');dbg.style.display='flex';const sc=$('#dScrub'),ck=$('#dClock');let drag=false;
+  gsap.ticker.add(()=>{if(!drag)sc.value=String(tl.time()/DUR*1000);ck.textContent=tl.time().toFixed(2)+'s';$('#dPlay').textContent=tl.paused()?'Play':'Pause';});
+  sc.addEventListener('pointerdown',()=>{drag=true;tl.pause();});addEventListener('pointerup',()=>drag=false);
+  sc.addEventListener('input',()=>{tl.pause();tl.time(sc.value/1000*DUR);});$('#dPlay').onclick=()=>tl.paused()?tl.play():tl.pause();}
+document.fonts.ready.then(()=>{applyCam();window.OPENER.ready=true;if(!q.has('clean'))start();});
+</script>
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="id">
+<!-- Made with the Bang Motion skill v1.19.0 by Bang Tutorial (https://youtube.com/bangtutorial) - MIT -->
+<head>
+<meta charset="utf-8">
+<title>Bang Motion Sample 05 — Aksi Kontinu (Vektor): Kereta Cepat 350 km/jam</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800;900&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#cfe2f7;--skyB:#eaf2fb;--far:#9fb8da;--hill:#8eb872;--hill2:#6f9f5d;--field:#c7dd93;--ink:#16233f;--accent:#d7262c;--gold:#f2b807}
+html,body{margin:0;height:100%;background:#0a0f1e;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;background:var(--sky);
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink)}
+#stage svg{position:absolute;inset:0;width:1920px;height:1080px;overflow:visible}
+.view{position:absolute;inset:0}
+.view.off{visibility:hidden}
+.big{font-family:'Unbounded',sans-serif;font-weight:900}
+#ui{position:absolute;inset:0;pointer-events:none}
+.top{position:absolute;left:0;right:0;top:64px;text-align:center;opacity:0}
+.kick{font-weight:800;font-size:36px;letter-spacing:.22em;color:var(--ink)}
+.stat{font-family:'Unbounded',sans-serif;font-weight:900;font-size:150px;color:var(--accent);line-height:1.02;font-variant-numeric:tabular-nums}
+.unit{font-size:74px;color:var(--ink);font-weight:800}
+.sub{font-size:38px;font-weight:800;letter-spacing:.12em;color:var(--ink);margin-top:8px}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 90% at 50% 50%,transparent 62%,rgba(10,15,30,.24))}
+#dbg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:none;gap:12px;align-items:center;padding:10px 16px;border-radius:14px;
+  background:rgba(14,16,22,.9);color:#cfd5e3;font:13px system-ui;z-index:50}
+#dbg input{width:360px}#dbg span{font-variant-numeric:tabular-nums;min-width:6ch}
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- VIEW 1: Samping — dunia terus mengalir, kereta cepat hadir dari awal sampai akhir -->
+  <div id="side" class="view"><svg viewBox="0 0 1920 1080">
+    <defs>
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop id="sk1" offset="0%" stop-color="#b9d6f4"/>
+        <stop id="sk2" offset="68%" stop-color="#e9f2fb"/>
+        <stop id="sk3" offset="100%" stop-color="#f7efe0"/>
+      </linearGradient>
+      <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="72%" stop-color="#edf1f7"/>
+        <stop offset="100%" stop-color="#cfd7e3"/>
+      </linearGradient>
+      <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#273a61"/>
+        <stop offset="100%" stop-color="#111b30"/>
+      </linearGradient>
+    </defs>
+    <g id="sideCam">
+      <rect x="-400" y="-400" width="2720" height="1880" fill="url(#skyGrad)"/>
+      <circle id="sun" cx="1560" cy="210" r="88" fill="#fff7d6" opacity=".88"/>
+      <g id="clouds"></g>
+      <g id="far"></g>
+      <g id="hills"></g>
+      <g id="ground"></g>
+      <g id="deepObjs"></g>
+      <!-- Jalur rel layang (viaduct) -->
+      <rect x="-300" y="704" width="2520" height="32" fill="#bfc8d6"/>
+      <rect x="-300" y="736" width="2520" height="22" fill="#9ba7ba"/>
+      <rect x="-300" y="700" width="2520" height="7" fill="#68768c"/>
+      <g id="pillars"></g>
+      <g id="catenary"></g>
+      <g id="speedLines"></g>
+      <g id="hero"></g>
+      <g id="frontObjs"></g>
+    </g>
+  </svg></div>
+
+  <!-- VIEW 2: Simulasi Peta Rute — pemecah monotoni -->
+  <div id="map" class="view off"><svg viewBox="0 0 1920 1080"><g id="mapCam">
+    <rect x="-1800" y="-1500" width="5600" height="4200" fill="#b7d8ee"/>
+    <g id="mapArt"></g>
+  </g></svg></div>
+
+  <div id="vig"></div>
+  <div id="ui">
+    <div class="top" id="numRoute">
+      <div class="kick">JAKARTA · BANDUNG</div>
+      <div class="stat"><span id="kmVal">142</span><span class="unit"> km</span></div>
+      <div class="sub">TEMPUH 45 MENIT</div>
+    </div>
+  </div>
+  <div id="dbg"><button id="dPlay">Pause</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const W=1920,H=1080,DUR=10;
+const $=s=>document.querySelector(s), NS='http://www.w3.org/2000/svg';
+function S(tag,attrs={},parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+const T=(txt,x,y,attrs,parent)=>{const e=S('text',{x,y,...attrs},parent);e.textContent=txt;return e;};
+const mod=(a,n)=>((a%n)+n)%n, smooth=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+
+/* ---------- profil kecepatan deterministik (px/dtk) -> jarak D(t) ---------- */
+const VK=[[0,780],[1.2,1280],[4.8,1360],[7.8,1250],[9.4,740],[DUR+1,620]];
+const vAt=t=>{for(let i=1;i<VK.length;i++){if(t<=VK[i][0]){const [t0,v0]=VK[i-1],[t1,v1]=VK[i];return v0+(v1-v0)*(t-t0)/(t1-t0);}}return 620;};
+const DT=1/240,DA=[0];for(let i=1;i<=(DUR+1)/DT;i++)DA[i]=DA[i-1]+vAt(i*DT)*DT;
+const D=t=>{const i=Math.max(0,Math.min(DA.length-2,t/DT)),k=Math.floor(i);return DA[k]+(DA[k+1]-DA[k])*(i-k);};
+
+/* ---------- strip latar parallax looping ---------- */
+const strips=[],objs=[],P=2400;
+function strip(parent,f,draw){const g=S('g',{},parent);for(let c=0;c<2;c++)draw(S('g',{transform:`translate(${c*P} 0)`},g));strips.push({el:g,f});}
+function wobj(parent,f,x0,t0,w,t1=1e9){const g=S('g',{visibility:'hidden'},parent);objs.push({el:g,f,x0,t0,w,t1,d0:D(t0)});return g;}
+
+strip($('#clouds'),.06,g=>{
+  [[240,170,110],[820,125,140],[1480,195,95],[2040,140,125]].forEach(([x,y,r])=>{
+    S('ellipse',{cx:x,cy:y,rx:r,ry:r*.34,fill:'#fff',opacity:.68},g);
+    S('ellipse',{cx:x+r*.45,cy:y-r*.12,rx:r*.65,ry:r*.28,fill:'#fff',opacity:.78},g);
+  });
+});
+strip($('#far'),.16,g=>{
+  S('path',{d:'M0 680 L0 540 L210 420 L420 510 L690 365 L960 495 L1240 410 L1520 505 L1810 385 L2100 500 L2400 540 L2400 680 Z',fill:'var(--far)'},g);
+  S('path',{d:'M690 365 L750 420 L655 415 Z',fill:'#e8f0fb',opacity:.55},g);
+  S('path',{d:'M1810 385 L1868 438 L1776 432 Z',fill:'#e8f0fb',opacity:.5},g);
+});
+strip($('#hills'),.36,g=>{
+  S('path',{d:'M0 715 L0 615 C280 555 520 655 820 595 C1120 535 1380 645 1680 585 C1980 535 2200 640 2400 615 L2400 715 Z',fill:'var(--hill2)'},g);
+  S('path',{d:'M0 725 L0 655 C320 620 620 685 960 645 C1320 610 1650 680 2020 642 C2220 625 2320 650 2400 655 L2400 725 Z',fill:'var(--hill)'},g);
+});
+strip($('#ground'),.64,g=>{
+  S('rect',{x:0,y:740,width:2400,height:380,fill:'var(--field)'},g);
+  for(let i=0;i<12;i++){
+    const x=i*200;
+    S('rect',{x:x+18,y:810+(i%3)*48,width:160,height:24,rx:12,fill:'#9ec477',opacity:.55},g);
+    S('circle',{cx:x+95,cy:770+(i%2)*14,r:24,fill:'#5e9051'},g);
+    S('circle',{cx:x+115,cy:776+(i%2)*14,r:18,fill:'#74a862'},g);
+  }
+});
+strip($('#pillars'),.92,g=>{
+  for(let i=0;i<8;i++){
+    const x=i*300+40;
+    S('rect',{x,y:756,width:38,height:330,fill:'#9aa6b8'},g);
+    S('rect',{x:x+26,y:756,width:12,height:330,fill:'#8390a3'},g);
+  }
+});
+strip($('#catenary'),1.0,g=>{
+  S('line',{x1:0,y1:492,x2:2400,y2:492,stroke:'#4c5c75','stroke-width':3,opacity:.55},g);
+  for(let i=0;i<6;i++){
+    const x=i*400+120;
+    S('rect',{x,y:468,width:9,height:234,fill:'#6c7a91',opacity:.75},g);
+    S('line',{x1:x,y1:482,x2:x+58,y2:492,stroke:'#6c7a91','stroke-width':4,opacity:.75},g);
+  }
+});
+
+/* ---------- HERO: Kereta Cepat Aerodinamis (100% Vektor SVG) ---------- */
+const hero=S('g',{},$('#hero'));
+// Bayangan lembut di atas rel
+S('ellipse',{cx:-430,cy:-4,rx:500,ry:12,fill:'#16233f',opacity:.22},hero);
+// Pantograf di atap
+S('path',{d:'M-640 -150 L-595 -194 L-630 -208 M-660 -208 L-598 -208',fill:'none',stroke:'#394863','stroke-width':6,'stroke-linecap':'round','stroke-linejoin':'round'},hero);
+// Badan kereta cepat (hidung runcing aerodinamis di x=+85)
+S('path',{d:'M-960 -152 L-145 -152 C-55 -152 38 -118 96 -62 C110 -48 106 -22 80 -22 L-960 -22 Z',fill:'url(#bodyGrad)',stroke:'var(--ink)','stroke-width':5},hero);
+// Garis merah livery khas
+S('path',{d:'M-960 -86 L55 -86 C75 -86 90 -74 96 -62 L-960 -62 Z',fill:'var(--accent)'},hero);
+S('rect',{x:-960,y:-54,width:1020,height:7,fill:'var(--gold)'},hero);
+// Kaca kokpit aerodinamis
+S('path',{d:'M-128 -140 C-58 -138 14 -116 56 -88 L-108 -88 Z',fill:'url(#glassGrad)'},hero);
+// Deretan jendela penumpang
+for(let i=0;i<8;i++){
+  S('rect',{x:-915+i*96,y:-130,width:66,height:32,rx:8,fill:'url(#glassGrad)'},hero);
+  S('line',{x1:-905+i*96,y1:-122,x2:-875+i*96,y2:-122,stroke:'#79a0d8','stroke-width':3,opacity:.55,'stroke-linecap':'round'},hero);
+}
+// Lampu depan menyala + kerucut cahaya tipis
+S('ellipse',{cx:84,cy:-44,rx:13,ry:6,fill:'#fff5bd'},hero);
+S('polygon',{points:'96,-48 310,-72 310,-16 96,-40',fill:'#fff8d6',opacity:.28},hero);
+// Roda bogie berputar
+const wheels=[];
+[-840,-720,-480,-360,-170,-70].forEach(x=>{
+  const w=S('g',{transform:`translate(${x} -16)`},hero);
+  S('circle',{r:17,fill:'#cfd6e2',stroke:'var(--ink)','stroke-width':5},w);
+  S('line',{x1:-12,y1:0,x2:12,y2:0,stroke:'var(--ink)','stroke-width':4},w);
+  S('line',{x1:0,y1:-12,x2:0,y2:12,stroke:'var(--ink)','stroke-width':4},w);
+  wheels.push(w);
+});
+const HX=1360,HY=700;
+
+/* garis kecepatan deterministik di sekitar kereta */
+const spLines=[];
+for(let i=0;i<9;i++){
+  const y=535+(i*22)%170, len=140+(i%3)*95, phase=i*290;
+  const el=S('line',{x1:0,y1:y,x2:len,y2:y,stroke:'#ffffff','stroke-width':i%2?3:5,opacity:.45,'stroke-linecap':'round'},$('#speedLines'));
+  spLines.push({el,phase,len});
+}
+
+/* ---------- OBJEK DUNIA: Angka raksasa 350 km/jam di belakang kereta + papan stasiun ---------- */
+{
+  const g=wobj($('#deepObjs'),.76,W+140,0.4,1500,4.9);
+  T('350',0,535,{class:'big','font-size':410,fill:'var(--ink)','letter-spacing':'-.04em',opacity:.92},g);
+  T('km/jam',925,530,{'font-size':92,'font-weight':800,fill:'var(--accent)'},g);
+  T('KECEPATAN OPERASIONAL',12,210,{'font-size':40,'font-weight':800,'letter-spacing':'.22em',fill:'#2c4169'},g);
+}
+{
+  const g=wobj($('#deepObjs'),.82,W+120,7.7,1200,10.5);
+  S('rect',{x:0,y:345,width:760,height:165,rx:22,fill:'#16233f'},g);
+  S('rect',{x:18,y:363,width:14,height:129,rx:7,fill:'var(--accent)'},g);
+  T('STASIUN AKHIR',56,412,{'font-size':34,'font-weight':800,'letter-spacing':'.2em',fill:'#9eb8df'},g);
+  T('BANDUNG',54,484,{class:'big','font-size':76,fill:'#ffffff'},g);
+}
+
+/* ---------- VIEW 2: Peta Simulasi Rute Jakarta -> Bandung ---------- */
+const mapArt=$('#mapArt'),mapCam=$('#mapCam');
+// Daratan Jawa Barat + garis pantai & sungai
+S('path',{d:'M-1800 540 C-500 440 280 280 860 220 C1380 170 2050 240 3800 310 L3800 2600 L-1800 2600 Z',fill:'#eee7d3',stroke:'#9cb8cc','stroke-width':8},mapArt);
+S('path',{d:'M560 245 C640 390 790 480 960 660 C1060 760 1160 890 1280 1120',fill:'none',stroke:'#9bc5e3','stroke-width':16,'stroke-linecap':'round',opacity:.75},mapArt);
+// Pegunungan ikonik di sekitar Bandung
+[[1180,580],[1390,620],[1580,680],[1290,850]].forEach(([mx,my])=>{
+  S('path',{d:`M${mx-54} ${my+34} L${mx} ${my-26} L${mx+54} ${my+34} Z`,fill:'#d5cfb6'},mapArt);
+});
+// Rute rel cepat
+const ROUTE='M420 350 C650 380 860 475 1030 565 C1210 660 1350 745 1540 770';
+S('path',{d:ROUTE,fill:'none',stroke:'#d5cdb5','stroke-width':22,'stroke-linecap':'round'},mapArt);
+const routeEl=S('path',{d:ROUTE,fill:'none',stroke:'var(--accent)','stroke-width':11,'stroke-linecap':'round'},mapArt);
+const RL=routeEl.getTotalLength();routeEl.setAttribute('stroke-dasharray',RL);
+const marker=S('g',{},mapArt);
+S('circle',{r:22,fill:'var(--accent)',opacity:.24},marker);
+S('circle',{r:13,fill:'#fff',stroke:'var(--accent)','stroke-width':6},marker);
+
+const STATIONS=[
+  {f:0.0,x:420,y:350,lbl:'HALIM · JAKARTA',dx:-30,dy:-44},
+  {f:0.46,x:960,y:525,lbl:'KARAWANG',dx:22,dy:-34},
+  {f:0.82,x:1350,y:730,lbl:'PADALARANG',dx:-170,dy:62},
+  {f:1.0,x:1540,y:770,lbl:'TEGALLUAR · BANDUNG',dx:-210,dy:-46},
+];
+const stEls=STATIONS.map(st=>{
+  const g=S('g',{transform:`translate(${st.x} ${st.y}) scale(0)`},mapArt);
+  S('circle',{r:14,fill:'var(--ink)',stroke:'#fff','stroke-width':5},g);
+  T(st.lbl,st.dx,st.dy,{'font-size':34,'font-weight':800,'letter-spacing':'.08em',fill:'var(--ink)'},g);
+  return {g,st};
+});
+
+const MAP_T0=4.85;
+function renderMap(t){
+  const q=smooth((t-MAP_T0)/1.85), e=smooth((t-MAP_T0)/2.0);
+  routeEl.setAttribute('stroke-dashoffset',RL*(1-q));
+  const pt=routeEl.getPointAtLength(RL*q);
+  marker.setAttribute('transform',`translate(${pt.x} ${pt.y})`);
+  stEls.forEach(({g,st})=>{
+    const p=smooth((q-st.f+0.08)/0.16);
+    const sc=p===0?0:p<1?p*(1.18-0.18*p):1;
+    g.setAttribute('transform',`translate(${st.x} ${st.y}) scale(${sc.toFixed(3)})`);
+  });
+  const cx=pt.x+(980-pt.x)*e, cy=pt.y+(560-pt.y)*e, z=2.15+(1.0-2.15)*e;
+  mapCam.setAttribute('transform',`translate(960 540) scale(${z.toFixed(4)}) translate(${-cx.toFixed(1)} ${-cy.toFixed(1)})`);
+}
+
+/* ---------- kamera samping bernapas ---------- */
+const CAMK=[[0,1.0,960,540],[1.8,1.08,1040,515],[4.5,1.02,980,535],[7.8,1.06,1020,520],[DUR+1,1.0,960,540]];
+function camAt(t){
+  for(let i=1;i<CAMK.length;i++){
+    if(t<=CAMK[i][0]){
+      const A=CAMK[i-1],B=CAMK[i],u=smooth((t-A[0])/(B[0]-A[0]));
+      return [A[1]+(B[1]-A[1])*u,A[2]+(B[2]-A[2])*u,A[3]+(B[3]-A[3])*u];
+    }
+  }
+  const L=CAMK.at(-1);return [L[1],L[2],L[3]];
+}
+
+/* ---------- timeline: whip ganti sudut + HUD setelah zoom-out peta selesai ---------- */
+const tl=gsap.timeline({paused:true});
+const view={side:$('#side'),map:$('#map')};
+function whip(t,from,to,dir=1){
+  tl.to(from,{y:-130*dir,filter:'blur(18px)',duration:.24,ease:'power2.in'},t);
+  tl.set(from,{className:'view off'},t+.24);
+  tl.set(to,{className:'view',y:130*dir,filter:'blur(18px)'},t+.24);
+  tl.to(to,{y:0,filter:'blur(0px)',duration:.30,ease:'power3.out'},t+.24);
+}
+whip(4.55,view.side,view.map,1);
+// HUD angka 142 km muncul setelah zoom-out peta selesai di ~6.7s
+const kmObj={v:0};
+tl.fromTo('#numRoute',{opacity:0,y:26,filter:'blur(8px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.42,ease:'power3.out'},6.35);
+tl.to(kmObj,{v:142,duration:.7,ease:'power2.out',onUpdate(){$('#kmVal').textContent=Math.round(kmObj.v);}},6.35);
+tl.to('#numRoute',{opacity:0,y:-24,filter:'blur(8px)',duration:.28,ease:'power2.in'},7.50);
+whip(7.65,view.map,view.side,-1);
+tl.to({},{duration:.01},DUR);
+
+/* ---------- render murni dari tl.time() ---------- */
+function render(){
+  const t=tl.time(), d=D(t);
+  for(const s of strips) gsap.set(s.el,{x:-mod(d*s.f,P)});
+  for(const o of objs){
+    if(t<o.t0||t>o.t1){o.el.setAttribute('visibility','hidden');continue;}
+    const x=o.x0-(d-o.d0)*o.f;
+    if(x+o.w<-160||x>W+300){o.el.setAttribute('visibility','hidden');continue;}
+    o.el.removeAttribute('visibility');
+    gsap.set(o.el,{x});
+  }
+  hero.setAttribute('transform',`translate(${HX} ${(HY+Math.sin(t*11)*2.2).toFixed(2)}) rotate(${(Math.sin(t*3.6)*.22).toFixed(3)})`);
+  const rot=(d/17)*57.3;
+  wheels.forEach(w=>{if(!w.__b)w.__b=w.getAttribute('transform');w.setAttribute('transform',`${w.__b} rotate(${(rot%360).toFixed(1)})`);});
+  spLines.forEach(sl=>{
+    const sx=W+200-mod(d*1.8+sl.phase,W+600);
+    sl.el.setAttribute('transform',`translate(${sx.toFixed(1)} 0)`);
+  });
+  const [z,cx,cy]=camAt(t);
+  $('#sideCam').setAttribute('transform',`translate(960 540) scale(${(z*(1+Math.sin(t*1.1)*.006)).toFixed(4)}) translate(${-cx.toFixed(1)} ${-cy.toFixed(1)})`);
+  renderMap(t);
+}
+gsap.ticker.add(render);
+
+const q=new URLSearchParams(location.search);
+function start(){tl.play(0);}
+tl.eventCallback('onComplete',()=>start());
+window.OPENER={W,H,DURATION:DUR,tl,ready:false,seek(t){tl.pause(t,false);render();},play:start};
+addEventListener('keydown',e=>{if(/^[rR]$/.test(e.key))start();if(e.code==='Space'){e.preventDefault();tl.paused()?tl.play():tl.pause();}});
+if(q.has('debug')){const dbg=$('#dbg');dbg.style.display='flex';const sc=$('#dScrub'),ck=$('#dClock');let drag=false;
+  gsap.ticker.add(()=>{if(!drag)sc.value=String(tl.time()/DUR*1000);ck.textContent=tl.time().toFixed(2)+'s';$('#dPlay').textContent=tl.paused()?'Play':'Pause';});
+  sc.addEventListener('pointerdown',()=>{drag=true;tl.pause();});addEventListener('pointerup',()=>drag=false);
+  sc.addEventListener('input',()=>{tl.pause();tl.time(sc.value/1000*DUR);});$('#dPlay').onclick=()=>tl.paused()?tl.play():tl.pause();}
+document.fonts.ready.then(()=>{render();window.OPENER.ready=true;if(!q.has('clean'))start();});
+</script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+name: Bang Motion Cloud Render
+
+on:
+  workflow_dispatch:
+    inputs:
+      samples:
+        description: "Comma-separated sample folder names inside bang-motion-samples (or 'all')"
+        required: true
+        default: "all"
+        type: string
+      fps:
+        description: "Render FPS (30 for crisp fast samples, 60 for ultra-smooth)"
+        required: false
+        default: "30"
+        type: string
+      crf:
+        description: "FFmpeg CRF quality (16-22 recommended)"
+        required: false
+        default: "18"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  prepare-matrix:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set-matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: set-matrix
+        env:
+          SAMPLES_IN: ${{ github.event.inputs.samples || 'all' }}
+        run: |
+          if [[ "$SAMPLES_IN" == "all" ]]; then
+            LIST=$(find bang-motion-samples -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort | jq -R . | jq -s -c .)
+          else
+            LIST=$(echo "$SAMPLES_IN" | tr ',' '\n' | sed 's/^ *//;s/ *$//' | jq -R . | jq -s -c .)
+          fi
+          echo "matrix=$LIST" >> "$GITHUB_OUTPUT"
+          echo "Matrix: $LIST"
+
+  render-sample:
+    needs: prepare-matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        sample: ${{ fromJson(needs.prepare-matrix.outputs.matrix) }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install FFmpeg & Chromium dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 \
+            libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+            libxrandr2 libgbm1 libasound2t64 fonts-liberation || \
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 \
+            libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+            libxrandr2 libgbm1 libasound2 fonts-liberation
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Puppeteer (cached in temp dir)
+        run: |
+          mkdir -p /tmp/bm-tools
+          cd /tmp/bm-tools
+          npm init -y >/dev/null 2>&1
+          npm install --no-audit --no-fund puppeteer
+
+      - name: Render frames & contact sheet in cloud (${{ matrix.sample }})
+        env:
+          SAMPLE: ${{ matrix.sample }}
+          FPS: ${{ github.event.inputs.fps || '30' }}
+          CRF: ${{ github.event.inputs.crf || '18' }}
+          NODE_PATH: /tmp/bm-tools/node_modules
+        run: |
+          SAMPLE_DIR="bang-motion-samples/$SAMPLE"
+          python3 -m http.server 5178 --directory "$SAMPLE_DIR" >/tmp/http.log 2>&1 &
+          SRV_PID=$!
+          trap "kill $SRV_PID 2>/dev/null || true" EXIT
+          sleep 1
+
+          mkdir -p "out/$SAMPLE"
+
+          # Render deterministic frame-by-frame PNGs using Puppeteer
+          node -e '
+            const puppeteer = require("puppeteer");
+            const fs = require("node:fs/promises");
+            (async () => {
+              const FPS = Number(process.env.FPS || 30);
+              const OUT = "/tmp/frames";
+              await fs.mkdir(OUT, { recursive: true });
+              const browser = await puppeteer.launch({
+                headless: "new",
+                args: ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage", "--font-render-hinting=none"]
+              });
+              const page = await browser.newPage();
+              await page.setViewport({ width: 1920, height: 1080, deviceScaleFactor: 1 });
+              await page.goto("http://127.0.0.1:5178/index.html?clean=1", { waitUntil: "networkidle0", timeout: 60000 });
+              await page.waitForFunction("window.OPENER && window.OPENER.ready", { timeout: 60000 });
+              await page.evaluate(() => document.fonts.ready);
+              await page.evaluate(() => window.OPENER.tl.pause(0));
+              const DUR = await page.evaluate(() => window.OPENER.DURATION);
+              const total = Math.ceil(DUR * FPS);
+              console.log(`Rendering ${total} frames @ ${FPS}fps (${DUR}s)`);
+              for (let i = 0; i < total; i++) {
+                const t = i / FPS;
+                await page.evaluate(async (time) => {
+                  if (window.OPENER.seekFrame) await window.OPENER.seekFrame(time);
+                  else (window.OPENER.seek || window.OPENER.tl.time.bind(window.OPENER.tl))(time);
+                  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+                }, t);
+                await page.screenshot({
+                  path: `${OUT}/f${String(i).padStart(5, "0")}.png`,
+                  clip: { x: 0, y: 0, width: 1920, height: 1080 },
+                  optimizeForSpeed: true
+                });
+                if (i % FPS === 0) console.log(`  ${i}/${total} (${t.toFixed(1)}s)`);
+              }
+              await browser.close();
+            })().catch(e => { console.error(e); process.exit(1); });
+          '
+
+          # Encode H.264 shareable MP4 + QC contact sheet
+          ffmpeg -y -loglevel error -framerate "$FPS" -i /tmp/frames/f%05d.png \
+            -c:v libx264 -preset medium -crf "$CRF" -pix_fmt yuv420p -movflags +faststart \
+            "out/$SAMPLE/${SAMPLE}.mp4"
+
+          # 6-frame contact sheet at key seconds: 0.8s, 2.4s, 4.2s, 5.8s, 7.6s, 9.2s
+          ffmpeg -y -loglevel error -i "out/$SAMPLE/${SAMPLE}.mp4" \
+            -vf "select='eq(n,24)+eq(n,72)+eq(n,126)+eq(n,174)+eq(n,228)+eq(n,276)',scale=480:270,tile=3x2" \
+            -frames:v 1 "out/$SAMPLE/${SAMPLE}_qc.jpg"
+
+          ls -lh "out/$SAMPLE/${SAMPLE}.mp4" "out/$SAMPLE/${SAMPLE}_qc.jpg"
+
+      - name: Upload rendered MP4 & QC sheet
+        uses: actions/upload-artifact@v4
+        with:
+          name: bang-motion-${{ matrix.sample }}
+          retention-days: 30
+          path: |
+            out/${{ matrix.sample }}/${{ matrix.sample }}.mp4
+            out/${{ matrix.sample }}/${{ matrix.sample }}_qc.jpg

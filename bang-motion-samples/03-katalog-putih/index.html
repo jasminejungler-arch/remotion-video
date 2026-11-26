@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="id">
+<!-- Made with the Bang Motion skill v1.19.0 by Bang Tutorial (https://youtube.com/bangtutorial) - MIT -->
+<head>
+<meta charset="utf-8">
+<title>Bang Motion Sample 03 — Katalog Putih: Rahasia Kopi Instan</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;900&family=Caveat:wght@600;700&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141414;--mute:#7a7a7a;--red:#E1251B;--yel:#F7C500;--grid:rgba(20,20,20,.07);--accent:#E1251B}
+html,body{margin:0;height:100%;background:#0a0a0a;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;background:#ffffff;font-family:"Archivo",system-ui,sans-serif;color:var(--ink)}
+#world{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+#filters{position:fixed;width:0;height:0;opacity:0;pointer-events:none}
+.t{position:absolute;opacity:0}
+.w{display:inline-block;white-space:nowrap;margin:0 .1em;opacity:0;will-change:transform,opacity}
+.paper{position:absolute;inset:-1400px;width:7200px;height:4200px;background:#fff;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:120px 120px}
+.cut{position:absolute;opacity:0;will-change:transform,filter}
+.cut.mul{filter:none;mix-blend-mode:multiply}
+.cut img{display:block;width:100%;height:auto}
+.line{position:absolute;left:120px;right:120px;font-weight:900;font-size:92px;line-height:1.02;letter-spacing:-.02em;color:var(--ink);opacity:0}
+.hl{position:relative;display:inline-block;padding:0 .12em}
+.hl i{position:absolute;left:0;right:0;top:.52em;bottom:.02em;background:var(--yel);transform:scaleX(0);transform-origin:0 50%;z-index:-1}
+.name{position:absolute;font-family:"Inter",sans-serif;font-size:30px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);opacity:0;white-space:nowrap}
+.hand{position:absolute;font-family:"Caveat",cursive;font-weight:700;font-size:62px;color:var(--red);opacity:0;white-space:nowrap}
+.ghost{position:absolute;font-weight:900;font-size:360px;line-height:.85;letter-spacing:-.04em;color:rgba(20,20,20,.06);white-space:nowrap;opacity:0}
+.anno *{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:16 12}
+.doc{position:absolute;width:620px;padding:28px 32px 30px;background:#fff;border:2px solid rgba(20,20,20,.32);box-shadow:0 30px 34px rgba(20,20,20,.14),0 6px 8px rgba(20,20,20,.10);opacity:0;box-sizing:border-box;will-change:transform,filter}
+.doc h6{margin:0 0 12px;font:600 22px/1.3 "Inter",sans-serif;letter-spacing:.18em;color:var(--mute)}
+.doc pre{margin:0;font:600 32px/1.45 ui-monospace,monospace;letter-spacing:.08em;white-space:pre;color:var(--ink)}
+.doc .stamp{position:absolute;right:18px;top:-24px;padding:6px 18px;border:5px solid var(--red);border-radius:6px;color:var(--red);font:900 36px/1.2 "Archivo",sans-serif;letter-spacing:.08em;transform:rotate(-8deg);opacity:0;background:rgba(255,255,255,.85)}
+.stampblk{position:absolute;padding:12px 24px;background:var(--ink);color:#fff;font:600 34px/1.2 ui-monospace,monospace;letter-spacing:.08em;opacity:0;white-space:nowrap}
+.stampblk.y{background:var(--yel);color:var(--ink)}
+.pnote{position:absolute;width:480px;padding:24px 28px;background:#fffdf3;border:1px solid rgba(20,20,20,.12);box-shadow:0 24px 30px rgba(20,20,20,.14),0 4px 6px rgba(20,20,20,.10);font:600 50px/1.12 "Caveat",cursive;color:var(--ink);opacity:0;box-sizing:border-box;white-space:pre-line;will-change:transform,filter}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(80% 70% at 50% 50%,transparent 60%,rgba(20,20,20,.08) 100%)}
+#dbg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:none;gap:12px;align-items:center;padding:10px 16px;border-radius:14px;background:rgba(14,16,22,.9);color:#cfd5e3;font:13px system-ui;z-index:50}
+#dbg input{width:360px}#dbg span{font-variant-numeric:tabular-nums;min-width:6ch}
+</style>
+</head>
+<body>
+<svg id="filters"><defs></defs></svg>
+<div id="stage">
+  <div id="world">
+    <div class="paper"></div>
+
+    <!-- ADEGAN 1 (pusat 960, 540): Carafe Kopi + Dokumen Lab Sublimasi + Stempel BEKU -->
+    <div class="ghost" id="ghost1" style="left:520px;top:90px">-40°C</div>
+    <div class="cut mul" id="cutA" style="left:190px;top:120px;width:660px"><img src="img/coffee_flask.png" alt="Kopi Seduh"></div>
+    <div class="doc" id="docA" style="left:1040px;top:240px">
+      <h6>PROSES · FREEZE-DRYING</h6>
+      <pre>SUHU      : -40°C
+RUANG     : VAKUM TOTAL
+METODE    : SUBLIMASI</pre>
+      <span class="stamp" id="stA">BEKU</span>
+    </div>
+    <div class="stampblk" id="sbA" style="left:1040px;top:565px">-40°C · TANPA MENCAIR</div>
+    <svg class="anno" style="position:absolute;left:165px;top:110px;width:710px;height:680px;overflow:visible" viewBox="0 0 710 680">
+      <path id="ring" d="M60 350 C45 170 190 50 355 50 C525 50 655 175 645 350 C635 520 495 630 335 630 C175 630 75 515 60 350 Z"/>
+    </svg>
+    <div class="name" id="nameA" style="left:210px;top:760px">EKSTRAK KOPI PEKAT</div>
+    <div class="hand" id="handA" style="left:1050px;top:665px">aroma tetap terkunci!</div>
+    <div class="line t" id="line1" style="left:120px;top:850px">Kopi dibekukan <span class="hl"><i></i>minus empat puluh</span></div>
+
+    <!-- ADEGAN 2 (pusat 2920, 540): Push-through kanan — Jar Kristal Kopi + Catatan Tangan -->
+    <div class="ghost" id="ghost2" style="left:2540px;top:85px">3 DTK</div>
+    <div class="cut mul" id="cutC" style="left:2130px;top:130px;width:650px"><img src="img/coffee_jar.png" alt="Kristal Kopi Instan"></div>
+    <div class="pnote" id="noteB" style="left:2940px;top:210px">Es langsung jadi uap,
+kristal kopi murni
+tersisa kering.</div>
+    <div class="stampblk y" id="sbB" style="left:2940px;top:550px">LARUT DALAM 3 DETIK</div>
+    <div class="name" id="nameB" style="left:2945px;top:665px">KRISTAL KOPI INSTAN</div>
+    <div class="line t" id="line2" style="left:2120px;top:850px;right:auto;width:1620px">Air menguap, <span class="hl"><i></i>kristal kopi</span> tersisa</div>
+  </div>
+  <div class="vig"></div>
+  <div id="dbg"><button id="dPlay">Pause</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1920,H=1080,DUR=10;
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+
+const defs=$('#filters defs');let fc=0;
+function makeBlur(){const id='mb'+(fc++),NS='http://www.w3.org/2000/svg';const f=document.createElementNS(NS,'filter');f.id=id;
+  f.setAttribute('x','-70%');f.setAttribute('y','-70%');f.setAttribute('width','240%');f.setAttribute('height','240%');
+  const g=document.createElementNS(NS,'feGaussianBlur');g.setAttribute('stdDeviation','0 0');f.appendChild(g);defs.appendChild(f);return {url:`url(#${id})`,node:g};}
+function blurTween(tl,targets,at,from,to,dur,{ease='power3.out',ax=1,ay=.08}={}){const b=makeBlur(),o={v:from};tl.set(targets,{filter:b.url},at);
+  tl.to(o,{v:to,duration:dur,ease,onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v*ax).toFixed(2)} ${(o.v*ay).toFixed(2)}`);}},at);tl.set(targets,{filter:'none'},at+dur);}
+const VERT={ax:.1,ay:1},HORZ={ax:1,ay:.1};
+
+$$('.line').forEach(el=>{const out=[];el.childNodes.forEach(n=>{if(n.nodeType===3){n.textContent.split(/\s+/).filter(Boolean).forEach(w=>{const s=document.createElement('span');s.className='w';s.textContent=w;out.push(s);});}
+  else{const s=document.createElement('span');s.className='w';s.appendChild(n.cloneNode(true));out.push(s);}});el.textContent='';out.forEach(s=>el.appendChild(s));});
+
+const tl=gsap.timeline({paused:true});const rig=$('#world');
+const words=el=>$$('.w',el);
+const say=(sel,at,{dur=.48,st=.065,mode='scale'}={})=>{const el=$(sel),ws=words(el);tl.set(el,{opacity:1},at);
+  if(mode==='scale')tl.fromTo(ws,{opacity:0,scale:.72,rotate:-3},{opacity:1,scale:1,rotate:0,duration:dur,ease:'back.out(1.6)',stagger:st,immediateRender:false},at);
+  else tl.fromTo(ws,{opacity:0,yPercent:60,scaleY:1.25},{opacity:1,yPercent:0,scaleY:1,duration:dur,ease:'power4.out',stagger:st,immediateRender:false},at);
+  blurTween(tl,el,at,22,0,dur+st*ws.length,VERT);
+  $$('.hl i',el).forEach((h,i)=>tl.fromTo(h,{scaleX:0},{scaleX:1,duration:.36,ease:'power3.out',immediateRender:false},at+st*ws.length+.12+i*.16));};
+const unsay=(sel,at,{dur=.26}={})=>{const el=$(sel),ws=words(el);tl.to(ws,{opacity:0,yPercent:-50,duration:dur,ease:'power2.in',stagger:.02},at);
+  blurTween(tl,el,at,0,28,dur+.08,{ease:'power2.in',...VERT});tl.set(el,{opacity:0},at+dur+.1);};
+const fly=(sel,at,{from={x:0,y:380,rotate:8,scale:.9},dur=.75,ease='power4.out',float=true,rot=0}={})=>{const el=$(sel);
+  tl.fromTo(el,{opacity:0,...from},{opacity:1,x:0,y:0,rotate:rot,scale:1,duration:dur,ease,immediateRender:false},at);
+  blurTween(tl,el,at,28,0,dur*.65,Math.abs(from.x||0)>Math.abs(from.y||0)?HORZ:VERT);
+  if(float)tl.to(el,{y:-22,rotate:rot+1.4,scale:1.03,duration:1.45+((at*7)%1)*.25,ease:'sine.inOut',yoyo:true,repeat:-1},at+dur);};
+const draw=(sel,at,dur=.6)=>{const p=$(sel);tl.set(p,{opacity:0},0);tl.set(p,{opacity:1},at);const o={v:0};
+  tl.to(o,{v:1,duration:dur,ease:'power2.inOut',onUpdate(){p.style.clipPath=`inset(-300px ${(1-o.v)*100}% -300px -300px)`;}},at);};
+const label=(sel,at)=>tl.fromTo($(sel),{opacity:0,y:14},{opacity:1,y:0,duration:.35,ease:'power3.out',immediateRender:false},at);
+const unlabel=(sel,at)=>tl.to($(sel),{opacity:0,duration:.22},at);
+const slam=(sel,at)=>tl.fromTo($(sel),{opacity:0,scale:2.2},{opacity:.95,scale:1,duration:.24,ease:'power4.in',immediateRender:false},at);
+const block=(sel,at)=>{tl.set($(sel),{opacity:1},at);tl.fromTo($(sel),{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.45,ease:'power3.out',immediateRender:false},at);};
+
+const C={x:960,y:540,z:1};
+function applyCam(){rig.style.transform=`translate(${960-C.x*C.z}px,${540-C.y*C.z}px) scale(${C.z})`;}
+const look=(at,x,y,z,dur=1.1,ease='sine.inOut')=>tl.to(C,{x,y,z,duration:dur,ease,onUpdate:applyCam},at);
+const home=(at,x=960,y=540,dur=.9)=>look(at,x,y,1,dur,'power2.inOut');
+const into=(cutAt,x,y,z)=>tl.to(C,{x,y,z,duration:.75,ease:'power2.in',onUpdate:applyCam},cutAt-.75);
+const settle=(cutAt,x,y,z)=>tl.to(C,{x,y,z:z*.94,duration:.75,ease:'power3.out',onUpdate:applyCam},cutAt);
+const breath=(a,b,z)=>tl.to(C,{z,duration:b-a,ease:'sine.inOut',onUpdate:applyCam},a);
+
+/* ---------- Koreografi 10 Detik ---------- */
+tl.set(C,{x:520,y:450,z:1.62,onUpdate:applyCam},0);
+tl.fromTo('#ghost1',{opacity:0,y:35},{opacity:1,y:0,duration:.9,ease:'power2.out'},.15);
+fly('#cutA',.12,{from:{x:-260,y:240,rotate:-8,scale:.9},dur:.7});
+look(1.15,1340,420,1.42,.95);
+fly('#docA',1.30,{from:{x:300,y:120,rotate:6,scale:.92},dur:.65,float:false,rot:-2});
+slam('#stA',2.00);
+home(2.25,960,540,.85);                                         // zoom out selesai di 3.10s
+say('#line1',3.20);
+draw('#ring',3.65,.55);
+block('#sbA',3.80);
+label('#nameA',3.90);label('#handA',4.05);
+breath(3.15,4.85,1.03);
+unsay('#line1',4.70);unlabel('#nameA',4.70);unlabel('#handA',4.70);tl.to('#ring',{opacity:0,duration:.2},4.70);
+
+/* Push-through ke Adegan 2 di kanan dunia */
+into(5.55,2560,500,1.52);settle(5.55,2740,460,1.46);
+tl.fromTo('#ghost2',{opacity:0,y:35},{opacity:1,y:0,duration:.8,ease:'power2.out'},5.55);
+fly('#cutC',5.60,{from:{x:-220,y:240,rotate:-6,scale:.9},dur:.65});
+fly('#noteB',5.90,{from:{x:280,y:120,rotate:7,scale:.92},dur:.65,float:false,rot:2.5});
+home(6.45,2920,540,.75);                                        // zoom out selesai di 7.20s
+say('#line2',7.30);
+block('#sbB',7.80);
+label('#nameB',8.05);
+breath(7.25,DUR,1.03);
+tl.to({},{duration:.01},DUR);
+
+const q=new URLSearchParams(location.search);
+function start(){tl.play(0);}
+tl.eventCallback('onComplete',()=>start());
+window.OPENER={W,H,DURATION:DUR,tl,ready:false,seek(t){tl.pause(t,false);applyCam();if(gsap.ticker.tick)gsap.ticker.tick();},play:start};
+addEventListener('keydown',e=>{if(/^[rR]$/.test(e.key))start();if(e.code==='Space'){e.preventDefault();tl.paused()?tl.play():tl.pause();}});
+if(q.has('debug')){const dbg=$('#dbg');dbg.style.display='flex';const sc=$('#dScrub'),ck=$('#dClock');let drag=false;
+  gsap.ticker.add(()=>{if(!drag)sc.value=String(tl.time()/DUR*1000);ck.textContent=tl.time().toFixed(2)+'s';$('#dPlay').textContent=tl.paused()?'Play':'Pause';});
+  sc.addEventListener('pointerdown',()=>{drag=true;tl.pause();});addEventListener('pointerup',()=>drag=false);
+  sc.addEventListener('input',()=>{tl.pause();tl.time(sc.value/1000*DUR);});$('#dPlay').onclick=()=>tl.paused()?tl.play():tl.pause();}
+document.fonts.ready.then(()=>{applyCam();window.OPENER.ready=true;if(!q.has('clean'))start();});
+</script>
+</body>
+</html>
