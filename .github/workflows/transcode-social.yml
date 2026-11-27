@@ -1,0 +1,87 @@
+name: Transcode Social / YouTube Shorts (Cloud)
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: "GitHub Actions Run ID that holds the master MP4 artifact"
+        required: true
+        type: string
+      artifact_name:
+        description: "Artifact name inside source_run_id"
+        required: true
+        type: string
+      crf:
+        description: "H.264 CRF (22-25 recommended for lightweight Shorts)"
+        required: false
+        default: "23"
+        type: string
+      maxrate:
+        description: "VBV max video bitrate (e.g. 3800k for ~55-70MB @ 3min 1080p)"
+        required: false
+        default: "3800k"
+        type: string
+      suffix:
+        description: "Output filename suffix"
+        required: false
+        default: "shorts"
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  transcode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Download master MP4 from GitHub Cloud Run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ github.event.inputs.source_run_id }}
+          ART: ${{ github.event.inputs.artifact_name }}
+        run: |
+          mkdir -p in_master out_social
+          gh run download "$RUN_ID" -R "${{ github.repository }}" -n "$ART" -D in_master
+          ls -lh in_master/
+
+      - name: Transcode crisp lightweight YouTube Shorts MP4
+        id: enc
+        env:
+          CRF: ${{ github.event.inputs.crf || '23' }}
+          MAXRATE: ${{ github.event.inputs.maxrate || '3800k' }}
+          SUFFIX: ${{ github.event.inputs.suffix || 'shorts' }}
+        run: |
+          IN_MP4=$(find in_master -name "*.mp4" | head -n 1)
+          BASE=$(basename "$IN_MP4" .mp4)
+          OUT_MP4="out_social/${BASE}-${SUFFIX}.mp4"
+          echo "out_name=${BASE}-${SUFFIX}" >> "$GITHUB_OUTPUT"
+
+          # Slight temporal denoise (hqdn3d mild) tames shifting grain bitrate spikes while keeping engravings razor sharp!
+          ffmpeg -y -loglevel error -i "$IN_MP4" \
+            -vf "hqdn3d=1.2:1.2:2.5:2.5" \
+            -c:v libx264 -profile:v high -level 4.2 -preset slow \
+            -crf "$CRF" -maxrate "$MAXRATE" -bufsize 7600k \
+            -pix_fmt yuv420p -movflags +faststart \
+            -c:a copy \
+            "$OUT_MP4"
+
+          # Verify quality with 2 crisp stills (mid + end)
+          ffmpeg -y -loglevel error -ss 124.5 -i "$OUT_MP4" -frames:v 1 -vf "scale=540:960" "out_social/${BASE}-${SUFFIX}_qc1.jpg"
+          ffmpeg -y -loglevel error -ss 172.5 -i "$OUT_MP4" -frames:v 1 -vf "scale=540:960" "out_social/${BASE}-${SUFFIX}_qc2.jpg"
+
+          ls -lh "$OUT_MP4"
+          ffprobe -v error -show_entries format=duration,size,bit_rate -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,sample_rate,channels -of default=noprint_wrappers=1 "$OUT_MP4"
+
+      - name: Upload lightweight Shorts MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.enc.outputs.out_name }}
+          retention-days: 30
+          path: out_social/*
