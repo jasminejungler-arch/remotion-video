@@ -1,0 +1,348 @@
+{
+  "voice": "en-US-ChristopherNeural",
+  "rate": "+3%",
+  "pitch": "-2Hz",
+  "total_duration": 175.71,
+  "scenes": [
+    {
+      "scene": 1,
+      "act": "VIRAL HOOK",
+      "start": 0.0,
+      "end": 21.928
+    },
+    {
+      "scene": 2,
+      "act": "INTRODUCTION",
+      "start": 21.928,
+      "end": 38.42
+    },
+    {
+      "scene": 3,
+      "act": "MAIN STORY",
+      "start": 38.42,
+      "end": 51.64
+    },
+    {
+      "scene": 4,
+      "act": "MAIN STORY",
+      "start": 51.64,
+      "end": 79.782
+    },
+    {
+      "scene": 5,
+      "act": "MAIN STORY",
+      "start": 79.782,
+      "end": 94.766
+    },
+    {
+      "scene": 6,
+      "act": "TURNING POINT",
+      "start": 94.766,
+      "end": 127.726
+    },
+    {
+      "scene": 7,
+      "act": "BIG PICTURE",
+      "start": 127.726,
+      "end": 150.764
+    },
+    {
+      "scene": 8,
+      "act": "POWERFUL ENDING",
+      "start": 150.764,
+      "end": 175.712
+    }
+  ],
+  "cues": [
+    {
+      "id": "hook_1",
+      "scene": 1,
+      "act": "VIRAL HOOK",
+      "text": "What if the greatest monuments in human history were built on a system of suffering, inequality, and unimaginable human sacrifice?",
+      "start": 0.7,
+      "speech_dur": 8.16,
+      "end": 8.86,
+      "pause_after": 0.65
+    },
+    {
+      "id": "hook_2",
+      "scene": 1,
+      "act": "VIRAL HOOK",
+      "text": "Ancient Egypt is remembered for its golden treasures, powerful pharaohs, and magnificent pyramids.",
+      "start": 9.51,
+      "speech_dur": 6.528,
+      "end": 16.038,
+      "pause_after": 0.55
+    },
+    {
+      "id": "hook_3",
+      "scene": 1,
+      "act": "VIRAL HOOK",
+      "text": "But behind this glorious civilization was a much darker reality.",
+      "start": 16.588,
+      "speech_dur": 4.44,
+      "end": 21.028,
+      "pause_after": 0.9
+    },
+    {
+      "id": "intro_1",
+      "scene": 2,
+      "act": "INTRODUCTION",
+      "text": "For more than 3,000 years, ancient Egypt was one of the most powerful civilizations on Earth.",
+      "start": 21.928,
+      "speech_dur": 6.216,
+      "end": 28.144,
+      "pause_after": 0.5
+    },
+    {
+      "id": "intro_2",
+      "scene": 2,
+      "act": "INTRODUCTION",
+      "text": "Its rulers commanded enormous wealth and built monuments designed to survive forever.",
+      "start": 28.644,
+      "speech_dur": 5.448,
+      "end": 34.092,
+      "pause_after": 0.55
+    },
+    {
+      "id": "intro_3",
+      "scene": 2,
+      "act": "INTRODUCTION",
+      "text": "But not everyone shared in that glory.",
+      "start": 34.642,
+      "speech_dur": 2.928,
+      "end": 37.57,
+      "pause_after": 0.85
+    },
+    {
+      "id": "labor_1",
+      "scene": 3,
+      "act": "MAIN STORY",
+      "text": "The pyramids required extraordinary amounts of labor.",
+      "start": 38.42,
+      "speech_dur": 3.792,
+      "end": 42.212,
+      "pause_after": 0.45
+    },
+    {
+      "id": "labor_2",
+      "scene": 3,
+      "act": "MAIN STORY",
+      "text": "Thousands of workers spent years cutting stone, transporting massive blocks, and constructing enormous structures under the burning Egyptian sun.",
+      "start": 42.662,
+      "speech_dur": 8.328,
+      "end": 50.99,
+      "pause_after": 0.65
+    },
+    {
+      "id": "myth_1",
+      "scene": 4,
+      "act": "MAIN STORY",
+      "text": "But here is something surprising.",
+      "start": 51.64,
+      "speech_dur": 2.568,
+      "end": 54.208,
+      "pause_after": 0.5
+    },
+    {
+      "id": "myth_2",
+      "scene": 4,
+      "act": "MAIN STORY",
+      "text": "Archaeological discoveries suggest that many pyramid workers were not slaves, as popular movies often portray them.",
+      "start": 54.708,
+      "speech_dur": 7.344,
+      "end": 62.052,
+      "pause_after": 0.45
+    },
+    {
+      "id": "myth_3",
+      "scene": 4,
+      "act": "MAIN STORY",
+      "text": "They included organized laborers who received food, shelter, and medical treatment.",
+      "start": 62.502,
+      "speech_dur": 5.64,
+      "end": 68.142,
+      "pause_after": 0.55
+    },
+    {
+      "id": "myth_4",
+      "scene": 4,
+      "act": "MAIN STORY",
+      "text": "However, life was far from easy.",
+      "start": 68.692,
+      "speech_dur": 3.048,
+      "end": 71.74,
+      "pause_after": 0.45
+    },
+    {
+      "id": "myth_5",
+      "scene": 4,
+      "act": "MAIN STORY",
+      "text": "Workers faced exhausting conditions, dangerous construction sites, injuries, and sometimes death.",
+      "start": 72.19,
+      "speech_dur": 6.792,
+      "end": 78.982,
+      "pause_after": 0.8
+    },
+    {
+      "id": "divide_1",
+      "scene": 5,
+      "act": "MAIN STORY",
+      "text": "Meanwhile, ordinary Egyptians lived in a society with enormous differences between the wealthy elite and the poor.",
+      "start": 79.782,
+      "speech_dur": 6.864,
+      "end": 86.646,
+      "pause_after": 0.5
+    },
+    {
+      "id": "divide_2",
+      "scene": 5,
+      "act": "MAIN STORY",
+      "text": "Pharaohs controlled vast resources, while farmers struggled with taxes, harvests, and floods.",
+      "start": 87.146,
+      "speech_dur": 6.72,
+      "end": 93.866,
+      "pause_after": 0.9
+    },
+    {
+      "id": "turn_1",
+      "scene": 6,
+      "act": "TURNING POINT",
+      "text": "But perhaps the darkest discovery came from the royal tombs.",
+      "start": 94.766,
+      "speech_dur": 4.152,
+      "end": 98.918,
+      "pause_after": 0.6
+    },
+    {
+      "id": "turn_2",
+      "scene": 6,
+      "act": "TURNING POINT",
+      "text": "Ancient Egyptian rulers believed they needed servants, possessions, and protection in the afterlife.",
+      "start": 99.518,
+      "speech_dur": 6.432,
+      "end": 105.95,
+      "pause_after": 0.55
+    },
+    {
+      "id": "turn_3",
+      "scene": 6,
+      "act": "TURNING POINT",
+      "text": "During some early dynasties, servants were actually buried alongside deceased kings.",
+      "start": 106.5,
+      "speech_dur": 5.664,
+      "end": 112.164,
+      "pause_after": 0.7
+    },
+    {
+      "id": "turn_4",
+      "scene": 6,
+      "act": "TURNING POINT",
+      "text": "Later, Egyptians increasingly used statues called shabtis to serve the dead in the afterlife.",
+      "start": 112.864,
+      "speech_dur": 6.192,
+      "end": 119.056,
+      "pause_after": 0.55
+    },
+    {
+      "id": "turn_5",
+      "scene": 6,
+      "act": "TURNING POINT",
+      "text": "This reveals something disturbing:",
+      "start": 119.606,
+      "speech_dur": 2.64,
+      "end": 122.246,
+      "pause_after": 0.45
+    },
+    {
+      "id": "turn_6",
+      "scene": 6,
+      "act": "TURNING POINT",
+      "text": "The power of the pharaoh did not necessarily end with death.",
+      "start": 122.696,
+      "speech_dur": 4.08,
+      "end": 126.776,
+      "pause_after": 0.95
+    },
+    {
+      "id": "big_1",
+      "scene": 7,
+      "act": "BIG PICTURE",
+      "text": "Ancient Egypt was not simply a civilization of beautiful temples and golden treasures.",
+      "start": 127.726,
+      "speech_dur": 5.568,
+      "end": 133.294,
+      "pause_after": 0.5
+    },
+    {
+      "id": "big_2",
+      "scene": 7,
+      "act": "BIG PICTURE",
+      "text": "It was a complex society built on powerful rulers, enormous labor forces, religious beliefs, and deep social inequality.",
+      "start": 133.794,
+      "speech_dur": 8.376,
+      "end": 142.17,
+      "pause_after": 0.5
+    },
+    {
+      "id": "big_3",
+      "scene": 7,
+      "act": "BIG PICTURE",
+      "text": "Its achievements were extraordinary.",
+      "start": 142.67,
+      "speech_dur": 2.688,
+      "end": 145.358,
+      "pause_after": 0.45
+    },
+    {
+      "id": "big_4",
+      "scene": 7,
+      "act": "BIG PICTURE",
+      "text": "But they came with human costs that history should never ignore.",
+      "start": 145.808,
+      "speech_dur": 4.056,
+      "end": 149.864,
+      "pause_after": 0.9
+    },
+    {
+      "id": "end_1",
+      "scene": 8,
+      "act": "POWERFUL ENDING",
+      "text": "Today, the pyramids still stand after thousands of years.",
+      "start": 150.764,
+      "speech_dur": 4.392,
+      "end": 155.156,
+      "pause_after": 0.5
+    },
+    {
+      "id": "end_2",
+      "scene": 8,
+      "act": "POWERFUL ENDING",
+      "text": "They remind us of human intelligence, ambition, and engineering.",
+      "start": 155.656,
+      "speech_dur": 4.728,
+      "end": 160.384,
+      "pause_after": 0.55
+    },
+    {
+      "id": "end_3",
+      "scene": 8,
+      "act": "POWERFUL ENDING",
+      "text": "But they also leave us with an uncomfortable question:",
+      "start": 160.934,
+      "speech_dur": 3.528,
+      "end": 164.462,
+      "pause_after": 0.65
+    },
+    {
+      "id": "end_4",
+      "scene": 8,
+      "act": "POWERFUL ENDING",
+      "text": "When history celebrates the people who built the greatest monuments, how often do we remember the ordinary people whose lives made those monuments possible?",
+      "start": 165.112,
+      "speech_dur": 8.4,
+      "end": 173.512,
+      "pause_after": 2.2
+    }
+  ]
+}

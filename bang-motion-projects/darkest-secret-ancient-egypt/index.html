@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="en">
+<!-- Made with the Bang Motion skill v1.19.0 — Sketsa Vintage Pro Animator Edition (9:16) -->
+<head>
+<meta charset="utf-8">
+<title>The Darkest Secret of Ancient Egypt — Sketsa Vintage Documentary (9:16)</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2B1E12;
+  --ink2:#5A4430;
+  --rust:#9A351E;
+  --crimson:#7E1F18;
+  --gold:#B8862B;
+  --paper:#EFE3CA;
+  --paper2:#E3D1AE;
+}
+html,body{margin:0;height:100%;background:#0a0806;overflow:hidden}
+#stage{
+  position:absolute;left:50%;top:50%;width:1080px;height:1920px;overflow:hidden;
+  background:var(--paper);font-family:"EB Garamond",Georgia,serif;color:var(--ink);
+}
+#world{position:absolute;inset:0;transform-origin:0 0;will-change:transform}
+#filters{position:fixed;width:0;height:0;opacity:0;pointer-events:none}
+.t{position:absolute;opacity:0}
+.w{display:inline-block;white-space:nowrap;margin:0 .10em;opacity:0;will-change:transform,opacity}
+
+/* Continuous aged sepia parchment scroll covering all 10 tableaus (no feTurbulence!) */
+.paper{
+  position:absolute;left:-2000px;top:-2000px;width:11000px;height:16500px;
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(ellipse 1400px 1000px at 2600px 2900px,rgba(184,134,43,.15),transparent 70%),
+    radial-gradient(ellipse 1600px 1100px at 7400px 3200px,rgba(154,53,30,.10),transparent 72%),
+    radial-gradient(ellipse 1500px 1100px at 5100px 6400px,rgba(165,118,58,.14),transparent 70%),
+    radial-gradient(ellipse 1600px 1200px at 3100px 9500px,rgba(126,31,24,.12),transparent 72%),
+    radial-gradient(ellipse 1500px 1100px at 7400px 12400px,rgba(184,134,43,.16),transparent 70%),
+    repeating-linear-gradient(0deg,rgba(43,30,18,.022) 0px,rgba(43,30,18,.022) 1px,transparent 1px,transparent 8px);
+}
+#grainLive{
+  position:absolute;inset:-64px;width:1208px;height:2048px;pointer-events:none;
+  opacity:.13;mix-blend-mode:multiply;will-change:transform;
+}
+
+/* Engravings absorbed into paper via multiply */
+.cut{position:absolute;opacity:0;will-change:transform,filter;mix-blend-mode:multiply}
+.cut img{display:block;width:100%;height:auto}
+
+/* Archival engraved plates / dossiers */
+.plate{
+  position:absolute;border:5px double var(--ink2);padding:26px 32px;
+  background:rgba(244,235,214,.84);
+  box-shadow:0 22px 34px rgba(43,30,18,.14),inset 0 0 26px rgba(184,134,43,.13);
+  opacity:0;box-sizing:border-box;will-change:transform,filter;
+}
+.plateTitle{
+  font-family:"Cinzel",serif;font-weight:700;font-size:30px;letter-spacing:.15em;
+  color:var(--rust);border-bottom:2px solid rgba(43,30,18,.22);padding-bottom:10px;margin-bottom:16px;
+}
+.plateBig{
+  font-family:"Playfair Display",serif;font-weight:900;font-size:88px;line-height:.96;
+  color:var(--ink);font-variant-numeric:tabular-nums;
+}
+.plateSub{font-style:italic;font-size:40px;line-height:1.15;color:var(--ink2);margin-top:6px}
+
+/* Display headlines (9:16 safe area: x 80..1000, y 1310..1575) */
+.line{
+  position:absolute;width:920px;font-family:"Playfair Display",serif;font-weight:900;
+  font-size:78px;line-height:1.05;letter-spacing:-.015em;color:var(--ink);opacity:0;
+}
+.line.ctr{text-align:center}
+.hl{position:relative;display:inline-block;padding:0 .10em;isolation:isolate}
+.hl i{
+  position:absolute;left:0;right:0;top:.56em;bottom:.02em;
+  background:rgba(184,134,43,.46);transform:scaleX(0);transform-origin:0 50%;z-index:-1;
+}
+.hl.red i{background:rgba(154,53,30,.32)}
+
+/* Labels & italic marginalia (strictly >= 30px for mobile legibility) */
+.name{
+  position:absolute;font-family:"Cinzel",serif;font-weight:700;font-size:31px;
+  letter-spacing:.17em;color:var(--ink);opacity:0;white-space:nowrap;
+}
+.hand{
+  position:absolute;font-style:italic;font-weight:600;font-size:48px;
+  color:var(--rust);opacity:0;white-space:nowrap;
+}
+.ghost{
+  position:absolute;font-family:"Playfair Display",serif;font-weight:900;font-size:260px;
+  line-height:.86;letter-spacing:-.04em;color:rgba(154,53,30,.15);white-space:nowrap;
+  opacity:0;will-change:transform;
+}
+.anno *{fill:none;stroke:var(--rust);stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}
+.anno.gold *{stroke:var(--gold)}
+
+/* Wax seals & crimson stamps */
+.seal{position:absolute;width:205px;height:205px;opacity:0;will-change:transform,filter}
+.stampBox{
+  position:absolute;padding:8px 26px;border:6px solid var(--crimson);border-radius:8px;
+  color:var(--crimson);font-family:"Cinzel",serif;font-weight:800;font-size:52px;
+  letter-spacing:.16em;background:rgba(244,235,214,.90);opacity:0;will-change:transform;
+}
+.tagRow{position:absolute;display:flex;flex-wrap:wrap;gap:14px;width:900px}
+.archTag{
+  padding:10px 22px;border:2.5px solid var(--ink2);background:rgba(244,235,214,.86);
+  font-family:"Cinzel",serif;font-weight:700;font-size:30px;letter-spacing:.11em;
+  color:var(--ink);opacity:0;will-change:transform,opacity;
+}
+
+/* Stage-fixed atmospheric overlays */
+#dustLayer{position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none}
+#tombVeil{
+  position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(66% 52% at 50% 42%,rgba(35,16,8,.08),rgba(20,9,5,.82) 100%);
+}
+#duskVeil{
+  position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:multiply;
+  background:linear-gradient(180deg,rgba(196,128,48,.22) 0%,rgba(154,68,28,.10) 55%,rgba(54,30,14,.28) 100%);
+}
+#folioFrame{position:absolute;inset:34px;border:2px solid rgba(43,30,18,.24);pointer-events:none}
+#folioFrame::after{content:"";position:absolute;inset:8px;border:1px solid rgba(43,30,18,.15)}
+.folioTop{
+  position:absolute;top:50px;left:58px;right:58px;display:flex;justify-content:space-between;
+  font-family:"Cinzel",serif;font-size:28px;font-weight:700;letter-spacing:.12em;
+  color:rgba(43,30,18,.56);pointer-events:none;
+}
+#leak{
+  position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:screen;
+  background:radial-gradient(75% 65% at 50% 45%,rgba(232,168,76,.62),rgba(176,78,32,.24) 50%,transparent 78%);
+}
+.vig{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(78% 72% at 50% 46%,transparent 52%,rgba(46,28,12,.38) 100%);
+}
+#dbg{
+  position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:none;gap:12px;
+  align-items:center;padding:10px 16px;border-radius:14px;background:rgba(14,16,22,.92);
+  color:#cfd5e3;font:14px system-ui;z-index:50;
+}
+#dbg input{width:340px}#dbg span{font-variant-numeric:tabular-nums;min-width:7ch}
+</style>
+</head>
+<body>
+<svg id="filters"><defs></defs></svg>
+<div id="stage">
+  <div id="world">
+    <div class="paper"></div>
+
+    <!-- Rotating vintage compass/solar watermarks anchored across the world -->
+    <svg style="position:absolute;left:245px;top:175px;width:590px;height:590px;opacity:.09;pointer-events:none" viewBox="-220 -220 440 440">
+      <g id="wm1" fill="none" stroke="#5A4430" stroke-width="2.5">
+        <circle r="196" stroke-dasharray="10 10"/><circle r="158" stroke-width="3.5"/><circle r="44"/>
+        <path d="M-196 0 L196 0 M0 -196 L0 196 M-138 -138 L138 138 M-138 138 L138 -138"/>
+      </g>
+    </svg>
+    <svg style="position:absolute;left:2645px;top:245px;width:590px;height:590px;opacity:.09;pointer-events:none" viewBox="-220 -220 440 440">
+      <g id="wm2" fill="none" stroke="#5A4430" stroke-width="2.5">
+        <circle r="190" stroke-dasharray="14 8"/><circle r="144"/><circle r="38"/>
+        <polygon points="0,-192 18,-44 0,-28 -18,-44" fill="rgba(90,68,48,.18)"/>
+        <polygon points="0,192 18,44 0,28 -18,44"/>
+        <polygon points="-192,0 -44,18 -28,0 -44,-18"/>
+        <polygon points="192,0 44,18 28,0 44,-18" fill="rgba(90,68,48,.18)"/>
+      </g>
+    </svg>
+    <svg style="position:absolute;left:5045px;top:9860px;width:620px;height:620px;opacity:.10;pointer-events:none" viewBox="-220 -220 440 440">
+      <g id="wmEnd" fill="none" stroke="#B8862B" stroke-width="2.5">
+        <circle r="204" stroke-dasharray="6 10"/><circle r="168"/><circle r="120" stroke-dasharray="18 8"/>
+        <path d="M-204 0 L204 0 M0 -204 L0 204 M-144 -144 L144 144 M-144 144 L144 -144"/>
+      </g>
+    </svg>
+
+    <!-- ========================================================================= -->
+    <!-- TABLEAU 1 (center 540, 960) — 0.00s..21.93s — ACT 1: VIRAL HOOK          -->
+    <!-- ========================================================================= -->
+    <div class="ghost" id="g1" style="left:90px;top:145px">GIZA</div>
+    <div class="cut" id="t1Pyr" style="left:100px;top:165px;width:880px"><img src="img/pyramids_giza.png" alt="Great Pyramids of Giza"></div>
+    <div class="cut" id="t1Mask" style="left:110px;top:810px;width:365px"><img src="img/pharaoh_mask.png" alt="Pharaoh Mask"></div>
+    <svg class="seal" id="t1Seal" style="left:585px;top:855px" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="90" fill="rgba(154,53,30,.12)" stroke="#9A351E" stroke-width="5"/>
+      <circle cx="100" cy="100" r="78" fill="none" stroke="#9A351E" stroke-width="2" stroke-dasharray="5 5"/>
+      <text x="100" y="76" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="20" letter-spacing="3" fill="#9A351E">ARCHIVE I</text>
+      <text x="100" y="114" text-anchor="middle" font-family="Playfair Display,serif" font-weight="900" font-size="34" fill="#9A351E">EGYPT</text>
+      <text x="100" y="144" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="18" letter-spacing="2" fill="#9A351E">2560 BCE</text>
+    </svg>
+    <svg class="anno" style="position:absolute;left:70px;top:185px;width:940px;height:1100px;overflow:visible" viewBox="0 0 940 1100">
+      <path id="t1Ring" d="M250 475 C215 315 390 195 570 210 C755 225 845 360 805 495 C765 620 550 665 395 620 C275 585 260 520 250 475 Z"/>
+      <path id="t1Rule" d="M460 1070 L890 1070 M460 1082 L890 1082"/>
+    </svg>
+    <div class="hand" id="t1Hand" style="left:535px;top:1105px">behind the gold...</div>
+    <div class="line t" id="t1Line" style="left:80px;top:1325px">Golden glory,<br>a <span class="hl"><i></i>darker</span> <span class="hl"><i></i>truth</span></div>
+    <div class="name" id="t1Name" style="left:82px;top:1565px">GIZA PLATEAU · OLD KINGDOM</div>
+
+    <!-- ========================================================================= -->
+    <!-- TABLEAU 2 (center 2940, 960) — 21.93s..38.42s — ACT 2: INTRODUCTION      -->
+    <!-- ========================================================================= -->
+    <div class="ghost" id="g2" style="left:2465px;top:135px">3,000</div>
+    <div class="cut" id="t2Map" style="left:2515px;top:185px;width:850px"><img src="img/nile_map.png" alt="Nile River Valley Map"></div>
+    <!-- Live animated Nile river trace + Giza marker overlaid cleanly on nile_map -->
+    <svg class="anno" style="position:absolute;left:2515px;top:185px;width:850px;height:635px;overflow:visible" viewBox="0 0 850 635">
+      <path id="t2Nile" d="M352 585 C355 510 385 450 412 375 C428 320 412 260 398 205 C386 155 372 115 390 65" stroke="#9A351E" stroke-width="7"/>
+      <circle id="t2GizaDot" cx="404" cy="242" r="16" fill="rgba(154,53,30,.28)" stroke="#9A351E" stroke-width="5" opacity="0"/>
+    </svg>
+    <div class="cut" id="t2Temple" style="left:2485px;top:730px;width:540px"><img src="img/temple_columns.png" alt="Egyptian Temple Columns"></div>
+    <div class="plate" id="t2Plate" style="left:3010px;top:805px;width:410px">
+      <div class="plateTitle">REIGN SPAN</div>
+      <div class="plateBig" style="font-size:74px"><span id="t2Yrs">0</span>+</div>
+      <div class="plateSub" style="font-size:34px">years of power<br>3100 — 30 BCE</div>
+    </div>
+    <div class="line t" id="t2Line" style="left:2480px;top:1325px">Three millennia<br>of <span class="hl"><i></i>absolute</span> <span class="hl"><i></i>rule</span></div>
+    <div class="hand" id="t2Hand" style="left:2485px;top:1555px">not everyone shared that glory</div>
+
+    <!-- ========================================================================= -->
+    <!-- TABLEAU 3 (center 5340, 960) — 38.42s..51.64s — ACT 3A: PYRAMID LABOR    -->
+    <!-- ========================================================================= -->
+    <div class="ghost" id="g3" style="left:4885px;top:140px">2.3M</div>
+    <div class="cut" id="t3Work" style="left:4875px;top:210px;width:930px"><img src="img/pyramid_workers.png" alt="Workers Hauling Stone Block"></div>
+    <div class="plate" id="t3Plate" style="left:4890px;top:915px;width:900px">
+      <div class="plateTitle">GIZA QUARRY · ENGINEERING LEDGER</div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px">
+        <div>
+          <div class="plateBig" style="font-size:76px"><span id="t3Wk">0</span>+</div>
+          <div class="plateSub" style="font-size:34px">organized laborers</div>
+        </div>
+        <div style="text-align:right">
+          <div class="plateBig" style="font-size:76px;color:var(--rust)">2.5 <span style="font-size:44px">TONS</span></div>
+          <div class="plateSub" style="font-size:34px">average limestone block</div>
+        </div>
+      </div>
+      <svg viewBox="0 0 820 44" style="width:100%;margin-top:18px;display:block">
+        <rect x="0" y="10" width="820" height="24" fill="rgba(43,30,18,.12)" stroke="#2B1E12" stroke-width="2.5"/>
+        <rect id="t3Bar" x="0" y="10" width="0" height="24" fill="#9A351E"/>
+      </svg>
+    </div>
+    <svg class="anno" style="position:absolute;left:4880px;top:1270px;width:920px;height:60px;overflow:visible" viewBox="0 0 920 60">
+      <path id="t3Rule" d="M10 24 L910 24 M10 36 L910 36"/>
+    </svg>
+    <div class="line t" id="t3Line" style="left:4880px;top:1335px">2.3 million blocks<br><span class="hl"><i></i>hauled</span> <span class="hl"><i></i>by</span> <span class="hl"><i></i>hand</span></div>
+    <div class="hand" id="t3Hand" style="left:4885px;top:1565px">under the burning Egyptian sun</div>
+
+    <!-- ========================================================================= -->
+    <!-- TABLEAU 4 (center 5340, 4160) — 51.64s..68.69s — ACT 3B: MYTH VS FACT    -->
+    <!-- ========================================================================= -->
+    <div class="ghost" id="g4" style="left:4865px;top:3345px">FACT</div>
+    <div class="plate" id="t4Myth" style="left:4895px;top:3405px;width:890px">
+      <div class="plateTitle">POPULAR CINEMA BELIEF</div>
+      <div style="font-family:'Playfair Display',serif;font-weight:900;font-size:84px;letter-spacing:.04em;color:var(--ink2)">ENSLAVED BUILDERS</div>
+      <div class="plateSub" style="font-size:36px">challenged by modern Giza excavations</div>
+    </div>
+    <!-- Live crimson strike-through across ENSLAVED BUILDERS + MYTH slam stamp -->
+    <svg class="anno" style="position:absolute;left:4895px;top:3405px;width:890px;height:280px;overflow:visible" viewBox="0 0 890 280">
+      <path id="t4Strike" d="M24 148 L842 132" stroke="#7E1F18" stroke-width="11"/>
+    </svg>
+    <div class="stampBox" id="t4Stamp" style="left:5460px;top:3455px">MYTH</div>
+
+    <div class="cut" id="t4Rat" style="left:4950px;top:3725px;width:780px"><img src="img/rations_medical.png" alt="Worker Rations, Tools and Medical Papyrus"></div>
+    <div class="tagRow" id="t4Tags" style="left:4895px;top:4335px">
+      <div class="archTag">BREAD &amp; BEER</div>
+      <div class="archTag">SHELTER</div>
+      <div class="archTag">MEDICAL CARE</div>
+    </div>
+    <div class="line t" id="t4Line" style="left:4880px;top:4520px">Organized laborers,<br>not <span class="hl"><i></i>movie</span> <span class="hl"><i></i>slaves</span></div>
+    <div class="name" id="t4Name" style="left:4885px;top:4760px">HEIT EL-GHURAB · WORKERS' VILLAGE</div>
+
+    <!-- ========================================================================= -->
+    <!-- TABLEAU 5 (center 2940, 4160) — 68.69s..79.78s — ACT 3C: HARDSHIP/BONES  -->
+    <!-- ========================================================================= -->
+    <div class="ghost" id="g5" style="left:2460px;top:3340px">COST</div>
+    <div class="cut" id="t5Work" style="left:2495px;top:3395px;width:890px"><img src="img/pyramid_workers.png" alt="Exhausting Pyramid Labor"></div>
+    <div class="plate" id="t5Plate" style="left:2490px;top:4055px;width:900px">
+      <div class="plateTitle">GIZA CEMETERY · SKELETAL EVIDENCE</div>
+      <svg viewBox="0 0 820 215" style="width:100%;display:block">
+        <text x="0" y="28" font-family="Cinzel,serif" font-weight="700" font-size="25" letter-spacing="2" fill="#2B1E12">SEVERE SPINAL COMPRESSION</text>
+        <rect x="0" y="40" width="820" height="22" fill="rgba(43,30,18,.12)" stroke="#2B1E12" stroke-width="2"/>
+        <rect id="t5b1" x="0" y="40" width="0" height="22" fill="#9A351E"/>
+
+        <text x="0" y="106" font-family="Cinzel,serif" font-weight="700" font-size="25" letter-spacing="2" fill="#2B1E12">CRUSHED LIMBS &amp; FRACTURES</text>
+        <rect x="0" y="118" width="820" height="22" fill="rgba(43,30,18,.12)" stroke="#2B1E12" stroke-width="2"/>
+        <rect id="t5b2" x="0" y="118" width="0" height="22" fill="#7E1F18"/>
+
+        <text x="0" y="184" font-family="Cinzel,serif" font-weight="700" font-size="25" letter-spacing="2" fill="#2B1E12">SHORTENED WORKER LIFESPAN (AVG. 35 YRS)</text>
+        <rect x="0" y="196" width="820" height="16" fill="rgba(43,30,18,.12)" stroke="#2B1E12" stroke-width="2"/>
+        <rect id="t5b3" x="0" y="196" width="0" height="16" fill="#5A4430"/>
+      </svg>
+    </div>
+    <svg class="anno" style="position:absolute;left:2466px;top:4032px;width:948px;height:368px;overflow:visible" viewBox="0 0 948 368">
+      <path id="t5Brk" d="M0 36 L0 0 L36 0 M912 0 L948 0 L948 36 M0 332 L0 368 L36 368 M912 368 L948 368 L948 332"/>
+    </svg>
+    <div class="line t" id="t5Line" style="left:2480px;top:4505px">Exhaustion, injury,<br>and <span class="hl red"><i></i>early</span> <span class="hl red"><i></i>death</span></div>
+    <div class="hand" id="t5Hand" style="left:2485px;top:4745px">written permanently in their bones</div>
+
+    <!-- ========================================================================= -->
+    <!-- TABLEAU 6 (center 540, 4160) — 79.78s..94.77s — ACT 3D: SOCIAL DIVIDE    -->
+    <!-- ========================================================================= -->
+    <div class="ghost" id="g6" style="left:75px;top:3345px">DIVIDE</div>
+    <div class="cut" id="t6Div" style="left:85px;top:3395px;width:910px"><img src="img/social_divide.png" alt="Wealthy Elite vs Nile Farmers"></div>
+    <div class="plate" id="t6Plate" style="left:90px;top:4085px;width:900px">
+      <div class="plateTitle">SOCIAL HIERARCHY · OLD TO NEW KINGDOM</div>
+      <svg viewBox="0 0 820 220" style="width:100%;display:block">
+        <!-- Engraved hierarchy pyramid -->
+        <polygon id="t6Apex" points="205,12 135,96 275,96" fill="rgba(184,134,43,.58)" stroke="#2B1E12" stroke-width="3.5" opacity="0"/>
+        <polygon id="t6Mid" points="135,96 76,154 334,154 275,96" fill="rgba(90,68,48,.22)" stroke="#2B1E12" stroke-width="3" opacity="0"/>
+        <polygon id="t6Base" points="76,154 20,210 390,210 334,154" fill="rgba(154,53,30,.28)" stroke="#2B1E12" stroke-width="3.5" opacity="0"/>
+
+        <line x1="255" y1="62" x2="430" y2="62" stroke="#B8862B" stroke-width="3"/>
+        <text x="444" y="54" font-family="Cinzel,serif" font-weight="800" font-size="25" fill="#2B1E12">PHARAOH &amp; ELITE</text>
+        <text x="444" y="84" font-family="EB Garamond,serif" font-style="italic" font-size="29" fill="#5A4430">controlled vast wealth (&lt;1%)</text>
+
+        <line x1="358" y1="184" x2="430" y2="184" stroke="#9A351E" stroke-width="3"/>
+        <text x="444" y="176" font-family="Cinzel,serif" font-weight="800" font-size="25" fill="#9A351E">FARMERS &amp; LABORERS</text>
+        <text x="444" y="206" font-family="EB Garamond,serif" font-style="italic" font-size="29" fill="#5A4430">taxes, harvests &amp; floods (90%+)</text>
+      </svg>
+    </div>
+    <div class="line t" id="t6Line" style="left:80px;top:4505px">Gold for the few,<br><span class="hl"><i></i>burden</span> for the many</div>
+    <div class="name" id="t6Name" style="left:84px;top:4750px">NILE FLOODPLAINS · ROYAL TAXATION</div>
+
+    <!-- ========================================================================= -->
+    <!-- TABLEAU 7 (center 540, 7360) — 94.77s..112.86s — ACT 4A: ROYAL TOMBS     -->
+    <!-- ========================================================================= -->
+    <div class="ghost" id="g7" style="left:85px;top:6535px">TOMB</div>
+    <div class="cut" id="t7Tomb" style="left:80px;top:6615px;width:920px"><img src="img/royal_tomb.png" alt="Royal Underground Tomb Cross-Section"></div>
+    <!-- Crimson architectural callouts circling the flanking servant burial alcoves -->
+    <svg class="anno" style="position:absolute;left:80px;top:6615px;width:920px;height:690px;overflow:visible" viewBox="0 0 920 690">
+      <path id="t7Path" d="M295 215 L490 385 L490 520" stroke="#B8862B" stroke-width="5" stroke-dasharray="10 10"/>
+      <ellipse id="t7Alc1" cx="350" cy="575" rx="68" ry="62" stroke="#7E1F18" stroke-width="6"/>
+      <ellipse id="t7Alc2" cx="670" cy="575" rx="76" ry="62" stroke="#7E1F18" stroke-width="6"/>
+    </svg>
+    <svg class="seal" id="t7Seal" style="left:755px;top:6635px" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="90" fill="rgba(126,31,24,.18)" stroke="#7E1F18" stroke-width="5"/>
+      <circle cx="100" cy="100" r="76" fill="none" stroke="#7E1F18" stroke-width="2" stroke-dasharray="5 5"/>
+      <text x="100" y="76" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="20" letter-spacing="3" fill="#7E1F18">ABYDOS</text>
+      <text x="100" y="114" text-anchor="middle" font-family="Playfair Display,serif" font-weight="900" font-size="34" fill="#7E1F18">DYNASTY I</text>
+      <text x="100" y="144" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="18" letter-spacing="2" fill="#7E1F18">c. 3000 BCE</text>
+    </svg>
+    <div class="plate" id="t7Plate" style="left:110px;top:7335px;width:860px;padding:20px 30px">
+      <div style="font-family:'Cinzel',serif;font-weight:700;font-size:28px;letter-spacing:.15em;color:var(--crimson)">ROYAL RETAINER BURIALS</div>
+      <div class="plateSub" style="font-size:38px;color:var(--ink)">Early kings interred with servants &amp; guards to attend them in the afterlife</div>
+    </div>
+    <div class="line t" id="t7Line" style="left:80px;top:7685px">Servants buried<br><span class="hl red"><i></i>beside</span> <span class="hl red"><i></i>their</span> <span class="hl red"><i></i>king</span></div>
+    <div class="hand" id="t7Hand" style="left:85px;top:7925px">the darkest archaeological discovery</div>
+
+    <!-- ========================================================================= -->
+    <!-- TABLEAU 8 (center 2940, 7360) — 112.86s..127.73s — ACT 4B: SHABTIS       -->
+    <!-- ========================================================================= -->
+    <div class="ghost" id="g8" style="left:2465px;top:6540px">365</div>
+    <!-- Haunting Pharaoh Mask rising in center-top behind Shabti army -->
+    <div class="cut" id="t8Mask" style="left:2725px;top:6575px;width:430px"><img src="img/pharaoh_mask.png" alt="Pharaoh Eternal Power"></div>
+    <!-- Museum Shelf of 6 Shabti figurines stagger-popping for visual scale! -->
+    <div id="t8Row" style="position:absolute;left:2470px;top:7135px;width:940px;height:310px;display:flex;justify-content:space-between;align-items:flex-end">
+      <div class="cut shab" style="position:relative;width:146px"><img src="img/shabti_statue.png" alt="Shabti 1"></div>
+      <div class="cut shab" style="position:relative;width:146px"><img src="img/shabti_statue.png" alt="Shabti 2"></div>
+      <div class="cut shab" style="position:relative;width:146px"><img src="img/shabti_statue.png" alt="Shabti 3"></div>
+      <div class="cut shab" style="position:relative;width:146px"><img src="img/shabti_statue.png" alt="Shabti 4"></div>
+      <div class="cut shab" style="position:relative;width:146px"><img src="img/shabti_statue.png" alt="Shabti 5"></div>
+      <div class="cut shab" style="position:relative;width:146px"><img src="img/shabti_statue.png" alt="Shabti 6"></div>
+    </div>
+    <div class="plate" id="t8Plate" style="left:2520px;top:7470px;width:840px;padding:18px 28px;display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-family:'Cinzel',serif;font-weight:700;font-size:28px;letter-spacing:.14em;color:var(--rust)">SHABTI FIGURINES</div>
+        <div style="font-style:italic;font-size:34px;color:var(--ink2)">servants carved for eternity</div>
+      </div>
+      <div style="font-family:'Playfair Display',serif;font-weight:900;font-size:74px;color:var(--ink);font-variant-numeric:tabular-nums"><span id="t8Cnt">0</span></div>
+    </div>
+    <svg class="anno" style="position:absolute;left:2480px;top:7630px;width:920px;height:40px;overflow:visible" viewBox="0 0 920 40">
+      <path id="t8Rule" d="M10 18 L910 18 M10 28 L910 28"/>
+    </svg>
+    <div class="line t" id="t8Line" style="left:2480px;top:7685px">Power that did not<br><span class="hl red"><i></i>end</span> <span class="hl red"><i></i>with</span> <span class="hl red"><i></i>death</span></div>
+    <div class="name" id="t8Name" style="left:2484px;top:7930px">SERVANTS OF THE AFTERLIFE</div>
+
+    <!-- ========================================================================= -->
+    <!-- TABLEAU 9 (center 5340, 7360) — 127.73s..150.76s — ACT 5: BIG PICTURE    -->
+    <!-- ========================================================================= -->
+    <div class="ghost" id="g9" style="left:4855px;top:6545px">LEGACY</div>
+    <div class="cut" id="t9Temp" style="left:4875px;top:6565px;width:485px"><img src="img/temple_columns.png" alt="Monumental Temple"></div>
+    <div class="cut" id="t9Scales" style="left:5115px;top:6915px;width:680px;transform-origin:50% 28%"><img src="img/anubis_scales.png" alt="Ceremonial Balance Scales"></div>
+    <div class="tagRow" id="t9Tags" style="left:4890px;top:7455px;justify-content:center">
+      <div class="archTag">RULERS</div>
+      <div class="archTag">LABOR</div>
+      <div class="archTag">BELIEF</div>
+      <div class="archTag">INEQUALITY</div>
+    </div>
+    <svg class="anno gold" style="position:absolute;left:4865px;top:6575px;width:950px;height:1010px;overflow:visible" viewBox="0 0 950 1010">
+      <path id="t9Brk" d="M0 44 L0 0 L44 0 M906 0 L950 0 L950 44 M0 966 L0 1010 L44 1010 M906 1010 L950 1010 L950 966"/>
+    </svg>
+    <div class="line t" id="t9Line" style="left:4880px;top:7685px">Greatness paid<br>in <span class="hl"><i></i>human</span> <span class="hl"><i></i>lives</span></div>
+    <div class="hand" id="t9Hand" style="left:4885px;top:7925px">a cost history must never ignore</div>
+
+    <!-- ========================================================================= -->
+    <!-- TABLEAU 10 (center 5340, 10560) — 150.76s..175.71s — ACT 6: ENDING       -->
+    <!-- ========================================================================= -->
+    <div class="ghost" id="g10" style="left:4870px;top:9760px">4,500</div>
+    <div class="cut" id="t10Pyr" style="left:4865px;top:9885px;width:950px"><img src="img/pyramids_giza.png" alt="Pyramids Standing Eternal"></div>
+    <!-- Architectural geometry arcs drawing across the Giza horizon -->
+    <svg class="anno gold" style="position:absolute;left:4865px;top:9860px;width:950px;height:700px;overflow:visible" viewBox="0 0 950 700">
+      <path id="t10Arc" d="M120 430 A380 380 0 0 1 830 430" stroke-width="3.5" stroke-dasharray="10 10"/>
+      <path id="t10Tri" d="M210 495 L498 178 L755 495" stroke-width="3"/>
+    </svg>
+    <div class="name" id="t10Age" style="left:4880px;width:920px;top:10605px;text-align:center"><span id="t10Yr">0</span> YEARS STANDING</div>
+    <div class="hand" id="t10Intro" style="left:4880px;width:920px;top:10675px;text-align:center">an uncomfortable question</div>
+    <div class="line ctr t" id="t10Line" style="left:4880px;top:10775px;font-size:74px">Who do we remember:<br>the rulers—or <span class="hl"><i></i>the</span> <span class="hl"><i></i>hands</span><br>that built them?</div>
+    <svg class="anno" style="position:absolute;left:5090px;top:11065px;width:500px;height:30px;overflow:visible" viewBox="0 0 500 30">
+      <path id="t10Fin" d="M0 15 L500 15" stroke-width="3"/>
+    </svg>
+    <div class="name" id="t10End" style="left:4880px;width:920px;top:11108px;text-align:center;font-size:30px;color:var(--ink2)">FINIS · ARCHIVE OF ANTIQUITY</div>
+  </div>
+
+  <!-- Stage-fixed overlays: drifting desert dust, tomb/dusk veils, 12fps sepia grain, folio frame, light leak, vignette -->
+  <svg id="dustLayer" viewBox="0 0 1080 1920"></svg>
+  <div id="tombVeil"></div>
+  <div id="duskVeil"></div>
+  <canvas id="grainLive" width="256" height="256"></canvas>
+  <div id="folioFrame"></div>
+  <div class="folioTop">
+    <span>ARCHIVE OF ANTIQUITY</span>
+    <span id="folioSec">PLATE I · VIRAL HOOK</span>
+  </div>
+  <div id="leak"></div>
+  <div class="vig"></div>
+  <div id="dbg"><button id="dPlay">Pause</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1080,H=1920,DUR=175.71,NS='http://www.w3.org/2000/svg';
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+
+/* 1. Fast 256x256 deterministic sepia grain tile shifted at 12fps */
+const gc=$('#grainLive'),gctx=gc.getContext('2d'),gimg=gctx.createImageData(256,256);
+let seed=2560;
+for(let i=0;i<gimg.data.length;i+=4){
+  seed=(seed*1664525+1013904223)>>>0;
+  const v=(seed>>>24);
+  gimg.data[i]=v;gimg.data[i+1]=Math.round(v*.86);gimg.data[i+2]=Math.round(v*.66);gimg.data[i+3]=88;
+}
+gctx.putImageData(gimg,0,0);
+gc.style.backgroundImage=`url(${gc.toDataURL()})`;
+gc.style.backgroundSize='256px 256px';
+gctx.clearRect(0,0,256,256);
+const grainAt=t=>{const f=Math.floor(t*12);gc.style.transform=`translate(${((f*53)%64)-32}px,${((f*89)%64)-32}px)`;};
+
+/* 2. Deterministic golden-sepia desert dust motes drifting across the stage */
+const dustRoot=$('#dustLayer'),motes=[];
+for(let i=0;i<24;i++){
+  const c=document.createElementNS(NS,'circle');
+  c.setAttribute('fill',i%3===0?'#B8862B':'#6D4F30');
+  dustRoot.appendChild(c);
+  motes.push({el:c,x0:((i*173+91)%980)+50,sp:16+(i%5)*7,ph:(i*0.37)%1,r:2.2+(i%4)*1.3,amp:18+(i%3)*12});
+}
+function dustAt(t){
+  for(const m of motes){
+    const u=(t*0.028+m.ph)%1;
+    const y=1940-u*1980;
+    const x=m.x0+Math.sin(t*0.55+m.ph*12)*m.amp;
+    const a=Math.sin(u*Math.PI)*0.36;
+    m.el.setAttribute('cx',x.toFixed(1));m.el.setAttribute('cy',y.toFixed(1));
+    m.el.setAttribute('r',m.r.toFixed(1));m.el.setAttribute('opacity',a.toFixed(3));
+  }
+}
+
+/* 3. Directional motion blur helper (active strictly during short entrances) */
+const defs=$('#filters defs');let fc=0;
+function makeBlur(){
+  const id='mb'+(fc++),f=document.createElementNS(NS,'filter');f.id=id;
+  f.setAttribute('x','-60%');f.setAttribute('y','-60%');f.setAttribute('width','220%');f.setAttribute('height','220%');
+  const g=document.createElementNS(NS,'feGaussianBlur');g.setAttribute('stdDeviation','0 0');
+  f.appendChild(g);defs.appendChild(f);return {url:`url(#${id})`,node:g};
+}
+function blurTween(tl,targets,at,from,to,dur,{ease='power3.out',ax=1,ay=.08}={}){
+  const b=makeBlur(),o={v:from};
+  tl.set(targets,{filter:b.url},at);
+  tl.to(o,{v:to,duration:dur,ease,onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v*ax).toFixed(2)} ${(o.v*ay).toFixed(2)}`);}},at);
+  tl.set(targets,{filter:'none'},at+dur);
+}
+const VERT={ax:.1,ay:1},HORZ={ax:1,ay:.1};
+
+/* Split headline nodes into word spans while preserving <br> and .hl highlights */
+$$('.line').forEach(el=>{
+  const out=[];
+  el.childNodes.forEach(n=>{
+    if(n.nodeType===3){
+      n.textContent.split(/\s+/).filter(Boolean).forEach(w=>{
+        const s=document.createElement('span');s.className='w';s.textContent=w;out.push(s);
+      });
+    }else if(n.nodeName==='BR'){
+      out.push(document.createElement('br'));
+    }else{
+      const s=document.createElement('span');s.className='w';s.appendChild(n.cloneNode(true));out.push(s);
+    }
+  });
+  el.textContent='';out.forEach(s=>el.appendChild(s));
+});
+
+const tl=gsap.timeline({paused:true});
+const rig=$('#world');
+const words=el=>$$('.w',el);
+
+const say=(sel,at,{dur=.52,st=.068}={})=>{
+  const el=$(sel),ws=words(el);
+  tl.set(el,{opacity:1},at);
+  tl.fromTo(ws,{opacity:0,yPercent:55,scaleY:1.18},{opacity:1,yPercent:0,scaleY:1,duration:dur,ease:'power4.out',stagger:st,immediateRender:false},at);
+  blurTween(tl,el,at,16,0,Math.min(.75,dur+st*ws.length*.6),VERT);
+  $$('.hl i',el).forEach((h,i)=>tl.fromTo(h,{scaleX:0},{scaleX:1,duration:.42,ease:'power3.out',immediateRender:false},at+st*ws.length+.14+i*.14));
+};
+const unsay=(sel,at,{dur=.28}={})=>{
+  const el=$(sel),ws=words(el);
+  tl.to(ws,{opacity:0,yPercent:-42,duration:dur,ease:'power2.in',stagger:.018},at);
+  tl.set(el,{opacity:0},at+dur+.08);
+};
+const fly=(sel,at,{from={x:0,y:130,rotate:0,scale:.93},dur=.78,ease='power4.out',float=true,rot=0}={})=>{
+  const el=$(sel);
+  tl.fromTo(el,{opacity:0,...from},{opacity:1,x:0,y:0,rotate:rot,scale:1,duration:dur,ease,immediateRender:false},at);
+  blurTween(tl,el,at,18,0,dur*.55,Math.abs(from.x||0)>Math.abs(from.y||0)?HORZ:VERT);
+  if(float)tl.to(el,{y:-16,rotate:rot+1.0,scale:1.022,duration:2.4+((at*7)%1)*.4,ease:'sine.inOut',yoyo:true,repeat:-1},at+dur);
+};
+const draw=(sel,at,dur=.75)=>{
+  const p=$(sel);tl.set(p,{opacity:0},0);tl.set(p,{opacity:1},at);
+  const o={v:0};
+  tl.to(o,{v:1,duration:dur,ease:'power2.inOut',onUpdate(){p.style.clipPath=`inset(-300px ${(1-o.v)*100}% -300px -300px)`;}},at);
+};
+const drawStroke=(sel,at,dur=1.1)=>{
+  const p=$(sel),L=p.getTotalLength();
+  tl.set(p,{opacity:0,strokeDasharray:L,strokeDashoffset:L},0);
+  tl.set(p,{opacity:1},at);
+  tl.to(p,{strokeDashoffset:0,duration:dur,ease:'power2.inOut'},at);
+};
+const label=(sel,at)=>tl.fromTo($(sel),{opacity:0,y:16},{opacity:1,y:0,duration:.42,ease:'power3.out',immediateRender:false},at);
+const slam=(sel,at,rot=-8)=>tl.fromTo($(sel),{opacity:0,scale:2.1,rotate:rot-14},{opacity:1,scale:1,rotate:rot,duration:.28,ease:'back.out(1.5)',immediateRender:false},at);
+const leakFlash=(at)=>{
+  tl.fromTo('#leak',{opacity:0,scale:1.08},{opacity:.72,scale:1,duration:.42,ease:'power2.out'},at);
+  tl.to('#leak',{opacity:0,duration:.52,ease:'power2.in'},at+.42);
+};
+const countTo=(sel,at,from,to,dur,fmt=v=>Math.round(v).toLocaleString('en-US'))=>{
+  const o={v:from};
+  tl.to(o,{v:to,duration:dur,ease:'power2.out',onUpdate(){$(sel).textContent=fmt(o.v);}},at);
+};
+
+/* 4. Deterministic 2.5D camera rig + micro-shakes on wax seal slams + folio plate indicator */
+const C={x:540,y:960,z:1,r:0};
+const SHAKES=[6.22,57.22,107.02];
+const PLATES=[
+  [0,'PLATE I · VIRAL HOOK'],
+  [21.6,'PLATE II · 3,000 YEARS'],
+  [38.1,'PLATE III · PYRAMID LABOR'],
+  [51.4,'PLATE IV · MYTH VS FACT'],
+  [68.4,'PLATE V · HUMAN COST'],
+  [79.5,'PLATE VI · SOCIAL DIVIDE'],
+  [94.4,'PLATE VII · ROYAL TOMBS'],
+  [112.6,'PLATE VIII · SHABTIS'],
+  [127.4,'PLATE IX · BIG PICTURE'],
+  [150.4,'PLATE X · FINAL QUESTION'],
+];
+function applyCam(){
+  const t=tl.time();
+  let sx=0,sy=0;
+  for(const st of SHAKES){
+    if(t>=st&&t<st+.30){const k=(1-(t-st)/.30)*11;sx+=Math.sin(t*92)*k;sy+=Math.cos(t*78)*k;}
+  }
+  rig.style.transform=`translate(${(W/2-C.x*C.z+sx).toFixed(2)}px,${(H/2-C.y*C.z+sy).toFixed(2)}px) scale(${C.z.toFixed(4)}) rotate(${C.r.toFixed(3)}deg)`;
+  // Slow deterministic watermark rotations & Anubis scale gentle tilt
+  $('#wm1').setAttribute('transform',`rotate(${(t*4.5).toFixed(2)})`);
+  $('#wm2').setAttribute('transform',`rotate(${(-t*4.0).toFixed(2)})`);
+  $('#wmEnd').setAttribute('transform',`rotate(${(t*3.2).toFixed(2)})`);
+  $('#t9Scales').style.transform=`rotate(${(Math.sin(t*1.15)*2.4).toFixed(2)}deg)`;
+  // Update top archival folio header cleanly
+  let lbl=PLATES[0][1];
+  for(const [pt,pl] of PLATES) if(t>=pt) lbl=pl;
+  $('#folioSec').textContent=lbl;
+  grainAt(t);
+  dustAt(t);
+}
+const look=(at,x,y,z,dur=1.2,ease='power2.inOut',r=0)=>tl.to(C,{x,y,z,r,duration:dur,ease,onUpdate:applyCam},at);
+const home=(at,x,y,dur=1.0)=>look(at,x,y,1,dur,'power2.inOut',0);
+const pushTo=(cutAt,x,y,z,r=-1.4)=>{
+  tl.to(C,{x,y,z,r,duration:.95,ease:'power2.inOut',onUpdate:applyCam},cutAt-.85);
+  tl.to(C,{z:z*.94,r:r*.25,duration:.85,ease:'power3.out',onUpdate:applyCam},cutAt+.10);
+};
+const breath=(a,b,z=1.028)=>tl.to(C,{z,duration:b-a,ease:'sine.inOut',onUpdate:applyCam},a);
+
+/* ========================================================================= */
+/* CHOREOGRAPHY — 100% LOCKED TO cues.json (175.71s, 10 Vertical Tableaus)  */
+/* ========================================================================= */
+
+/* --- TABLEAU 1: VIRAL HOOK (0.00s -> 21.93s, center 540, 960) --- */
+tl.set(C,{x:540,y:500,z:1.58,r:-1.2,onUpdate:applyCam},0);
+tl.fromTo('#g1',{opacity:0,y:30},{opacity:1,y:0,duration:1.1,ease:'power2.out'},.15);
+fly('#t1Pyr',.12,{from:{x:0,y:120,scale:.93},dur:.85});
+look(2.4,540,540,1.42,3.0,'sine.inOut',.4);
+// Glide down to Pharaoh Mask + Wax Seal during hook_1 -> hook_2
+look(5.4,430,985,1.42,1.6,'power2.inOut',-1.0);
+fly('#t1Mask',5.6,{from:{x:-180,y:120,rotate:-4,scale:.90},dur:.78});
+slam('#t1Seal',6.20,-8);
+// Pull out to HOME (540, 960) right as hook_2 begins (9.51s) -> zoom completes BEFORE say()!
+home(8.6,540,960,.95);
+say('#t1Line',9.65);
+label('#t1Name',10.65);
+draw('#t1Rule',11.2,.65);
+breath(9.6,16.4,1.03);
+// hook_3 (16.59s): "But behind this glorious civilization was a much darker reality."
+draw('#t1Ring',16.8,.75);
+label('#t1Hand',17.3);
+tl.to('#tombVeil',{opacity:.22,duration:1.8,ease:'power2.inOut'},16.7);
+tl.to('#tombVeil',{opacity:0,duration:.9,ease:'power2.out'},20.9);
+unsay('#t1Line',20.7);
+
+/* --- TABLEAU 2: INTRODUCTION — 3,000 YEARS (21.93s -> 38.42s, center 2940, 960) --- */
+leakFlash(21.10);
+pushTo(21.93,2940,500,1.52,1.2);
+tl.fromTo('#g2',{opacity:0,y:30},{opacity:1,y:0,duration:1.0,ease:'power2.out'},21.95);
+fly('#t2Map',22.0,{from:{x:160,y:80,scale:.93},dur:.8});
+drawStroke('#t2Nile',22.65,2.4);
+tl.fromTo('#t2GizaDot',{opacity:0,scale:.2,transformOrigin:'404px 242px'},{opacity:1,scale:1,duration:.5,ease:'back.out(2)'},24.4);
+// intro_2 (28.64s): Temple columns + 3,000+ years counter plate
+look(27.8,2940,990,1.34,1.4,'power2.inOut',-.8);
+fly('#t2Temple',28.1,{from:{x:-170,y:120,scale:.92},dur:.78});
+fly('#t2Plate',28.7,{from:{x:170,y:90,scale:.93},dur:.74,float:false});
+countTo('#t2Yrs',29.1,0,3000,2.2);
+// intro_3 (34.64s): Zoom out to HOME -> headline
+home(33.2,2940,960,.95);
+say('#t2Line',34.30);
+label('#t2Hand',35.15);
+breath(34.2,37.5,1.03);
+unsay('#t2Line',37.35);
+
+/* --- TABLEAU 3: MAIN STORY A — PYRAMID LABOR (38.42s -> 51.64s, center 5340, 960) --- */
+leakFlash(37.65);
+pushTo(38.42,5340,540,1.54,-1.2);
+tl.fromTo('#g3',{opacity:0,y:30},{opacity:1,y:0,duration:1.0,ease:'power2.out'},38.45);
+fly('#t3Work',38.50,{from:{x:180,y:90,scale:.92},dur:.82});
+// Slow dramatic pan across hauling workers during labor_2 (42.66s)
+look(40.2,5460,560,1.42,2.2,'sine.inOut',.6);
+look(42.5,5340,1040,1.26,1.4,'power2.inOut',-.5);
+fly('#t3Plate',42.75,{from:{x:0,y:150,scale:.94},dur:.75,float:false});
+countTo('#t3Wk',43.1,0,20000,1.8);
+tl.to('#t3Bar',{attr:{width:820},duration:2.6,ease:'power2.inOut'},43.2);
+// Zoom out to HOME -> headline
+home(45.7,5340,960,.95);
+say('#t3Line',46.75);
+draw('#t3Rule',47.2,.6);
+label('#t3Hand',47.9);
+breath(46.7,50.8,1.03);
+unsay('#t3Line',50.7);
+
+/* --- TABLEAU 4: MAIN STORY B — MYTH VS ARCHAEOLOGY (51.64s -> 68.69s, center 5340, 4160) --- */
+leakFlash(50.95);
+pushTo(51.64,5340,3560,1.48,1.0);
+tl.fromTo('#g4',{opacity:0,y:30},{opacity:1,y:0,duration:1.0,ease:'power2.out'},51.65);
+fly('#t4Myth',51.72,{from:{x:0,y:140,scale:.94},dur:.75,float:false});
+// myth_2 (54.71s): "not slaves" -> Crimson strike-through + MYTH slam!
+drawStroke('#t4Strike',56.35,.55);
+slam('#t4Stamp',57.20,-10);
+// myth_3 (62.50s): Food, shelter, medical treatment -> glide to rations_medical engraving
+look(60.4,5340,4040,1.36,1.4,'power2.inOut',-.6);
+fly('#t4Rat',60.8,{from:{x:0,y:150,scale:.92},dur:.8});
+tl.fromTo($$('#t4Tags .archTag'),{opacity:0,y:24,scale:.9},{opacity:1,y:0,scale:1,duration:.42,stagger:.85,ease:'back.out(1.6)',immediateRender:false},62.7);
+home(64.5,5340,4160,.92);
+say('#t4Line',65.50);
+label('#t4Name',66.40);
+breath(65.5,68.0,1.025);
+unsay('#t4Line',67.85);
+
+/* --- TABLEAU 5: MAIN STORY C — HARDSHIP & BONES (68.69s -> 79.78s, center 2940, 4160) --- */
+leakFlash(68.10);
+pushTo(68.69,2940,3720,1.56,-1.1);
+tl.fromTo('#g5',{opacity:0,y:30},{opacity:1,y:0,duration:.95,ease:'power2.out'},68.70);
+fly('#t5Work',68.75,{from:{x:-170,y:90,scale:.92},dur:.78});
+tl.to('#tombVeil',{opacity:.18,duration:1.4,ease:'power2.out'},68.8);
+// myth_5 (72.19s): Exhausting conditions, injuries, death -> skeletal record bars
+look(71.4,2940,4190,1.28,1.2,'power2.inOut',.4);
+fly('#t5Plate',71.85,{from:{x:0,y:140,scale:.94},dur:.72,float:false});
+tl.to('#t5b1',{attr:{width:710},duration:1.1,ease:'power3.out'},72.4);
+tl.to('#t5b2',{attr:{width:560},duration:1.1,ease:'power3.out'},73.1);
+tl.to('#t5b3',{attr:{width:640},duration:1.1,ease:'power3.out'},73.8);
+home(74.3,2940,4160,.90);
+say('#t5Line',75.30);
+draw('#t5Brk',75.55,.65);
+label('#t5Hand',76.40);
+breath(75.3,78.9,1.03);
+tl.to('#tombVeil',{opacity:0,duration:.7},78.8);
+unsay('#t5Line',78.80);
+
+/* --- TABLEAU 6: MAIN STORY D — SOCIAL DIVIDE (79.78s -> 94.77s, center 540, 4160) --- */
+leakFlash(79.05);
+pushTo(79.78,380,3620,1.58,1.0);
+tl.fromTo('#g6',{opacity:0,y:30},{opacity:1,y:0,duration:1.0,ease:'power2.out'},79.80);
+fly('#t6Div',79.85,{from:{x:-160,y:100,scale:.92},dur:.80});
+// Pan smoothly from grand temple top-left down to bending Nile farmers bottom-right!
+look(82.4,690,3840,1.46,2.8,'power2.inOut',-.8);
+// divide_2 (87.15s): Social Hierarchy Pyramid draws!
+look(86.0,540,4180,1.22,1.2,'power2.inOut',.2);
+fly('#t6Plate',86.30,{from:{x:0,y:140,scale:.94},dur:.72,float:false});
+tl.fromTo('#t6Apex',{opacity:0,y:-24},{opacity:1,y:0,duration:.55,ease:'power3.out'},87.15);
+tl.fromTo('#t6Mid',{opacity:0,y:18},{opacity:1,y:0,duration:.50,ease:'power3.out'},87.70);
+tl.fromTo('#t6Base',{opacity:0,y:26},{opacity:1,y:0,duration:.55,ease:'power3.out'},88.25);
+home(88.8,540,4160,.90);
+say('#t6Line',89.80);
+label('#t6Name',90.90);
+breath(89.8,93.8,1.03);
+unsay('#t6Line',93.70);
+
+/* --- TABLEAU 7: TURNING POINT A — ROYAL TOMBS (94.77s -> 112.86s, center 540, 7360) --- */
+leakFlash(94.00);
+pushTo(94.77,540,6830,1.62,-1.3);
+// Dark subterranean tomb atmosphere deepens across Act 4!
+tl.to('#tombVeil',{opacity:.34,duration:2.0,ease:'power2.inOut'},94.5);
+tl.fromTo('#g7',{opacity:0,y:30},{opacity:1,y:0,duration:1.0,ease:'power2.out'},94.80);
+fly('#t7Tomb',94.82,{from:{x:0,y:-120,scale:.93},dur:.82});
+// Camera literally DESCENDS down the mastaba staircase into the deep underground burial chamber!
+look(97.5,560,7155,1.52,3.4,'power2.inOut',.6);
+drawStroke('#t7Path',100.3,1.6);
+// turn_3 (106.50s): "servants were actually buried alongside deceased kings" -> ABYDOS seal slam + crimson alcove circles!
+fly('#t7Plate',104.8,{from:{x:0,y:120,scale:.94},dur:.72,float:false});
+slam('#t7Seal',107.00,9);
+drawStroke('#t7Alc1',107.45,.55);
+drawStroke('#t7Alc2',107.85,.55);
+home(108.0,540,7360,.92);
+say('#t7Line',109.00);
+label('#t7Hand',110.20);
+breath(109.0,112.0,1.028);
+unsay('#t7Line',111.90);
+
+/* --- TABLEAU 8: TURNING POINT B — SHABTIS & ETERNAL POWER (112.86s -> 127.73s, center 2940, 7360) --- */
+leakFlash(112.18);
+pushTo(112.86,2940,7290,1.55,1.0);
+tl.fromTo('#g8',{opacity:0,y:30},{opacity:1,y:0,duration:1.0,ease:'power2.out'},112.88);
+// Stagger-pop all 6 Shabti figurines across the shelf!
+tl.fromTo($$('#t8Row .shab'),{opacity:0,y:110,scale:.82},{opacity:1,y:0,scale:1,duration:.55,stagger:.22,ease:'back.out(1.6)',immediateRender:false},113.10);
+fly('#t8Plate',115.20,{from:{x:0,y:110,scale:.94},dur:.68,float:false});
+countTo('#t8Cnt',115.6,0,365,2.2);
+// turn_5 (119.61s): "This reveals something disturbing" -> Pharaoh Mask rises ominously above!
+look(118.8,2940,6890,1.42,1.6,'power2.inOut',-.8);
+fly('#t8Mask',119.45,{from:{x:0,y:-120,scale:.88},dur:.85});
+// turn_6 (122.70s): "The power of the pharaoh did not necessarily end with death."
+home(121.6,2940,7360,.95);
+say('#t8Line',122.68);
+draw('#t8Rule',124.2,.55);
+label('#t8Name',124.6);
+breath(122.6,126.7,1.03);
+unsay('#t8Line',126.65);
+
+/* --- TABLEAU 9: BIG PICTURE — GLORY VS HUMAN COST (127.73s -> 150.76s, center 5340, 7360) --- */
+leakFlash(126.95);
+pushTo(127.73,5140,6850,1.52,-1.0);
+// Lift tomb darkness gently back to warm golden-sepia documentary tone
+tl.to('#tombVeil',{opacity:.06,duration:2.2,ease:'power2.inOut'},127.6);
+tl.fromTo('#g9',{opacity:0,y:30},{opacity:1,y:0,duration:1.0,ease:'power2.out'},127.75);
+fly('#t9Temp',127.80,{from:{x:-170,y:100,scale:.92},dur:.82});
+// big_2 (133.79s): Pan smoothly to Anubis Ceremonial Scales (Crown vs Mason's Stone) + 4 societal pillars!
+look(133.2,5420,7155,1.42,1.6,'power2.inOut',.7);
+fly('#t9Scales',133.65,{from:{x:160,y:120,scale:.91},dur:.84,float:false});
+tl.fromTo($$('#t9Tags .archTag'),{opacity:0,y:26,scale:.88},{opacity:1,y:0,scale:1,duration:.45,stagger:.85,ease:'back.out(1.6)',immediateRender:false},135.4);
+// big_3 & big_4 (142.67s -> 145.81s): Zoom out -> Greatness paid in human lives
+home(143.6,5340,7360,.95);
+draw('#t9Brk',144.8,.70);
+say('#t9Line',145.70);
+label('#t9Hand',146.90);
+breath(145.7,149.7,1.03);
+unsay('#t9Line',149.65);
+
+/* --- TABLEAU 10: POWERFUL ENDING — THE ETERNAL QUESTION (150.76s -> 175.71s, center 5340, 10560) --- */
+leakFlash(149.95);
+pushTo(150.76,5340,10220,1.54,.9);
+tl.to('#tombVeil',{opacity:0,duration:1.5},150.5);
+tl.to('#duskVeil',{opacity:.85,duration:3.8,ease:'sine.inOut'},151.0);
+tl.fromTo('#g10',{opacity:0,y:30},{opacity:1,y:0,duration:1.1,ease:'power2.out'},150.80);
+fly('#t10Pyr',150.82,{from:{x:0,y:140,scale:.93},dur:.90});
+// Poetic architectural geometry arcs draw across the pyramids sky during end_1 & end_2
+drawStroke('#t10Arc',153.4,1.8);
+drawStroke('#t10Tri',155.2,1.4);
+label('#t10Age',156.0);
+countTo('#t10Yr',156.1,0,4500,2.4);
+look(155.6,5340,10290,1.34,4.2,'sine.inOut',-.3);
+// end_3 (160.93s): "But they also leave us with an uncomfortable question:" -> calm pull to HOME
+home(161.2,5340,10560,1.25);
+label('#t10Intro',162.65);
+// end_4 (165.11s -> 173.51s + peaceful hold to 175.71s): Unforgettable closing question
+say('#t10Line',165.30,{dur:.58,st:.078});
+draw('#t10Fin',171.0,.80);
+label('#t10End',171.65);
+breath(165.2,DUR,1.032);
+tl.to({},{duration:.01},DUR);
+
+/* 5. Playerless autoplay + loop + deterministic OPENER API for Cloud Puppeteer */
+const q=new URLSearchParams(location.search);
+function start(){tl.play(0);}
+tl.eventCallback('onComplete',()=>start());
+window.OPENER={
+  W,H,DURATION:DUR,tl,ready:false,
+  seek(t){tl.pause(t,false);applyCam();if(gsap.ticker.tick)gsap.ticker.tick();},
+  play:start,
+};
+addEventListener('keydown',e=>{
+  if(/^[rR]$/.test(e.key))start();
+  if(e.code==='Space'){e.preventDefault();tl.paused()?tl.play():tl.pause();}
+});
+if(q.has('debug')){
+  const dbg=$('#dbg');dbg.style.display='flex';const sc=$('#dScrub'),ck=$('#dClock');let drag=false;
+  gsap.ticker.add(()=>{if(!drag)sc.value=String(tl.time()/DUR*1000);ck.textContent=tl.time().toFixed(2)+'s';$('#dPlay').textContent=tl.paused()?'Play':'Pause';});
+  sc.addEventListener('pointerdown',()=>{drag=true;tl.pause();});addEventListener('pointerup',()=>drag=false);
+  sc.addEventListener('input',()=>{tl.pause();tl.time(sc.value/1000*DUR);});
+  $('#dPlay').onclick=()=>tl.paused()?tl.play():tl.pause();
+}
+document.fonts.ready.then(()=>{applyCam();window.OPENER.ready=true;if(!q.has('clean'))start();});
+</script>
+</body>
+</html>

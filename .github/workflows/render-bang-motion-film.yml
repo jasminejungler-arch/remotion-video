@@ -1,0 +1,289 @@
+name: Bang Motion Full Film Cloud Render
+
+on:
+  workflow_dispatch:
+    inputs:
+      project_dir:
+        description: "Project folder inside repo (e.g. bang-motion-projects/darkest-secret-ancient-egypt)"
+        required: true
+        default: "bang-motion-projects/darkest-secret-ancient-egypt"
+        type: string
+      fps:
+        description: "Render FPS (30 recommended)"
+        required: false
+        default: "30"
+        type: string
+      crf:
+        description: "FFmpeg H.264 CRF quality (17-20 recommended)"
+        required: false
+        default: "18"
+        type: string
+      width:
+        description: "Stage width in px (1080 for 9:16, 1920 for 16:9)"
+        required: false
+        default: "1080"
+        type: string
+      height:
+        description: "Stage height in px (1920 for 9:16, 1080 for 16:9)"
+        required: false
+        default: "1920"
+        type: string
+      chunks:
+        description: "Parallel render chunks (6-8 recommended for 2+ min films)"
+        required: false
+        default: "8"
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  prepare-audio-and-plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      total_frames: ${{ steps.plan.outputs.total_frames }}
+      duration: ${{ steps.plan.outputs.duration }}
+      slug: ${{ steps.plan.outputs.slug }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python audio stack (edge-tts, numpy, scipy)
+        run: |
+          python -m pip install --upgrade pip -q
+          pip install -q edge-tts numpy scipy
+
+      - name: Build Master Audio (VO + Dark Score + Ambience + Synced SFX)
+        env:
+          PROJECT_DIR: ${{ github.event.inputs.project_dir || 'bang-motion-projects/darkest-secret-ancient-egypt' }}
+        run: |
+          python3 "$PROJECT_DIR/build_master_audio.py"
+          ls -lh "$PROJECT_DIR/master_audio.wav"
+
+      - name: Compute parallel chunk matrix
+        id: plan
+        env:
+          PROJECT_DIR: ${{ github.event.inputs.project_dir || 'bang-motion-projects/darkest-secret-ancient-egypt' }}
+          FPS: ${{ github.event.inputs.fps || '30' }}
+          CHUNKS: ${{ github.event.inputs.chunks || '8' }}
+        run: |
+          python3 - <<'PY'
+          import json, math, os
+          proj = os.environ["PROJECT_DIR"]
+          fps = int(os.environ["FPS"])
+          chunks = max(1, min(12, int(os.environ["CHUNKS"])))
+          with open(os.path.join(proj, "cues.json"), "r", encoding="utf-8") as f:
+              data = json.load(f)
+          dur = float(data["total_duration"])
+          total = math.ceil(dur * fps)
+          per = math.ceil(total / chunks)
+          mat = []
+          for i in range(chunks):
+              s = i * per
+              e = min(total, (i + 1) * per)
+              if s < e:
+                  mat.append({"idx": f"{i:02d}", "start": s, "end": e})
+          slug = os.path.basename(proj.rstrip("/"))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"matrix={json.dumps(mat)}\n")
+              out.write(f"total_frames={total}\n")
+              out.write(f"duration={dur:.3f}\n")
+              out.write(f"slug={slug}\n")
+          print(f"Planned {len(mat)} parallel chunks for {total} frames ({dur:.2f}s @ {fps}fps)")
+          PY
+
+      - name: Upload Master Audio artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: film-audio-${{ steps.plan.outputs.slug }}
+          retention-days: 3
+          path: |
+            ${{ github.event.inputs.project_dir || 'bang-motion-projects/darkest-secret-ancient-egypt' }}/master_audio.wav
+            ${{ github.event.inputs.project_dir || 'bang-motion-projects/darkest-secret-ancient-egypt' }}/audio_report.txt
+
+  render-chunk:
+    needs: prepare-audio-and-plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: ${{ fromJson(needs.prepare-audio-and-plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install FFmpeg & Chromium dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 \
+            libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+            libxrandr2 libgbm1 libasound2t64 fonts-liberation || \
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 \
+            libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+            libxrandr2 libgbm1 libasound2 fonts-liberation
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Puppeteer
+        run: |
+          mkdir -p /tmp/bm-tools
+          cd /tmp/bm-tools
+          npm init -y >/dev/null 2>&1
+          npm install --no-audit --no-fund puppeteer
+
+      - name: Render Chunk ${{ matrix.chunk.idx }} (frames ${{ matrix.chunk.start }}..${{ matrix.chunk.end }})
+        env:
+          PROJECT_DIR: ${{ github.event.inputs.project_dir || 'bang-motion-projects/darkest-secret-ancient-egypt' }}
+          FPS: ${{ github.event.inputs.fps || '30' }}
+          CRF: ${{ github.event.inputs.crf || '18' }}
+          WIDTH: ${{ github.event.inputs.width || '1080' }}
+          HEIGHT: ${{ github.event.inputs.height || '1920' }}
+          START_F: ${{ matrix.chunk.start }}
+          END_F: ${{ matrix.chunk.end }}
+          IDX: ${{ matrix.chunk.idx }}
+          NODE_PATH: /tmp/bm-tools/node_modules
+        run: |
+          python3 -m http.server 5178 --directory "$PROJECT_DIR" >/tmp/http.log 2>&1 &
+          SRV_PID=$!
+          trap "kill $SRV_PID 2>/dev/null || true" EXIT
+          sleep 1
+
+          mkdir -p /tmp/frames out_chunks
+          node -e '
+            const puppeteer = require("puppeteer");
+            (async () => {
+              const FPS = Number(process.env.FPS || 30);
+              const W = Number(process.env.WIDTH || 1080);
+              const H = Number(process.env.HEIGHT || 1920);
+              const START = Number(process.env.START_F);
+              const END = Number(process.env.END_F);
+              const OUT = "/tmp/frames";
+              const browser = await puppeteer.launch({
+                headless: "new",
+                protocolTimeout: 240000,
+                args: [
+                  "--no-sandbox",
+                  "--disable-setuid-sandbox",
+                  "--disable-dev-shm-usage",
+                  "--use-gl=angle",
+                  "--use-angle=swiftshader",
+                  "--enable-webgl",
+                  "--ignore-gpu-blocklist",
+                  "--font-render-hinting=none"
+                ]
+              });
+              const page = await browser.newPage();
+              await page.setViewport({ width: W, height: H, deviceScaleFactor: 1 });
+              await page.goto("http://127.0.0.1:5178/index.html?clean=1", { waitUntil: "networkidle0", timeout: 90000 });
+              await page.waitForFunction("window.OPENER && window.OPENER.ready", { timeout: 90000 });
+              await page.evaluate(async () => { await document.fonts.ready; window.OPENER.tl.pause(0); });
+              const count = END - START;
+              console.log(`Chunk ${process.env.IDX}: rendering ${count} frames [${START}..${END}) @ ${W}x${H} ${FPS}fps`);
+              for (let i = 0; i < count; i++) {
+                const frameIdx = START + i;
+                const t = frameIdx / FPS;
+                await page.evaluate(async (time) => {
+                  window.OPENER.seek(time);
+                  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+                }, t);
+                await page.screenshot({
+                  path: `${OUT}/f${String(i).padStart(5, "0")}.jpg`,
+                  type: "jpeg",
+                  quality: 96,
+                  clip: { x: 0, y: 0, width: W, height: H }
+                });
+                if (i % 60 === 0) console.log(`  chunk ${process.env.IDX}: ${i}/${count} (t=${t.toFixed(2)}s)`);
+              }
+              await browser.close();
+            })().catch(e => { console.error(e); process.exit(1); });
+          '
+
+          ffmpeg -y -loglevel error -framerate "$FPS" -i /tmp/frames/f%05d.jpg \
+            -c:v libx264 -profile:v high -level 4.2 -preset medium -crf "$CRF" \
+            -pix_fmt yuv420p -r "$FPS" -video_track_timescale 90000 \
+            -x264-params "keyint=30:min-keyint=30:scenecut=0" \
+            "out_chunks/chunk_${IDX}.mp4"
+          ls -lh "out_chunks/chunk_${IDX}.mp4"
+
+      - name: Upload chunk MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: film-chunk-${{ matrix.chunk.idx }}
+          retention-days: 2
+          path: out_chunks/chunk_${{ matrix.chunk.idx }}.mp4
+
+  assemble-film:
+    needs: [prepare-audio-and-plan, render-chunk]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+
+      - name: Download audio & all video chunks
+        uses: actions/download-artifact@v4
+        with:
+          path: downloaded_parts
+
+      - name: Concatenate video chunks + Mux Master Audio + Generate 16-Frame QC Sheet
+        env:
+          SLUG: ${{ needs.prepare-audio-and-plan.outputs.slug }}
+          TOTAL_FRAMES: ${{ needs.prepare-audio-and-plan.outputs.total_frames }}
+          WIDTH: ${{ github.event.inputs.width || '1080' }}
+          HEIGHT: ${{ github.event.inputs.height || '1920' }}
+        run: |
+          mkdir -p final_out
+          ls -la downloaded_parts/*
+          find downloaded_parts -name "chunk_*.mp4" | sort | while read -r f; do
+            echo "file '$(realpath "$f")'" >> concat.txt
+          done
+          cat concat.txt
+          AUDIO=$(find downloaded_parts -name "master_audio.wav" | head -n 1)
+          REPORT=$(find downloaded_parts -name "audio_report.txt" | head -n 1)
+          cp "$REPORT" "final_out/audio_report.txt" || true
+
+          # Lossless video concat + 256kbps AAC stereo audio mux
+          ffmpeg -y -loglevel error -f concat -safe 0 -i concat.txt -i "$AUDIO" \
+            -c:v copy -c:a aac -b:a 256k -ar 48000 -movflags +faststart \
+            -shortest "final_out/${SLUG}.mp4"
+
+          # 16-frame 4x4 QC grid sampled evenly across the entire film (4x4 portrait or landscape tiles)
+          STEP=$(( TOTAL_FRAMES / 17 ))
+          if (( STEP < 1 )); then STEP=1; fi
+          TILE_W=324
+          TILE_H=576
+          if (( WIDTH > HEIGHT )); then TILE_W=480; TILE_H=270; fi
+          ffmpeg -y -loglevel error -i "final_out/${SLUG}.mp4" \
+            -vf "select='not(mod(n-${STEP}/2,${STEP}))',scale=${TILE_W}:${TILE_H},tile=4x4" \
+            -frames:v 1 "final_out/${SLUG}_qc.jpg"
+
+          ffprobe -v error -show_entries format=duration,size,bit_rate -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,sample_rate,channels -of default=noprint_wrappers=1 "final_out/${SLUG}.mp4"
+          ls -lh final_out/
+
+      - name: Upload Final Film & QC Grid
+        uses: actions/upload-artifact@v4
+        with:
+          name: bang-motion-film-${{ needs.prepare-audio-and-plan.outputs.slug }}
+          retention-days: 30
+          path: |
+            final_out/${{ needs.prepare-audio-and-plan.outputs.slug }}.mp4
+            final_out/${{ needs.prepare-audio-and-plan.outputs.slug }}_qc.jpg
+            final_out/audio_report.txt

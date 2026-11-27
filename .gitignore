@@ -12,6 +12,9 @@ public/*.mp4
 **/assets/
 **/*.mp4
 **/*.wav
+**/*.mp3
 **/*.jpg
+**/.tmp_vo/
 !**/qc_sample.jpg
 !bang-motion-samples/**/img/*.png
+!bang-motion-projects/**/img/*.png
