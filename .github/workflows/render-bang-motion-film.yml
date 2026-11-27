@@ -14,9 +14,14 @@ on:
         default: "30"
         type: string
       crf:
-        description: "FFmpeg H.264 CRF quality (17-20 recommended)"
+        description: "FFmpeg H.264 CRF quality (21-23 recommended for crisp YouTube Shorts)"
         required: false
-        default: "18"
+        default: "22"
+        type: string
+      maxrate:
+        description: "VBV max video bitrate (e.g. 4000k for crisp ~55-75MB YouTube Shorts)"
+        required: false
+        default: "4000k"
         type: string
       width:
         description: "Stage width in px (1080 for 9:16, 1920 for 16:9)"
@@ -49,10 +54,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install FFmpeg
+      - name: Install FFmpeg + FluidSynth Orchestral SoundFont
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends ffmpeg
+          sudo apt-get install -y --no-install-recommends ffmpeg fluidsynth fluid-soundfont-gm
+          ls -lh /usr/share/sounds/sf2/
 
       - uses: actions/setup-python@v5
         with:
@@ -63,12 +69,13 @@ jobs:
           python -m pip install --upgrade pip -q
           pip install -q edge-tts numpy scipy
 
-      - name: Build Master Audio (VO + Dark Score + Ambience + Synced SFX)
+      - name: Build Master Audio (VO + FluidSynth Orchestral Score + Foley SFX + Ambience)
         env:
           PROJECT_DIR: ${{ github.event.inputs.project_dir || 'bang-motion-projects/darkest-secret-ancient-egypt' }}
         run: |
           python3 "$PROJECT_DIR/build_master_audio.py"
           ls -lh "$PROJECT_DIR/master_audio.wav"
+          cat "$PROJECT_DIR/audio_report.txt"
 
       - name: Compute parallel chunk matrix
         id: plan
@@ -149,7 +156,8 @@ jobs:
         env:
           PROJECT_DIR: ${{ github.event.inputs.project_dir || 'bang-motion-projects/darkest-secret-ancient-egypt' }}
           FPS: ${{ github.event.inputs.fps || '30' }}
-          CRF: ${{ github.event.inputs.crf || '18' }}
+          CRF: ${{ github.event.inputs.crf || '22' }}
+          MAXRATE: ${{ github.event.inputs.maxrate || '4000k' }}
           WIDTH: ${{ github.event.inputs.width || '1080' }}
           HEIGHT: ${{ github.event.inputs.height || '1920' }}
           START_F: ${{ matrix.chunk.start }}
@@ -212,8 +220,11 @@ jobs:
             })().catch(e => { console.error(e); process.exit(1); });
           '
 
+          # Crisp YouTube Shorts-optimized H.264 with mild temporal denoise to tame grain bitrate spikes cleanly
           ffmpeg -y -loglevel error -framerate "$FPS" -i /tmp/frames/f%05d.jpg \
-            -c:v libx264 -profile:v high -level 4.2 -preset medium -crf "$CRF" \
+            -vf "hqdn3d=1.0:1.0:2.0:2.0" \
+            -c:v libx264 -profile:v high -level 4.2 -preset medium \
+            -crf "$CRF" -maxrate "$MAXRATE" -bufsize 8000k \
             -pix_fmt yuv420p -r "$FPS" -video_track_timescale 90000 \
             -x264-params "keyint=30:min-keyint=30:scenecut=0" \
             "out_chunks/chunk_${IDX}.mp4"
@@ -251,21 +262,18 @@ jobs:
           HEIGHT: ${{ github.event.inputs.height || '1920' }}
         run: |
           mkdir -p final_out
-          ls -la downloaded_parts/*
           find downloaded_parts -name "chunk_*.mp4" | sort | while read -r f; do
             echo "file '$(realpath "$f")'" >> concat.txt
           done
-          cat concat.txt
           AUDIO=$(find downloaded_parts -name "master_audio.wav" | head -n 1)
           REPORT=$(find downloaded_parts -name "audio_report.txt" | head -n 1)
           cp "$REPORT" "final_out/audio_report.txt" || true
 
-          # Lossless video concat + 256kbps AAC stereo audio mux
+          # Lossless video concat + 256kbps AAC stereo audio mux (YouTube Shorts lightweight & razor-sharp!)
           ffmpeg -y -loglevel error -f concat -safe 0 -i concat.txt -i "$AUDIO" \
             -c:v copy -c:a aac -b:a 256k -ar 48000 -movflags +faststart \
             -shortest "final_out/${SLUG}.mp4"
 
-          # 16-frame 4x4 QC grid sampled evenly across the entire film (4x4 portrait or landscape tiles)
           STEP=$(( TOTAL_FRAMES / 17 ))
           if (( STEP < 1 )); then STEP=1; fi
           TILE_W=324

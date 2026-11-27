@@ -1,30 +1,42 @@
 #!/usr/bin/env python3
-"""Master Documentary Audio Composer & Mixer for 'The Darkest Secret of Ancient Egypt'.
+"""Director's Cut v2 Master Audio Engine — 'The Darkest Secret of Ancient Egypt'.
 
-Runs on GitHub Cloud Actions (Python 3.12 + edge-tts + numpy + scipy + ffmpeg):
-  1. Synthesizes all 29 English cues via edge-tts (en-US-ChristopherNeural, Rate +3%, Pitch -2Hz)
-     with automatic retries and pins every clip to its EXACT millisecond start in cues.json.
-  2. Composes an original 48kHz stereo Dark Egyptian Documentary Score in D Hijaz / Phrygian Dominant
-     (bowed contrabass/cello drones, Karplus-Strong plucked oud motifs, breathy ney flute melodies,
-     ceremonial frame drum pulses, and lush cavernous hall reverb).
-  3. Generates dynamic atmospheric ambience (Giza desert wind shifting into deep subterranean tomb
-     resonance during Act 4 Turning Point).
-  4. Places precision-synced SFX locked to animation beats (parchment push-through whooshes,
-     cinematic sub-bass booms, archival wax seal / stamp thumps, engraving ink scratches,
-     limestone hauling rumble, and golden relic harmonic shimmers).
-  5. Mixes with smooth RMS VO sidechain ducking and masters to broadcast -14 LUFS via ffmpeg.
+Upgraded Cinematic Studio Pipeline (GitHub Cloud Actions: FluidSynth + FluidR3_GM + NumPy/SciPy + FFmpeg):
+  1. Voiceover: en-US-ChristopherNeural (+3% rate, -2Hz pitch) pinned to exact cues.json millisecond grid,
+     treated with warm broadcast chest presence EQ + de-rumble high-pass.
+  2. Studio-Sampled Orchestral Score via FluidSynth (FluidR3_GM.sf2):
+     - String Ensemble 1 (GM 48) + Solo Cello (GM 42) + Contrabass (GM 43) playing expressive D Hijaz
+       (Phrygian Dominant) dark documentary harmonies evolving across all 6 acts.
+     - Exotic Plucked Sitar/Oud (GM 104) + Orchestral Harp (GM 46) arpeggios & golden glissandos.
+     - Haunting Shakuhachi / Breathy Ney Woodwind (GM 77) emotional solos.
+     - Chilling Choir Aahs (GM 52) entering strictly during Act 4 Turning Point (Royal Tombs & Shabtis).
+     - Orchestral Timpani (GM 47) + Taiko Drums (GM 116) + Cymbal swells for monumental pyramid labor & dark hits.
+     - Processed through a REAL 2.2-second Stereo Stone-Temple Convolution Reverb (scipy fftconvolve!).
+  3. Multi-Layered Organic Foley SFX & Dynamic Ambience:
+     - Stochastic crinkled parchment fiber page-turns panned along camera push-through direction.
+     - Metallic copper chisel-on-limestone clinks + heavy sandstone sledge hauling rumble (Act 3).
+     - Grinding granite tomb slab + echoing cavern water drops + deep subterranean resonance (Act 4).
+     - Layered trailer sub-drops (44Hz sine dive + low percussion impact) synced to FluidSynth Timpani hits.
+     - Fountain quill / copperplate burin ink scratches + heavy wax seal wooden desk slams.
+  4. Intelligent RMS VO Sidechain Ducking + Broadcast -14 LUFS Mastering.
 """
 import asyncio
 import json
 import math
 import os
+import struct
 import subprocess
 import wave
 import edge_tts
 import numpy as np
-from scipy.signal import butter, sosfilt
+from scipy.signal import butter, fftconvolve, sosfilt
 
 SR = 48000
+SF2_CANDIDATES = [
+    "/usr/share/sounds/sf2/FluidR3_GM.sf2",
+    "/usr/share/soundfonts/FluidR3_GM.sf2",
+    "/usr/share/sounds/sf2/default-GM.sf2",
+]
 
 
 def smoothstep(e0: float, e1: float, x: np.ndarray) -> np.ndarray:
@@ -33,7 +45,7 @@ def smoothstep(e0: float, e1: float, x: np.ndarray) -> np.ndarray:
 
 
 def bandpass(sig: np.ndarray, lo: float, hi: float, order: int = 3) -> np.ndarray:
-    lo = max(12.0, min(lo, SR * 0.45))
+    lo = max(14.0, min(lo, SR * 0.45))
     hi = max(lo + 10.0, min(hi, SR * 0.48))
     sos = butter(order, [lo, hi], btype="bandpass", fs=SR, output="sos")
     return sosfilt(sos, sig)
@@ -56,71 +68,30 @@ def norm_peak(x: np.ndarray, target: float = 1.0) -> np.ndarray:
     return x * (target / p) if p > 1e-9 else x
 
 
-def stereo_reverb(L: np.ndarray, R: np.ndarray, wet: float = 0.32) -> tuple[np.ndarray, np.ndarray]:
-    """Rich multi-tap stereo temple/hall reverb (pure vectorized numpy — fast & lush)."""
-    outL = L.copy()
-    outR = R.copy()
-    taps = [
-        (0.037, 0.34, 0.14),
-        (0.071, 0.16, 0.30),
-        (0.119, 0.24, 0.12),
-        (0.183, 0.10, 0.22),
-        (0.277, 0.16, 0.09),
-        (0.391, 0.08, 0.14),
-        (0.547, 0.10, 0.06),
-        (0.761, 0.05, 0.08),
-    ]
-    n = len(L)
-    revL = np.zeros(n, dtype=np.float64)
-    revR = np.zeros(n, dtype=np.float64)
-    for sec, gL, gR in taps:
-        d = int(sec * SR)
-        if d < n:
-            revL[d:] += L[: n - d] * gL + R[: n - d] * (gR * 0.45)
-            revR[d:] += R[: n - d] * gR + L[: n - d] * (gL * 0.45)
-    revL = lowpass(revL, 3400.0, order=2)
-    revR = lowpass(revR, 3400.0, order=2)
-    return outL + revL * wet, outR + revR * wet
+def convolution_hall_reverb(L: np.ndarray, R: np.ndarray, rng: np.random.Generator,
+                            rt60: float = 2.2, wet: float = 0.28) -> tuple[np.ndarray, np.ndarray]:
+    """True stereo stone-hall convolution reverb using exponentially decaying filtered stereo IR."""
+    ir_len = int(rt60 * SR)
+    t_ir = np.arange(ir_len, dtype=np.float64) / SR
+    decay = np.exp(-6.907755 * t_ir / rt60) * smoothstep(0.0, 0.018, t_ir)
+    irL = lowpass(rng.standard_normal(ir_len) * decay, 4200.0, order=2)
+    irR = lowpass(rng.standard_normal(ir_len) * decay, 4200.0, order=2)
+    # Add crisp early stone reflections (18ms..95ms)
+    for ms, gL, gR in [(19, 0.45, 0.15), (34, 0.18, 0.42), (57, 0.30, 0.12), (83, 0.14, 0.28)]:
+        idx = int(ms * SR / 1000)
+        if idx < ir_len:
+            irL[idx] += gL
+            irR[idx] += gR
+    ir_energy = math.sqrt(float(np.sum(irL * irL)) + 1e-9)
+    irL /= ir_energy
+    irR /= ir_energy
 
-
-def karplus_strong_oud(freq: float, dur: float, rng: np.random.Generator, brightness: float = 0.48) -> np.ndarray:
-    """Organic plucked Egyptian oud/lyre tone via damped Karplus-Strong waveguide."""
-    n = int(dur * SR)
-    period = max(8, int(round(SR / freq)))
-    # Warm plucked excitation burst (filtered noise + soft body transient)
-    buf = lowpass(rng.standard_normal(period), min(3200.0, freq * 8.0), order=2)
-    buf = norm_peak(buf, 0.9)
-    out = np.zeros(n, dtype=np.float64)
-    decay = 0.9968 if freq < 260 else 0.9952
-    idx = 0
-    for i in range(n):
-        nxt = (idx + 1) % period
-        val = buf[idx]
-        out[i] = val
-        buf[idx] = decay * (brightness * val + (1.0 - brightness) * buf[nxt])
-        idx = nxt
-    env = np.minimum(1.0, np.arange(n) / (0.006 * SR)) * np.exp(-np.arange(n) / (dur * 0.52 * SR))
-    return out * env
-
-
-def ney_flute_note(freq: float, dur: float, rng: np.random.Generator) -> np.ndarray:
-    """Haunting breathy Middle-Eastern ney flute note with gentle expressive vibrato."""
-    n = int(dur * SR)
-    t = np.arange(n, dtype=np.float64) / SR
-    vib = 1.0 + 0.0085 * np.sin(2.0 * np.pi * 4.8 * t) * smoothstep(0.25, 0.8, t)
-    # Subtle micro-glide into pitch at start
-    glide = 1.0 - 0.025 * np.exp(-t * 14.0)
-    ph = np.cumsum(2.0 * np.pi * freq * vib * glide / SR)
-    tone = 0.72 * np.sin(ph) + 0.22 * np.sin(2.0 * ph + 0.4) + 0.08 * np.sin(3.0 * ph)
-    breath = bandpass(rng.standard_normal(n), freq * 0.85, min(freq * 3.8, 6500.0), order=2)
-    breath = norm_peak(breath, 0.24)
-    atk = smoothstep(0.0, min(0.32, dur * 0.35), t)
-    rel = 1.0 - smoothstep(max(0.0, dur - 0.45), dur, t)
-    return (tone + breath) * atk * rel
+    wetL = fftconvolve(L, irL, mode="full")[: len(L)]
+    wetR = fftconvolve(R, irR, mode="full")[: len(R)]
+    return L * (1.0 - wet * 0.35) + wetL * wet, R * (1.0 - wet * 0.35) + wetR * wet
 
 
 def add_stereo(L: np.ndarray, R: np.ndarray, sig: np.ndarray, t0: float, gain: float = 1.0, pan: float = 0.0):
-    """Mix mono signal into stereo buffers at timestamp t0 with constant-power pan (-1..+1)."""
     i0 = int(round(t0 * SR))
     if i0 >= len(L) or i0 + len(sig) <= 0:
         return
@@ -130,28 +101,312 @@ def add_stereo(L: np.ndarray, R: np.ndarray, sig: np.ndarray, t0: float, gain: f
     if length <= 0:
         return
     ang = (pan + 1.0) * (math.pi * 0.25)
-    gL = math.cos(ang) * gain
-    gR = math.sin(ang) * gain
     seg = sig[s0 : s0 + length]
-    L[d0 : d0 + length] += seg * gL
-    R[d0 : d0 + length] += seg * gR
+    L[d0 : d0 + length] += seg * (math.cos(ang) * gain)
+    R[d0 : d0 + length] += seg * (math.sin(ang) * gain)
+
+
+# ---------------------------------------------------------------------------
+# Pure-Python Standard MIDI File (SMF Type 1) Builder for FluidSynth
+# ---------------------------------------------------------------------------
+class MiniMidi:
+    """Zero-dependency SMF Type 1 MIDI writer (TPQ=480, 120 BPM => 1 sec = 960 ticks exact!)."""
+    TPQ = 480
+    TICKS_PER_SEC = 960.0  # at 120 BPM (500,000 us/quarter)
+
+    def __init__(self):
+        self.tracks: list[list[tuple[int, bytes]]] = []
+
+    def new_track(self) -> int:
+        self.tracks.append([])
+        return len(self.tracks) - 1
+
+    def sec_to_tick(self, sec: float) -> int:
+        return max(0, int(round(sec * self.TICKS_PER_SEC)))
+
+    def program(self, trk: int, ch: int, prog: int, t: float = 0.0):
+        self.tracks[trk].append((self.sec_to_tick(t), bytes([0xC0 | (ch & 0xF), prog & 0x7F])))
+
+    def cc(self, trk: int, ch: int, ctrl: int, val: int, t: float):
+        self.tracks[trk].append((self.sec_to_tick(t), bytes([0xB0 | (ch & 0xF), ctrl & 0x7F, max(0, min(127, val))])))
+
+    def note(self, trk: int, ch: int, pitch: int, vel: int, t_start: float, dur: float):
+        if dur <= 0.01 or vel <= 0:
+            return
+        p = max(12, min(120, int(pitch)))
+        v = max(1, min(127, int(vel)))
+        t0 = self.sec_to_tick(t_start)
+        t1 = max(t0 + 1, self.sec_to_tick(t_start + dur))
+        self.tracks[trk].append((t0, bytes([0x90 | (ch & 0xF), p, v])))
+        self.tracks[trk].append((t1, bytes([0x80 | (ch & 0xF), p, 0])))
+
+    @staticmethod
+    def _vlq(n: int) -> bytes:
+        out = [n & 0x7F]
+        n >>= 7
+        while n:
+            out.append((n & 0x7F) | 0x80)
+            n >>= 7
+        return bytes(reversed(out))
+
+    def save(self, path: str):
+        # Track 0: tempo meta track (120 BPM = 500,000 us/beat)
+        meta = bytearray(b"\x00\xFF\x51\x03\x07\xA1\x20\x00\xFF\x2F\x00")
+        chunks = [b"MTrk" + struct.pack(">I", len(meta)) + bytes(meta)]
+        for evs in self.tracks:
+            # Sort stable: note-offs before note-ons at identical ticks
+            evs_sorted = sorted(evs, key=lambda x: (x[0], 0 if (x[1][0] & 0xF0) == 0x80 else 1))
+            data = bytearray()
+            prev = 0
+            for tick, msg in evs_sorted:
+                data.extend(self._vlq(max(0, tick - prev)))
+                data.extend(msg)
+                prev = tick
+            data.extend(b"\x00\xFF\x2F\x00")
+            chunks.append(b"MTrk" + struct.pack(">I", len(data)) + bytes(data))
+        header = b"MThd" + struct.pack(">IHHH", 6, 1, len(chunks), self.TPQ)
+        with open(path, "wb") as f:
+            f.write(header)
+            for c in chunks:
+                f.write(c)
+
+
+def build_egyptian_orchestral_midi(total_dur: float, midi_path: str):
+    """Compose a full 6-act dark cinematic Egyptian orchestral score in D Hijaz (Phrygian Dominant).
+
+    Scale (D Hijaz): D(62), Eb(63), F#(66), G(67), A(69), Bb(70), C(72), D(74), Eb(75), F#(78)
+    """
+    m = MiniMidi()
+
+    # Track 1 (Ch 0): String Ensemble 1 — lush dark cinematic orchestral harmonies
+    t_str = m.new_track()
+    m.program(t_str, 0, 48, 0.0)
+    m.cc(t_str, 0, 10, 64, 0.0)   # center stereo spread
+    m.cc(t_str, 0, 91, 95, 0.0)   # hall reverb send
+
+    # Track 2 (Ch 1): Solo Cello — deep expressive documentary anchor
+    t_cel = m.new_track()
+    m.program(t_cel, 1, 42, 0.0)
+    m.cc(t_cel, 1, 10, 48, 0.0)
+    m.cc(t_cel, 1, 91, 88, 0.0)
+
+    # Track 3 (Ch 2): Contrabass — ominous low foundation
+    t_bas = m.new_track()
+    m.program(t_bas, 2, 43, 0.0)
+    m.cc(t_bas, 2, 10, 64, 0.0)
+
+    # Track 4 (Ch 3): Exotic Oud / Sitar — Middle-Eastern Hijaz plucks
+    t_oud = m.new_track()
+    m.program(t_oud, 3, 104, 0.0)  # Sitar (rich resonant plucked Middle-Eastern timbre)
+    m.cc(t_oud, 3, 10, 44, 0.0)
+    m.cc(t_oud, 3, 91, 90, 0.0)
+
+    # Track 5 (Ch 4): Orchestral Harp — golden glissandos & warm arpeggio shimmer
+    t_hrp = m.new_track()
+    m.program(t_hrp, 4, 46, 0.0)
+    m.cc(t_hrp, 4, 10, 86, 0.0)
+    m.cc(t_hrp, 4, 91, 100, 0.0)
+
+    # Track 6 (Ch 5): Shakuhachi / Breathy Ney Woodwind — haunting Egyptian desert flute solos
+    t_ney = m.new_track()
+    m.program(t_ney, 5, 77, 0.0)
+    m.cc(t_ney, 5, 10, 78, 0.0)
+    m.cc(t_ney, 5, 91, 108, 0.0)
+
+    # Track 7 (Ch 6): Choir Aahs — chilling spectral veil in Act 4 Turning Point & Act 6 resolution
+    t_cho = m.new_track()
+    m.program(t_cho, 6, 52, 0.0)
+    m.cc(t_cho, 6, 10, 64, 0.0)
+    m.cc(t_cho, 6, 91, 115, 0.0)
+
+    # Track 8 (Ch 7): Orchestral Timpani + Ch 8 Taiko Drum + Ch 9 Percussion (Cymbal swells / Shakers)
+    t_prc = m.new_track()
+    m.program(t_prc, 7, 47, 0.0)   # Timpani
+    m.program(t_prc, 8, 116, 0.0)  # Taiko Drum
+    m.cc(t_prc, 7, 91, 95, 0.0)
+    m.cc(t_prc, 8, 91, 88, 0.0)
+
+    # --- A. Harmonic String & Contrabass Chord Architecture across all 10 Tableaus ---
+    # (t0, dur, bass_note, chord_notes, vel_str, vel_bass)
+    chords = [
+        # Act 1 Hook (0 -> 21.9): D Hijaz mystery -> dark Eb tension on "much darker reality"
+        (0.2, 8.8, 38, [50, 57, 62, 66], 62, 74),    # D major-Hijaz open fifth + F#
+        (9.2, 7.2, 38, [50, 57, 62, 69], 70, 76),    # Golden glory swell
+        (16.4, 5.4, 39, [51, 55, 58, 63], 74, 82),   # Dark Eb minor-maj tension!
+        # Act 2 Intro (21.9 -> 38.4): Regal D -> C -> Bb -> A
+        (21.9, 6.6, 38, [50, 57, 62, 66], 68, 74),
+        (28.5, 5.9, 36, [48, 55, 60, 63], 70, 74),   # Cm regal grandeur
+        (34.4, 4.0, 34, [46, 53, 58, 62], 66, 72),   # Bb ("not everyone shared")
+        # Act 3A Labor (38.4 -> 51.6): Heavy monumental C -> Bb -> D
+        (38.4, 6.6, 36, [48, 55, 60, 63], 72, 84),
+        (45.0, 6.6, 34, [46, 53, 58, 62], 74, 84),
+        # Act 3B Myth vs Fact (51.6 -> 68.7): Investigative lighter D -> Gm -> D
+        (51.6, 8.6, 38, [50, 57, 62], 58, 66),
+        (60.2, 8.5, 43, [55, 58, 62, 67], 62, 70),
+        # Act 3C Human Cost (68.7 -> 79.8): Somber Bb -> Eb -> A
+        (68.7, 5.8, 34, [46, 50, 58, 62], 70, 78),
+        (74.5, 5.3, 39, [51, 55, 58, 63], 74, 82),
+        # Act 3D Social Divide (79.8 -> 94.8): Tense Cm -> Eb -> A7(b9)
+        (79.8, 7.4, 36, [48, 55, 60, 63], 68, 78),
+        (87.2, 7.5, 33, [45, 52, 57, 61], 74, 84),
+        # Act 4A Turning Point Royal Tombs (94.8 -> 112.9): DEEP SUBTERRANEAN DARKNESS!
+        (94.8, 6.0, 38, [50, 51, 57, 62], 76, 88),   # Dark D + Eb phrygian clash!
+        (100.8, 5.6, 39, [51, 55, 58, 63], 78, 88),
+        (106.4, 6.5, 33, [45, 51, 57, 62], 84, 92),  # "servants buried alongside kings"
+        # Act 4B Shabtis & Eternal Power (112.9 -> 127.7): Chilling crescendo
+        (112.9, 6.7, 38, [50, 57, 63, 66], 80, 88),
+        (119.6, 3.0, 39, [51, 57, 63], 64, 78),      # Tension breath before reveal
+        (122.6, 5.2, 38, [50, 57, 62, 66], 88, 94),  # "power did not end with death"
+        # Act 5 Big Picture (127.7 -> 150.8): Majestic bittersweet sweep
+        (127.7, 6.2, 34, [46, 53, 58, 62], 72, 78),
+        (133.9, 8.6, 36, [48, 55, 60, 63], 76, 82),
+        (142.5, 8.2, 33, [45, 52, 57, 62], 80, 84),
+        # Act 6 Powerful Ending (150.8 -> 175.7): Poignant D minor/Hijaz resolution
+        (150.8, 10.0, 38, [50, 57, 62, 65], 68, 72), # Warm noble Dm
+        (160.8, 4.3, 34, [46, 53, 58, 62], 58, 64),  # Quiet breath before final question
+        (165.1, 10.2, 38, [50, 57, 62, 69], 66, 70), # Lingering eternal open D5 cadence
+    ]
+    for t0, dur, bass, notes, vs, vb in chords:
+        m.note(t_bas, 2, bass, vb, t0, dur)
+        for p in notes:
+            m.note(t_str, 0, p, vs, t0, dur)
+        # Expressive solo cello counter-line entering gently inside each phrase
+        m.note(t_cel, 1, notes[0], min(90, vs + 8), t0 + 0.15, dur * 0.52)
+        m.note(t_cel, 1, notes[-1] - 12, min(92, vs + 10), t0 + dur * 0.50, dur * 0.48)
+
+    # --- B. Ghostly Choir Aahs strictly for Act 4 Turning Point & Final Question ---
+    choir_cues = [
+        (95.0, 10.5, [62, 69], 54),
+        (106.5, 6.2, [63, 69, 74], 66),   # Retainer sacrifice chill!
+        (113.0, 6.5, [62, 66, 69], 58),
+        (122.7, 4.9, [62, 69, 74], 70),   # Power did not end with death!
+        (165.5, 9.2, [62, 69], 46),       # Soft reverent echo in closing question
+    ]
+    for t0, dur, notes, vel in choir_cues:
+        for p in notes:
+            m.note(t_cho, 6, p, vel, t0, dur)
+
+    # --- C. Exotic Plucked Oud/Sitar & Harp D-Hijaz Arpeggios ---
+    hijaz_mid = [50, 51, 54, 55, 57, 58, 60, 62, 63, 66]  # D3..F#4
+    patterns = [
+        [0, 4, 2, 1, 0, 4, 5, 4],
+        [0, 2, 4, 7, 5, 4, 2, 1],
+        [4, 5, 7, 5, 4, 2, 1, 0],
+        [0, 1, 4, 2, 0, 5, 4, 2],
+    ]
+    t_n = 1.0
+    idx = 0
+    while t_n < total_dur - 4.2:
+        # Leave dramatic silence right before key revelations
+        if not ((119.5 < t_n < 123.0) or (161.2 < t_n < 165.2)):
+            pat = 3 if (94.5 <= t_n < 127.5) else (2 if (68.5 <= t_n < 94.5) else (idx // 16) % 2)
+            p = hijaz_mid[patterns[pat][idx % 8]]
+            vel = 68 if (idx % 4 == 0) else 52
+            if t_n > 151.0:
+                vel = int(vel * 0.78)
+            m.note(t_oud, 3, p, vel, t_n, 0.95)
+            if idx % 2 == 0:
+                m.note(t_hrp, 4, p + 12, int(vel * 0.72), t_n + 0.02, 1.35)
+        idx += 1
+        t_n += 0.68 * (1.5 if idx % 8 == 0 else 1.0)
+
+    # Sparkling Harp D-Hijaz Glissandos on Golden Moments (Hook Gold, Intro Temple, Shabtis, Ending)
+    for t_g, asc in [(9.55, True), (28.70, True), (114.90, False), (150.90, True)]:
+        gliss = [62, 63, 66, 67, 69, 70, 74, 75, 78, 81]
+        if not asc:
+            gliss = list(reversed(gliss))
+        for k, note_p in enumerate(gliss):
+            m.note(t_hrp, 4, note_p, 62 + k * 2, t_g + k * 0.075, 1.6)
+
+    # --- D. Haunting Breathy Shakuhachi / Ney Flute Solos ---
+    ney_solos = [
+        (16.6, [(74, 1.7), (75, 1.2), (74, 1.5), (69, 2.2)], 66),
+        (34.5, [(69, 1.4), (70, 1.1), (66, 2.0)], 60),
+        (72.5, [(70, 1.5), (69, 1.3), (67, 1.5), (66, 2.1)], 62),
+        (95.4, [(69, 2.0), (70, 1.3), (69, 1.6), (66, 2.4)], 70),
+        (113.8, [(74, 1.8), (72, 1.3), (70, 1.6), (69, 2.3)], 68),
+        (145.8, [(70, 1.5), (69, 1.6), (66, 2.4)], 64),
+        (166.2, [(74, 1.9), (70, 1.5), (69, 2.0), (62, 3.8)], 66),
+    ]
+    for t0, seq, vel in ney_solos:
+        tc = t0
+        for p, d in seq:
+            m.note(t_ney, 5, p, vel, tc, d)
+            tc += d + 0.08
+
+    # --- E. Monumental Timpani & Taiko Percussion + Trailer Boom Impacts ---
+    # Steady labor / tension percussion pulse
+    t_b = 38.4
+    bi = 0
+    while t_b < 149.2:
+        if (38.4 <= t_b < 51.2) or (68.8 <= t_b < 93.8) or (95.0 <= t_b < 126.5) or (134.0 <= t_b < 148.5):
+            accent = (bi % 4 == 0)
+            vel_t = 76 if accent else 48
+            m.note(t_prc, 8, 38 if accent else 45, vel_t, t_b, 0.38)
+            if accent and (95.0 <= t_b < 126.5):
+                # Heartbeat double-pulse inside the Royal Tombs
+                m.note(t_prc, 8, 38, 56, t_b + 0.24, 0.28)
+            if bi % 2 == 1:
+                # Subtle sand shaker on GM percussion Ch 9 (note 70 = Maracas)
+                m.note(t_prc, 9, 70, 32, t_b, 0.12)
+        bi += 1
+        t_b += 0.68
+
+    # Big Orchestral Timpani + Crash/Tam-Tam Swell Impacts on Dramatic Turning Points
+    for t_hit, vel_h in [
+        (0.15, 92), (16.45, 90), (38.30, 86), (68.60, 84),
+        (94.60, 108), (106.40, 106), (122.55, 104), (145.65, 92), (164.95, 94),
+    ]:
+        m.note(t_prc, 7, 38, vel_h, t_hit, 1.8)           # Low D Timpani boom
+        m.note(t_prc, 8, 36, min(115, vel_h + 6), t_hit, 1.2)  # Taiko sub punch
+        m.note(t_prc, 9, 49, int(vel_h * 0.52), t_hit, 2.2)    # Crash/Cymbal shimmer tail
+
+    m.save(midi_path)
+
+
+def render_fluidsynth_score(total_dur: float, tmp_dir: str, rng: np.random.Generator) -> tuple[np.ndarray, np.ndarray]:
+    sf2 = next((p for p in SF2_CANDIDATES if os.path.exists(p)), None)
+    if not sf2:
+        raise FileNotFoundError(f"FluidSynth SoundFont not found in {SF2_CANDIDATES}")
+    midi_path = os.path.join(tmp_dir, "egypt_score.mid")
+    wav_path = os.path.join(tmp_dir, "egypt_score_raw.wav")
+    build_egyptian_orchestral_midi(total_dur, midi_path)
+
+    cmd = [
+        "fluidsynth", "-ni", "-F", wav_path, "-r", str(SR),
+        "-g", "0.72", "-R", "1", "-C", "1", sf2, midi_path
+    ]
+    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+
+    # Read 16-bit stereo WAV from FluidSynth
+    with wave.open(wav_path, "rb") as wf:
+        raw = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).astype(np.float64) / 32768.0
+    L = raw[0::2]
+    R = raw[1::2]
+    n = int(math.ceil(total_dur * SR))
+    if len(L) < n:
+        L = np.pad(L, (0, n - len(L)))
+        R = np.pad(R, (0, n - len(R)))
+    else:
+        L, R = L[:n], R[:n]
+
+    # Add warm stone-temple convolution reverb + gentle high-end warmth polish
+    L, R = convolution_hall_reverb(L, R, rng, rt60=2.1, wet=0.26)
+    t = np.arange(n, dtype=np.float64) / SR
+    fade_io = smoothstep(0.0, 1.8, t) * (1.0 - smoothstep(total_dur - 3.5, total_dur - 0.1, t))
+    L = norm_peak(L, 0.85) * fade_io
+    R = norm_peak(R, 0.85) * fade_io
+    return L, R
 
 
 def decode_audio_to_f32(path: str) -> np.ndarray:
-    """Decode any MP3/WAV file cleanly to 48kHz mono float64 numpy array using ffmpeg."""
-    cmd = [
-        "ffmpeg", "-y", "-v", "error", "-i", path,
-        "-ac", "1", "-ar", str(SR), "-f", "f32le", "pipe:1"
-    ]
-    raw = subprocess.check_output(cmd)
-    return np.frombuffer(raw, dtype=np.float32).astype(np.float64)
+    cmd = ["ffmpeg", "-y", "-v", "error", "-i", path, "-ac", "1", "-ar", str(SR), "-f", "f32le", "pipe:1"]
+    return np.frombuffer(subprocess.check_output(cmd), dtype=np.float32).astype(np.float64)
 
 
 async def synth_vo_cues(cues_data: dict, tmp_dir: str) -> np.ndarray:
     os.makedirs(tmp_dir, exist_ok=True)
-    voice = cues_data["voice"]
-    rate = cues_data["rate"]
-    pitch = cues_data["pitch"]
+    voice, rate, pitch = cues_data["voice"], cues_data["rate"], cues_data["pitch"]
     total_dur = float(cues_data["total_duration"])
     n_total = int(math.ceil(total_dur * SR))
     vo = np.zeros(n_total, dtype=np.float64)
@@ -173,7 +428,6 @@ async def synth_vo_cues(cues_data: dict, tmp_dir: str) -> np.ndarray:
                 raise RuntimeError(f"edge-tts failed for {cue['id']}: {last_err}")
 
         clip = decode_audio_to_f32(mp3_path)
-        # Gentle 10ms fade-in/out on clip boundaries
         fade = min(int(0.012 * SR), len(clip) // 4)
         if fade > 0:
             clip[:fade] *= np.linspace(0.0, 1.0, fade)
@@ -183,287 +437,177 @@ async def synth_vo_cues(cues_data: dict, tmp_dir: str) -> np.ndarray:
         if i0 < n_total:
             vo[i0:end_idx] += clip[: end_idx - i0]
 
-    # Warm broadcast documentary voice polish: clean rumble below 70Hz, warm soft limiter
-    vo = highpass(vo, 70.0, order=2)
-    vo = norm_peak(vo, 0.86)
+    # Warm documentary narrator voice polish: clean sub rumble + subtle warm chest body
+    vo = highpass(vo, 68.0, order=2)
+    chest = bandpass(vo, 140.0, 320.0, order=2) * 0.12
+    clarity = bandpass(vo, 2600.0, 4800.0, order=2) * 0.08
+    vo = norm_peak(vo + chest + clarity, 0.88)
     return vo
 
 
-def compose_egyptian_score(total_dur: float, rng: np.random.Generator) -> tuple[np.ndarray, np.ndarray]:
-    """Original Dark Egyptian Documentary Score in D Hijaz (D, Eb, F#, G, A, Bb, C, D)."""
-    n = int(math.ceil(total_dur * SR))
-    t = np.arange(n, dtype=np.float64) / SR
-    L = np.zeros(n, dtype=np.float64)
-    R = np.zeros(n, dtype=np.float64)
-
-    # 1. Bowed Low Cello / Contrabass Drone evolving across all 6 documentary acts
-    # Harmonic root changes per narrative act (D2=73.42, C2=65.41, Bb1=58.27, Eb2=77.78, A1=55.0)
-    root = np.full(n, 73.42, dtype=np.float64)
-    sections = [
-        (0.0, 21.9, 73.42),     # Hook: D2 (mysterious anchor)
-        (21.9, 38.4, 73.42),    # Intro: D2 (regal, majestic)
-        (38.4, 51.6, 65.41),    # Labor: C2 (heavy monumental weight)
-        (51.6, 68.7, 73.42),    # Myth vs Fact: D2 (investigative)
-        (68.7, 79.8, 58.27),    # Exhaustion & Death: Bb1 (somber)
-        (79.8, 94.8, 65.41),    # Social Divide: C2 (tension)
-        (94.8, 127.7, 55.00),   # Turning Point (Tombs): A1 -> dark Phrygian dominant gravity!
-        (127.7, 150.8, 58.27),  # Big Picture: Bb1 -> emotional swell
-        (150.8, total_dur, 73.42),  # Ending: resolves back to D2
-    ]
-    for s0, s1, f_hz in sections:
-        m = (t >= s0) & (t < s1)
-        root[m] = f_hz
-    # Smooth pitch transitions over 1.2s so drone glides like real orchestral cellos
-    win = int(1.0 * SR)
-    kernel = np.ones(win) / win
-    root_smooth = np.convolve(root, kernel, mode="same")
-    root_smooth[:win] = sections[0][2]
-    root_smooth[-win:] = sections[-1][2]
-
-    vib_l = 1.0 + 0.0028 * np.sin(2.0 * np.pi * 0.22 * t)
-    vib_r = 1.0 + 0.0031 * np.sin(2.0 * np.pi * 0.19 * t + 1.2)
-    phL = np.cumsum(2.0 * np.pi * root_smooth * vib_l / SR)
-    phR = np.cumsum(2.0 * np.pi * root_smooth * 1.0025 * vib_r / SR)
-
-    celloL = (
-        0.55 * np.sin(phL)
-        + 0.30 * np.sin(2.0 * phL + 0.3)
-        + 0.16 * np.sin(3.0 * phL + 0.7)
-        + 0.08 * np.sin(4.0 * phL)
-    )
-    celloR = (
-        0.55 * np.sin(phR)
-        + 0.30 * np.sin(2.0 * phR + 0.9)
-        + 0.16 * np.sin(3.0 * phR + 0.2)
-        + 0.08 * np.sin(4.0 * phR)
-    )
-    # Add fifth & dark Hijaz upper string shimmer pad during emotional acts
-    fifth_ph = np.cumsum(2.0 * np.pi * (root_smooth * 1.4983) / SR)
-    pad_swell = (
-        0.45
-        + 0.25 * np.sin(2.0 * np.pi * 0.055 * t)
-        + 0.35 * smoothstep(93.0, 99.0, t) * (1.0 - smoothstep(127.0, 132.0, t))
-        + 0.30 * smoothstep(130.0, 142.0, t) * (1.0 - smoothstep(166.0, 174.0, t))
-    )
-    fade_io = smoothstep(0.0, 2.2, t) * (1.0 - smoothstep(total_dur - 4.0, total_dur - 0.1, t))
-    L += lowpass(celloL + 0.22 * np.sin(fifth_ph), 520.0, order=2) * 0.24 * pad_swell * fade_io
-    R += lowpass(celloR + 0.22 * np.sin(fifth_ph + 0.5), 520.0, order=2) * 0.24 * pad_swell * fade_io
-
-    # 2. Plucked Egyptian Oud Arpeggios (D Hijaz scale: D3=146.83, Eb3=155.56, F#3=185.0, G3=196.0, A3=220.0, Bb3=233.08, C4=261.63, D4=293.66)
-    hijaz = [146.83, 155.56, 185.00, 196.00, 220.00, 233.08, 261.63, 293.66, 311.13, 369.99]
-    patterns = [
-        [0, 4, 2, 1, 0, 4, 5, 4],      # Classic haunting Hijaz motif
-        [0, 2, 4, 7, 5, 4, 2, 1],      # Regal ascending descent
-        [4, 5, 7, 5, 4, 2, 1, 0],      # Tense minor downward cadence
-        [0, 1, 4, 2, 0, 5, 4, 2],      # Tomb dark mystery
-    ]
-    oud_L = np.zeros(n, dtype=np.float64)
-    oud_R = np.zeros(n, dtype=np.float64)
-    step = 0.72  # dignified documentary pulse (~83 BPM)
-    t_note = 1.2
-    idx_n = 0
-    while t_note < total_dur - 4.5:
-        # Leave space right before biggest dramatic silence (around 120-124s and 163-166s)
-        if not ((119.5 < t_note < 123.5) or (161.5 < t_note < 165.0)):
-            pat_id = 3 if (94.0 <= t_note < 127.0) else (2 if (68.0 <= t_note < 94.0) else (idx_n // 16) % 2)
-            note_idx = patterns[pat_id][idx_n % 8]
-            freq = hijaz[note_idx]
-            dur = 1.45 if (idx_n % 4 == 0) else 0.95
-            # Slight dynamic intensity arc
-            vel = 0.22 if (idx_n % 4 == 0) else 0.14
-            if t_note > 151.0:
-                vel *= 0.85
-            pluck = karplus_strong_oud(freq, dur, rng, brightness=0.45)
-            pan = -0.32 if (idx_n % 2 == 0) else 0.28
-            add_stereo(oud_L, oud_R, pluck, t_note, gain=vel, pan=pan)
-        idx_n += 1
-        t_note += step * (1.5 if idx_n % 8 == 0 else 1.0)
-
-    oud_L, oud_R = stereo_reverb(oud_L, oud_R, wet=0.42)
-    L += oud_L
-    R += oud_R
-
-    # 3. Haunting Breathy Ney Flute Phrases during atmospheric transitions & emotional peaks
-    ney_phrases = [
-        # (start_t, [(freq, dur, gap), ...], gain, pan)
-        (16.8, [(587.33, 1.8, 0.1), (622.25, 1.1, 0.1), (587.33, 2.2, 0.0)], 0.13, 0.25),
-        (34.5, [(440.00, 1.5, 0.08), (466.16, 1.2, 0.08), (369.99, 2.1, 0.0)], 0.12, -0.25),
-        (95.2, [(440.00, 2.1, 0.12), (466.16, 1.4, 0.10), (440.00, 1.8, 0.12), (369.99, 2.5, 0.0)], 0.15, 0.18),
-        (113.5, [(587.33, 1.9, 0.12), (523.25, 1.4, 0.10), (466.16, 1.8, 0.10), (440.00, 2.4, 0.0)], 0.14, -0.20),
-        (145.5, [(466.16, 1.6, 0.10), (440.00, 1.8, 0.10), (369.99, 2.4, 0.0)], 0.13, 0.20),
-        (166.0, [(587.33, 2.0, 0.12), (466.16, 1.6, 0.12), (440.00, 2.2, 0.12), (293.66, 3.6, 0.0)], 0.14, 0.0),
-    ]
-    ney_L = np.zeros(n, dtype=np.float64)
-    ney_R = np.zeros(n, dtype=np.float64)
-    for t0, notes, g, pan in ney_phrases:
-        tc = t0
-        for f_hz, d_s, gap in notes:
-            add_stereo(ney_L, ney_R, ney_flute_note(f_hz, d_s, rng), tc, gain=g, pan=pan)
-            tc += d_s + gap
-    ney_L, ney_R = stereo_reverb(ney_L, ney_R, wet=0.55)
-    L += ney_L
-    R += ney_R
-
-    # 4. Ceremonial Frame Drum / Bendir Pulse during Main Story Labor (38-93s) & Turning Point (95-126s)
-    drum_L = np.zeros(n, dtype=np.float64)
-    drum_R = np.zeros(n, dtype=np.float64)
-    t_beat = 38.4
-    b_idx = 0
-    while t_beat < 149.0:
-        if (38.4 <= t_beat < 51.0) or (69.0 <= t_beat < 93.8) or (95.0 <= t_beat < 126.5) or (134.0 <= t_beat < 148.5):
-            accent = (b_idx % 4 == 0)
-            dur = 0.42 if accent else 0.24
-            nt = int(dur * SR)
-            tt = np.arange(nt) / SR
-            f0 = 72.0 if accent else 118.0
-            f_env = f0 * (1.0 + 0.45 * np.exp(-tt * 28.0))
-            body = np.sin(np.cumsum(2.0 * np.pi * f_env / SR)) * np.exp(-tt * (7.5 if accent else 13.0))
-            skin = bandpass(rng.standard_normal(nt), 240.0, 1400.0, order=2) * np.exp(-tt * 38.0) * 0.25
-            hit = (body + skin) * (0.26 if accent else 0.13)
-            add_stereo(drum_L, drum_R, hit, t_beat, gain=1.0, pan=-0.12 if accent else 0.14)
-        b_idx += 1
-        t_beat += 0.72
-    drum_L, drum_R = stereo_reverb(drum_L, drum_R, wet=0.30)
-    L += drum_L
-    R += drum_R
-
-    return L, R
-
-
-def generate_ambience(total_dur: float, rng: np.random.Generator) -> tuple[np.ndarray, np.ndarray]:
-    """Dynamic stereo Giza Desert Wind transitioning into Deep Subterranean Tomb Resonance in Act 4."""
+def generate_ambience_v2(total_dur: float, rng: np.random.Generator) -> tuple[np.ndarray, np.ndarray]:
+    """Rich multi-zone atmospheric ambience: Giza Desert Wind -> Underground Tomb Resonance + Echoing Drops."""
     n = int(math.ceil(total_dur * SR))
     t = np.arange(n, dtype=np.float64) / SR
     n1 = rng.standard_normal(n)
     n2 = rng.standard_normal(n)
 
-    # Warm desert wind gusts (slowly modulating stereo breeze)
-    windL = norm_peak(bandpass(n1, 140.0, 720.0, order=2), 1.0)
-    windR = norm_peak(bandpass(n2, 160.0, 780.0, order=2), 1.0)
-    gustL = 0.55 + 0.45 * np.sin(2.0 * np.pi * 0.085 * t + 0.2) * np.sin(2.0 * np.pi * 0.031 * t)
-    gustR = 0.55 + 0.45 * np.sin(2.0 * np.pi * 0.079 * t + 1.9) * np.sin(2.0 * np.pi * 0.037 * t)
+    # Layered desert wind: low sand-dune sweep + mid airy whisper
+    wind_lo_L = norm_peak(bandpass(n1, 110.0, 420.0, order=2))
+    wind_lo_R = norm_peak(bandpass(n2, 125.0, 460.0, order=2))
+    wind_hi_L = norm_peak(bandpass(n1, 520.0, 1650.0, order=2))
+    wind_hi_R = norm_peak(bandpass(n2, 560.0, 1750.0, order=2))
+    gustL = 0.52 + 0.48 * np.sin(2.0 * np.pi * 0.075 * t + 0.3) * np.sin(2.0 * np.pi * 0.029 * t)
+    gustR = 0.52 + 0.48 * np.sin(2.0 * np.pi * 0.068 * t + 2.1) * np.sin(2.0 * np.pi * 0.033 * t)
 
-    # Subterranean stone tomb hollow air (Act 4: 94s -> 128s)
-    tomb_zone = smoothstep(93.5, 96.5, t) * (1.0 - smoothstep(126.5, 130.0, t))
-    desert_zone = 1.0 - 0.65 * tomb_zone
-    tombL = norm_peak(bandpass(n1, 48.0, 155.0, order=3), 1.0)
-    tombR = norm_peak(bandpass(n2, 52.0, 165.0, order=3), 1.0)
+    # Deep subterranean tomb cavern room-tone (Act 4: 94s -> 128s)
+    tomb_zone = smoothstep(93.5, 96.2, t) * (1.0 - smoothstep(126.5, 130.0, t))
+    desert_zone = 1.0 - 0.72 * tomb_zone
+    tombL = norm_peak(bandpass(n1, 44.0, 145.0, order=3))
+    tombR = norm_peak(bandpass(n2, 48.0, 155.0, order=3))
 
     fade_io = smoothstep(0.0, 1.5, t) * (1.0 - smoothstep(total_dur - 2.5, total_dur, t))
-    aL = (windL * gustL * 0.048 * desert_zone + tombL * 0.075 * tomb_zone) * fade_io
-    aR = (windR * gustR * 0.048 * desert_zone + tombR * 0.075 * tomb_zone) * fade_io
-    return aL, aR
+    aL = ((wind_lo_L * 0.044 + wind_hi_L * 0.014) * gustL * desert_zone + tombL * 0.082 * tomb_zone) * fade_io
+    aR = ((wind_lo_R * 0.044 + wind_hi_R * 0.014) * gustR * desert_zone + tombR * 0.082 * tomb_zone) * fade_io
+
+    # Distant echoing cavern stone water-drops inside Act 4 Royal Tombs (98s..121s)
+    dropL = np.zeros(n, dtype=np.float64)
+    dropR = np.zeros(n, dtype=np.float64)
+    for td, f0, pan in [(98.2, 920.0, -0.45), (104.6, 1140.0, 0.50), (111.5, 860.0, -0.35), (118.4, 1020.0, 0.40)]:
+        nt = int(0.18 * SR)
+        tt = np.arange(nt) / SR
+        f_drop = f0 * (1.0 + 0.55 * (1.0 - np.exp(-tt * 34.0)))
+        blip = np.sin(np.cumsum(2.0 * np.pi * f_drop / SR)) * np.exp(-tt * 28.0) * smoothstep(0.0, 0.004, tt)
+        add_stereo(dropL, dropR, blip, td, gain=0.09, pan=pan)
+    dropL, dropR = convolution_hall_reverb(dropL, dropR, rng, rt60=2.8, wet=0.72)
+    return aL + dropL, aR + dropR
 
 
-def generate_synced_sfx(total_dur: float, rng: np.random.Generator) -> tuple[np.ndarray, np.ndarray]:
-    """Precision-timed cinematic documentary SFX locked to animation & narration beats."""
+def generate_foley_sfx_v2(total_dur: float, rng: np.random.Generator) -> tuple[np.ndarray, np.ndarray]:
+    """Realistic multi-layered documentary Foley SFX & cinematic sub-drops."""
     n = int(math.ceil(total_dur * SR))
     L = np.zeros(n, dtype=np.float64)
     R = np.zeros(n, dtype=np.float64)
 
-    def add_boom(t0: float, gain: float = 0.52, pitch_hz: float = 54.0):
-        dur = 2.4
+    def add_sub_drop(t0: float, gain: float = 0.48, f_start: float = 82.0, f_end: float = 36.0):
+        dur = 2.2
         nt = int(dur * SR)
         tt = np.arange(nt) / SR
-        f = pitch_hz * (1.0 + 0.9 * np.exp(-tt * 12.0))
-        sub = np.sin(np.cumsum(2.0 * np.pi * f / SR)) * np.exp(-tt * 1.9)
-        impact = lowpass(rng.standard_normal(nt), 380.0, order=2) * np.exp(-tt * 16.0) * 0.55
-        sig = np.tanh((sub + impact) * 1.35) * smoothstep(0.0, 0.012, tt)
+        f = f_end + (f_start - f_end) * np.exp(-tt * 6.5)
+        sub = np.sin(np.cumsum(2.0 * np.pi * f / SR)) * np.exp(-tt * 1.8)
+        punch = lowpass(rng.standard_normal(nt), 280.0, order=2) * np.exp(-tt * 20.0) * 0.45
+        sig = np.tanh((sub + punch) * 1.25) * smoothstep(0.0, 0.010, tt)
         add_stereo(L, R, sig, t0, gain=gain, pan=0.0)
 
-    def add_parchment_whoosh(t0: float, gain: float = 0.24, pan: float = 0.0):
-        dur = 0.85
+    def add_organic_parchment_turn(t0: float, dur: float = 0.92, gain: float = 0.30, pan_dir: float = 1.0):
+        """Realistic aged paper scroll sweep with stochastic fiber micro-crackles & stereo motion."""
         nt = int(dur * SR)
         tt = np.arange(nt) / SR
-        env = np.sin(math.pi * np.clip(tt / dur, 0.0, 1.0)) ** 1.7
-        air = norm_peak(bandpass(rng.standard_normal(nt), 240.0, 1800.0, order=2)) * env * 0.65
-        paper = norm_peak(bandpass(rng.standard_normal(nt), 2200.0, 6800.0, order=2)) * (env ** 2.2) * 0.35
-        add_stereo(L, R, air + paper, t0, gain=gain, pan=pan)
+        env = np.sin(math.pi * np.clip(tt / dur, 0.0, 1.0)) ** 1.5
+        # Soft cloth/air body + crisp high paper brush + tiny organic fiber crackle impulses
+        body = norm_peak(bandpass(rng.standard_normal(nt), 260.0, 1600.0, order=2)) * env * 0.52
+        brush = norm_peak(bandpass(rng.standard_normal(nt), 2400.0, 7400.0, order=2)) * (env ** 2.0) * 0.38
+        # Stochastic paper crinkle micro-pops
+        crackle = np.zeros(nt, dtype=np.float64)
+        for _ in range(28):
+            pos = int(rng.uniform(0.08, 0.88) * nt)
+            w = min(int(0.009 * SR), nt - pos)
+            if w > 8:
+                crackle[pos : pos + w] += rng.standard_normal(w) * np.exp(-np.arange(w) / (0.002 * SR)) * rng.uniform(0.3, 1.0)
+        crackle = norm_peak(bandpass(crackle, 3000.0, 9500.0, order=2)) * env * 0.32
+        sig = body + brush + crackle
+        # Pan smoothly across stereo field along camera direction!
+        pan_curve = np.linspace(-0.48 * pan_dir, 0.48 * pan_dir, nt)
+        ang = (pan_curve + 1.0) * (math.pi * 0.25)
+        i0 = int(round(t0 * SR))
+        s0 = max(0, -i0)
+        d0 = max(0, i0)
+        length = min(nt - s0, len(L) - d0)
+        if length > 0:
+            L[d0 : d0 + length] += sig[s0 : s0 + length] * np.cos(ang[s0 : s0 + length]) * gain
+            R[d0 : d0 + length] += sig[s0 : s0 + length] * np.sin(ang[s0 : s0 + length]) * gain
 
-    def add_wax_stamp(t0: float, gain: float = 0.44):
-        dur = 0.38
+    def add_wax_seal_slam(t0: float, gain: float = 0.46):
+        dur = 0.42
         nt = int(dur * SR)
         tt = np.arange(nt) / SR
-        thud = np.sin(2.0 * np.pi * 88.0 * tt * np.exp(-tt * 6.0)) * np.exp(-tt * 16.0)
-        crack = norm_peak(bandpass(rng.standard_normal(nt), 700.0, 3800.0, order=2)) * np.exp(-tt * 48.0) * 0.65
-        add_stereo(L, R, thud * 0.85 + crack * 0.45, t0, gain=gain, pan=0.0)
+        wood_thud = np.sin(2.0 * np.pi * 92.0 * tt * np.exp(-tt * 7.0)) * np.exp(-tt * 15.0)
+        # Double wooden desk micro-bounce + seal press crunch
+        click1 = norm_peak(bandpass(rng.standard_normal(nt), 650.0, 3400.0, order=2)) * np.exp(-tt * 55.0) * 0.65
+        click2 = norm_peak(bandpass(rng.standard_normal(nt), 900.0, 4200.0, order=2)) * np.exp(-np.maximum(tt - 0.032, 0.0) * 65.0) * (tt >= 0.032) * 0.35
+        add_stereo(L, R, wood_thud * 0.85 + click1 + click2, t0, gain=gain, pan=0.0)
 
-    def add_ink_scratch(t0: float, dur: float = 0.62, gain: float = 0.14, pan: float = 0.1):
+    def add_quill_scratch(t0: float, dur: float = 0.65, gain: float = 0.16, pan: float = 0.12):
         nt = int(dur * SR)
         tt = np.arange(nt) / SR
-        env = smoothstep(0.0, 0.05, tt) * (1.0 - smoothstep(dur - 0.08, dur, tt))
-        # Subtle rhythmic nib-on-parchment friction texture
-        mod = 0.65 + 0.35 * np.sin(2.0 * np.pi * 17.0 * tt)
-        nib = norm_peak(bandpass(rng.standard_normal(nt), 2800.0, 7600.0, order=2)) * env * mod
+        env = smoothstep(0.0, 0.04, tt) * (1.0 - smoothstep(dur - 0.07, dur, tt))
+        stroke_mod = 0.55 + 0.45 * np.abs(np.sin(2.0 * np.pi * 7.5 * tt))
+        nib = norm_peak(bandpass(rng.standard_normal(nt), 2600.0, 8200.0, order=2)) * env * stroke_mod
         add_stereo(L, R, nib, t0, gain=gain, pan=pan)
 
-    def add_stone_rumble(t0: float, dur: float = 2.6, gain: float = 0.22):
+    def add_chisel_and_stone(t0: float, dur: float = 3.6, gain: float = 0.24):
+        """Heavy limestone sledge drag + authentic ringing copper-chisel strikes."""
         nt = int(dur * SR)
         tt = np.arange(nt) / SR
-        env = smoothstep(0.0, 0.35, tt) * (1.0 - smoothstep(dur - 0.5, dur, tt))
-        rumble = norm_peak(bandpass(rng.standard_normal(nt), 55.0, 260.0, order=2)) * env
-        grit = norm_peak(bandpass(rng.standard_normal(nt), 900.0, 3200.0, order=2)) * env * 0.16
-        add_stereo(L, R, rumble + grit, t0, gain=gain, pan=-0.12)
+        env = smoothstep(0.0, 0.4, tt) * (1.0 - smoothstep(dur - 0.6, dur, tt))
+        rumble = norm_peak(bandpass(rng.standard_normal(nt), 48.0, 220.0, order=2)) * env * 0.78
+        grit = norm_peak(bandpass(rng.standard_normal(nt), 1100.0, 3800.0, order=2)) * env * 0.22
+        add_stereo(L, R, rumble + grit, t0, gain=gain, pan=-0.16)
+        # 4 metallic copper chisel clinks spaced rhythmically
+        for k, off in enumerate([0.35, 1.15, 1.98, 2.75]):
+            if off < dur - 0.3:
+                nc = int(0.32 * SR)
+                tc = np.arange(nc) / SR
+                f1 = 2380.0 + (k % 2) * 190.0
+                ring = (
+                    0.55 * np.sin(2.0 * np.pi * f1 * tc)
+                    + 0.35 * np.sin(2.0 * np.pi * (f1 * 1.47) * tc)
+                    + 0.22 * np.sin(2.0 * np.pi * (f1 * 2.13) * tc)
+                ) * np.exp(-tc * 24.0)
+                tap = norm_peak(bandpass(rng.standard_normal(nc), 1800.0, 6200.0, order=2)) * np.exp(-tc * 95.0) * 0.65
+                add_stereo(L, R, ring * 0.42 + tap * 0.58, t0 + off, gain=0.16, pan=0.22 if k % 2 else -0.22)
 
-    def add_gold_shimmer(t0: float, gain: float = 0.14):
-        dur = 1.9
+    def add_tomb_slab_grind(t0: float, dur: float = 2.4, gain: float = 0.34):
+        """Heavy ancient granite sarcophagus/tomb slab grinding open as we descend into Act 4."""
         nt = int(dur * SR)
         tt = np.arange(nt) / SR
-        env = smoothstep(0.0, 0.04, tt) * np.exp(-tt * 2.1)
-        chime = (
-            0.5 * np.sin(2.0 * np.pi * 880.0 * tt)
-            + 0.32 * np.sin(2.0 * np.pi * 1174.66 * tt)
-            + 0.22 * np.sin(2.0 * np.pi * 1760.0 * tt)
-        ) * env
-        add_stereo(L, R, chime, t0, gain=gain, pan=0.22)
+        env = smoothstep(0.0, 0.25, tt) * (1.0 - smoothstep(dur - 0.55, dur, tt))
+        grind_lo = norm_peak(bandpass(rng.standard_normal(nt), 42.0, 185.0, order=3)) * env
+        scrape_mid = norm_peak(bandpass(rng.standard_normal(nt), 320.0, 1150.0, order=2)) * env * (0.6 + 0.4 * np.sin(2.0 * np.pi * 4.2 * tt))
+        add_stereo(L, R, grind_lo * 0.85 + scrape_mid * 0.35, t0, gain=gain, pan=0.0)
 
-    # A. Deep Documentary Sub-Booms at major dramatic pivots
-    for t_b, g, f in [
-        (0.15, 0.44, 56.0),    # Opening Hook impact
-        (16.45, 0.42, 52.0),   # "much darker reality"
-        (38.30, 0.38, 54.0),   # "extraordinary amounts of labor"
-        (68.60, 0.36, 50.0),   # "However, life was far from easy"
-        (94.60, 0.56, 46.0),   # TURNING POINT: "darkest discovery came from the royal tombs"
-        (106.40, 0.52, 48.0),  # "servants were actually buried alongside deceased kings"
-        (122.55, 0.50, 46.0),  # "power of the pharaoh did not necessarily end with death"
-        (145.65, 0.42, 50.0),  # "human costs that history should never ignore"
-        (164.95, 0.46, 52.0),  # POWERFUL ENDING: Final Question
+    # 1. Sub-bass drops layered beneath FluidSynth Timpani hits
+    for t_b, g in [
+        (0.15, 0.44), (16.45, 0.44), (38.30, 0.40), (68.60, 0.38),
+        (94.60, 0.56), (106.40, 0.54), (122.55, 0.52), (145.65, 0.42), (164.95, 0.46),
     ]:
-        add_boom(t_b, gain=g, pitch_hz=f)
+        add_sub_drop(t_b, gain=g)
 
-    # B. Parchment Scroll Push-Through Whooshes on all 9 camera transitions
-    for idx, t_w in enumerate([21.15, 37.70, 50.98, 68.12, 79.08, 94.02, 112.20, 126.98, 150.00]):
-        add_parchment_whoosh(t_w, gain=0.24, pan=-0.25 if idx % 2 == 0 else 0.25)
+    # 2. Directional Parchment Scroll Sweeps across all 9 camera push-through transitions
+    for idx, (t_w, pdir) in enumerate([
+        (21.12, 1.0), (37.65, 1.0), (50.95, 0.3), (68.10, -1.0), (79.05, -1.0),
+        (94.00, 0.0), (112.18, 1.0), (126.95, 1.0), (149.95, -0.3),
+    ]):
+        add_organic_parchment_turn(t_w, gain=0.28, pan_dir=pdir)
 
-    # C. Archival Wax Seal / Stamp Slams
+    # 3. Wax Seal & Archival Stamp Slams
     for t_s in [6.20, 57.20, 107.00]:
-        add_wax_stamp(t_s, gain=0.42)
+        add_wax_seal_slam(t_s, gain=0.44)
 
-    # D. Quill Ink Scratches synced to SVG annotation draws
+    # 4. Fountain Quill / Burin Ink Scratches synced to SVG annotations
     for t_i, d_i in [
-        (17.00, 0.65),  # Hook dark circle
-        (22.60, 0.90),  # Nile river ink path
-        (47.20, 0.55),  # Pyramid underline
-        (56.35, 0.55),  # Crimson strike-through SLAVES
-        (75.50, 0.60),  # Bone trauma brackets
-        (89.90, 0.55),  # Social pyramid divider
-        (100.50, 0.70), # Tomb chamber callouts
-        (107.60, 0.65), # Alcove red circles
-        (124.20, 0.55), # Eternal power double rule
-        (144.80, 0.65), # Scale plate corners
-        (153.50, 0.85), # Giza sky compass geometry
+        (16.80, 0.72), (22.65, 1.05), (47.20, 0.60), (56.35, 0.55),
+        (75.55, 0.65), (100.30, 0.85), (107.45, 0.80), (124.20, 0.55),
+        (144.80, 0.70), (153.40, 1.05),
     ]:
-        add_ink_scratch(t_i, dur=d_i, gain=0.14)
+        add_quill_scratch(t_i, dur=d_i, gain=0.16)
 
-    # E. Limestone Hauling Rumble & Gold Shimmers
-    add_stone_rumble(42.80, dur=3.2, gain=0.22)
-    add_stone_rumble(46.80, dur=2.6, gain=0.18)
-    add_gold_shimmer(9.80, gain=0.13)
-    add_gold_shimmer(29.00, gain=0.11)
-    add_gold_shimmer(115.20, gain=0.14)
-    add_gold_shimmer(151.20, gain=0.14)
+    # 5. Act 3 Pyramid Quarry Chisels & Limestone Sledge + Act 4 Grinding Granite Tomb Slab
+    add_chisel_and_stone(42.75, dur=3.8, gain=0.25)
+    add_chisel_and_stone(47.20, dur=3.2, gain=0.20)
+    add_tomb_slab_grind(94.15, dur=2.6, gain=0.36)
 
-    L, R = stereo_reverb(L, R, wet=0.26)
+    L, R = convolution_hall_reverb(L, R, rng, rt60=1.6, wet=0.24)
     return L, R
 
 
@@ -484,46 +628,42 @@ async def main():
         cues_data = json.load(f)
 
     total_dur = float(cues_data["total_duration"])
-    print(f"Building Master Audio for '{os.path.basename(base_dir)}' ({total_dur:.2f}s @ {SR}Hz stereo)...")
+    print(f"Building Director's Cut v2 Audio ({total_dur:.2f}s @ {SR}Hz stereo)...")
 
     tmp_dir = os.path.join(base_dir, ".tmp_vo_cloud")
+    os.makedirs(tmp_dir, exist_ok=True)
+    rng = np.random.default_rng(2560)
+
     vo = await synth_vo_cues(cues_data, tmp_dir)
     n = len(vo)
 
-    # Smooth RMS speech activity envelope for natural sidechain ducking
+    # Smooth RMS speech activity envelope for musical sidechain ducking
     sq = vo * vo
-    win_atk = int(0.08 * SR)
-    rms = np.sqrt(np.convolve(sq, np.ones(win_atk) / win_atk, mode="same"))
-    # Smooth release trail (~0.55s) so music swells gently during pauses
-    win_rel = int(0.55 * SR)
-    speech_env = np.convolve(np.clip(rms / 0.045, 0.0, 1.0), np.ones(win_rel) / win_rel, mode="same")
-    speech_env = np.clip(speech_env * 1.45, 0.0, 1.0)
-    music_duck = 1.0 - 0.56 * speech_env  # ducks music ~-7 dB whenever narrator speaks!
+    rms = np.sqrt(np.convolve(sq, np.ones(int(0.075 * SR)) / int(0.075 * SR), mode="same"))
+    speech_env = np.convolve(np.clip(rms / 0.042, 0.0, 1.0), np.ones(int(0.55 * SR)) / int(0.55 * SR), mode="same")
+    speech_env = np.clip(speech_env * 1.48, 0.0, 1.0)
+    music_duck = 1.0 - 0.58 * speech_env  # ducks orchestral score smoothly ~-7.5dB under narrator!
 
-    rng = np.random.default_rng(3100)
-    musL, musR = compose_egyptian_score(total_dur, rng)
-    ambL, ambR = generate_ambience(total_dur, rng)
-    sfxL, sfxR = generate_synced_sfx(total_dur, rng)
+    musL, musR = render_fluidsynth_score(total_dur, tmp_dir, rng)
+    ambL, ambR = generate_ambience_v2(total_dur, rng)
+    sfxL, sfxR = generate_foley_sfx_v2(total_dur, rng)
 
-    # Trim/match lengths cleanly
     musL, musR = musL[:n], musR[:n]
     ambL, ambR = ambL[:n], ambR[:n]
     sfxL, sfxR = sfxL[:n], sfxR[:n]
 
-    mixL = vo * 0.94 + musL * music_duck * 0.72 + ambL * (1.0 - 0.25 * speech_env) + sfxL * 0.80
-    mixR = vo * 0.94 + musR * music_duck * 0.72 + ambR * (1.0 - 0.25 * speech_env) + sfxR * 0.80
+    mixL = vo * 0.94 + musL * music_duck * 0.62 + ambL * (1.0 - 0.25 * speech_env) + sfxL * 0.78
+    mixR = vo * 0.94 + musR * music_duck * 0.62 + ambR * (1.0 - 0.25 * speech_env) + sfxR * 0.78
 
-    # Gentle soft-clip safety ceiling before loudnorm
     peak = max(float(np.max(np.abs(mixL))), float(np.max(np.abs(mixR))), 1e-9)
     if peak > 0.92:
-        mixL = mixL * (0.92 / peak)
-        mixR = mixR * (0.92 / peak)
+        mixL *= 0.92 / peak
+        mixR *= 0.92 / peak
 
     raw_wav = os.path.join(base_dir, ".master_raw.wav")
     final_wav = os.path.join(base_dir, "master_audio.wav")
     write_wav_stereo(raw_wav, mixL, mixR)
 
-    # Broadcast loudness normalization (-14 LUFS, True Peak -1.5 dBTP)
     cmd = [
         "ffmpeg", "-y", "-i", raw_wav,
         "-af", "loudnorm=I=-14:TP=-1.5:LRA=9:print_format=summary",
@@ -536,11 +676,12 @@ async def main():
 
     report_path = os.path.join(base_dir, "audio_report.txt")
     with open(report_path, "w", encoding="utf-8") as rf:
-        rf.write(f"Master Audio Duration: {total_dur:.2f}s\n")
+        rf.write(f"Director's Cut v2 Master Audio Duration: {total_dur:.2f}s\n")
         rf.write(f"Voice: {cues_data['voice']} (rate={cues_data['rate']}, pitch={cues_data['pitch']})\n")
-        rf.write("Layers: VO + Dark Egyptian Hijaz Score + Desert/Tomb Ambience + Synced Documentary SFX\n\n")
+        rf.write("Orchestral Score: FluidSynth (FluidR3_GM) — Strings, Cello, Contrabass, Sitar/Oud, Harp, Shakuhachi/Ney, Choir, Timpani, Taiko + 2.1s Stereo Stone-Hall Convolution Reverb\n")
+        rf.write("Foley & Ambience: Organic Parchment Scroll Sweeps, Copper Chisels, Stone Sledge, Granite Tomb Slab, Cavern Drops, Giza Desert Wind, Sub-Drops\n\n")
         rf.write(res.stderr[-1500:])
-    print(f"Master audio ready: {final_wav}")
+    print(f"Director's Cut v2 audio ready: {final_wav}")
 
 
 if __name__ == "__main__":
