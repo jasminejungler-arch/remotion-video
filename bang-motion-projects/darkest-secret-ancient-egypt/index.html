@@ -22,7 +22,7 @@ html,body{margin:0;height:100%;background:#0a0806;overflow:hidden}
   perspective:2400px;
 }
 #world{
-  position:absolute;inset:0;transform-origin:0 0;transform-style:preserve-3d;
+  position:absolute;inset:0;transform-origin:0 0;
   will-change:transform;
 }
 #filters{position:fixed;width:0;height:0;opacity:0;pointer-events:none}
@@ -46,10 +46,12 @@ html,body{margin:0;height:100%;background:#0a0806;overflow:hidden}
   opacity:.11;mix-blend-mode:multiply;will-change:transform;
 }
 
-/* Engravings absorbed into paper via multiply + 2.5D parallax wrapper */
+/* Engravings absorbed into paper via multiply (direct children of #world — zero stacking isolation!) */
 .plx{position:absolute;inset:0;pointer-events:none;will-change:transform}
-.cut{position:absolute;opacity:0;will-change:transform,filter;mix-blend-mode:multiply}
-.cut img{display:block;width:100%;height:auto}
+#t8Row{mix-blend-mode:multiply}
+.cut{position:absolute;opacity:0;will-change:transform,filter;mix-blend-mode:multiply;overflow:visible}
+#t8Row .cut{mix-blend-mode:normal}
+.cut img{display:block;width:100%;height:auto;will-change:transform}
 
 /* Archival engraved plates / dossiers */
 .plate{
@@ -217,23 +219,25 @@ html,body{margin:0;height:100%;background:#0a0806;overflow:hidden}
     </div>
 
     <!-- ========================================================================= -->
-    <!-- PLANE 1: MID-BACK PARALLAX LAYER (data-depth = +0.10)                     -->
-    <!-- Secondary backdrop engravings floating subtly behind primary foreground   -->
+    <!-- PLANE 1: MID-BACK PARALLAX ITEMS (direct children of #world -> 100% pure multiply!) -->
+    <!-- Inner <img> / <g> shifts at +0.09 parallax in applyCam() with zero isolation!       -->
     <!-- ========================================================================= -->
-    <div class="plx" id="planeMid">
-      <div class="cut" id="t1Pyr" style="left:100px;top:165px;width:880px"><img src="img/pyramids_giza.png" alt="Great Pyramids of Giza"></div>
-      <div class="cut" id="t2Map" style="left:2515px;top:185px;width:850px"><img src="img/nile_map.png" alt="Nile River Valley Map"></div>
-      <svg class="anno" style="position:absolute;left:2515px;top:185px;width:850px;height:635px;overflow:visible" viewBox="0 0 850 635">
+    <div class="cut midPlx" id="t1Pyr" style="left:100px;top:165px;width:880px"><img src="img/pyramids_giza.png" alt="Great Pyramids of Giza"></div>
+    <div class="cut midPlx" id="t2Map" style="left:2515px;top:185px;width:850px"><img src="img/nile_map.png" alt="Nile River Valley Map"></div>
+    <svg class="anno midPlxSvg" style="position:absolute;left:2515px;top:185px;width:850px;height:635px;overflow:visible" viewBox="0 0 850 635">
+      <g class="midG">
         <path id="t2Nile" d="M352 585 C355 510 385 450 412 375 C428 320 412 260 398 205 C386 155 372 115 390 65" stroke="#9A351E" stroke-width="7"/>
         <circle id="t2GizaDot" cx="404" cy="242" r="16" fill="rgba(154,53,30,.28)" stroke="#9A351E" stroke-width="5" opacity="0"/>
-      </svg>
-      <div class="cut" id="t9Temp" style="left:4875px;top:6565px;width:485px"><img src="img/temple_columns.png" alt="Monumental Temple"></div>
-      <div class="cut" id="t10Pyr" style="left:4865px;top:9865px;width:950px"><img src="img/pyramids_giza.png" alt="Pyramids Standing Eternal"></div>
-      <svg class="anno gold" style="position:absolute;left:4865px;top:9840px;width:950px;height:700px;overflow:visible" viewBox="0 0 950 700">
+      </g>
+    </svg>
+    <div class="cut midPlx" id="t9Temp" style="left:4875px;top:6565px;width:485px"><img src="img/temple_columns.png" alt="Monumental Temple"></div>
+    <div class="cut midPlx" id="t10Pyr" style="left:4865px;top:9865px;width:950px"><img src="img/pyramids_giza.png" alt="Pyramids Standing Eternal"></div>
+    <svg class="anno gold midPlxSvg" style="position:absolute;left:4865px;top:9840px;width:950px;height:700px;overflow:visible" viewBox="0 0 950 700">
+      <g class="midG">
         <path id="t10Arc" d="M120 430 A380 380 0 0 1 830 430" stroke-width="3.5" stroke-dasharray="10 10"/>
         <path id="t10Tri" d="M210 495 L498 178 L755 495" stroke-width="3"/>
-      </svg>
-    </div>
+      </g>
+    </svg>
 
     <!-- ========================================================================= -->
     <!-- PLANE 2: HERO SUBJECT & EDITORIAL LAYER (depth = 0.00)                    -->
@@ -432,16 +436,14 @@ html,body{margin:0;height:100%;background:#0a0806;overflow:hidden}
     <!-- Subtle foreground architectural foundation & builder's plumb-bob in Act 6 -->
     <!-- ========================================================================= -->
     <div class="plx" id="planeNear">
-      <!-- Carved limestone mason foundation silhouette & brass plumb-bob framing the pyramids finale -->
-      <svg id="t10MasonFg" style="position:absolute;left:4840px;top:10360px;width:1000px;height:230px;opacity:0" viewBox="0 0 1000 230">
-        <g fill="none" stroke="#2B1E12" stroke-width="2.2" opacity=".48">
-          <rect x="65" y="130" width="230" height="72" fill="rgba(90,68,48,.10)"/>
-          <line x1="85" y1="145" x2="275" y2="145" stroke-dasharray="14 8"/>
-          <rect x="705" y="130" width="230" height="72" fill="rgba(90,68,48,.10)"/>
-          <line x1="725" y1="145" x2="915" y2="145" stroke-dasharray="14 8"/>
-          <!-- Antique architectural plumb-bob suspended at center foreground -->
-          <line x1="500" y1="10" x2="500" y2="132" stroke="#B8862B" stroke-width="2.5"/>
-          <polygon points="500,174 484,132 516,132" fill="rgba(184,134,43,.35)" stroke="#2B1E12" stroke-width="2.5"/>
+      <!-- Delicate architectural brass plumb-bob & engraved horizon measure framing the pyramids finale -->
+      <svg id="t10MasonFg" style="position:absolute;left:4840px;top:10395px;width:1000px;height:185px;opacity:0" viewBox="0 0 1000 185">
+        <g fill="none" stroke="#2B1E12" stroke-width="2" opacity=".55">
+          <line x1="110" y1="158" x2="455" y2="158"/>
+          <line x1="545" y1="158" x2="890" y2="158"/>
+          <line x1="110" y1="146" x2="110" y2="170"/><line x1="890" y1="146" x2="890" y2="170"/>
+          <line x1="500" y1="18" x2="500" y2="132" stroke="#B8862B" stroke-width="2.4" stroke-dasharray="6 5"/>
+          <polygon points="500,174 486,136 514,136" fill="rgba(184,134,43,.45)" stroke="#2B1E12" stroke-width="2.4"/>
         </g>
       </svg>
     </div>
@@ -632,7 +634,8 @@ const CENTERS=[
   [127.4,5340,7360,'PLATE IX · BIG PICTURE'],
   [150.4,5340,10560,'PLATE X · FINAL QUESTION'],
 ];
-const pDeep=$('#planeDeep'), pMid=$('#planeMid'), pNear=$('#planeNear');
+const pDeep=$('#planeDeep'), pNear=$('#planeNear');
+const midImgs=$$('.midPlx img'), midGs=$$('.midPlxSvg .midG');
 
 function applyCam(){
   const t=tl.time();
@@ -647,10 +650,11 @@ function applyCam(){
   let cx0=540,cy0=960,lbl=CENTERS[0][3];
   for(const [pt,tx,ty,pl] of CENTERS){ if(t>=pt){cx0=tx;cy0=ty;lbl=pl;} }
   const dx=C.x-cx0, dy=C.y-cy0;
-  // Clamp huge transition deltas so layers converge smoothly on target tableau!
   const cdx=Math.max(-520,Math.min(520,dx)), cdy=Math.max(-520,Math.min(520,dy));
   pDeep.style.transform=`translate3d(${(cdx*0.24).toFixed(1)}px,${(cdy*0.24).toFixed(1)}px,0)`;
-  pMid.style.transform=`translate3d(${(cdx*0.09).toFixed(1)}px,${(cdy*0.09).toFixed(1)}px,0)`;
+  const mx=(cdx*0.09).toFixed(1), my=(cdy*0.09).toFixed(1);
+  for(const img of midImgs) img.style.transform=`translate3d(${mx}px,${my}px,0)`;
+  for(const mg of midGs) mg.setAttribute('transform',`translate(${mx} ${my})`);
   pNear.style.transform=`translate3d(${(-cdx*0.14).toFixed(1)}px,${(-cdy*0.14).toFixed(1)}px,0)`;
 
   // Rotating watermarks & live oscillating Anubis scales
