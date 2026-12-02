@@ -1,0 +1,212 @@
+{
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+3%",
+  "pitch": "-3Hz",
+  "total_duration": 102.72,
+  "sections": [
+    {
+      "berkas": 0,
+      "tag": "DASAR LAUT",
+      "start": 0.0,
+      "end": 17.722
+    },
+    {
+      "berkas": 1,
+      "tag": "SKALA 70%",
+      "start": 17.722,
+      "end": 28.31
+    },
+    {
+      "berkas": 2,
+      "tag": "HIDROTERMAL",
+      "start": 28.31,
+      "end": 45.036
+    },
+    {
+      "berkas": 3,
+      "tag": "EKOSISTEM EKSTREM",
+      "start": 45.036,
+      "end": 54.24
+    },
+    {
+      "berkas": 4,
+      "tag": "TEKANAN EKSTREM",
+      "start": 54.24,
+      "end": 69.798
+    },
+    {
+      "berkas": 5,
+      "tag": "GAMBARAN BESAR",
+      "start": 69.798,
+      "end": 81.612
+    },
+    {
+      "berkas": 6,
+      "tag": "RAHASIA TERBESAR",
+      "start": 81.612,
+      "end": 102.716
+    }
+  ],
+  "cues": [
+    {
+      "id": "hook_1",
+      "berkas": 0,
+      "tag": "DASAR LAUT",
+      "text": "Manusia telah menjelajahi luar angkasa, tetapi sebagian besar dasar laut Bumi justru masih menjadi misteri.",
+      "start": 0.65,
+      "speech_dur": 6.408,
+      "end": 7.058,
+      "pause_after": 0.55
+    },
+    {
+      "id": "hook_2",
+      "berkas": 0,
+      "tag": "DASAR LAUT",
+      "text": "Di bawah permukaan samudra, terdapat pegunungan raksasa, gunung berapi, makhluk aneh, bahkan ekosistem yang mampu bertahan tanpa sinar matahari.",
+      "start": 7.608,
+      "speech_dur": 9.264,
+      "end": 16.872,
+      "pause_after": 0.85
+    },
+    {
+      "id": "intro_1",
+      "berkas": 1,
+      "tag": "SKALA 70%",
+      "text": "Laut menutupi lebih dari 70 persen permukaan Bumi.",
+      "start": 17.722,
+      "speech_dur": 3.72,
+      "end": 21.442,
+      "pause_after": 0.45
+    },
+    {
+      "id": "intro_2",
+      "berkas": 1,
+      "tag": "SKALA 70%",
+      "text": "Namun, kedalaman samudra menyimpan dunia yang jauh berbeda dari kehidupan yang kita kenal.",
+      "start": 21.892,
+      "speech_dur": 5.568,
+      "end": 27.46,
+      "pause_after": 0.85
+    },
+    {
+      "id": "vent_1",
+      "berkas": 2,
+      "tag": "HIDROTERMAL",
+      "text": "Di dasar laut terdapat lubang hidrotermal yang mengeluarkan air panas kaya mineral dari dalam kerak Bumi.",
+      "start": 28.31,
+      "speech_dur": 5.784,
+      "end": 34.094,
+      "pause_after": 0.45
+    },
+    {
+      "id": "vent_2",
+      "berkas": 2,
+      "tag": "HIDROTERMAL",
+      "text": "Di sekitarnya, kehidupan berkembang tanpa bergantung langsung pada cahaya matahari.",
+      "start": 34.544,
+      "speech_dur": 5.184,
+      "end": 39.728,
+      "pause_after": 0.45
+    },
+    {
+      "id": "vent_3",
+      "berkas": 2,
+      "tag": "HIDROTERMAL",
+      "text": "Mikroorganisme menggunakan energi kimia untuk bertahan hidup.",
+      "start": 40.178,
+      "speech_dur": 4.008,
+      "end": 44.186,
+      "pause_after": 0.85
+    },
+    {
+      "id": "life_1",
+      "berkas": 3,
+      "tag": "EKOSISTEM EKSTREM",
+      "text": "Lebih mengejutkan lagi, para ilmuwan menemukan makhluk yang mampu hidup di tekanan ekstrem, dalam kegelapan total, dan suhu yang sangat rendah.",
+      "start": 45.036,
+      "speech_dur": 8.304,
+      "end": 53.34,
+      "pause_after": 0.9
+    },
+    {
+      "id": "turn_1",
+      "berkas": 4,
+      "tag": "TEKANAN EKSTREM",
+      "text": "Tetapi misteri terbesarnya adalah seberapa banyak yang belum kita ketahui.",
+      "start": 54.24,
+      "speech_dur": 4.248,
+      "end": 58.488,
+      "pause_after": 0.5
+    },
+    {
+      "id": "turn_2",
+      "berkas": 4,
+      "tag": "TEKANAN EKSTREM",
+      "text": "Menjelajahi dasar laut sangat sulit karena tekanan air meningkat drastis seiring kedalaman.",
+      "start": 58.988,
+      "speech_dur": 5.064,
+      "end": 64.052,
+      "pause_after": 0.5
+    },
+    {
+      "id": "turn_3",
+      "berkas": 4,
+      "tag": "TEKANAN EKSTREM",
+      "text": "Peralatan biasa bisa hancur sebelum mencapai bagian terdalam samudra.",
+      "start": 64.552,
+      "speech_dur": 4.296,
+      "end": 68.848,
+      "pause_after": 0.95
+    },
+    {
+      "id": "big_1",
+      "berkas": 5,
+      "tag": "GAMBARAN BESAR",
+      "text": "Dasar laut bukan sekadar tempat gelap yang kosong.",
+      "start": 69.798,
+      "speech_dur": 3.384,
+      "end": 73.182,
+      "pause_after": 0.45
+    },
+    {
+      "id": "big_2",
+      "berkas": 5,
+      "tag": "GAMBARAN BESAR",
+      "text": "Di sana mungkin masih terdapat spesies baru, sumber daya alam, dan petunjuk penting tentang asal-usul kehidupan di Bumi.",
+      "start": 73.632,
+      "speech_dur": 7.08,
+      "end": 80.712,
+      "pause_after": 0.9
+    },
+    {
+      "id": "end_1",
+      "berkas": 6,
+      "tag": "RAHASIA TERBESAR",
+      "text": "Kita sering melihat laut sebagai sesuatu yang sudah kita kenal.",
+      "start": 81.612,
+      "speech_dur": 3.72,
+      "end": 85.332,
+      "pause_after": 0.45
+    },
+    {
+      "id": "end_2",
+      "berkas": 6,
+      "tag": "RAHASIA TERBESAR",
+      "text": "Padahal, tepat di bawah permukaannya, terdapat dunia yang sebagian besarnya masih belum terungkap.",
+      "start": 85.782,
+      "speech_dur": 6.168,
+      "end": 91.95,
+      "pause_after": 0.65
+    },
+    {
+      "id": "end_3",
+      "berkas": 6,
+      "tag": "RAHASIA TERBESAR",
+      "text": "Dan mungkin, salah satu penemuan terbesar dalam sejarah manusia bukan berada di luar angkasa, melainkan tersembunyi tepat di bawah kaki kita.",
+      "start": 92.6,
+      "speech_dur": 8.016,
+      "end": 100.616,
+      "pause_after": 2.1
+    }
+  ]
+}

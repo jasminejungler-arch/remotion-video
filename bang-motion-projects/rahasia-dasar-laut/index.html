@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="id">
+<!-- Made with the Bang Motion skill v1.19.0 — Jurnalisme Visual Investigatif Pro (9:16) -->
+<head>
+<meta charset="utf-8">
+<title>Rahasia Dunia yang Tersembunyi di Dasar Laut — Jurnalisme Visual (9:16)</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#061220;
+  --ink:#F1F6FA;
+  --mute:#93B0C9;
+  --cyan:#22D3EE;
+  --amber:#F59E0B;
+  --red:#F43F5E;
+}
+html,body{margin:0;height:100%;background:#02060c;overflow:hidden}
+#stage{
+  position:absolute;left:50%;top:50%;width:1080px;height:1920px;overflow:hidden;
+  background:var(--bg);font-family:"Barlow Condensed",system-ui,sans-serif;color:var(--ink);
+}
+#bgMood{
+  position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(95% 75% at 50% 34%,#123150 0%,#071525 58%,#030811 100%);
+}
+#world{position:absolute;inset:0;transform-origin:0 0;will-change:transform;z-index:10}
+#filters{position:fixed;width:0;height:0;opacity:0;pointer-events:none}
+.t{position:absolute;opacity:0}
+.w{display:inline-block;white-space:nowrap;margin:0 .09em;opacity:0;will-change:transform,opacity}
+
+/* Continuous dark bathymetric grid backdrop across all 7 Berkas */
+.gridBg{
+  position:absolute;left:-2000px;top:-2000px;width:11000px;height:12500px;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(34,211,238,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(34,211,238,.055) 1px,transparent 1px);
+  background-size:120px 120px;
+}
+
+/* Archival photographic evidence cards */
+.card{
+  position:absolute;overflow:hidden;border:2px solid rgba(147,176,201,.34);
+  background:#07111d;box-shadow:0 28px 54px rgba(0,0,0,.62);
+  opacity:0;will-change:transform,filter;box-sizing:border-box;
+}
+.card img{display:block;width:100%;height:100%;object-fit:cover;will-change:transform}
+.card .cap{
+  position:absolute;left:0;right:0;bottom:0;padding:12px 18px;
+  background:linear-gradient(0deg,rgba(3,9,17,.92) 0%,rgba(3,9,17,.65) 70%,transparent 100%);
+  font-family:"IBM Plex Mono",monospace;font-size:24px;font-weight:500;letter-spacing:.08em;
+  color:rgba(210,228,244,.88);
+}
+
+/* Classified investigative stamps */
+.stamp{
+  position:absolute;padding:8px 22px;border:5px solid var(--red);border-radius:6px;
+  background:rgba(15,8,12,.82);color:var(--red);font-family:"IBM Plex Mono",monospace;
+  font-weight:700;font-size:36px;letter-spacing:.16em;opacity:0;will-change:transform;
+}
+.stamp.amb{border-color:var(--amber);color:var(--amber)}
+.stamp.cy{border-color:var(--cyan);color:var(--cyan)}
+
+/* Investigative Telemetry / Data Panels */
+.panel{
+  position:absolute;padding:24px 28px;border:2px solid rgba(34,211,238,.34);
+  background:rgba(5,16,30,.86);box-shadow:0 22px 44px rgba(0,0,0,.55);
+  opacity:0;box-sizing:border-box;will-change:transform,filter;
+}
+.panel.warn{border-color:rgba(244,63,94,.55);background:rgba(22,8,14,.88)}
+.pHead{
+  font-family:"IBM Plex Mono",monospace;font-size:26px;font-weight:700;
+  letter-spacing:.16em;color:var(--cyan);margin-bottom:12px;text-transform:uppercase;
+}
+.panel.warn .pHead{color:var(--red)}
+
+/* Investigative Display Headlines (Alaska-inspired bold condensed + corner target brackets!) */
+.line{
+  position:absolute;width:920px;font-family:"Barlow Condensed",sans-serif;font-weight:800;
+  font-size:92px;line-height:.97;letter-spacing:-.01em;color:var(--ink);opacity:0;
+  text-shadow:0 10px 28px rgba(0,0,0,.68);
+}
+.line.ctr{text-align:center}
+/* Corner target brackets [ keyword ] */
+.br{
+  position:relative;display:inline-block;padding:4px 18px 8px;margin:0 .04em;
+  color:var(--red);
+}
+.br.amb{color:var(--amber)}
+.br.cy{color:var(--cyan)}
+.br i{
+  position:absolute;inset:-2px;pointer-events:none;opacity:0;transform:scale(1.25);
+  border:0 solid currentColor;
+}
+.br i::before,.br i::after{
+  content:"";position:absolute;left:0;right:0;height:20px;
+  border-left:5px solid currentColor;border-right:5px solid currentColor;
+}
+.br i::before{top:0;border-top:5px solid currentColor}
+.br i::after{bottom:0;border-bottom:5px solid currentColor}
+
+/* Editorial serif italic connector (matching Alaska reference feel, crisp >= 40px!) */
+.serif{
+  position:absolute;width:920px;font-family:"Newsreader",Georgia,serif;font-style:italic;
+  font-weight:500;font-size:44px;line-height:1.2;color:#B9D3E8;opacity:0;
+  text-shadow:0 6px 20px rgba(0,0,0,.78);
+}
+.serif.ctr{text-align:center}
+
+/* World pill labels & photo credits (>= 28px) */
+.pill{
+  position:absolute;padding:9px 18px;background:rgba(4,14,26,.90);
+  border:2px solid rgba(34,211,238,.55);color:var(--ink);
+  font-family:"IBM Plex Mono",monospace;font-size:27px;font-weight:600;
+  letter-spacing:.10em;opacity:0;white-space:nowrap;
+}
+.pill.amb{border-color:rgba(245,158,11,.75);color:#FDE68A}
+.pill.red{border-color:rgba(244,63,94,.85);color:#FDA4AF}
+.credit{
+  position:absolute;font-family:"IBM Plex Mono",monospace;font-size:26px;font-weight:500;
+  letter-spacing:.08em;color:rgba(165,194,219,.74);opacity:0;white-space:nowrap;
+}
+
+/* Monumental background ghost typography */
+.ghost{
+  position:absolute;font-family:"Barlow Condensed",sans-serif;font-weight:900;
+  font-size:285px;line-height:.84;letter-spacing:-.02em;color:rgba(147,176,201,.11);
+  white-space:nowrap;opacity:0;pointer-events:none;
+}
+
+/* Evidence strips (Berkas 05) */
+.evItem{
+  padding:16px 22px;margin-bottom:14px;background:rgba(6,19,34,.90);
+  border-left:6px solid var(--cyan);border-top:1px solid rgba(34,211,238,.24);
+  border-right:1px solid rgba(34,211,238,.24);border-bottom:1px solid rgba(34,211,238,.24);
+  font-family:"IBM Plex Mono",monospace;font-size:29px;font-weight:600;letter-spacing:.06em;
+  color:var(--ink);opacity:0;will-change:transform,opacity;
+}
+
+/* Fixed Investigative REC + Depth HUD (strictly y=44..90px -> ZERO overlap!) */
+#hudTop{
+  position:absolute;left:52px;right:52px;top:48px;display:flex;justify-content:space-between;
+  align-items:center;padding-bottom:14px;border-bottom:1px solid rgba(147,176,201,.22);
+  font-family:"IBM Plex Mono",monospace;font-size:26px;font-weight:600;letter-spacing:.11em;
+  color:#DDEBF7;pointer-events:none;z-index:20;
+}
+.recDot{
+  display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--red);
+  margin-right:12px;vertical-align:middle;box-shadow:0 0 12px var(--red);
+}
+.hudNum{color:var(--amber);font-variant-numeric:tabular-nums}
+.hudDepth{color:var(--cyan);font-variant-numeric:tabular-nums}
+
+/* Subtle bottom gradient pocket BEHIND #world text so white headlines stay 100% pure bright! */
+#textPocket{
+  position:absolute;left:0;right:0;bottom:0;height:760px;pointer-events:none;z-index:5;
+  background:linear-gradient(0deg,rgba(2,7,14,.92) 0%,rgba(2,8,16,.72) 56%,transparent 100%);
+}
+#marineSnow{position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;z-index:12}
+#grainLive{
+  position:absolute;inset:-64px;width:1208px;height:2048px;pointer-events:none;
+  opacity:.08;mix-blend-mode:overlay;will-change:transform;z-index:18;
+}
+#sonarFlash{
+  position:absolute;inset:0;pointer-events:none;opacity:0;z-index:19;
+  background:radial-gradient(70% 60% at 50% 45%,rgba(34,211,238,.38),rgba(244,63,94,.14) 55%,transparent 82%);
+}
+#vig{
+  position:absolute;inset:0;pointer-events:none;z-index:17;
+  background:radial-gradient(84% 78% at 50% 44%,transparent 50%,rgba(1,4,10,.68) 100%);
+}
+#dbg{
+  position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:none;gap:12px;
+  align-items:center;padding:10px 16px;border-radius:14px;background:rgba(14,16,22,.92);
+  color:#cfd5e3;font:14px system-ui;z-index:50;
+}
+#dbg input{width:340px}#dbg span{font-variant-numeric:tabular-nums;min-width:7ch}
+</style>
+</head>
+<body>
+<svg id="filters"><defs></defs></svg>
+<div id="stage">
+  <div id="bgMood"></div>
+
+  <div id="world">
+    <div class="gridBg"></div>
+
+    <!-- ========================================================================= -->
+    <!-- BERKAS 00 (center 540, 960) — 0.00s..17.72s — VIRAL HOOK                  -->
+    <!-- ========================================================================= -->
+    <div class="ghost" id="g0" style="left:60px;top:175px">MISTERI</div>
+
+    <!-- Part 1 (0..7.5s): NASA Blue Marble Earth & Moon + orbital targeting reticle -->
+    <div class="card" id="b0Earth" style="left:90px;top:220px;width:900px;height:790px;border-radius:10px">
+      <img id="b0EarthImg" src="img/earth_nasa.png" alt="Bumi dan Bulan dari Luar Angkasa">
+      <div class="cap">BUMI &amp; BULAN · ARSIP NASA · DOMAIN PUBLIK</div>
+    </div>
+    <svg id="b0Reticle" style="position:absolute;left:90px;top:220px;width:900px;height:790px;pointer-events:none;opacity:0" viewBox="0 0 900 790">
+      <circle cx="96" cy="86" r="46" fill="none" stroke="#22D3EE" stroke-width="3" stroke-dasharray="8 6"/>
+      <line x1="142" y1="86" x2="225" y2="86" stroke="#22D3EE" stroke-width="2.5"/>
+      <text x="235" y="94" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="24" fill="#22D3EE">LUAR ANGKASA · TERPETAKAN</text>
+      <circle id="b0OceanTarget" cx="380" cy="495" r="74" fill="none" stroke="#F43F5E" stroke-width="4" stroke-dasharray="12 8"/>
+      <line x1="454" y1="495" x2="545" y2="495" stroke="#F43F5E" stroke-width="3"/>
+      <rect x="545" y="468" width="320" height="52" fill="rgba(20,6,12,.88)" stroke="#F43F5E" stroke-width="2.5"/>
+      <text x="565" y="502" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="24" fill="#FDA4AF">DASAR LAUT · MISTERI</text>
+    </svg>
+
+    <!-- Part 2 (7.6..17.7s): Layered Underwater Mountain Ridge & Volcanic Trench Vector -->
+    <svg id="b0Ridge" style="position:absolute;left:0;top:210px;width:1080px;height:940px;opacity:0;overflow:visible" viewBox="0 0 1080 940">
+      <defs>
+        <linearGradient id="seaBack" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#194266" stop-opacity=".75"/>
+          <stop offset="100%" stop-color="#040d18" stop-opacity=".98"/>
+        </linearGradient>
+        <radialGradient id="magmaGlow" cx="50%" cy="80%" r="50%">
+          <stop offset="0%" stop-color="#F97316" stop-opacity=".85"/>
+          <stop offset="45%" stop-color="#F43F5E" stop-opacity=".35"/>
+          <stop offset="100%" stop-color="#F43F5E" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <!-- Sonar contour waves -->
+      <path d="M0 190 Q270 140 540 190 T1080 185" fill="none" stroke="rgba(34,211,238,.22)" stroke-width="2"/>
+      <path d="M0 245 Q270 205 540 248 T1080 235" fill="none" stroke="rgba(34,211,238,.16)" stroke-width="2"/>
+      <!-- Far underwater mountain range -->
+      <path d="M-40 760 L120 430 L260 560 L440 280 L610 495 L790 250 L960 470 L1120 390 L1120 940 L-40 940 Z" fill="url(#seaBack)" stroke="rgba(34,211,238,.35)" stroke-width="2.5"/>
+      <!-- Glowing subsea volcano glow -->
+      <circle id="b0Lava" cx="790" cy="480" r="240" fill="url(#magmaGlow)"/>
+      <!-- Mid ridge with volcanic caldera -->
+      <path d="M-40 820 L180 510 L350 640 L540 440 L725 565 L790 420 L855 565 L1120 515 L1120 940 L-40 940 Z" fill="#091a2e" stroke="rgba(147,176,201,.38)" stroke-width="2.5"/>
+      <!-- Foreground abyssal trench wall -->
+      <path d="M-40 940 L-40 690 L280 730 L490 835 L680 785 L1120 695 L1120 940 Z" fill="#030912"/>
+    </svg>
+    <div class="pill" id="b0P1" style="left:82px;top:375px">PEGUNUNGAN RAKSASA</div>
+    <div class="pill red" id="b0P2" style="left:605px;top:495px">GUNUNG BERAPI LAUT</div>
+    <div class="pill amb" id="b0P3" style="left:210px;top:695px">EKOSISTEM TANPA MATAHARI</div>
+
+    <div class="serif" id="b0Ser1" style="left:80px;top:1170px">Manusia telah menjelajahi luar angkasa, namun...</div>
+    <div class="line t" id="b0Line1" style="left:80px;top:1245px">Dasar laut Bumi<br>masih menjadi <span class="br"><i></i>misteri</span></div>
+    <div class="serif" id="b0Ser2" style="left:80px;top:1170px">Di bawah samudra, tersembunyi kehidupan</div>
+    <div class="line t" id="b0Line2" style="left:80px;top:1245px">yang bertahan tanpa<br><span class="br amb"><i></i>sinar matahari</span></div>
+
+    <!-- ========================================================================= -->
+    <!-- BERKAS 01 (center 2740, 960) — 17.72s..28.31s — SKALA 70%                 -->
+    <!-- ========================================================================= -->
+    <div class="ghost" id="g1" style="left:2260px;top:175px">70%</div>
+
+    <!-- Crisp Topographic Bathymetry Map of Pacific & World Oceans (SVG) -->
+    <svg id="b1Map" style="position:absolute;left:2240px;top:240px;width:1000px;height:780px;opacity:0" viewBox="0 0 1000 780">
+      <!-- Bathymetric ocean contour rings -->
+      <ellipse cx="520" cy="400" rx="460" ry="330" fill="rgba(12,48,82,.42)" stroke="rgba(34,211,238,.22)" stroke-width="2" stroke-dasharray="10 8"/>
+      <ellipse cx="520" cy="400" rx="350" ry="245" fill="rgba(8,36,64,.52)" stroke="rgba(34,211,238,.30)" stroke-width="2"/>
+      <ellipse cx="520" cy="400" rx="220" ry="150" fill="rgba(5,22,42,.68)" stroke="rgba(34,211,238,.42)" stroke-width="2.5"/>
+      <!-- Stylized Continents framing Pacific Ocean (Asia left, Australia bottom-left, Americas right) -->
+      <path d="M25 140 L185 110 L265 185 L235 280 L155 340 L85 375 L25 320 Z" fill="#18283b" stroke="#64829e" stroke-width="2.5"/>
+      <path d="M120 465 L245 450 L315 520 L295 625 L195 655 L110 595 Z" fill="#18283b" stroke="#64829e" stroke-width="2.5"/>
+      <path d="M740 95 L965 135 L955 290 L865 385 L815 495 L910 645 L830 725 L745 585 L750 415 L695 245 Z" fill="#18283b" stroke="#64829e" stroke-width="2.5"/>
+      <!-- Animated Ring of Fire & Mariana Trench fault line -->
+      <path id="b1Trench" d="M265 215 C325 275 355 345 345 435 C338 505 385 575 470 610" fill="none" stroke="#F59E0B" stroke-width="6" stroke-linecap="round"/>
+      <circle id="b1Ping" cx="348" cy="365" r="14" fill="#F43F5E" stroke="#fff" stroke-width="3" opacity="0"/>
+      <circle id="b1Wave" cx="348" cy="365" r="14" fill="none" stroke="#22D3EE" stroke-width="3" opacity="0"/>
+      <text x="382" y="356" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="25" fill="#FDE68A">PALUNG MARIANA</text>
+      <text x="382" y="388" font-family="IBM Plex Mono,monospace" font-weight="500" font-size="22" fill="#93B0C9">10.984 METER · SAMUDRA PASIFIK</text>
+    </svg>
+
+    <!-- Live 70% Ocean Surface Coverage Bar Panel -->
+    <div class="panel" id="b1Panel" style="left:2280px;top:945px;width:920px">
+      <div class="pHead" style="display:flex;justify-content:space-between">
+        <span>CAKUPAN LAUTAN BUMI</span>
+        <span style="color:var(--amber)"><span id="b1Pct">0</span>% PERMUKAAN</span>
+      </div>
+      <svg viewBox="0 0 860 54" style="width:100%;display:block">
+        <rect x="0" y="10" width="860" height="32" rx="4" fill="rgba(147,176,201,.14)" stroke="rgba(34,211,238,.45)" stroke-width="2"/>
+        <rect id="b1Fill" x="2" y="12" width="0" height="28" rx="3" fill="url(#cyanGrad)"/>
+        <defs>
+          <linearGradient id="cyanGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#0284C7"/><stop offset="100%" stop-color="#22D3EE"/>
+          </linearGradient>
+        </defs>
+        <line x1="602" y1="4" x2="602" y2="48" stroke="#F59E0B" stroke-width="3" stroke-dasharray="5 4"/>
+      </svg>
+    </div>
+
+    <div class="serif" id="b1Ser" style="left:2280px;top:1170px">Laut menutupi lebih dari</div>
+    <div class="line t" id="b1Line" style="left:2280px;top:1245px"><span class="br amb"><i></i>70 persen</span><br>permukaan Bumi</div>
+    <div class="credit" id="b1Cred" style="left:2282px;top:1485px">DUNIA YANG JAUH BERBEDA DI KEDALAMAN</div>
+
+    <!-- ========================================================================= -->
+    <!-- BERKAS 02 (center 4940, 960) — 28.31s..45.04s — HIDROTERMAL               -->
+    <!-- ========================================================================= -->
+    <div class="ghost" id="g2" style="left:4445px;top:175px">400°C</div>
+
+    <!-- NOAA Black Smoker Hydrothermal Chimney Photo + Live Thermometer -->
+    <div class="card" id="b2Vent" style="left:4470px;top:230px;width:690px;height:480px;border-radius:8px">
+      <img src="img/vent_chimney.png" alt="Cerobong Hidrotermal Dasar Laut NOAA">
+      <div class="cap">CEROBONG HIDROTERMAL · NOAA · DOMAIN PUBLIK</div>
+    </div>
+    <div class="stamp" id="b2Stamp" style="left:4950px;top:205px">400°C</div>
+
+    <!-- Live Hydrothermal Thermometer (2°C -> 400°C!) -->
+    <div class="panel warn" id="b2Therm" style="left:5195px;top:230px;width:215px;padding:18px;text-align:center">
+      <div class="pHead" style="font-size:21px;margin-bottom:8px">SUHU AIR</div>
+      <svg viewBox="0 0 90 295" style="width:86px;margin:0 auto;display:block">
+        <rect x="30" y="14" width="30" height="215" rx="15" fill="rgba(255,255,255,.08)" stroke="#93B0C9" stroke-width="3.5"/>
+        <rect id="b2Merc" x="36" y="210" width="18" height="19" rx="9" fill="#22D3EE"/>
+        <circle id="b2Bulb" cx="45" cy="248" r="28" fill="#22D3EE" stroke="#93B0C9" stroke-width="3.5"/>
+      </svg>
+      <div id="b2TempNum" style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:38px;color:var(--cyan);font-variant-numeric:tabular-nums;margin-top:8px">2°C</div>
+    </div>
+
+    <!-- NOAA Tube Worms Ecosystem Photo + Chemosynthesis Chain -->
+    <div class="card" id="b2Worms" style="left:4470px;top:745px;width:450px;height:415px;border-radius:8px">
+      <img src="img/tubeworms_vent.png" alt="Cacing Tabung Hidrotermal NOAA">
+      <div class="cap">EKOSISTEM VENT · NOAA</div>
+    </div>
+    <div class="panel" id="b2Chem" style="left:4950px;top:745px;width:460px;height:415px">
+      <div class="pHead">KEMOSINTESIS</div>
+      <svg viewBox="0 0 400 320" style="width:100%;display:block">
+        <rect x="10" y="14" width="380" height="68" rx="6" fill="rgba(244,63,94,.16)" stroke="#F43F5E" stroke-width="2.5"/>
+        <text x="200" y="56" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="23" fill="#FDA4AF">1. MINERAL PANAS KERAK</text>
+        <path id="b2Arr1" d="M200 84 L200 124 M186 112 L200 126 L214 112" fill="none" stroke="#F59E0B" stroke-width="4" opacity="0"/>
+        <rect x="10" y="128" width="380" height="68" rx="6" fill="rgba(245,158,11,.15)" stroke="#F59E0B" stroke-width="2.5"/>
+        <text x="200" y="170" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="23" fill="#FDE68A">2. MIKROORGANISME KIMIA</text>
+        <path id="b2Arr2" d="M200 198 L200 238 M186 226 L200 240 L214 226" fill="none" stroke="#22D3EE" stroke-width="4" opacity="0"/>
+        <rect x="10" y="242" width="380" height="68" rx="6" fill="rgba(34,211,238,.15)" stroke="#22D3EE" stroke-width="2.5"/>
+        <text x="200" y="284" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="23" fill="#A5F3FC">3. KEHIDUPAN TANPA CAHAYA</text>
+      </svg>
+    </div>
+
+    <div class="serif" id="b2Ser" style="left:4480px;top:1195px">Mikroorganisme bertahan hidup dengan</div>
+    <div class="line t" id="b2Line" style="left:4480px;top:1270px">menggunakan<br><span class="br cy"><i></i>energi kimia</span> kerak Bumi</div>
+
+    <!-- ========================================================================= -->
+    <!-- BERKAS 03 (center 4940, 3960) — 45.04s..54.24s — EKOSISTEM EKSTREM        -->
+    <!-- ========================================================================= -->
+    <div class="ghost" id="g3" style="left:4450px;top:3175px">ABISAL</div>
+
+    <!-- Classified Bioluminescent Deep-Sea Jellyfish Card -->
+    <div class="card" id="b3Jelly" style="left:4470px;top:3235px;width:940px;height:525px;border-radius:8px">
+      <img src="img/jelly_deep.png" alt="Ubur-ubur Laut Dalam NOAA" style="filter:contrast(1.18) saturate(1.18) brightness(.92)">
+      <div class="cap">SPESIMEN LAUT DALAM · OKEANOS EXPLORER · NOAA · DOMAIN PUBLIK</div>
+    </div>
+    <div class="stamp amb" id="b3Stamp" style="left:5130px;top:3210px">EKSTREM</div>
+
+    <!-- Telemetry & Repeating Bioluminescent Species Scale Grid (Alaska homage!) -->
+    <div class="panel" id="b3Tel" style="left:4470px;top:3795px;width:460px;height:365px">
+      <div class="pHead">KONDISI HABITAT</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:28px;line-height:1.75;color:#DDEBF7">
+        <div>TEKANAN : <span style="color:var(--red);font-weight:700">EKSTREM</span></div>
+        <div>CAHAYA  : <span style="color:var(--amber);font-weight:700">0% GELAP</span></div>
+        <div>SUHU    : <span style="color:var(--cyan);font-weight:700">1°C — 4°C</span></div>
+      </div>
+    </div>
+    <div class="panel" id="b3GridPanel" style="left:4955px;top:3795px;width:455px;height:365px">
+      <div class="pHead">SPESIES LAUT DALAM</div>
+      <svg id="b3SpecGrid" viewBox="0 0 400 260" style="width:100%;display:block"></svg>
+    </div>
+
+    <div class="serif" id="b3Ser" style="left:4480px;top:4195px">Makhluk hidup ditemukan bertahan dalam</div>
+    <div class="line t" id="b3Line" style="left:4480px;top:4270px">kegelapan total &amp;<br>tekanan <span class="br amb"><i></i>ekstrem</span></div>
+
+    <!-- ========================================================================= -->
+    <!-- BERKAS 04 (center 2740, 3960) — 54.24s..69.80s — TURNING POINT (CRUSH!)   -->
+    <!-- ========================================================================= -->
+    <div class="ghost" id="g4" style="left:2245px;top:3175px">1.100</div>
+
+    <!-- NOAA ROV Deep Discoverer in Pitch-Black Abyssal Canyon -->
+    <div class="card" id="b4Rov" style="left:2270px;top:3230px;width:940px;height:460px;border-radius:8px">
+      <img src="img/rov_canyon.png" alt="ROV Deep Discoverer NOAA">
+      <div class="cap">ROV DEEP DISCOVERER · NGARAI LAUT DALAM · NOAA · DOMAIN PUBLIK</div>
+    </div>
+
+    <!-- Signature Depth Descent & Pressure Hull Crush Instrument! -->
+    <div class="panel warn" id="b4Inst" style="left:2270px;top:3720px;width:940px;height:450px">
+      <div class="pHead" style="display:flex;justify-content:space-between">
+        <span>TELEMETRI TEKANAN HIDROSTATIS</span>
+        <span id="b4Warn" style="color:var(--amber)">MENYELAM...</span>
+      </div>
+      <svg viewBox="0 0 880 355" style="width:100%;display:block">
+        <!-- Left: Vertical Ocean Depth Ruler -->
+        <line x1="62" y1="20" x2="62" y2="330" stroke="rgba(147,176,201,.4)" stroke-width="3"/>
+        <text x="82" y="34" font-family="IBM Plex Mono,monospace" font-size="22" fill="#93B0C9">0 M · PERMUKAAN</text>
+        <text x="82" y="128" font-family="IBM Plex Mono,monospace" font-size="22" fill="#93B0C9">1.000 M · ZONA GELAP</text>
+        <text x="82" y="226" font-family="IBM Plex Mono,monospace" font-size="22" fill="#F59E0B">4.000 M · ABISAL</text>
+        <text x="82" y="326" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="24" fill="#F43F5E">10.984 M · PALUNG TERDALAM</text>
+        <circle id="b4DepthMark" cx="62" cy="26" r="11" fill="#22D3EE" stroke="#fff" stroke-width="3"/>
+
+        <!-- Right: Pressure Hull Diagram with Inward Pressure Arrows & Structural Cracks -->
+        <g transform="translate(650 175)">
+          <circle r="134" fill="rgba(244,63,94,.07)" stroke="rgba(244,63,94,.35)" stroke-width="2" stroke-dasharray="10 8"/>
+          <circle id="b4Hull" r="92" fill="rgba(15,32,52,.85)" stroke="#22D3EE" stroke-width="7"/>
+          <!-- 8 inward crushing pressure arrows -->
+          <g id="b4Arrows" stroke="#F59E0B" stroke-width="4" stroke-linecap="round">
+            <line x1="0" y1="-152" x2="0" y2="-106"/><line x1="0" y1="152" x2="0" y2="106"/>
+            <line x1="-152" y1="0" x2="-106" y2="0"/><line x1="152" y1="0" x2="106" y2="0"/>
+            <line x1="-108" y1="-108" x2="-76" y2="-76"/><line x1="108" y1="-108" x2="76" y2="-76"/>
+            <line x1="-108" y1="108" x2="-76" y2="76"/><line x1="108" y1="108" x2="76" y2="76"/>
+          </g>
+          <!-- Fracture cracks snapping in on hull crush (64.55s!) -->
+          <path id="b4Cracks" d="M-54 -48 L-12 -14 L18 -38 M-12 -14 L8 32 L52 44 M-44 36 L-8 8" fill="none" stroke="#F43F5E" stroke-width="5.5" stroke-linecap="round" opacity="0"/>
+          <text id="b4Atm" x="0" y="10" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="60" fill="#F1F6FA">1</text>
+          <text x="0" y="42" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="22" fill="#FDA4AF">ATM</text>
+        </g>
+      </svg>
+    </div>
+    <div class="stamp" id="b4Stamp" style="left:2820px;top:3705px">KRITIS</div>
+
+    <div class="serif" id="b4Ser" style="left:2280px;top:4195px">Tekanan meningkat drastis — peralatan biasa</div>
+    <div class="line t" id="b4Line" style="left:2280px;top:4270px">bisa <span class="br"><i></i>hancur</span> sebelum<br>mencapai dasar</div>
+
+    <!-- ========================================================================= -->
+    <!-- BERKAS 05 (center 540, 3960) — 69.80s..81.61s — GAMBARAN BESAR            -->
+    <!-- ========================================================================= -->
+    <div class="ghost" id="g5" style="left:60px;top:3175px">KUNCI</div>
+
+    <!-- NOAA Seafloor Polymetallic Nodules + Rotating Bathymetry Sonar Radar -->
+    <div class="card" id="b5Nod" style="left:70px;top:3230px;width:940px;height:495px;border-radius:8px">
+      <img src="img/nodules_seafloor.png" alt="Nodul Mineral Dasar Laut NOAA">
+      <div class="cap">NODUL MINERAL LAUT DALAM · NOAA · DOMAIN PUBLIK</div>
+    </div>
+    <svg id="b5Sonar" style="position:absolute;left:70px;top:3230px;width:940px;height:495px;pointer-events:none;opacity:0" viewBox="0 0 940 495">
+      <circle cx="470" cy="248" r="195" fill="none" stroke="rgba(34,211,238,.36)" stroke-width="2" stroke-dasharray="8 8"/>
+      <circle cx="470" cy="248" r="120" fill="none" stroke="rgba(34,211,238,.45)" stroke-width="2"/>
+      <g id="b5Sweep" transform="translate(470 248)">
+        <path d="M0 0 L0 -195 A195 195 0 0 1 112 -159 Z" fill="rgba(34,211,238,.24)"/>
+        <line x1="0" y1="0" x2="0" y2="-195" stroke="#22D3EE" stroke-width="3.5"/>
+      </g>
+    </svg>
+
+    <!-- 3 Classified Investigative Evidence Strips -->
+    <div style="position:absolute;left:70px;top:3760px;width:940px">
+      <div class="evItem" id="b5Ev1">01 · SPESIES BARU YANG BELUM DIKENAL</div>
+      <div class="evItem" id="b5Ev2" style="border-left-color:var(--amber)">02 · SUMBER DAYA ALAM &amp; MINERAL LANGKA</div>
+      <div class="evItem" id="b5Ev3" style="border-left-color:var(--red)">03 · PETUNJUK ASAL-USUL KEHIDUPAN BUMI</div>
+    </div>
+
+    <div class="serif" id="b5Ser" style="left:80px;top:4195px">Bukan tempat gelap yang kosong, melainkan</div>
+    <div class="line t" id="b5Line" style="left:80px;top:4270px">petunjuk <span class="br cy"><i></i>asal-usul</span><br>kehidupan di Bumi</div>
+
+    <!-- ========================================================================= -->
+    <!-- BERKAS 06 (center 540, 6960) — 81.61s..102.72s — ENDING                   -->
+    <!-- ========================================================================= -->
+    <div class="ghost" id="g6" style="left:55px;top:6175px">BUMI</div>
+
+    <!-- Poetic Split World: Starry Space Above vs Glowing Uncharted Ocean Trench Below -->
+    <svg id="b6Art" style="position:absolute;left:0;top:6180px;width:1080px;height:1020px;opacity:0" viewBox="0 0 1080 1020">
+      <defs>
+        <linearGradient id="endSea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0d3a5c" stop-opacity=".85"/>
+          <stop offset="55%" stop-color="#041526" stop-opacity=".96"/>
+          <stop offset="100%" stop-color="#020710" stop-opacity="1"/>
+        </linearGradient>
+      </defs>
+      <!-- Upper Cosmic Stars -->
+      <g fill="#DDEBF7" opacity=".75">
+        <circle cx="160" cy="110" r="2.5"/><circle cx="310" cy="70" r="3"/><circle cx="480" cy="145" r="2"/>
+        <circle cx="670" cy="90" r="3.2"/><circle cx="840" cy="150" r="2.4"/><circle cx="940" cy="82" r="2.6"/>
+        <circle cx="240" cy="230" r="2"/><circle cx="770" cy="240" r="2.2"/><circle cx="590" cy="210" r="1.8"/>
+      </g>
+      <text x="540" y="185" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="25" letter-spacing="6" fill="rgba(147,176,201,.65)">LUAR ANGKASA</text>
+
+      <!-- Ocean Waterline & Shimmering Horizon -->
+      <rect x="0" y="340" width="1080" height="680" fill="url(#endSea)"/>
+      <path id="b6Wave" d="M0 340 Q135 322 270 340 T540 340 T810 340 T1080 340" fill="none" stroke="#22D3EE" stroke-width="4"/>
+      <text x="540" y="395" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="24" letter-spacing="5" fill="#22D3EE">PERMUKAAN LAUT · 0 M</text>
+
+      <!-- Deep Abyssal Trench Profile + Pulsing Sonar Discovery Rings -->
+      <path d="M0 780 L230 740 L410 890 L540 960 L670 885 L860 735 L1080 775 L1080 1020 L0 1020 Z" fill="#030a14" stroke="rgba(34,211,238,.35)" stroke-width="2.5"/>
+      <g id="b6PulseGroup" transform="translate(540 735)">
+        <circle id="b6R1" r="28" fill="none" stroke="#22D3EE" stroke-width="3.5" opacity="0"/>
+        <circle id="b6R2" r="28" fill="none" stroke="#F59E0B" stroke-width="3" opacity="0"/>
+        <circle r="14" fill="#F59E0B" stroke="#fff" stroke-width="3"/>
+      </g>
+      <text x="540" y="645" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="28" letter-spacing="4" fill="#FDE68A">&gt;80% DASAR LAUT BELUM TERPETAKAN</text>
+    </svg>
+
+    <div class="serif ctr" id="b6Ser" style="left:80px;top:7175px">Penemuan terbesar manusia bukan di luar angkasa,</div>
+    <div class="line ctr t" id="b6Line" style="left:80px;top:7255px;font-size:82px">melainkan tersembunyi tepat<br><span class="br amb"><i></i>di bawah kaki kita</span></div>
+    <div class="credit" id="b6End" style="left:80px;width:920px;top:7535px;text-align:center;color:var(--cyan)">BERKAS DITUTUP · ARSIP SAMUDRA BUMI</div>
+  </div>
+
+  <!-- Stage-fixed overlays: subtle marine snow, bottom contrast pocket, vignette, film grain, top REC HUD -->
+  <svg id="marineSnow" viewBox="0 0 1080 1920"></svg>
+  <div id="textPocket"></div>
+  <div id="vig"></div>
+  <canvas id="grainLive" width="256" height="256"></canvas>
+  <div id="sonarFlash"></div>
+
+  <div id="hudTop">
+    <div><span class="recDot" id="recDot"></span>BERKAS <span class="hudNum" id="hudNum">00</span> · <span id="hudTag">DASAR LAUT</span></div>
+    <div><span class="hudDepth" id="hudDepth">0 M</span> · REC <span id="hudRec">00:00:00:00</span></div>
+  </div>
+
+  <div id="dbg"><button id="dPlay">Pause</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1080,H=1920,DUR=102.72,NS='http://www.w3.org/2000/svg';
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+
+/* 1. Fast 256x256 deterministic 12fps subtle film grain */
+const gc=$('#grainLive'),gctx=gc.getContext('2d'),gimg=gctx.createImageData(256,256);
+let seed=10984;
+for(let i=0;i<gimg.data.length;i+=4){
+  seed=(seed*1664525+1013904223)>>>0;
+  const v=(seed>>>24);
+  gimg.data[i]=v;gimg.data[i+1]=v;gimg.data[i+2]=v;gimg.data[i+3]=80;
+}
+gctx.putImageData(gimg,0,0);
+gc.style.backgroundImage=`url(${gc.toDataURL()})`;
+gc.style.backgroundSize='256px 256px';
+gctx.clearRect(0,0,256,256);
+const grainAt=t=>{const f=Math.floor(t*12);gc.style.transform=`translate(${((f*53)%64)-32}px,${((f*89)%64)-32}px)`;};
+
+/* 2. Delicate Marine Snow & Bioluminescent Specks (dimmed softly in lower text pocket!) */
+const snowRoot=$('#marineSnow'),specks=[];
+for(let i=0;i<30;i++){
+  const c=document.createElementNS(NS,'circle');
+  c.setAttribute('fill',i%4===0?'#22D3EE':'#D9EEFA');
+  snowRoot.appendChild(c);
+  specks.push({el:c,x0:((i*139+61)%1000)+40,ph:(i*0.33)%1,spd:0.018+(i%5)*0.008,r:1.8+(i%4)*1.1,amp:16+(i%3)*12});
+}
+function snowAt(t){
+  for(const s of specks){
+    const u=(t*s.spd+s.ph)%1;
+    const y=1940-u*1980;
+    const x=s.x0+Math.sin(t*0.7+s.ph*14)*s.amp;
+    // Automatically dim particles inside bottom text zone (y > 1160) so serif text stays 100% razor-sharp!
+    const pocketFade=y>1160?Math.max(0.22,1-(y-1160)/380):1;
+    const a=Math.sin(u*Math.PI)*0.34*pocketFade;
+    s.el.setAttribute('cx',x.toFixed(1));s.el.setAttribute('cy',y.toFixed(1));
+    s.el.setAttribute('r',s.r.toFixed(1));s.el.setAttribute('opacity',a.toFixed(3));
+  }
+}
+
+/* 3. Build 24 repeating bioluminescent species silhouettes inside Berkas 03 grid */
+const specGrid=$('#b3SpecGrid'),specEls=[];
+for(let r=0;r<4;r++){
+  for(let c=0;c<6;c++){
+    const g=document.createElementNS(NS,'g');
+    const gx=34+c*66, gy=34+r*62;
+    g.setAttribute('transform',`translate(${gx} ${gy})`);
+    g.style.opacity='0';
+    const dome=document.createElementNS(NS,'path');
+    dome.setAttribute('d','M-14 0 A14 14 0 0 1 14 0 Z');
+    dome.setAttribute('fill',(r+c)%3===0?'#22D3EE':((r+c)%2===0?'#F59E0B':'#A5F3FC'));
+    const t1=document.createElementNS(NS,'path');
+    t1.setAttribute('d','M-8 0 Q-10 12 -6 22 M0 0 Q2 14 -1 24 M8 0 Q10 12 6 22');
+    t1.setAttribute('fill','none');t1.setAttribute('stroke','#93B0C9');t1.setAttribute('stroke-width','2');
+    g.appendChild(dome);g.appendChild(t1);specGrid.appendChild(g);
+    specEls.push(g);
+  }
+}
+
+/* 4. Directional motion blur helper */
+const defs=$('#filters defs');let fc=0;
+function makeBlur(){
+  const id='mb'+(fc++),f=document.createElementNS(NS,'filter');f.id=id;
+  f.setAttribute('x','-60%');f.setAttribute('y','-60%');f.setAttribute('width','220%');f.setAttribute('height','220%');
+  const g=document.createElementNS(NS,'feGaussianBlur');g.setAttribute('stdDeviation','0 0');
+  f.appendChild(g);defs.appendChild(f);return {url:`url(#${id})`,node:g};
+}
+function blurTween(tl,targets,at,from,to,dur,{ease='power3.out',ax=1,ay=.08}={}){
+  const b=makeBlur(),o={v:from};
+  tl.set(targets,{filter:b.url},at);
+  tl.to(o,{v:to,duration:dur,ease,onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v*ax).toFixed(2)} ${(o.v*ay).toFixed(2)}`);}},at);
+  tl.set(targets,{filter:'none'},at+dur);
+}
+const VERT={ax:.1,ay:1},HORZ={ax:1,ay:.1};
+
+$$('.line').forEach(el=>{
+  const out=[];
+  el.childNodes.forEach(n=>{
+    if(n.nodeType===3){
+      n.textContent.split(/\s+/).filter(Boolean).forEach(w=>{
+        const s=document.createElement('span');s.className='w';s.textContent=w;out.push(s);
+      });
+    }else if(n.nodeName==='BR'){
+      out.push(document.createElement('br'));
+    }else{
+      const s=document.createElement('span');s.className='w';s.appendChild(n.cloneNode(true));out.push(s);
+    }
+  });
+  el.textContent='';out.forEach(s=>el.appendChild(s));
+});
+
+const tl=gsap.timeline({paused:true});
+const rig=$('#world');
+const words=el=>$$('.w',el);
+
+const say=(sel,at,{dur=.48,st=.062}={})=>{
+  const el=$(sel),ws=words(el);
+  tl.set(el,{opacity:1},at);
+  tl.fromTo(ws,{opacity:0,yPercent:52,scaleY:1.18},{opacity:1,yPercent:0,scaleY:1,duration:dur,ease:'power4.out',stagger:st,immediateRender:false},at);
+  blurTween(tl,el,at,16,0,Math.min(.65,dur+st*ws.length*.55),VERT);
+  // Snap corner target brackets cleanly around emphasized keywords!
+  $$('.br i',el).forEach((br,i)=>tl.fromTo(br,{opacity:0,scale:1.28},{opacity:1,scale:1,duration:.36,ease:'back.out(1.8)',immediateRender:false},at+st*ws.length+.08+i*.14));
+};
+const unsay=(sel,at,{dur=.25}={})=>{
+  const el=$(sel),ws=words(el);
+  tl.to(ws,{opacity:0,yPercent:-40,duration:dur,ease:'power2.in',stagger:.016},at);
+  tl.set(el,{opacity:0},at+dur+.08);
+};
+const fly=(sel,at,{from={x:0,y:120,scale:.93},dur=.72,ease='power4.out',float=false}={})=>{
+  const el=$(sel);
+  tl.fromTo(el,{opacity:0,...from},{opacity:1,x:0,y:0,scale:1,duration:dur,ease,immediateRender:false},at);
+  blurTween(tl,el,at,18,0,dur*.5,Math.abs(from.x||0)>Math.abs(from.y||0)?HORZ:VERT);
+  if(float)tl.to(el,{y:-14,duration:2.6+((at*7)%1)*.4,ease:'sine.inOut',yoyo:true,repeat:-1},at+dur);
+};
+const label=(sel,at)=>tl.fromTo($(sel),{opacity:0,y:16},{opacity:1,y:0,duration:.40,ease:'power3.out',immediateRender:false},at);
+const slam=(sel,at,rot=-8)=>tl.fromTo($(sel),{opacity:0,scale:2.1,rotate:rot-14},{opacity:1,scale:1,rotate:rot,duration:.26,ease:'back.out(1.6)',immediateRender:false},at);
+const drawStroke=(sel,at,dur=1.2)=>{
+  const p=$(sel),L=p.getTotalLength();
+  tl.set(p,{opacity:0,strokeDasharray:L,strokeDashoffset:L},0);
+  tl.set(p,{opacity:1},at);
+  tl.to(p,{strokeDashoffset:0,duration:dur,ease:'power2.inOut'},at);
+};
+const flash=(at)=>{
+  tl.fromTo('#sonarFlash',{opacity:0},{opacity:.78,duration:.32,ease:'power2.out'},at);
+  tl.to('#sonarFlash',{opacity:0,duration:.48,ease:'power2.in'},at+.32);
+};
+
+/* 5. Deterministic Camera Rig + Live REC Timecode + Live Depth Meter + Dynamic Ocean Mood */
+const C={x:540,y:960,z:1,r:0};
+const SHAKES=[30.82,46.82,64.58];
+const HUD_SECS=[
+  [0,'00','DASAR LAUT',0],
+  [17.5,'01','SKALA 70%',200],
+  [28.1,'02','HIDROTERMAL',2600],
+  [44.8,'03','EKOSISTEM EKSTREM',4200],
+  [54.0,'04','TEKANAN EKSTREM',10984],
+  [69.5,'05','GAMBARAN BESAR',5400],
+  [81.3,'06','RAHASIA TERBESAR',10984],
+];
+const MOODS=[
+  [0,'radial-gradient(95% 75% at 50% 34%,#143658 0%,#071728 58%,#020810 100%)'],
+  [28.0,'radial-gradient(95% 75% at 50% 34%,#2a1414 0%,#120a10 58%,#04060c 100%)'],
+  [44.7,'radial-gradient(95% 75% at 50% 34%,#0b2136 0%,#05101d 58%,#02060c 100%)'],
+  [53.9,'radial-gradient(95% 75% at 50% 34%,#160910 0%,#06080f 58%,#010308 100%)'],
+  [69.4,'radial-gradient(95% 75% at 50% 34%,#0c2c42 0%,#051322 58%,#02070e 100%)'],
+  [81.2,'radial-gradient(95% 75% at 50% 32%,#102a46 0%,#061322 56%,#01050b 100%)'],
+];
+const depthState={m:0};
+
+function fmtTC(t){
+  const tot=Math.max(0,t), mm=Math.floor(tot/60), ss=Math.floor(tot%60), ff=Math.floor((tot-Math.floor(tot))*30);
+  return `00:${String(mm).padStart(2,'0')}:${String(ss).padStart(2,'0')}:${String(ff).padStart(2,'0')}`;
+}
+
+function applyCam(){
+  const t=tl.time();
+  let sx=0,sy=0;
+  for(const st of SHAKES){
+    if(t>=st&&t<st+.32){const k=(1-(t-st)/.32)*14;sx+=Math.sin(t*96)*k;sy+=Math.cos(t*82)*k;}
+  }
+  rig.style.transform=`translate3d(${(W/2-C.x*C.z+sx).toFixed(2)}px,${(H/2-C.y*C.z+sy).toFixed(2)}px,0) scale(${C.z.toFixed(4)}) rotate(${C.r.toFixed(3)}deg)`;
+
+  // Top HUD: BERKAS number, label, pulsing REC dot, live depth & 30fps timecode
+  let num='00',tag='DASAR LAUT';
+  for(const [st,n,tg] of HUD_SECS) if(t>=st){num=n;tag=tg;}
+  $('#hudNum').textContent=num;
+  $('#hudTag').textContent=tag;
+  $('#hudRec').textContent=fmtTC(t);
+  $('#hudDepth').textContent=`${Math.round(depthState.m).toLocaleString('id-ID')} M`;
+  $('#recDot').style.opacity=(0.45+0.55*Math.abs(Math.sin(t*3.14))).toFixed(2);
+
+  // Mood gradient background per section
+  let bg=MOODS[0][1];
+  for(const [mt,mb] of MOODS) if(t>=mt) bg=mb;
+  $('#bgMood').style.background=bg;
+
+  // Live deterministic instruments: Berkas 01 ping wave, Berkas 05 sonar sweep, Berkas 06 trench sonar pulses
+  const p1=(t*0.65)%1;
+  $('#b1Wave').setAttribute('r',(14+p1*72).toFixed(1));
+  $('#b1Wave').setAttribute('opacity',(t>19.5&&t<28.3?(1-p1)*0.75:0).toFixed(2));
+  $('#b5Sweep').setAttribute('transform',`translate(470 248) rotate(${((t*78)%360).toFixed(1)})`);
+
+  const q1=(t*0.45)%1, q2=((t*0.45)+0.5)%1;
+  const endOn=t>83.0?1:0;
+  $('#b6R1').setAttribute('r',(24+q1*220).toFixed(1));
+  $('#b6R1').setAttribute('opacity',(endOn*(1-q1)*0.75).toFixed(2));
+  $('#b6R2').setAttribute('r',(24+q2*220).toFixed(1));
+  $('#b6R2').setAttribute('opacity',(endOn*(1-q2)*0.65).toFixed(2));
+
+  grainAt(t);
+  snowAt(t);
+}
+const look=(at,x,y,z,dur=1.1,ease='power2.inOut',r=0)=>tl.to(C,{x,y,z,r,duration:dur,ease,onUpdate:applyCam},at);
+const home=(at,x,y,dur=.92)=>look(at,x,y,1,dur,'power2.inOut',0);
+const pushTo=(cutAt,x,y,z,r=-1.3)=>{
+  tl.to(C,{x,y,z,r,duration:.88,ease:'power2.inOut',onUpdate:applyCam},cutAt-.78);
+  tl.to(C,{z:z*.94,r:r*.2,duration:.82,ease:'power3.out',onUpdate:applyCam},cutAt+.10);
+};
+const breath=(a,b,z=1.028)=>tl.to(C,{z,duration:b-a,ease:'sine.inOut',onUpdate:applyCam},a);
+
+/* ========================================================================= */
+/* CHOREOGRAPHY — 100% LOCKED TO cues.json (102.72s, BERKAS 00 -> 06)        */
+/* ========================================================================= */
+
+/* --- BERKAS 00: VIRAL HOOK (0.00s -> 17.72s, center 540, 960) --- */
+tl.set(C,{x:540,y:520,z:1.48,r:-1.0,onUpdate:applyCam},0);
+tl.to(depthState,{m:250,duration:16.5,ease:'power1.inOut'},.5);
+tl.fromTo('#g0',{opacity:0,y:30},{opacity:1,y:0,duration:.95},.12);
+fly('#b0Earth',.10,{from:{x:0,y:100,scale:.92},dur:.78});
+tl.to('#b0EarthImg',{scale:1.10,duration:7.2,ease:'none'},.2);
+tl.to('#b0Reticle',{opacity:1,duration:.55},1.2);
+home(2.8,540,960,.95);
+label('#b0Ser1',3.85);
+say('#b0Line1',4.15);
+// Beat 2 (7.61s): Transition cleanly into underwater mountain range & volcano!
+unsay('#b0Line1',7.35);
+tl.to('#b0Ser1,#b0Earth,#b0Reticle',{opacity:0,duration:.45},7.45);
+tl.fromTo('#b0Ridge',{opacity:0,y:120},{opacity:1,y:0,duration:.95,ease:'power3.out'},7.65);
+look(7.8,540,620,1.26,1.4,'power2.inOut',.7);
+label('#b0P1',9.35);
+label('#b0P2',11.10);
+label('#b0P3',13.40);
+home(13.8,540,960,.92);
+label('#b0Ser2',14.75);
+say('#b0Line2',14.95);
+breath(14.8,17.0,1.025);
+unsay('#b0Line2',16.95);tl.to('#b0Ser2',{opacity:0,duration:.25},16.95);
+
+/* --- BERKAS 01: SKALA 70% (17.72s -> 28.31s, center 2740, 960) --- */
+flash(17.10);
+pushTo(17.72,2740,560,1.46,1.1);
+tl.to(depthState,{m:1200,duration:9.5,ease:'power1.inOut'},17.7);
+tl.fromTo('#g1',{opacity:0,y:30},{opacity:1,y:0,duration:.9},17.75);
+fly('#b1Map',17.80,{from:{x:140,y:60,scale:.93},dur:.78});
+drawStroke('#b1Trench',18.45,1.8);
+tl.fromTo('#b1Ping',{opacity:0,scale:.2,transformOrigin:'348px 365px'},{opacity:1,scale:1,duration:.45,ease:'back.out(2)'},19.7);
+fly('#b1Panel',18.6,{from:{x:0,y:120,scale:.94},dur:.68});
+const pctO={v:0};
+tl.to(pctO,{v:70,duration:1.7,ease:'power2.out',onUpdate(){$('#b1Pct').textContent=Math.round(pctO.v);}},19.0);
+tl.to('#b1Fill',{attr:{width:600},duration:1.7,ease:'power2.out'},19.0);
+home(21.4,2740,960,.92);
+label('#b1Ser',22.35);
+say('#b1Line',22.55);
+label('#b1Cred',24.10);
+breath(22.5,27.5,1.03);
+unsay('#b1Line',27.45);tl.to('#b1Ser,#b1Cred',{opacity:0,duration:.24},27.45);
+
+/* --- BERKAS 02: HIDROTERMAL (28.31s -> 45.04s, center 4940, 960) --- */
+flash(27.60);
+pushTo(28.31,4880,470,1.44,-1.0);
+tl.to(depthState,{m:2850,duration:14.0,ease:'power1.inOut'},28.3);
+tl.fromTo('#g2',{opacity:0,y:30},{opacity:1,y:0,duration:.9},28.35);
+fly('#b2Vent',28.40,{from:{x:150,y:80,scale:.93},dur:.75});
+fly('#b2Therm',28.90,{from:{x:120,y:100,scale:.92},dur:.70});
+// Thermometer surges 2°C -> 400°C (cyan -> volcanic crimson!)
+const tmpO={v:2};
+tl.to(tmpO,{v:400,duration:2.6,ease:'power2.inOut',onUpdate(){
+  const v=Math.round(tmpO.v), frac=v/400;
+  $('#b2TempNum').textContent=v+'°C';
+  const col=v>180?'#F43F5E':(v>70?'#F59E0B':'#22D3EE');
+  $('#b2TempNum').style.color=col;$('#b2Merc').setAttribute('fill',col);$('#b2Bulb').setAttribute('fill',col);
+  const h=Math.max(19,Math.round(212*frac));
+  $('#b2Merc').setAttribute('y',229-h);$('#b2Merc').setAttribute('height',h);
+}},29.4);
+slam('#b2Stamp',30.80,8);
+// Glide down to Tube Worms & Chemosynthesis diagram during vent_2 & vent_3 (34.54s -> 44.2s)
+look(34.2,4940,940,1.34,1.3,'power2.inOut',.8);
+fly('#b2Worms',34.50,{from:{x:-150,y:100,scale:.92},dur:.75});
+fly('#b2Chem',35.20,{from:{x:150,y:100,scale:.92},dur:.75});
+tl.to('#b2Arr1',{opacity:1,duration:.4},37.0);
+tl.to('#b2Arr2',{opacity:1,duration:.4},39.2);
+home(39.7,4940,960,.92);
+label('#b2Ser',40.65);
+say('#b2Line',40.85);
+breath(40.7,44.2,1.03);
+unsay('#b2Line',44.15);tl.to('#b2Ser',{opacity:0,duration:.24},44.15);
+
+/* --- BERKAS 03: EKOSISTEM EKSTREM (45.04s -> 54.24s, center 4940, 3960) --- */
+flash(44.30);
+pushTo(45.04,4940,3500,1.46,1.0);
+tl.to(depthState,{m:4600,duration:8.5,ease:'power1.inOut'},45.0);
+tl.fromTo('#g3',{opacity:0,y:30},{opacity:1,y:0,duration:.9},45.05);
+fly('#b3Jelly',45.10,{from:{x:0,y:120,scale:.92},dur:.78});
+slam('#b3Stamp',46.80,-9);
+look(47.2,4940,3940,1.24,1.1,'power2.inOut',-.5);
+fly('#b3Tel',47.40,{from:{x:-140,y:80,scale:.93},dur:.68});
+fly('#b3GridPanel',47.80,{from:{x:140,y:80,scale:.93},dur:.68});
+tl.fromTo(specEls,{opacity:0,scale:.3},{opacity:1,scale:1,duration:.35,stagger:.04,ease:'back.out(1.8)'},48.4);
+home(49.1,4940,3960,.88);
+label('#b3Ser',50.05);
+say('#b3Line',50.25);
+breath(50.1,53.4,1.03);
+unsay('#b3Line',53.35);tl.to('#b3Ser',{opacity:0,duration:.24},53.35);
+
+/* --- BERKAS 04: TURNING POINT — TEKANAN EKSTREM & HULL CRUSH (54.24s -> 69.80s, center 2740, 3960) --- */
+flash(53.50);
+pushTo(54.24,2740,3460,1.48,-1.1);
+tl.fromTo('#g4',{opacity:0,y:30},{opacity:1,y:0,duration:.9},54.25);
+fly('#b4Rov',54.30,{from:{x:-150,y:90,scale:.92},dur:.78});
+// Dive camera down onto Depth & Pressure Hull Telemetry (58.8s)
+look(58.4,2740,3940,1.32,1.2,'power2.inOut',.6);
+fly('#b4Inst',58.75,{from:{x:0,y:130,scale:.93},dur:.72});
+// Live Depth 4.600m -> 10.984m AND Pressure 1 -> 1.100 ATM!
+tl.to(depthState,{m:10984,duration:5.5,ease:'power2.in'},59.0);
+tl.to('#b4DepthMark',{attr:{cy:318},duration:5.5,ease:'power2.in'},59.0);
+const atmO={v:1};
+tl.to(atmO,{v:1100,duration:5.4,ease:'power2.in',onUpdate(){
+  const v=Math.round(atmO.v);
+  $('#b4Atm').textContent=v.toLocaleString('id-ID');
+  const col=v>700?'#F43F5E':(v>300?'#F59E0B':'#22D3EE');
+  $('#b4Hull').setAttribute('stroke',col);
+  $('#b4Warn').textContent=v>750?'PERINGATAN · KRITIS!':(v>250?'TEKANAN MENINGKAT':'MENYELAM...');
+  $('#b4Warn').style.color=col;
+}},59.0);
+// AT 64.55s: HULL CRUSH IMPACT! Fracture cracks snap + KRITIS stamp slams + camera shakes!
+tl.to('#b4Hull',{attr:{r:78},duration:.22,ease:'power4.out'},64.55);
+tl.to('#b4Cracks',{opacity:1,duration:.18},64.55);
+slam('#b4Stamp',65.05,-8);
+home(64.8,2740,3960,.85);
+label('#b4Ser',65.70);
+say('#b4Line',65.90);
+breath(65.8,69.0,1.03);
+unsay('#b4Line',68.90);tl.to('#b4Ser',{opacity:0,duration:.24},68.90);
+
+/* --- BERKAS 05: GAMBARAN BESAR (69.80s -> 81.61s, center 540, 3960) --- */
+flash(69.05);
+pushTo(69.80,540,3480,1.46,1.0);
+tl.to(depthState,{m:5400,duration:3.0,ease:'power2.out'},69.8);
+tl.fromTo('#g5',{opacity:0,y:30},{opacity:1,y:0,duration:.9},69.82);
+fly('#b5Nod',69.85,{from:{x:-150,y:80,scale:.93},dur:.75});
+tl.to('#b5Sonar',{opacity:1,duration:.6},70.4);
+// Reveal 3 evidence strips locked to exact spoken phrases (73.63s -> 80.7s)
+look(73.1,540,3930,1.16,1.0,'power2.inOut',-.4);
+tl.fromTo('#b5Ev1',{opacity:0,x:-70},{opacity:1,x:0,duration:.48,ease:'power3.out'},73.80);
+tl.fromTo('#b5Ev2',{opacity:0,x:-70},{opacity:1,x:0,duration:.48,ease:'power3.out'},75.60);
+tl.fromTo('#b5Ev3',{opacity:0,x:-70},{opacity:1,x:0,duration:.48,ease:'power3.out'},77.40);
+home(76.6,540,3960,.88);
+label('#b5Ser',77.55);
+say('#b5Line',77.75);
+breath(77.7,80.8,1.028);
+unsay('#b5Line',80.75);tl.to('#b5Ser',{opacity:0,duration:.24},80.75);
+
+/* --- BERKAS 06: ENDING — TERSEMBUNYI DI BAWAH KAKI KITA (81.61s -> 102.72s, center 540, 6960) --- */
+flash(80.90);
+pushTo(81.61,540,6560,1.38,-.8);
+tl.to(depthState,{m:10984,duration:10.0,ease:'power1.inOut'},82.0);
+tl.fromTo('#g6',{opacity:0,y:30},{opacity:1,y:0,duration:1.0},81.65);
+tl.fromTo('#b6Art',{opacity:0,y:90},{opacity:1,y:0,duration:.95,ease:'power3.out'},81.75);
+// Calm cinematic downward glide from starry space -> ocean surface -> glowing uncharted trench!
+look(84.8,540,6860,1.22,5.6,'sine.inOut',.2);
+home(91.2,540,6960,1.15);
+label('#b6Ser',92.65);
+say('#b6Line',94.60,{dur:.55,st:.072});
+label('#b6End',98.40);
+breath(94.5,DUR,1.032);
+tl.to({},{duration:.01},DUR);
+
+/* 6. Playerless autoplay + loop + deterministic OPENER API */
+const q=new URLSearchParams(location.search);
+function start(){tl.play(0);}
+tl.eventCallback('onComplete',()=>start());
+window.OPENER={
+  W,H,DURATION:DUR,tl,ready:false,
+  seek(t){tl.pause(t,false);applyCam();if(gsap.ticker.tick)gsap.ticker.tick();},
+  play:start,
+};
+addEventListener('keydown',e=>{
+  if(/^[rR]$/.test(e.key))start();
+  if(e.code==='Space'){e.preventDefault();tl.paused()?tl.play():tl.pause();}
+});
+if(q.has('debug')){
+  const dbg=$('#dbg');dbg.style.display='flex';const sc=$('#dScrub'),ck=$('#dClock');let drag=false;
+  gsap.ticker.add(()=>{if(!drag)sc.value=String(tl.time()/DUR*1000);ck.textContent=tl.time().toFixed(2)+'s';$('#dPlay').textContent=tl.paused()?'Play':'Pause';});
+  sc.addEventListener('pointerdown',()=>{drag=true;tl.pause();});addEventListener('pointerup',()=>drag=false);
+  sc.addEventListener('input',()=>{tl.pause();tl.time(sc.value/1000*DUR);});
+  $('#dPlay').onclick=()=>tl.paused()?tl.play():tl.pause();
+}
+document.fonts.ready.then(()=>{applyCam();window.OPENER.ready=true;if(!q.has('clean'))start();});
+</script>
+</body>
+</html>
