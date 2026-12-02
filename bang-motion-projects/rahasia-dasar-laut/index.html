@@ -549,14 +549,14 @@ function makeMoonTexture(){
 }
 
 /* ------------------------------------------------------------------------- */
-/* SCENE A: 3D GLOBE BUMI + ATMOSFER FRESNEL + BULAN + BEACON MARIANA TRENCH */
+/* SCENE A: 3D GLOBE BUMI + SOFT FRESNEL ATMOSPHERE + BULAN + MARIANA BEACON */
 /* ------------------------------------------------------------------------- */
 const sceneGlobe=new THREE.Scene();
-sceneGlobe.add(new THREE.AmbientLight(0x3a6490,0.85));
-const sunLight=new THREE.DirectionalLight(0xfff8eb,1.55);
-sunLight.position.set(-6,4.5,7);
+sceneGlobe.add(new THREE.AmbientLight(0x4b749e,0.92));
+const sunLight=new THREE.DirectionalLight(0xfff6e5,1.15);
+sunLight.position.set(-5.5,3.8,6.5);
 sceneGlobe.add(sunLight);
-const rimLight=new THREE.DirectionalLight(0x22d3ee,0.75);
+const rimLight=new THREE.DirectionalLight(0x22d3ee,0.55);
 rimLight.position.set(5,-2,-4);
 sceneGlobe.add(rimLight);
 
@@ -572,18 +572,38 @@ starGeo.setAttribute('position',new THREE.BufferAttribute(starPos,3));
 sceneGlobe.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xdbeeff,size:0.085,transparent:true,opacity:0.78})));
 
 const earthPivot=new THREE.Group();
-earthPivot.position.set(0,1.42,0); // Projects dead-center at screen y=585px with 140px+ safe L/R margins!
+earthPivot.position.set(0,1.34,0); // Projects cleanly at screen y=605px with 155px+ safe L/R margins!
 sceneGlobe.add(earthPivot);
 
-const EARTH_R=1.44;
-const earthMat=new THREE.MeshPhongMaterial({
-  color:0xffffff,specular:new THREE.Color(0x2b7cb5),shininess:22
+const EARTH_R=1.38;
+const earthMat=new THREE.MeshStandardMaterial({
+  color:0xffffff,roughness:0.84,metalness:0.04
 });
 const earthMesh=new THREE.Mesh(new THREE.SphereGeometry(EARTH_R,72,48),earthMat);
 earthPivot.add(earthMesh);
 
-// Custom GLSL Atmospheric Fresnel Glow Shell
-const atmoMat=new THREE.ShaderMaterial({
+// Photorealistic Soft Inner Atmospheric Rim Glow (FrontSide Fresnel — ZERO hard donut!)
+const atmoInnerMat=new THREE.ShaderMaterial({
+  transparent:true,blending:THREE.AdditiveBlending,side:THREE.FrontSide,depthWrite:false,
+  vertexShader:`
+    varying vec3 vNorm;varying vec3 vView;
+    void main(){
+      vec4 mv=modelViewMatrix*vec4(position,1.0);
+      vNorm=normalize(normalMatrix*normal);
+      vView=normalize(-mv.xyz);
+      gl_Position=projectionMatrix*mv;
+    }`,
+  fragmentShader:`
+    varying vec3 vNorm;varying vec3 vView;
+    void main(){
+      float f=pow(1.0-max(dot(vNorm,vView),0.0),3.4);
+      gl_FragColor=vec4(0.18,0.78,1.0,f*0.72);
+    }`
+});
+earthPivot.add(new THREE.Mesh(new THREE.SphereGeometry(EARTH_R*1.018,64,44),atmoInnerMat));
+
+// Subtle Soft Outer Atmospheric Halo (BackSide with +dot falloff so outer edge fades cleanly to 0!)
+const atmoOuterMat=new THREE.ShaderMaterial({
   transparent:true,blending:THREE.AdditiveBlending,side:THREE.BackSide,depthWrite:false,
   vertexShader:`
     varying vec3 vNorm;varying vec3 vView;
@@ -596,16 +616,17 @@ const atmoMat=new THREE.ShaderMaterial({
   fragmentShader:`
     varying vec3 vNorm;varying vec3 vView;
     void main(){
-      float f=pow(clamp(0.72-dot(vNorm,vView),0.0,1.0),2.6);
-      gl_FragColor=vec4(0.14,0.76,0.98,f*1.05);
+      float d=clamp(0.55+dot(vNorm,vView),0.0,1.0);
+      float f=pow(d,3.8);
+      gl_FragColor=vec4(0.14,0.74,0.98,f*0.58);
     }`
 });
-earthPivot.add(new THREE.Mesh(new THREE.SphereGeometry(EARTH_R*1.09,56,40),atmoMat));
+earthPivot.add(new THREE.Mesh(new THREE.SphereGeometry(EARTH_R*1.12,56,40),atmoOuterMat));
 
 // Subtle 3D orbital telemetry ring around Earth
 const orbitRing=new THREE.Mesh(
-  new THREE.TorusGeometry(EARTH_R*1.20,0.008,12,120),
-  new THREE.MeshBasicMaterial({color:0x22d3ee,transparent:true,opacity:0.32})
+  new THREE.TorusGeometry(EARTH_R*1.22,0.006,12,120),
+  new THREE.MeshBasicMaterial({color:0x22d3ee,transparent:true,opacity:0.30})
 );
 orbitRing.rotation.x=Math.PI*0.44;
 orbitRing.rotation.y=0.22;
@@ -626,19 +647,19 @@ const marianaBeacon=new THREE.Group();
 marianaBeacon.position.copy(marianaLocal);
 marianaBeacon.lookAt(marianaLocal.clone().multiplyScalar(2));
 const beaconCore=new THREE.Mesh(
-  new THREE.SphereGeometry(0.045,16,16),
+  new THREE.SphereGeometry(0.042,16,16),
   new THREE.MeshBasicMaterial({color:0xf43f5e})
 );
 const beaconRing=new THREE.Mesh(
-  new THREE.RingGeometry(0.06,0.095,32),
+  new THREE.RingGeometry(0.06,0.085,32),
   new THREE.MeshBasicMaterial({color:0xf59e0b,side:THREE.DoubleSide,transparent:true,opacity:0.9})
 );
 marianaBeacon.add(beaconCore,beaconRing);
 earthMesh.add(marianaBeacon);
 
-// 3D Orbiting Moon (cleanly framed in upper-left sky!)
+// 3D Orbiting Moon (cleanly separated from Earth halo in upper-left sky!)
 const moonMesh=new THREE.Mesh(
-  new THREE.SphereGeometry(0.24,36,24),
+  new THREE.SphereGeometry(0.20,36,24),
   new THREE.MeshStandardMaterial({map:makeMoonTexture(),roughness:0.92,metalness:0.04})
 );
 sceneGlobe.add(moonMesh);
@@ -657,72 +678,79 @@ const earthTexPromise=new Promise(resolve=>{
 /* SCENE B: 3D PEGUNUNGAN BAWAH LAUT & GUNUNG BERAPI (Mid-Ocean Ridge 3D!)   */
 /* ------------------------------------------------------------------------- */
 const sceneRidge=new THREE.Scene();
-sceneRidge.fog=new THREE.FogExp2(0x04101f,0.048);
-sceneRidge.add(new THREE.AmbientLight(0x1f4d73,1.1));
-const ridgeKey=new THREE.DirectionalLight(0x38bdf8,1.35);
-ridgeKey.position.set(-8,12,8);
+sceneRidge.fog=new THREE.FogExp2(0x030c18,0.056);
+sceneRidge.add(new THREE.AmbientLight(0x163854,0.95));
+const ridgeKey=new THREE.DirectionalLight(0x38bdf8,0.95);
+ridgeKey.position.set(-7,10,6);
 sceneRidge.add(ridgeKey);
-const magmaLight=new THREE.PointLight(0xff4d2e,3.6,12);
-magmaLight.position.set(1.8,3.2,-1.5);
+const magmaLight=new THREE.PointLight(0xff3d1f,5.2,14);
+magmaLight.position.set(1.4,3.8,-1.8);
 sceneRidge.add(magmaLight);
 
-const ridgeGeo=new THREE.PlaneGeometry(24,28,84,96);
+const ridgeGeo=new THREE.PlaneGeometry(24,26,84,92);
 ridgeGeo.rotateX(-Math.PI/2);
 const rPos=ridgeGeo.attributes.position;
 const rCol=new Float32Array(rPos.count*3);
-const cDeep=new THREE.Color('#041020'),cMid=new THREE.Color('#0c3b5e'),cPeak=new THREE.Color('#22d3ee'),cLava=new THREE.Color('#ff4d2e'),cTmp=new THREE.Color();
+const cDeep=new THREE.Color('#030b16'),cMid=new THREE.Color('#092944'),cPeak=new THREE.Color('#187ea8'),cLava=new THREE.Color('#ff3d1f'),cTmp=new THREE.Color();
 
 for(let i=0;i<rPos.count;i++){
   const x=rPos.getX(i),z=rPos.getZ(i);
-  // Dramatic diagonal Mid-Ocean Ridge + prominent volcanic cone at (1.8, -1.5)
-  const ridgeSpine=Math.exp(-Math.pow((x+z*0.26)*0.22,2))*2.9;
-  const f=fbmRidge(x*0.26+3.1,z*0.26+1.7)*3.4;
-  // Subsea volcano cone with glowing sunken caldera!
-  const dx=x-1.8,dz=z+1.5,distV=Math.sqrt(dx*dx+dz*dz);
-  let volc=Math.exp(-distV*distV*0.18)*4.4;
-  let crater=0;
-  if(distV<0.85){
-    crater=(1.0-distV/0.85);
-    volc-=crater*crater*1.55;
+  // Crisp Mid-Ocean Ridge mountain chain fading cleanly into deep ocean toward back (-z) so sky stays dark!
+  const depthFade=Math.exp(-Math.pow((z+2.2)/6.2,2));
+  const f=fbmRidge(x*0.30+3.1,z*0.28+1.7)*2.2*depthFade;
+  // Towering Subsea Volcano Cone right in prime frame at (1.4, -1.8) with glowing sunken caldera!
+  const dx=x-1.4,dz=z+1.8,distV=Math.sqrt(dx*dx+dz*dz);
+  let volc=Math.exp(-distV*distV*0.22)*4.6;
+  if(distV<0.75){
+    const cr=1.0-distV/0.75;
+    volc-=cr*cr*1.35;
   }
-  // Secondary tall peak on left (-3.1, -0.8)
-  const dx2=x+3.1,dz2=z+0.8,peak2=Math.exp(-(dx2*dx2+dz2*dz2)*0.22)*3.1;
-  const y=f*0.78+ridgeSpine*0.65+volc+peak2-2.6;
+  // Dramatic twin seamount peak on left (-2.3, -1.2)
+  const dx2=x+2.3,dz2=z+1.2,peak2=Math.exp(-(dx2*dx2+dz2*dz2)*0.24)*3.5;
+  // Third lower ridge peak center-back (-0.5, -4.4)
+  const dx3=x+0.5,dz3=z+4.4,peak3=Math.exp(-(dx3*dx3+dz3*dz3)*0.26)*2.6;
+  const y=f+volc+peak2+peak3-2.4;
   rPos.setY(i,y);
 
-  // Vertex bathymetric elevation + magma glow colors
-  const hNorm=Math.max(0,Math.min(1,(y+2.5)/5.2));
+  // Rich dark-abyssal bathymetry ramp + vivid glowing magma caldera!
+  const hNorm=Math.max(0,Math.min(1,(y+2.3)/5.0));
   if(hNorm<0.55) cTmp.copy(cDeep).lerp(cMid,hNorm/0.55);
   else cTmp.copy(cMid).lerp(cPeak,(hNorm-0.55)/0.45);
-  if(distV<1.55){
-    const lavaMix=Math.pow(Math.max(0,1.0-distV/1.55),1.7);
-    cTmp.lerp(cLava,lavaMix*0.95);
+  if(distV<1.65){
+    const lavaMix=Math.pow(Math.max(0,1.0-distV/1.65),1.5);
+    cTmp.lerp(cLava,lavaMix);
   }
   rCol[i*3]=cTmp.r;rCol[i*3+1]=cTmp.g;rCol[i*3+2]=cTmp.b;
 }
 ridgeGeo.setAttribute('color',new THREE.BufferAttribute(rCol,3));
 ridgeGeo.computeVertexNormals();
 
-// Solid bathymetric shaded terrain + crisp sonar wireframe contours!
+// Solid bathymetric shaded mountain range + crisp sonar wireframe contours!
 const ridgeSolid=new THREE.Mesh(ridgeGeo,new THREE.MeshLambertMaterial({vertexColors:true}));
-const ridgeWire=new THREE.Mesh(ridgeGeo,new THREE.MeshBasicMaterial({color:0x38bdf8,wireframe:true,transparent:true,opacity:0.24}));
+const ridgeWire=new THREE.Mesh(ridgeGeo,new THREE.MeshBasicMaterial({color:0x22d3ee,wireframe:true,transparent:true,opacity:0.32}));
 ridgeWire.position.y=0.025;
 sceneRidge.add(ridgeSolid,ridgeWire);
 
-// Glowing magma core disc inside subsea volcano caldera
+// Glowing molten magma core & halo inside volcano caldera!
 const magmaCore=new THREE.Mesh(
-  new THREE.SphereGeometry(0.42,20,16),
-  new THREE.MeshBasicMaterial({color:0xff6b2b})
+  new THREE.SphereGeometry(0.46,20,16),
+  new THREE.MeshBasicMaterial({color:0xff6a24})
 );
-magmaCore.position.set(1.8,2.15,-1.5);
-sceneRidge.add(magmaCore);
+magmaCore.position.set(1.4,1.55,-1.8);
+const magmaRing=new THREE.Mesh(
+  new THREE.RingGeometry(0.50,0.68,36),
+  new THREE.MeshBasicMaterial({color:0xf43f5e,side:THREE.DoubleSide,transparent:true,opacity:0.85})
+);
+magmaRing.rotation.x=-Math.PI/2;
+magmaRing.position.set(1.4,1.95,-1.8);
+sceneRidge.add(magmaCore,magmaRing);
 
-// 48 Rising 3D Volcanic Embers from the volcano crater!
-const embCount=48;
+// 56 Rising 3D Volcanic Embers erupting from the subsea volcano caldera!
+const embCount=56;
 const embGeo=new THREE.BufferGeometry();
 const embPos=new Float32Array(embCount*3);
 embGeo.setAttribute('position',new THREE.BufferAttribute(embPos,3));
-const embMat=new THREE.PointsMaterial({color:0xff7b36,size:0.16,transparent:true,opacity:0.9,blending:THREE.AdditiveBlending,depthWrite:false});
+const embMat=new THREE.PointsMaterial({color:0xff8533,size:0.20,transparent:true,opacity:0.95,blending:THREE.AdditiveBlending,depthWrite:false});
 sceneRidge.add(new THREE.Points(embGeo,embMat));
 
 /* ------------------------------------------------------------------------- */
@@ -742,14 +770,12 @@ const trenchGeo=new THREE.PlaneGeometry(24,34,90,110);
 trenchGeo.rotateX(-Math.PI/2);
 const tPos=trenchGeo.attributes.position;
 const tCol=new Float32Array(tPos.count*3);
-const cShelf=new THREE.Color('#0c3858'),cSlope=new THREE.Color('#1a2b4c'),cWarn=new THREE.Color('#d97706'),cAbyss=new THREE.Color('#e11d48');
+const cShelf=new THREE.Color('#0c3b5e'),cSlope=new THREE.Color('#102340'),cWarn=new THREE.Color('#7c2d68'),cAbyss=new THREE.Color('#e11d48');
 
 for(let i=0;i<tPos.count;i++){
   const x=tPos.getX(i),z=tPos.getZ(i);
-  // Gently curving Mariana subduction axis!
   const axisX=Math.sin(z*0.16)*1.45;
   const dist=Math.abs(x-axisX);
-  // Deep steep V-shaped trench down to -6.2 units + jagged abyssal cliffs on sides!
   const trenchCut=-6.4*Math.exp(-Math.pow(dist/2.65,1.65));
   const terrace=Math.sin(dist*2.2)*0.18*Math.exp(-dist*0.18);
   const cliffNoise=fbmRidge(x*0.30+5.2,z*0.24+2.1)*1.65;
@@ -757,12 +783,12 @@ for(let i=0;i<tPos.count;i++){
   const y=trenchCut+terrace+cliffNoise*0.72+sideRim+0.6;
   tPos.setY(i,y);
 
-  // Elevation color ramp: Cyan shelf -> Deep blue cliffs -> Amber slope -> Crimson Challenger Deep rift!
+  // Clean deep-sea elevation color ramp: Cyan shelf -> Sapphire cliffs -> Magenta-Crimson Challenger Deep rift (ZERO green!)
   if(y>-0.6){
     cTmp.copy(cSlope).lerp(cShelf,Math.min(1,(y+0.6)/2.6));
   }else if(y>-3.5){
     const u=(-0.6-y)/2.9;
-    cTmp.copy(cSlope).lerp(cWarn,u*0.55);
+    cTmp.copy(cSlope).lerp(cWarn,u*0.65);
   }else{
     const u=Math.min(1,(-3.5-y)/2.7);
     cTmp.copy(cWarn).lerp(cAbyss,u);
@@ -773,16 +799,16 @@ trenchGeo.setAttribute('color',new THREE.BufferAttribute(tCol,3));
 trenchGeo.computeVertexNormals();
 
 const trenchSolid=new THREE.Mesh(trenchGeo,new THREE.MeshLambertMaterial({vertexColors:true}));
-const trenchWire=new THREE.Mesh(trenchGeo,new THREE.MeshBasicMaterial({color:0x22d3ee,wireframe:true,transparent:true,opacity:0.25}));
+const trenchWire=new THREE.Mesh(trenchGeo,new THREE.MeshBasicMaterial({color:0x22d3ee,wireframe:true,transparent:true,opacity:0.26}));
 trenchWire.position.y=0.03;
 sceneTrench.add(trenchSolid,trenchWire);
 
-// Glowing Challenger Deep seismic rift beacon & rising sonar rings inside Mariana Trench!
+// Sleek razor-thin holographic sonar rings rising from Challenger Deep!
 const trenchRings=[];
 for(let i=0;i<3;i++){
   const rm=new THREE.Mesh(
-    new THREE.RingGeometry(0.45,0.54,48),
-    new THREE.MeshBasicMaterial({color:i===1?0xf59e0b:0x22d3ee,side:THREE.DoubleSide,transparent:true,opacity:0.75})
+    new THREE.RingGeometry(0.48,0.505,64),
+    new THREE.MeshBasicMaterial({color:i===1?0xf59e0b:0x22d3ee,side:THREE.DoubleSide,transparent:true,opacity:0.80})
   );
   rm.rotation.x=-Math.PI/2;
   sceneTrench.add(rm);
@@ -831,12 +857,12 @@ function render3D(t){
     beaconRing.scale.setScalar(0.8+bp*2.4);
     beaconRing.material.opacity=(1-bp)*0.95;
 
-    // Orbit 3D Moon gently across upper-left sky (ALWAYS strictly inside safe margins!)
-    moonMesh.position.set(-1.32+u*0.26, 2.74-u*0.12, -0.55+u*0.35);
+    // Orbit 3D Moon cleanly OUTSIDE Earth's halo in upper-left space (ALWAYS strictly inside safe margins!)
+    moonMesh.position.set(-1.46+u*0.18, 2.86-u*0.08, -0.55+u*0.25);
     moonMesh.rotation.y=t*0.35;
 
     // Camera cleanly framed for 9:16 vertical!
-    camera3D.position.set(0, 0, 9.05-easeU*0.45);
+    camera3D.position.set(0, 0, 9.25-easeU*0.40);
     camera3D.lookAt(0, 0, 0);
     camera3D.updateMatrixWorld();
 
@@ -844,11 +870,11 @@ function render3D(t){
 
     // Project 3D Moon & 3D Mariana Beacon to 2D SVG callouts (clamped inside safe bounds!)
     const mSc=toScreen(moonMesh.position);
-    const mx=Math.max(150,Math.min(310,mSc.x)),my=Math.max(185,Math.min(340,mSc.y));
+    const mx=Math.max(150,Math.min(280,mSc.x)),my=Math.max(175,Math.min(310,mSc.y));
     $('#trkMoonRing').setAttribute('cx',mx.toFixed(1));$('#trkMoonRing').setAttribute('cy',my.toFixed(1));
     $('#trkMoonLine').setAttribute('x1',(mx+52).toFixed(1));$('#trkMoonLine').setAttribute('y1',my.toFixed(1));
-    $('#trkMoonLine').setAttribute('x2',(mx+120).toFixed(1));$('#trkMoonLine').setAttribute('y2',my.toFixed(1));
-    const mbx=Math.min(545,mx+120);
+    $('#trkMoonLine').setAttribute('x2',(mx+110).toFixed(1));$('#trkMoonLine').setAttribute('y2',my.toFixed(1));
+    const mbx=Math.min(545,mx+110);
     $('#trkMoonBox').setAttribute('x',mbx.toFixed(1));$('#trkMoonBox').setAttribute('y',(my-27).toFixed(1));
     $('#trkMoonTxt').setAttribute('x',(mbx+20).toFixed(1));$('#trkMoonTxt').setAttribute('y',(my+8).toFixed(1));
 
@@ -861,31 +887,34 @@ function render3D(t){
     $('#trkSea').setAttribute('opacity',(seaVis*0.98).toFixed(2));
     const sbx=Math.max(105,Math.min(530,sx-120));
     $('#trkSeaLine').setAttribute('x1',sx.toFixed(1));$('#trkSeaLine').setAttribute('y1',(sy+56).toFixed(1));
-    $('#trkSeaLine').setAttribute('x2',(sbx+220).toFixed(1));$('#trkSeaLine').setAttribute('y2','880');
-    $('#trkSeaBox').setAttribute('x',sbx.toFixed(1));$('#trkSeaBox').setAttribute('y','880');
-    $('#trkSeaTxt').setAttribute('x',(sbx+22).toFixed(1));$('#trkSeaTxt').setAttribute('y','915');
+    $('#trkSeaLine').setAttribute('x2',(sbx+220).toFixed(1));$('#trkSeaLine').setAttribute('y2','895');
+    $('#trkSeaBox').setAttribute('x',sbx.toFixed(1));$('#trkSeaBox').setAttribute('y','895');
+    $('#trkSeaTxt').setAttribute('x',(sbx+22).toFixed(1));$('#trkSeaTxt').setAttribute('y','930');
 
   }else if(t>=7.65 && t<17.75){
     // HERO 3D #2: 3D Pegunungan Bawah Laut & Gunung Berapi Fly-Through (Berkas 00 Beat 2)
     const lt=t-7.65;
     glAlpha=lt<0.55?(lt/0.55):(t>17.15?Math.max(0,(17.75-t)/0.60):1);
 
-    // Smooth cinematic 3D orbital fly-through sweeping past the Mid-Ocean Ridge toward the erupting volcano!
+    // Dramatic low-angle 3D fly-through framing towering mountain silhouettes & erupting subsea volcano against dark abyssal ocean!
     const u=Math.min(1,lt/9.6);
-    camera3D.position.set(-2.6+u*4.2, 4.9-u*0.8, 12.2-u*3.6);
-    camera3D.lookAt(0.4+u*0.7, -1.9, -1.2); // Keeps peaks framed cleanly in y=240..1020px!
+    camera3D.position.set(-2.4+u*3.6, 3.2-u*0.2, 13.4-u*2.8);
+    camera3D.lookAt(0.1+u*0.4, -0.35, -1.6); // Dark ocean visible above peaks (HUD stays crisp!) & glowing volcano front-and-center!
     camera3D.updateMatrixWorld();
 
-    // Pulse subsea volcano magma & rise 48 3D ember particles!
-    magmaLight.intensity=3.2+Math.sin(t*5.0)*0.9;
+    // Pulse subsea volcano magma & rise 56 3D glowing ember particles!
+    magmaLight.intensity=4.4+Math.sin(t*5.5)*1.2;
+    const mp=(t*0.8)%1;
+    magmaRing.scale.setScalar(0.85+mp*1.5);
+    magmaRing.material.opacity=(1-mp)*0.85;
     const ep=embGeo.attributes.position.array;
     for(let i=0;i<embCount;i++){
-      const ph=(t*0.36+i/embCount)%1;
-      const ang=i*2.399+t*1.2;
-      const rad=0.12+ph*0.95;
-      ep[i*3]=1.8+Math.cos(ang)*rad;
-      ep[i*3+1]=2.2+ph*4.2;
-      ep[i*3+2]=-1.5+Math.sin(ang)*rad;
+      const ph=(t*0.38+i/embCount)%1;
+      const ang=i*2.399+t*1.3;
+      const rad=0.14+ph*1.05;
+      ep[i*3]=1.4+Math.cos(ang)*rad;
+      ep[i*3+1]=1.75+ph*4.0;
+      ep[i*3+2]=-1.8+Math.sin(ang)*rad;
     }
     embGeo.attributes.position.needsUpdate=true;
 
