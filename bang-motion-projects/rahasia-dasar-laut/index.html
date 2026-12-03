@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="id">
-<!-- Made with the Bang Motion skill v1.19.0 — Selective Three.js 3D + Zero-Clipping Investigative Editorial Edition (9:16) -->
+<!-- Made with the Bang Motion skill v1.19.0 — v4 Cinema-Grade Selective Three.js Isobath 3D + Gacrux Documentary Edition (9:16) -->
 <head>
 <meta charset="utf-8">
-<title>Rahasia Dunia yang Tersembunyi di Dasar Laut — Selective 3D Editorial Edition (9:16)</title>
+<title>Rahasia Dunia yang Tersembunyi di Dasar Laut — v4 Cinema-Grade + Gacrux (9:16)</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#05101d;
+  --bg:#040e1a;
   --ink:#F2F7FB;
   --mute:#93B0C9;
   --cyan:#22D3EE;
@@ -21,11 +21,10 @@ html,body{margin:0;height:100%;background:#02060c;overflow:hidden}
 }
 #bgMood{
   position:absolute;inset:0;pointer-events:none;z-index:1;
-  background:radial-gradient(95% 75% at 50% 34%,#113050 0%,#061424 58%,#02070f 100%);
+  background:radial-gradient(95% 75% at 50% 34%,#0f2c4c 0%,#051221 58%,#01060d 100%);
 }
-/* Subtle underwater volumetric god-rays */
 #godRays{
-  position:absolute;inset:0;pointer-events:none;z-index:2;opacity:.20;
+  position:absolute;inset:0;pointer-events:none;z-index:2;opacity:.18;
   background:
     conic-gradient(from 156deg at 50% -18%,transparent 0deg,rgba(34,211,238,.16) 12deg,transparent 24deg,rgba(147,197,253,.12) 36deg,transparent 48deg,rgba(34,211,238,.15) 60deg,transparent 74deg);
 }
@@ -35,8 +34,8 @@ html,body{margin:0;height:100%;background:#02060c;overflow:hidden}
 }
 /* Bottom contrast pocket BEHIND #world text so headlines stay 100% pure bright white */
 #textPocket{
-  position:absolute;left:0;right:0;bottom:0;height:800px;pointer-events:none;z-index:6;
-  background:linear-gradient(0deg,rgba(2,7,14,.96) 0%,rgba(2,8,16,.78) 54%,transparent 100%);
+  position:absolute;left:0;right:0;bottom:0;height:810px;pointer-events:none;z-index:6;
+  background:linear-gradient(0deg,rgba(2,6,13,.96) 0%,rgba(2,7,15,.80) 54%,transparent 100%);
 }
 /* Crisp Flat 2D Editorial World — NEVER tilted, NEVER zoomed past safe bounds! */
 #world{
@@ -47,12 +46,11 @@ html,body{margin:0;height:100%;background:#02060c;overflow:hidden}
 .w{display:inline-block;white-space:nowrap;margin:0 .09em;opacity:0;will-change:transform,opacity}
 .plx{position:absolute;inset:0;pointer-events:none;will-change:transform}
 
-/* Subtle dark bathymetric grid backdrop */
 .gridBg{
   position:absolute;left:-2000px;top:-2000px;width:11000px;height:12500px;pointer-events:none;
   background-image:
-    linear-gradient(rgba(34,211,238,.05) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(34,211,238,.05) 1px,transparent 1px);
+    linear-gradient(rgba(34,211,238,.048) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(34,211,238,.048) 1px,transparent 1px);
   background-size:120px 120px;
 }
 
@@ -70,7 +68,6 @@ html,body{margin:0;height:100%;background:#02060c;overflow:hidden}
   color:rgba(222,238,250,.94);white-space:nowrap;
 }
 
-/* Editorial investigative stamps */
 .stamp{
   position:absolute;padding:6px 18px;border:5px solid var(--red);border-radius:6px;
   background:rgba(14,6,10,.92);color:var(--red);font-family:"IBM Plex Mono",monospace;
@@ -79,27 +76,25 @@ html,body{margin:0;height:100%;background:#02060c;overflow:hidden}
 }
 .stamp.amb{border-color:var(--amber);color:var(--amber)}
 
-/* Crisp Flat 2D Investigative Telemetry / Data Panels */
 .panel{
   position:absolute;padding:22px 26px;border:2px solid rgba(34,211,238,.40);
   background:rgba(5,16,30,.90);box-shadow:0 22px 44px rgba(0,0,0,.60),inset 0 0 28px rgba(34,211,238,.05);
   opacity:0;box-sizing:border-box;will-change:transform,filter;
 }
 .panel.warn{border-color:rgba(244,63,94,.62);background:rgba(20,7,13,.92);box-shadow:0 22px 44px rgba(0,0,0,.65),inset 0 0 32px rgba(244,63,94,.08)}
+.panel.glass{background:rgba(4,14,26,.82);border-color:rgba(34,211,238,.48)}
 .pHead{
   font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:700;
   letter-spacing:.13em;color:var(--cyan);margin-bottom:12px;text-transform:uppercase;
 }
 .panel.warn .pHead{color:var(--red)}
 
-/* Investigative Display Headlines (strictly inside 880px safe area x=100..980!) */
 .line{
   position:absolute;width:880px;font-family:"Barlow Condensed",sans-serif;font-weight:800;
   font-size:86px;line-height:.98;letter-spacing:-.01em;color:var(--ink);opacity:0;
-  text-shadow:0 10px 28px rgba(0,0,0,.78);
+  text-shadow:0 10px 28px rgba(0,0,0,.80);
 }
 .line.ctr{text-align:center}
-/* Corner target brackets [ keyword ] */
 .br{position:relative;display:inline-block;padding:4px 18px 8px;margin:0 .04em;color:var(--red)}
 .br.amb{color:var(--amber)}
 .br.cy{color:var(--cyan)}
@@ -111,7 +106,6 @@ html,body{margin:0;height:100%;background:#02060c;overflow:hidden}
 .br i::before{top:0;border-top:5px solid currentColor}
 .br i::after{bottom:0;border-bottom:5px solid currentColor}
 
-/* Editorial serif italic connector */
 .serif{
   position:absolute;width:880px;font-family:"Newsreader",Georgia,serif;font-style:italic;
   font-weight:500;font-size:41px;line-height:1.22;color:#C2DAF0;opacity:0;
@@ -119,7 +113,6 @@ html,body{margin:0;height:100%;background:#02060c;overflow:hidden}
 }
 .serif.ctr{text-align:center}
 
-/* Crisp Editorial Pills & Credits */
 .pill{
   position:absolute;padding:8px 16px;background:rgba(4,14,26,.92);
   border:2px solid rgba(34,211,238,.66);color:var(--ink);
@@ -133,15 +126,12 @@ html,body{margin:0;height:100%;background:#02060c;overflow:hidden}
   position:absolute;font-family:"IBM Plex Mono",monospace;font-size:23px;font-weight:500;
   letter-spacing:.08em;color:rgba(175,204,228,.84);opacity:0;white-space:nowrap;
 }
-
-/* Deep-plane Ghost Typography */
 .ghost{
   position:absolute;font-family:"Barlow Condensed",sans-serif;font-weight:900;
-  font-size:250px;line-height:.84;letter-spacing:-.02em;color:rgba(147,176,201,.09);
+  font-size:250px;line-height:.84;letter-spacing:-.02em;color:rgba(147,176,201,.085);
   white-space:nowrap;opacity:0;pointer-events:none;
 }
 
-/* Evidence strips (Berkas 05) */
 .evItem{
   padding:14px 20px;margin-bottom:12px;background:rgba(6,19,34,.92);
   border-left:6px solid var(--cyan);border-top:1px solid rgba(34,211,238,.28);
@@ -152,10 +142,18 @@ html,body{margin:0;height:100%;background:#02060c;overflow:hidden}
 }
 .evDot{width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);flex-shrink:0}
 
+/* 6 Illustrated Deep-Sea Species Specimen Cards (Berkas 03) */
+.spGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.spCard{
+  background:rgba(7,22,38,.86);border:1px solid rgba(34,211,238,.30);border-radius:5px;
+  padding:8px 10px;display:flex;align-items:center;gap:10px;opacity:0;
+}
+.spCard svg{width:46px;height:36px;flex-shrink:0}
+.spLbl{font-family:"IBM Plex Mono",monospace;font-size:15px;font-weight:700;letter-spacing:.05em;color:#D8EEF9;line-height:1.2}
+.spSub{font-family:"IBM Plex Mono",monospace;font-size:12px;color:#7CA8C8;display:block;margin-top:2px}
+
 /* Stage-space 3D Callout Overlay SVG (tracks 3D Globe Moon & Mariana Trench cleanly inside safe margins!) */
 #track3D{position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;z-index:11;opacity:0}
-
-/* Subtle Underwater Marine Snow */
 #marineSnow{position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;z-index:13}
 #alertStrobe{
   position:absolute;inset:0;pointer-events:none;opacity:0;z-index:16;
@@ -174,7 +172,7 @@ html,body{margin:0;height:100%;background:#02060c;overflow:hidden}
   background:radial-gradient(70% 60% at 50% 45%,rgba(34,211,238,.32),rgba(244,63,94,.14) 55%,transparent 82%);
 }
 
-/* Guaranteed Single-Line Investigative REC + Live Depth HUD (ends at y=92px -> 93px clear above content!) */
+/* Guaranteed Single-Line Investigative REC + Live Depth HUD (ends at y=92px -> 86px+ clear above content!) */
 #hudTop{
   position:absolute;left:54px;right:54px;top:42px;display:flex;justify-content:space-between;
   align-items:center;padding-bottom:12px;border-bottom:1px solid rgba(147,176,201,.26);
@@ -202,14 +200,14 @@ html,body{margin:0;height:100%;background:#02060c;overflow:hidden}
 <div id="stage">
   <div id="bgMood"></div>
   <div id="godRays"></div>
-  <!-- Selective Three.js WebGL Canvas (Globe 3D, Underwater Mountains 3D, Mariana Trench 3D) -->
+  <!-- Selective Three.js WebGL Canvas (v4 Isobath Contour Shaders + NASA Relief Globe + Glowing Sprites) -->
   <canvas id="glStage" width="1080" height="1920"></canvas>
   <div id="textPocket"></div>
 
   <div id="world">
     <div class="gridBg"></div>
 
-    <!-- Subtle Deep Ghost Typography (2D Editorial Accent) -->
+    <!-- Subtle Deep Ghost Typography -->
     <div class="plx" id="planeDeep">
       <div class="ghost" id="g0" style="left:100px;top:155px">MISTERI</div>
       <div class="ghost" id="g1" style="left:2300px;top:155px">70%</div>
@@ -221,31 +219,30 @@ html,body{margin:0;height:100%;background:#02060c;overflow:hidden}
     </div>
 
     <!-- ========================================================================= -->
-    <!-- BERKAS 00 (center 540, 960) — 0.00s..17.72s                               -->
-    <!-- HERO 3D #1: 3D Globe Bumi & Bulan (0..7.5s)                               -->
-    <!-- HERO 3D #2: 3D Pegunungan Bawah Laut & Gunung Berapi (7.6..17.7s)         -->
+    <!-- BERKAS 00 (center 540, 960) — 0.00s..27.65s                               -->
+    <!-- HERO 3D #1: 3D Globe Bumi (Relief Bump + Awan 3D + Fresnel) (0..11.1s)    -->
+    <!-- HERO 3D #2: 3D Pegunungan Bawah Laut Isobath & Gunung Berapi (11.2..27.6) -->
     <!-- ========================================================================= -->
-    <div class="credit" id="b0GlobeCap" style="left:100px;width:880px;top:1025px;text-align:center;color:var(--cyan)">MODEL GLOBE 3D · ARSIP NASA BLUE MARBLE</div>
+    <div class="credit" id="b0GlobeCap" style="left:100px;width:880px;top:1025px;text-align:center;color:var(--cyan)">MODEL GLOBE 3D · RELIEF SRTM &amp; AWAN GLOBAL NASA</div>
     <div class="serif" id="b0Ser1" style="left:100px;top:1165px">Manusia telah menjelajahi luar angkasa, namun...</div>
     <div class="line t" id="b0Line1" style="left:100px;top:1245px">Dasar laut Bumi<br>masih menjadi <span class="br"><i></i>misteri</span></div>
 
-    <!-- Beat 2 (7.6s..17.7s): Editorial callout pills over 3D Underwater Mountain Range & Subsea Volcano -->
-    <div class="pill" id="b0P1" style="left:100px;top:245px">PEGUNUNGAN RAKSASA · 3D</div>
-    <div class="pill red" id="b0P2" style="left:535px;top:385px">GUNUNG BERAPI LAUT</div>
+    <!-- Beat 2 (11.28s..27.65s): Safe-zone pills over 3D Isobath Underwater Mountains & Volcano -->
+    <div class="pill" id="b0P1" style="left:100px;top:240px">PEGUNUNGAN RAKSASA · 3D</div>
+    <div class="pill red" id="b0P2" style="left:535px;top:375px">GUNUNG BERAPI LAUT</div>
     <div class="pill amb" id="b0P3" style="left:100px;top:945px">EKOSISTEM TANPA MATAHARI</div>
-    <div class="credit" id="b0RidgeCap" style="left:100px;width:880px;top:1045px;text-align:left;color:rgba(165,194,219,.82)">MODEL TOPOGRAFI BATIMETRI 3D · PUNGGUNG TENGAH SAMUDRA</div>
+    <div class="credit" id="b0RidgeCap" style="left:100px;width:880px;top:1045px;text-align:left;color:rgba(175,204,228,.86)">KONTUR ISOBAT BATIMETRI 3D · PUNGGUNG TENGAH SAMUDRA</div>
 
     <div class="serif" id="b0Ser2" style="left:100px;top:1165px">Di bawah samudra, tersembunyi kehidupan</div>
     <div class="line t" id="b0Line2" style="left:100px;top:1245px">yang bertahan tanpa<br><span class="br amb"><i></i>sinar matahari</span></div>
 
     <!-- ========================================================================= -->
-    <!-- BERKAS 01 (center 2740, 960) — 17.72s..28.31s                             -->
-    <!-- HERO 3D #3 (Part 1): 3D Palung Mariana Orbital Flyover + 2D 70% Panel     -->
+    <!-- BERKAS 01 (center 2740, 960) — 27.65s..40.59s                             -->
+    <!-- HERO 3D #3 (Part 1): 3D Palung Mariana Isobath Canyon + 2D 70% Panel      -->
     <!-- ========================================================================= -->
-    <div class="pill amb" id="b1Tag" style="left:2300px;top:210px">MODEL 3D · PALUNG MARIANA · 10.984 M</div>
-    <div class="credit" id="b1Sub" style="left:2302px;top:815px;color:var(--cyan)">SAMUDRA PASIFIK BARAT · BATIMETRI 3D</div>
+    <div class="pill amb" id="b1Tag" style="left:2300px;top:205px">KONTUR 3D · PALUNG MARIANA · 10.984 M</div>
+    <div class="credit" id="b1Sub" style="left:2302px;top:815px;color:var(--cyan)">SAMUDRA PASIFIK BARAT · BATIMETRI ISOBAT 3D</div>
 
-    <!-- Crisp Flat 2D 70% Ocean vs 30% Land Bar Panel (strictly 880px wide, zero clip!) -->
     <div class="panel" id="b1Panel" style="left:2300px;top:885px;width:880px">
       <div class="pHead" style="display:flex;justify-content:space-between">
         <span>CAKUPAN LAUTAN BUMI</span>
@@ -268,7 +265,7 @@ html,body{margin:0;height:100%;background:#02060c;overflow:hidden}
     <div class="credit" id="b1Cred" style="left:2302px;top:1475px">DUNIA YANG JAUH BERBEDA DI KEDALAMAN</div>
 
     <!-- ========================================================================= -->
-    <!-- BERKAS 02 (center 4940, 960) — 28.31s..45.04s — PURE 2D EDITORIAL         -->
+    <!-- BERKAS 02 (center 4940, 960) — 40.59s..65.34s — PURE 2D EDITORIAL         -->
     <!-- ========================================================================= -->
     <div class="card" id="b2Vent" style="left:4500px;top:195px;width:632px;height:455px;border-radius:8px">
       <img id="b2VentImg" src="img/vent_chimney.png" alt="Cerobong Hidrotermal NOAA">
@@ -277,7 +274,6 @@ html,body{margin:0;height:100%;background:#02060c;overflow:hidden}
     </div>
     <div class="stamp" id="b2Stamp" style="left:4940px;top:178px">400°C</div>
 
-    <!-- Crisp Flat 2D Graduated Thermometer Gauge (2°C -> 400°C) -->
     <div class="panel warn" id="b2Therm" style="left:5156px;top:195px;width:224px;height:455px;padding:18px;text-align:center">
       <div class="pHead" style="font-size:20px;margin-bottom:6px">SUHU AIR</div>
       <svg viewBox="0 0 112 310" style="width:106px;margin:0 auto;display:block">
@@ -296,7 +292,6 @@ html,body{margin:0;height:100%;background:#02060c;overflow:hidden}
       <div id="b2TempNum" style="font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:35px;color:var(--cyan);font-variant-numeric:tabular-nums;margin-top:4px">2°C</div>
     </div>
 
-    <!-- Bottom Row: NOAA Tube Worms + Chemosynthesis Chain -->
     <div class="card" id="b2Worms" style="left:4500px;top:678px;width:426px;height:425px;border-radius:8px">
       <img id="b2WormsImg" src="img/tubeworms_vent.png" alt="Cacing Tabung Hidrotermal NOAA">
       <div class="cap">EKOSISTEM VENT · NOAA</div>
@@ -317,51 +312,115 @@ html,body{margin:0;height:100%;background:#02060c;overflow:hidden}
       </svg>
     </div>
 
+    <!-- Zero-dead-air Beat 1 context strip (replaced cleanly by main headline on Beat 2!) -->
+    <div class="serif" id="b2Ser0" style="left:4500px;top:1165px">Air panas kaya mineral menyembur dari</div>
+    <div class="line t" id="b2Line0" style="left:4500px;top:1245px">lubang <span class="br"><i></i>hidrotermal</span><br>dasar kerak Bumi</div>
+
     <div class="serif" id="b2Ser" style="left:4500px;top:1165px">Mikroorganisme bertahan hidup dengan</div>
     <div class="line t" id="b2Line" style="left:4500px;top:1245px">menggunakan<br><span class="br cy"><i></i>energi kimia</span> kerak Bumi</div>
 
     <!-- ========================================================================= -->
-    <!-- BERKAS 03 (center 4940, 3960) — 45.04s..54.24s — PURE 2D EDITORIAL        -->
+    <!-- BERKAS 03 (center 4940, 3960) — 65.34s..83.73s — PURE 2D EDITORIAL        -->
+    <!-- UPGRADED: 6 Distinct Scientific Deep-Sea Species Silhouettes!             -->
     <!-- ========================================================================= -->
-    <div class="card" id="b3Jelly" style="left:4500px;top:3195px;width:880px;height:485px;border-radius:8px">
+    <div class="card" id="b3Jelly" style="left:4500px;top:3195px;width:880px;height:480px;border-radius:8px">
       <img id="b3JellyImg" src="img/jelly_deep.png" alt="Ubur-ubur Laut Dalam NOAA" style="filter:contrast(1.18) saturate(1.18) brightness(.92)">
       <div class="cap">UBUR-UBUR LAUT DALAM · NOAA OKEANOS</div>
     </div>
     <div class="stamp amb" id="b3Stamp" style="left:5140px;top:3178px">EKSTREM</div>
 
-    <div class="panel" id="b3Tel" style="left:4500px;top:3710px;width:428px;height:390px">
+    <div class="panel" id="b3Tel" style="left:4500px;top:3705px;width:398px;height:398px">
       <div class="pHead">KONDISI HABITAT</div>
-      <svg viewBox="0 0 365 284" style="width:100%;display:block">
-        <text x="0" y="28" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="22" fill="#FDA4AF">TEKANAN · EKSTREM</text>
-        <rect x="0" y="42" width="360" height="18" rx="3" fill="rgba(255,255,255,.10)"/>
+      <svg viewBox="0 0 345 292" style="width:100%;display:block">
+        <text x="0" y="28" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="21" fill="#FDA4AF">TEKANAN · EKSTREM</text>
+        <rect x="0" y="42" width="340" height="18" rx="3" fill="rgba(255,255,255,.10)"/>
         <rect id="b3Bar1" x="0" y="42" width="0" height="18" rx="3" fill="#F43F5E"/>
 
-        <text x="0" y="118" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="22" fill="#FDE68A">CAHAYA · 0% GELAP TOTAL</text>
-        <rect x="0" y="132" width="360" height="18" rx="3" fill="rgba(255,255,255,.10)"/>
-        <rect x="0" y="132" width="12" height="18" rx="3" fill="#F59E0B"/>
+        <text x="0" y="120" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="21" fill="#FDE68A">CAHAYA · 0% GELAP</text>
+        <rect x="0" y="134" width="340" height="18" rx="3" fill="rgba(255,255,255,.10)"/>
+        <rect x="0" y="134" width="12" height="18" rx="3" fill="#F59E0B"/>
 
-        <text x="0" y="208" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="22" fill="#A5F3FC">SUHU · 1°C — 4°C</text>
-        <rect x="0" y="222" width="360" height="18" rx="3" fill="rgba(255,255,255,.10)"/>
-        <rect id="b3Bar3" x="0" y="222" width="0" height="18" rx="3" fill="#22D3EE"/>
+        <text x="0" y="212" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="21" fill="#A5F3FC">SUHU · 1°C — 4°C</text>
+        <rect x="0" y="226" width="340" height="18" rx="3" fill="rgba(255,255,255,.10)"/>
+        <rect id="b3Bar3" x="0" y="226" width="0" height="18" rx="3" fill="#22D3EE"/>
       </svg>
     </div>
-    <div class="panel" id="b3GridPanel" style="left:4952px;top:3710px;width:428px;height:390px">
-      <div class="pHead">SPESIES LAUT DALAM</div>
-      <svg id="b3SpecGrid" viewBox="0 0 400 284" style="width:100%;display:block"></svg>
+
+    <!-- Upgraded 6 Distinct Illustrated Deep-Sea Species Catalog (Zero Repeated Icons!) -->
+    <div class="panel" id="b3GridPanel" style="left:4922px;top:3705px;width:458px;height:398px;padding:20px 22px">
+      <div class="pHead">KATALOG SPESIES ABISAL</div>
+      <div class="spGrid">
+        <div class="spCard" id="sp1">
+          <svg viewBox="0 0 60 44"><path d="M12 24 C14 10 34 8 44 18 L54 12 L52 32 L44 26 C35 35 16 36 12 24 Z" fill="#1e496e" stroke="#22D3EE" stroke-width="1.8"/><path d="M18 14 C16 4 6 4 6 12" fill="none" stroke="#F59E0B" stroke-width="1.8"/><circle cx="6" cy="13" r="3.2" fill="#FDE68A"/><path d="M14 25 L19 22 L22 26 L26 22" fill="none" stroke="#fff" stroke-width="1.5"/></svg>
+          <div><span class="spLbl">ANGLERFISH</span><span class="spSub">2.000 M</span></div>
+        </div>
+        <div class="spCard" id="sp2">
+          <svg viewBox="0 0 60 44"><path d="M18 26 C18 12 24 8 30 8 C36 8 42 12 42 26 C44 33 38 35 34 32 C31 36 29 36 26 32 C22 35 16 33 18 26 Z" fill="#2b3d63" stroke="#A5F3FC" stroke-width="1.8"/><ellipse cx="16" cy="16" rx="6" ry="3.5" transform="rotate(-20 16 16)" fill="#38BDF8"/><ellipse cx="44" cy="16" rx="6" ry="3.5" transform="rotate(20 44 16)" fill="#38BDF8"/><circle cx="26" cy="21" r="2" fill="#fff"/><circle cx="34" cy="21" r="2" fill="#fff"/></svg>
+          <div><span class="spLbl">DUMBO OCTO</span><span class="spSub">4.000 M</span></div>
+        </div>
+        <div class="spCard" id="sp3">
+          <svg viewBox="0 0 60 44"><path d="M30 6 C38 8 44 18 48 34 C40 30 35 36 30 32 C25 36 20 30 12 34 C16 18 22 8 30 6 Z" fill="#521b30" stroke="#F43F5E" stroke-width="1.8"/><circle cx="25" cy="19" r="2.5" fill="#22D3EE"/><circle cx="35" cy="19" r="2.5" fill="#22D3EE"/><circle cx="20" cy="29" r="1.5" fill="#FDE68A"/><circle cx="40" cy="29" r="1.5" fill="#FDE68A"/></svg>
+          <div><span class="spLbl">VAMP. SQUID</span><span class="spSub">3.000 M</span></div>
+        </div>
+        <div class="spCard" id="sp4">
+          <svg viewBox="0 0 60 44"><ellipse cx="30" cy="22" rx="20" ry="11" fill="#2a3b4e" stroke="#93B0C9" stroke-width="1.8"/><path d="M18 13 L18 31 M24 11 L24 33 M30 11 L30 33 M36 11 L36 33 M42 13 L42 31" stroke="#38BDF8" stroke-width="1.4"/><path d="M10 18 L4 12 M10 26 L4 32" stroke="#93B0C9" stroke-width="1.5"/></svg>
+          <div><span class="spLbl">GIANT ISOPOD</span><span class="spSub">2.500 M</span></div>
+        </div>
+        <div class="spCard" id="sp5">
+          <svg viewBox="0 0 60 44"><path d="M8 22 C16 16 32 18 52 24 C34 26 18 29 8 22 Z" fill="#17344f" stroke="#22D3EE" stroke-width="1.8"/><path d="M10 23 L13 17 L16 24 L19 18" fill="none" stroke="#FDE68A" stroke-width="1.5"/><circle cx="24" cy="23" r="1.5" fill="#22D3EE"/><circle cx="31" cy="23.5" r="1.5" fill="#22D3EE"/><circle cx="38" cy="24" r="1.5" fill="#22D3EE"/></svg>
+          <div><span class="spLbl">VIPERFISH</span><span class="spSub">4.400 M</span></div>
+        </div>
+        <div class="spCard" id="sp6">
+          <svg viewBox="0 0 60 44"><path d="M22 38 L22 18 M30 38 L30 14 M38 38 L38 20" stroke="#cbd5e1" stroke-width="4.5" stroke-linecap="round"/><path d="M22 16 C18 10 26 10 22 16 Z M30 12 C25 5 35 5 30 12 Z M38 18 C34 12 42 12 38 18 Z" fill="#F43F5E" stroke="#F59E0B" stroke-width="1.6"/></svg>
+          <div><span class="spLbl">TUBE WORM</span><span class="spSub">2.800 M</span></div>
+        </div>
+      </div>
     </div>
 
     <div class="serif" id="b3Ser" style="left:4500px;top:4165px">Makhluk hidup ditemukan bertahan dalam</div>
     <div class="line t" id="b3Line" style="left:4500px;top:4245px">kegelapan total &amp;<br>tekanan <span class="br amb"><i></i>ekstrem</span></div>
 
     <!-- ========================================================================= -->
-    <!-- BERKAS 04 (center 2740, 3960) — 54.24s..69.80s                            -->
-    <!-- HERO 3D #3 (Part 2): 3D Palung Mariana Abyssal Dive + 2D Crush Telemetry  -->
+    <!-- BERKAS 04 (center 2740, 3960) — 83.73s..108.00s                           -->
+    <!-- Beat 1 (83.7..91.8s): 3D Palung Mariana Dive + EVEREST SCALE COMPARISON!  -->
+    <!-- Beat 2-3 (91.9..108s): 2D ROV + 1.100 ATM Hydrostatic Crush Climax!       -->
     <!-- ========================================================================= -->
-    <!-- Beat 1 (54.24..58.65s): Unobstructed 3D Mariana Trench Dive callout -->
-    <div class="pill red" id="b4DiveTag" style="left:2300px;top:3215px">PENYELAMAN 3D · PALUNG MARIANA</div>
-    <div class="credit" id="b4DiveSub" style="left:2302px;top:4035px;color:#FDA4AF">KEDALAMAN MAKSIMUM · 10.984 METER · ZONA HADAL</div>
+    <div class="pill red" id="b4DiveTag" style="left:2300px;top:3210px">PENYELAMAN 3D · PALUNG MARIANA</div>
 
-    <!-- Beat 2 (58.75..69.80s): Crisp Flat 2D ROV + Hydrostatic Crush Telemetry -->
+    <!-- ICONIC EDITORIAL SCALE COMPARISON: Inverted Mount Everest (8.849 M) inside Mariana Trench (10.984 M)! -->
+    <div class="panel glass" id="b4Everest" style="left:2300px;top:3695px;width:880px;height:415px">
+      <div class="pHead" style="display:flex;justify-content:space-between">
+        <span>PERBANDINGAN SKALA KEDALAMAN</span>
+        <span style="color:var(--amber)">+2.135 M AIR DI ATAS EVEREST</span>
+      </div>
+      <svg viewBox="0 0 820 320" style="width:100%;display:block">
+        <!-- Waterline 0 M -->
+        <line x1="0" y1="22" x2="820" y2="22" stroke="#22D3EE" stroke-width="3"/>
+        <text x="8" y="16" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="18" fill="#22D3EE">0 M · PERMUKAAN LAUT</text>
+
+        <!-- Mariana Trench V-profile background -->
+        <path d="M0 22 L120 110 L240 298 L580 298 L700 110 L820 22 L820 318 L0 318 Z" fill="rgba(8,25,44,.65)" stroke="rgba(34,211,238,.36)" stroke-width="2"/>
+
+        <!-- Inverted Mount Everest Peak (8.849 M = 80.5% of 10.984 M -> y=22 to y=244!) -->
+        <g id="b4EvPeak">
+          <polygon points="245,22 575,22 410,244" fill="rgba(245,158,11,.22)" stroke="#F59E0B" stroke-width="3"/>
+          <polygon points="365,184 455,184 410,244" fill="rgba(253,230,138,.45)"/>
+          <line x1="410" y1="22" x2="410" y2="244" stroke="#F59E0B" stroke-width="2" stroke-dasharray="6 5"/>
+          <text x="410" y="106" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="38" fill="#FDE68A">GUNUNG EVEREST</text>
+          <text x="410" y="138" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="20" fill="#F59E0B">8.849 METER (DIBALIK)</text>
+        </g>
+
+        <!-- Remaining +2.135 M abyssal gap down to 10.984 M! -->
+        <line x1="410" y1="246" x2="410" y2="296" stroke="#F43F5E" stroke-width="4"/>
+        <circle cx="410" cy="298" r="8" fill="#F43F5E" stroke="#fff" stroke-width="2.5"/>
+        <line x1="210" y1="298" x2="610" y2="298" stroke="#F43F5E" stroke-width="2.5" stroke-dasharray="8 6"/>
+        <text x="410" y="286" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="19" fill="#FDA4AF">10.984 M · CHALLENGER DEEP (PALUNG MARIANA)</text>
+      </svg>
+    </div>
+    <div class="serif" id="b4DiveSer" style="left:2300px;top:4165px">Misteri terbesarnya adalah seberapa banyak</div>
+    <div class="line t" id="b4DiveLine" style="left:2300px;top:4245px">dunia terdalam yang<br><span class="br amb"><i></i>belum terjamah</span></div>
+
+    <!-- Beat 2-3 (91.9s..108.0s): Crisp Flat 2D ROV + Hydrostatic Crush Telemetry -->
     <div class="card" id="b4Rov" style="left:2300px;top:3195px;width:880px;height:430px;border-radius:8px">
       <img id="b4RovImg" src="img/rov_canyon.png" alt="ROV Deep Discoverer NOAA">
       <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" viewBox="0 0 880 430">
@@ -406,13 +465,12 @@ html,body{margin:0;height:100%;background:#02060c;overflow:hidden}
     <div class="line t" id="b4Line" style="left:2300px;top:4245px">bisa <span class="br"><i></i>hancur</span> sebelum<br>mencapai dasar</div>
 
     <!-- ========================================================================= -->
-    <!-- BERKAS 05 (center 540, 3960) — 69.80s..81.61s — PURE 2D EDITORIAL         -->
+    <!-- BERKAS 05 (center 540, 3960) — 108.00s..126.96s — PURE 2D EDITORIAL       -->
     <!-- ========================================================================= -->
     <div class="card" id="b5Nod" style="left:100px;top:3195px;width:880px;height:485px;border-radius:8px">
       <img id="b5NodImg" src="img/nodules_seafloor.png" alt="Nodul Mineral Dasar Laut NOAA">
       <div class="cap">NODUL MINERAL DASAR LAUT · NOAA</div>
     </div>
-    <!-- Live 360° Bathymetry Sonar Radar + 5 Reactive Detection Blips -->
     <svg id="b5Sonar" style="position:absolute;left:100px;top:3195px;width:880px;height:485px;pointer-events:none;opacity:0" viewBox="0 0 880 485">
       <circle cx="440" cy="242" r="190" fill="none" stroke="rgba(34,211,238,.36)" stroke-width="2" stroke-dasharray="8 8"/>
       <circle cx="440" cy="242" r="118" fill="none" stroke="rgba(34,211,238,.45)" stroke-width="2"/>
@@ -433,8 +491,8 @@ html,body{margin:0;height:100%;background:#02060c;overflow:hidden}
     <div class="line t" id="b5Line" style="left:100px;top:4245px">petunjuk <span class="br cy"><i></i>asal-usul</span><br>kehidupan di Bumi</div>
 
     <!-- ========================================================================= -->
-    <!-- BERKAS 06 (center 540, 6960) — 81.61s..102.72s                            -->
-    <!-- HERO 3D #3 (Part 3): 3D Mariana Trench -> Surface Horizon Grand Finale    -->
+    <!-- BERKAS 06 (center 540, 6960) — 126.96s..159.65s                           -->
+    <!-- HERO 3D #3 (Part 3): 3D Mariana Trench Isobath -> Surface Grand Finale!   -->
     <!-- ========================================================================= -->
     <svg id="b6Overlay" style="position:absolute;left:0;top:6150px;width:1080px;height:980px;opacity:0;pointer-events:none" viewBox="0 0 1080 980">
       <text x="540" y="135" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="600" font-size="24" letter-spacing="6" fill="rgba(180,210,235,.82)">LUAR ANGKASA</text>
@@ -447,30 +505,33 @@ html,body{margin:0;height:100%;background:#02060c;overflow:hidden}
         <circle id="b6R3" r="24" fill="none" stroke="#22D3EE" stroke-width="2" opacity="0"/>
         <circle r="13" fill="#F59E0B" stroke="#fff" stroke-width="3"/>
       </g>
-      <rect x="200" y="545" width="680" height="48" rx="6" fill="rgba(3,12,24,.78)" stroke="rgba(245,158,11,.55)" stroke-width="1.5"/>
+      <rect x="200" y="545" width="680" height="48" rx="6" fill="rgba(3,12,24,.82)" stroke="rgba(245,158,11,.60)" stroke-width="1.5"/>
       <text x="540" y="577" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="24" letter-spacing="3" fill="#FDE68A">&gt;80% DASAR LAUT BELUM TERPETAKAN</text>
     </svg>
 
+    <!-- Beat 1 setup line (131s..141.8s -> Zero dead air!) -->
+    <div class="serif ctr" id="b6Ser0" style="left:100px;top:7165px">Tepat di bawah permukaan yang kita kenal,</div>
+    <div class="line ctr t" id="b6Line0" style="left:100px;top:7245px;font-size:80px">terdapat dunia yang<br><span class="br cy"><i></i>belum terungkap</span></div>
+
+    <!-- Beat 2 powerful closing punchline (142.4s..159.65s!) -->
     <div class="serif ctr" id="b6Ser" style="left:100px;top:7165px">Penemuan terbesar manusia bukan di luar angkasa,</div>
     <div class="line ctr t" id="b6Line" style="left:100px;top:7245px;font-size:80px">melainkan tersembunyi tepat<br><span class="br amb"><i></i>di bawah kaki kita</span></div>
     <div class="credit" id="b6End" style="left:100px;width:880px;top:7520px;text-align:center;color:var(--cyan)">BERKAS DITUTUP · ARSIP SAMUDRA BUMI</div>
   </div>
 
-  <!-- Dynamic 3D-to-2D Projected Reticles for 3D Globe (Moon & Mariana Trench) — ALWAYS Clamped Inside Safe Area! -->
+  <!-- Dynamic 3D-to-2D Projected Reticles for 3D Globe (Moon & Mariana Trench) -->
   <svg id="track3D" viewBox="0 0 1080 1920">
-    <!-- Moon reticle + leader line + pill -->
     <g id="trkMoon">
-      <circle id="trkMoonRing" cx="220" cy="240" r="52" fill="none" stroke="#22D3EE" stroke-width="3" stroke-dasharray="9 7"/>
-      <line id="trkMoonLine" x1="272" y1="240" x2="355" y2="240" stroke="#22D3EE" stroke-width="2.5"/>
-      <rect id="trkMoonBox" x="355" y="212" width="430" height="54" rx="6" fill="rgba(4,14,26,.92)" stroke="#22D3EE" stroke-width="2"/>
-      <text id="trkMoonTxt" x="377" y="247" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="22" letter-spacing="2" fill="#E0F7FF">LUAR ANGKASA · TERPETAKAN</text>
+      <circle id="trkMoonRing" cx="220" cy="240" r="46" fill="none" stroke="#22D3EE" stroke-width="2.5" stroke-dasharray="8 6"/>
+      <line id="trkMoonLine" x1="266" y1="240" x2="345" y2="240" stroke="#22D3EE" stroke-width="2"/>
+      <rect id="trkMoonBox" x="345" y="213" width="430" height="52" rx="6" fill="rgba(4,14,26,.92)" stroke="#22D3EE" stroke-width="2"/>
+      <text id="trkMoonTxt" x="367" y="247" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="22" letter-spacing="2" fill="#E0F7FF">LUAR ANGKASA · TERPETAKAN</text>
     </g>
-    <!-- Mariana Trench beacon reticle + leader line + pill -->
     <g id="trkSea">
-      <circle id="trkSeaRing" cx="540" cy="600" r="56" fill="none" stroke="#F43F5E" stroke-width="3.5" stroke-dasharray="10 8"/>
-      <line id="trkSeaLine" x1="585" y1="635" x2="585" y2="855" stroke="#F43F5E" stroke-width="2.5"/>
-      <rect id="trkSeaBox" x="500" y="855" width="440" height="54" rx="6" fill="rgba(20,6,12,.92)" stroke="#F43F5E" stroke-width="2"/>
-      <text id="trkSeaTxt" x="524" y="890" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="22" letter-spacing="2" fill="#FDA4AF">DASAR LAUT · PALUNG MARIANA</text>
+      <circle id="trkSeaRing" cx="540" cy="600" r="52" fill="none" stroke="#F43F5E" stroke-width="3" stroke-dasharray="9 7"/>
+      <line id="trkSeaLine" x1="585" y1="635" x2="585" y2="895" stroke="#F43F5E" stroke-width="2"/>
+      <rect id="trkSeaBox" x="500" y="895" width="440" height="52" rx="6" fill="rgba(20,6,12,.92)" stroke="#F43F5E" stroke-width="2"/>
+      <text id="trkSeaTxt" x="524" y="929" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="22" letter-spacing="2" fill="#FDA4AF">DASAR LAUT · PALUNG MARIANA</text>
     </g>
   </svg>
 
@@ -492,17 +553,16 @@ html,body{margin:0;height:100%;background:#02060c;overflow:hidden}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const W=1080,H=1920,DUR=102.72,NS='http://www.w3.org/2000/svg';
+const W=1080,H=1920,DUR=159.65,NS='http://www.w3.org/2000/svg';
 function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
 addEventListener('resize',fit);fit();
 
 /* ========================================================================= */
-/* 1. SELECTIVE THREE.JS 3D ENGINE                                           */
-/*    Strictly 3 Hero Geographic 3D Subjects:                                */
-/*      (A) 3D Globe Bumi & Bulan (Berkas 00 Beat 1: 0.0..7.55s)             */
-/*      (B) 3D Pegunungan Bawah Laut & Gunung Berapi (Berkas 00: 7.4..17.7s) */
-/*      (C) 3D Palung Mariana (Berkas 01, Berkas 04, Berkas 06)              */
-/*    Purely 2D Editorial Berkas (02, 03, 05) turn WebGL off cleanly!        */
+/* 1. v4 CINEMA-GRADE SELECTIVE THREE.JS ENGINE                              */
+/*    (A) 3D Globe Bumi (NASA Blue Marble + SRTM Bump + 3D Cloud Shell)      */
+/*    (B) 3D Pegunungan Bawah Laut (Custom GLSL Isobath Contour Shader!)     */
+/*    (C) 3D Palung Mariana (Custom GLSL Isobath Canyon + Live ROV Beam!)    */
+/*    + Velvety Circular Glow Sprites (ZERO square pixel particles!)         */
 /* ========================================================================= */
 const glCanvas=$('#glStage');
 const renderer=new THREE.WebGLRenderer({canvas:glCanvas,alpha:true,antialias:true,preserveDrawingBuffer:true});
@@ -512,7 +572,6 @@ renderer.setClearColor(0x000000,0);
 
 const camera3D=new THREE.PerspectiveCamera(44,W/H,0.1,140);
 
-/* Deterministic hash noise helper (ZERO Math.random!) */
 function hash2(x,y){
   const s=Math.sin(x*127.1+y*311.7)*43758.5453123;
   return s-Math.floor(s);
@@ -533,7 +592,21 @@ function fbmRidge(x,y){
   return v;
 }
 
-/* Helper: procedural cratered Moon texture */
+/* Soft Radial Gaussian Circular Particle Sprite (eliminates ugly square WebGL points!) */
+function makeGlowSprite(inner='rgba(255,255,255,1)',mid='rgba(255,210,160,0.65)'){
+  const cv=document.createElement('canvas');cv.width=64;cv.height=64;
+  const ctx=cv.getContext('2d');
+  const g=ctx.createRadialGradient(32,32,2,32,32,30);
+  g.addColorStop(0,inner);
+  g.addColorStop(0.35,mid);
+  g.addColorStop(0.75,'rgba(255,140,80,0.15)');
+  g.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=g;ctx.fillRect(0,0,64,64);
+  const tex=new THREE.CanvasTexture(cv);tex.needsUpdate=true;return tex;
+}
+const emberSprite=makeGlowSprite('rgba(255,245,215,1)','rgba(255,115,45,0.78)');
+const bokehSprite=makeGlowSprite('rgba(235,248,255,0.95)','rgba(56,189,248,0.45)');
+
 function makeMoonTexture(){
   const cv=document.createElement('canvas');cv.width=512;cv.height=256;
   const ctx=cv.getContext('2d');
@@ -549,40 +622,49 @@ function makeMoonTexture(){
 }
 
 /* ------------------------------------------------------------------------- */
-/* SCENE A: 3D GLOBE BUMI + SOFT FRESNEL ATMOSPHERE + BULAN + MARIANA BEACON */
+/* SCENE A: v4 3D GLOBE BUMI (SRTM Bump Relief + 3D Cloud Shell + Fresnel!)  */
 /* ------------------------------------------------------------------------- */
 const sceneGlobe=new THREE.Scene();
 sceneGlobe.add(new THREE.AmbientLight(0x4b749e,0.92));
-const sunLight=new THREE.DirectionalLight(0xfff6e5,1.15);
+const sunLight=new THREE.DirectionalLight(0xfff6e5,1.22);
 sunLight.position.set(-5.5,3.8,6.5);
 sceneGlobe.add(sunLight);
-const rimLight=new THREE.DirectionalLight(0x22d3ee,0.55);
+const rimLight=new THREE.DirectionalLight(0x22d3ee,0.58);
 rimLight.position.set(5,-2,-4);
 sceneGlobe.add(rimLight);
 
-// 3D Starfield
+// Soft Circular 3D Starfield
 const starGeo=new THREE.BufferGeometry();
-const starPos=new Float32Array(260*3);
-for(let i=0;i<260;i++){
+const starPos=new Float32Array(240*3);
+for(let i=0;i<240;i++){
   starPos[i*3]=(hash2(i,10.1)-0.5)*28;
   starPos[i*3+1]=(hash2(i,20.3)-0.5)*36;
   starPos[i*3+2]=-6-hash2(i,30.7)*18;
 }
 starGeo.setAttribute('position',new THREE.BufferAttribute(starPos,3));
-sceneGlobe.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xdbeeff,size:0.085,transparent:true,opacity:0.78})));
+sceneGlobe.add(new THREE.Points(starGeo,new THREE.PointsMaterial({
+  map:bokehSprite,color:0xe2f2ff,size:0.22,transparent:true,opacity:0.82,blending:THREE.AdditiveBlending,depthWrite:false
+})));
 
 const earthPivot=new THREE.Group();
-earthPivot.position.set(0,1.34,0); // Projects cleanly at screen y=605px with 155px+ safe L/R margins!
+earthPivot.position.set(0,1.34,0);
 sceneGlobe.add(earthPivot);
 
 const EARTH_R=1.38;
 const earthMat=new THREE.MeshStandardMaterial({
-  color:0xffffff,roughness:0.84,metalness:0.04
+  color:0xffffff,roughness:0.84,metalness:0.04,bumpScale:0.09
 });
-const earthMesh=new THREE.Mesh(new THREE.SphereGeometry(EARTH_R,72,48),earthMat);
+const earthMesh=new THREE.Mesh(new THREE.SphereGeometry(EARTH_R,80,56),earthMat);
 earthPivot.add(earthMesh);
 
-// Photorealistic Soft Inner Atmospheric Rim Glow (FrontSide Fresnel — ZERO hard donut!)
+// Separate Rotating 3D Translucent Cloud Sphere (NASA Fair Weather Cloud Map!)
+const cloudMat=new THREE.MeshStandardMaterial({
+  color:0xffffff,transparent:true,opacity:0.38,roughness:0.95,metalness:0.0,depthWrite:false
+});
+const cloudMesh=new THREE.Mesh(new THREE.SphereGeometry(EARTH_R*1.014,64,44),cloudMat);
+earthPivot.add(cloudMesh);
+
+// Photorealistic Dual-Layer Soft Fresnel Atmosphere
 const atmoInnerMat=new THREE.ShaderMaterial({
   transparent:true,blending:THREE.AdditiveBlending,side:THREE.FrontSide,depthWrite:false,
   vertexShader:`
@@ -600,9 +682,8 @@ const atmoInnerMat=new THREE.ShaderMaterial({
       gl_FragColor=vec4(0.18,0.78,1.0,f*0.72);
     }`
 });
-earthPivot.add(new THREE.Mesh(new THREE.SphereGeometry(EARTH_R*1.018,64,44),atmoInnerMat));
+earthPivot.add(new THREE.Mesh(new THREE.SphereGeometry(EARTH_R*1.022,64,44),atmoInnerMat));
 
-// Subtle Soft Outer Atmospheric Halo (BackSide with +dot falloff so outer edge fades cleanly to 0!)
 const atmoOuterMat=new THREE.ShaderMaterial({
   transparent:true,blending:THREE.AdditiveBlending,side:THREE.BackSide,depthWrite:false,
   vertexShader:`
@@ -623,10 +704,10 @@ const atmoOuterMat=new THREE.ShaderMaterial({
 });
 earthPivot.add(new THREE.Mesh(new THREE.SphereGeometry(EARTH_R*1.12,56,40),atmoOuterMat));
 
-// Subtle 3D orbital telemetry ring around Earth
+// Sleek 3D orbital telemetry ring
 const orbitRing=new THREE.Mesh(
-  new THREE.TorusGeometry(EARTH_R*1.22,0.006,12,120),
-  new THREE.MeshBasicMaterial({color:0x22d3ee,transparent:true,opacity:0.30})
+  new THREE.TorusGeometry(EARTH_R*1.22,0.0055,12,120),
+  new THREE.MeshBasicMaterial({color:0x22d3ee,transparent:true,opacity:0.28})
 );
 orbitRing.rotation.x=Math.PI*0.44;
 orbitRing.rotation.y=0.22;
@@ -642,179 +723,244 @@ function latLonToVec3(latDeg,lonDeg,r){
      r*Math.sin(phi)*Math.sin(theta)
   );
 }
-const marianaLocal=latLonToVec3(11.35,142.20,EARTH_R*1.015);
+const marianaLocal=latLonToVec3(11.35,142.20,EARTH_R*1.022);
 const marianaBeacon=new THREE.Group();
 marianaBeacon.position.copy(marianaLocal);
 marianaBeacon.lookAt(marianaLocal.clone().multiplyScalar(2));
-const beaconCore=new THREE.Mesh(
-  new THREE.SphereGeometry(0.042,16,16),
-  new THREE.MeshBasicMaterial({color:0xf43f5e})
-);
+const beaconCore=new THREE.Mesh(new THREE.SphereGeometry(0.042,16,16),new THREE.MeshBasicMaterial({color:0xf43f5e}));
 const beaconRing=new THREE.Mesh(
-  new THREE.RingGeometry(0.06,0.085,32),
+  new THREE.RingGeometry(0.06,0.082,32),
   new THREE.MeshBasicMaterial({color:0xf59e0b,side:THREE.DoubleSide,transparent:true,opacity:0.9})
 );
 marianaBeacon.add(beaconCore,beaconRing);
 earthMesh.add(marianaBeacon);
 
-// 3D Orbiting Moon (cleanly separated from Earth halo in upper-left sky!)
 const moonMesh=new THREE.Mesh(
   new THREE.SphereGeometry(0.20,36,24),
   new THREE.MeshStandardMaterial({map:makeMoonTexture(),roughness:0.92,metalness:0.04})
 );
 sceneGlobe.add(moonMesh);
 
-// Load real NASA Blue Marble equirectangular texture deterministically before OPENER.ready!
-const earthTexPromise=new Promise(resolve=>{
-  const loader=new THREE.TextureLoader();
-  loader.load('img/earth_equirect.jpg',tex=>{
-    tex.anisotropy=4;
-    earthMat.map=tex;earthMat.needsUpdate=true;
-    resolve();
-  },undefined,()=>{resolve();});
+// Load ALL 3 NASA Earth textures deterministically before OPENER.ready!
+const texLoader=new THREE.TextureLoader();
+const loadTex=url=>new Promise(res=>texLoader.load(url,t=>{t.anisotropy=4;res(t);},undefined,()=>res(null)));
+const earthAssetsPromise=Promise.all([
+  loadTex('img/earth_equirect.jpg'),
+  loadTex('img/earth_bump.jpg'),
+  loadTex('img/earth_clouds.jpg'),
+]).then(([colT,bumpT,cloudT])=>{
+  if(colT){earthMat.map=colT;}
+  if(bumpT){earthMat.bumpMap=bumpT;}
+  earthMat.needsUpdate=true;
+  if(cloudT){cloudMat.alphaMap=cloudT;cloudMat.needsUpdate=true;}
 });
 
 /* ------------------------------------------------------------------------- */
-/* SCENE B: 3D PEGUNUNGAN BAWAH LAUT & GUNUNG BERAPI (Mid-Ocean Ridge 3D!)   */
+/* SCENE B: v4 3D PEGUNUNGAN BAWAH LAUT & GUNUNG BERAPI                      */
+/* CUSTOM GLSL ISOBATH TOPOGRAPHIC CONTOUR SHADER (NO COARSE WIREFRAME!)     */
 /* ------------------------------------------------------------------------- */
 const sceneRidge=new THREE.Scene();
-sceneRidge.fog=new THREE.FogExp2(0x030c18,0.056);
-sceneRidge.add(new THREE.AmbientLight(0x163854,0.95));
-const ridgeKey=new THREE.DirectionalLight(0x38bdf8,0.95);
-ridgeKey.position.set(-7,10,6);
-sceneRidge.add(ridgeKey);
-const magmaLight=new THREE.PointLight(0xff3d1f,5.2,14);
-magmaLight.position.set(1.4,3.8,-1.8);
-sceneRidge.add(magmaLight);
-
-const ridgeGeo=new THREE.PlaneGeometry(24,26,84,92);
+const ridgeGeo=new THREE.PlaneGeometry(24,26,132,144);
 ridgeGeo.rotateX(-Math.PI/2);
 const rPos=ridgeGeo.attributes.position;
-const rCol=new Float32Array(rPos.count*3);
-const cDeep=new THREE.Color('#030b16'),cMid=new THREE.Color('#092944'),cPeak=new THREE.Color('#187ea8'),cLava=new THREE.Color('#ff3d1f'),cTmp=new THREE.Color();
 
 for(let i=0;i<rPos.count;i++){
   const x=rPos.getX(i),z=rPos.getZ(i);
-  // Crisp Mid-Ocean Ridge mountain chain fading cleanly into deep ocean toward back (-z) so sky stays dark!
   const depthFade=Math.exp(-Math.pow((z+2.2)/6.2,2));
-  const f=fbmRidge(x*0.30+3.1,z*0.28+1.7)*2.2*depthFade;
-  // Towering Subsea Volcano Cone right in prime frame at (1.4, -1.8) with glowing sunken caldera!
+  const f=fbmRidge(x*0.30+3.1,z*0.28+1.7)*2.25*depthFade;
   const dx=x-1.4,dz=z+1.8,distV=Math.sqrt(dx*dx+dz*dz);
-  let volc=Math.exp(-distV*distV*0.22)*4.6;
-  if(distV<0.75){
-    const cr=1.0-distV/0.75;
-    volc-=cr*cr*1.35;
+  let volc=Math.exp(-distV*distV*0.22)*4.65;
+  if(distV<0.78){
+    const cr=1.0-distV/0.78;
+    volc-=cr*cr*1.40;
   }
-  // Dramatic twin seamount peak on left (-2.3, -1.2)
-  const dx2=x+2.3,dz2=z+1.2,peak2=Math.exp(-(dx2*dx2+dz2*dz2)*0.24)*3.5;
-  // Third lower ridge peak center-back (-0.5, -4.4)
-  const dx3=x+0.5,dz3=z+4.4,peak3=Math.exp(-(dx3*dx3+dz3*dz3)*0.26)*2.6;
-  const y=f+volc+peak2+peak3-2.4;
-  rPos.setY(i,y);
-
-  // Rich dark-abyssal bathymetry ramp + vivid glowing magma caldera!
-  const hNorm=Math.max(0,Math.min(1,(y+2.3)/5.0));
-  if(hNorm<0.55) cTmp.copy(cDeep).lerp(cMid,hNorm/0.55);
-  else cTmp.copy(cMid).lerp(cPeak,(hNorm-0.55)/0.45);
-  if(distV<1.65){
-    const lavaMix=Math.pow(Math.max(0,1.0-distV/1.65),1.5);
-    cTmp.lerp(cLava,lavaMix);
-  }
-  rCol[i*3]=cTmp.r;rCol[i*3+1]=cTmp.g;rCol[i*3+2]=cTmp.b;
+  const dx2=x+2.3,dz2=z+1.2,peak2=Math.exp(-(dx2*dx2+dz2*dz2)*0.24)*3.55;
+  const dx3=x+0.5,dz3=z+4.4,peak3=Math.exp(-(dx3*dx3+dz3*dz3)*0.26)*2.65;
+  rPos.setY(i,f+volc+peak2+peak3-2.4);
 }
-ridgeGeo.setAttribute('color',new THREE.BufferAttribute(rCol,3));
 ridgeGeo.computeVertexNormals();
 
-// Solid bathymetric shaded mountain range + crisp sonar wireframe contours!
-const ridgeSolid=new THREE.Mesh(ridgeGeo,new THREE.MeshLambertMaterial({vertexColors:true}));
-const ridgeWire=new THREE.Mesh(ridgeGeo,new THREE.MeshBasicMaterial({color:0x22d3ee,wireframe:true,transparent:true,opacity:0.32}));
-ridgeWire.position.y=0.025;
-sceneRidge.add(ridgeSolid,ridgeWire);
+const ridgeUniforms={
+  uTime:{value:0},
+  uMagmaPulse:{value:1.0},
+};
+const ridgeShaderMat=new THREE.ShaderMaterial({
+  uniforms:ridgeUniforms,
+  vertexShader:`
+    varying vec3 vWorldPos;
+    varying vec3 vNorm;
+    varying vec3 vViewDir;
+    void main(){
+      vec4 wp=modelMatrix*vec4(position,1.0);
+      vWorldPos=wp.xyz;
+      vNorm=normalize(mat3(modelMatrix)*normal);
+      vec4 mv=viewMatrix*wp;
+      vViewDir=normalize(-mv.xyz);
+      gl_Position=projectionMatrix*mv;
+    }`,
+  fragmentShader:`
+    uniform float uTime;
+    uniform float uMagmaPulse;
+    varying vec3 vWorldPos;
+    varying vec3 vNorm;
+    varying vec3 vViewDir;
+    void main(){
+      vec3 N=normalize(vNorm);
+      vec3 V=normalize(vViewDir);
+      vec3 L=normalize(vec3(-0.55,0.78,0.45));
+      float diff=max(dot(N,L),0.0);
+      float rim=pow(1.0-max(dot(N,V),0.0),2.6);
 
-// Glowing molten magma core & halo inside volcano caldera!
-const magmaCore=new THREE.Mesh(
-  new THREE.SphereGeometry(0.46,20,16),
-  new THREE.MeshBasicMaterial({color:0xff6a24})
-);
-magmaCore.position.set(1.4,1.55,-1.8);
+      // Rich deep-sea bathymetric elevation shading
+      float hNorm=clamp((vWorldPos.y+2.4)/4.8,0.0,1.0);
+      vec3 col=mix(vec3(0.015,0.048,0.095),vec3(0.045,0.185,0.315),smoothstep(0.0,0.62,hNorm));
+      col=mix(col,vec3(0.11,0.42,0.58),smoothstep(0.58,1.0,hNorm));
+      col*=(0.42+0.78*diff);
+      col+=vec3(0.12,0.76,0.96)*rim*0.36;
+
+      // Razor-sharp Anti-Aliased Topographic Isobath Elevation Contour Lines (National Geographic Style!)
+      float minorIso=1.0-smoothstep(0.0,0.052,abs(fract(vWorldPos.y*2.4)-0.5));
+      float majorIso=1.0-smoothstep(0.0,0.068,abs(fract(vWorldPos.y*0.6)-0.5));
+      vec3 isoCol=mix(vec3(0.10,0.68,0.92),vec3(0.45,0.92,1.0),majorIso);
+      col+=isoCol*(minorIso*0.24+majorIso*0.58)*smoothstep(-2.3,-1.2,vWorldPos.y);
+
+      // Glowing Subsea Volcano Magma Caldera + Radiated Orange Lava Glow on Slopes!
+      vec2 vDelta=vWorldPos.xz-vec2(1.4,-1.8);
+      float distV=length(vDelta);
+      float craterGlow=pow(clamp(1.0-distV/1.75,0.0,1.0),1.8)*smoothstep(0.3,1.8,vWorldPos.y);
+      float coreHot=pow(clamp(1.0-distV/0.72,0.0,1.0),1.4)*smoothstep(0.7,1.7,vWorldPos.y);
+      vec3 lava=mix(vec3(0.95,0.18,0.12),vec3(1.0,0.62,0.18),coreHot)*uMagmaPulse;
+      col+=lava*(craterGlow*1.15+coreHot*1.35);
+
+      // Deep ocean exponential depth fog blending smoothly into #030b16
+      float camDist=length(cameraPosition-vWorldPos);
+      float fogF=1.0-exp(-pow(camDist*0.048,2.0));
+      col=mix(col,vec3(0.014,0.042,0.088),clamp(fogF,0.0,0.96));
+      gl_FragColor=vec4(col,1.0);
+    }`
+});
+sceneRidge.add(new THREE.Mesh(ridgeGeo,ridgeShaderMat));
+
+// Glowing molten magma core & pulsing crater halo
+const magmaCore=new THREE.Mesh(new THREE.SphereGeometry(0.42,20,16),new THREE.MeshBasicMaterial({color:0xff7426}));
+magmaCore.position.set(1.4,1.58,-1.8);
 const magmaRing=new THREE.Mesh(
-  new THREE.RingGeometry(0.50,0.68,36),
+  new THREE.RingGeometry(0.50,0.58,48),
   new THREE.MeshBasicMaterial({color:0xf43f5e,side:THREE.DoubleSide,transparent:true,opacity:0.85})
 );
 magmaRing.rotation.x=-Math.PI/2;
 magmaRing.position.set(1.4,1.95,-1.8);
 sceneRidge.add(magmaCore,magmaRing);
 
-// 56 Rising 3D Volcanic Embers erupting from the subsea volcano caldera!
-const embCount=56;
+// 64 Soft Glowing Circular Volcanic Embers (ZERO square pixels!)
+const embCount=64;
 const embGeo=new THREE.BufferGeometry();
 const embPos=new Float32Array(embCount*3);
 embGeo.setAttribute('position',new THREE.BufferAttribute(embPos,3));
-const embMat=new THREE.PointsMaterial({color:0xff8533,size:0.20,transparent:true,opacity:0.95,blending:THREE.AdditiveBlending,depthWrite:false});
-sceneRidge.add(new THREE.Points(embGeo,embMat));
+sceneRidge.add(new THREE.Points(embGeo,new THREE.PointsMaterial({
+  map:emberSprite,color:0xff9548,size:0.46,transparent:true,opacity:0.95,blending:THREE.AdditiveBlending,depthWrite:false
+})));
 
 /* ------------------------------------------------------------------------- */
-/* SCENE C: 3D PALUNG MARIANA (Volumetric Bathymetric Subduction Trench 3D!) */
+/* SCENE C: v4 3D PALUNG MARIANA                                             */
+/* CUSTOM GLSL ISOBATH BATHYMETRY CANYON + LIVE MOVING 3D ROV SPOTLIGHT!     */
 /* ------------------------------------------------------------------------- */
 const sceneTrench=new THREE.Scene();
-sceneTrench.fog=new THREE.FogExp2(0x030c18,0.044);
-sceneTrench.add(new THREE.AmbientLight(0x1b4568,1.05));
-const trenchKey=new THREE.DirectionalLight(0x22d3ee,1.25);
-trenchKey.position.set(6,14,6);
-sceneTrench.add(trenchKey);
-const riftLight=new THREE.PointLight(0xf43f5e,2.8,14);
-riftLight.position.set(0,-4.2,0);
-sceneTrench.add(riftLight);
-
-const trenchGeo=new THREE.PlaneGeometry(24,34,90,110);
+const trenchGeo=new THREE.PlaneGeometry(24,34,128,150);
 trenchGeo.rotateX(-Math.PI/2);
 const tPos=trenchGeo.attributes.position;
-const tCol=new Float32Array(tPos.count*3);
-const cShelf=new THREE.Color('#0c3b5e'),cSlope=new THREE.Color('#102340'),cWarn=new THREE.Color('#7c2d68'),cAbyss=new THREE.Color('#e11d48');
 
 for(let i=0;i<tPos.count;i++){
   const x=tPos.getX(i),z=tPos.getZ(i);
   const axisX=Math.sin(z*0.16)*1.45;
   const dist=Math.abs(x-axisX);
   const trenchCut=-6.4*Math.exp(-Math.pow(dist/2.65,1.65));
-  const terrace=Math.sin(dist*2.2)*0.18*Math.exp(-dist*0.18);
+  const terrace=Math.sin(dist*2.4)*0.18*Math.exp(-dist*0.18);
   const cliffNoise=fbmRidge(x*0.30+5.2,z*0.24+2.1)*1.65;
   const sideRim=Math.exp(-Math.pow((dist-4.6)/2.0,2))*1.15;
-  const y=trenchCut+terrace+cliffNoise*0.72+sideRim+0.6;
-  tPos.setY(i,y);
-
-  // Clean deep-sea elevation color ramp: Cyan shelf -> Sapphire cliffs -> Magenta-Crimson Challenger Deep rift (ZERO green!)
-  if(y>-0.6){
-    cTmp.copy(cSlope).lerp(cShelf,Math.min(1,(y+0.6)/2.6));
-  }else if(y>-3.5){
-    const u=(-0.6-y)/2.9;
-    cTmp.copy(cSlope).lerp(cWarn,u*0.65);
-  }else{
-    const u=Math.min(1,(-3.5-y)/2.7);
-    cTmp.copy(cWarn).lerp(cAbyss,u);
-  }
-  tCol[i*3]=cTmp.r;tCol[i*3+1]=cTmp.g;tCol[i*3+2]=cTmp.b;
+  tPos.setY(i,trenchCut+terrace+cliffNoise*0.72+sideRim+0.6);
 }
-trenchGeo.setAttribute('color',new THREE.BufferAttribute(tCol,3));
 trenchGeo.computeVertexNormals();
 
-const trenchSolid=new THREE.Mesh(trenchGeo,new THREE.MeshLambertMaterial({vertexColors:true}));
-const trenchWire=new THREE.Mesh(trenchGeo,new THREE.MeshBasicMaterial({color:0x22d3ee,wireframe:true,transparent:true,opacity:0.26}));
-trenchWire.position.y=0.03;
-sceneTrench.add(trenchSolid,trenchWire);
+const trenchUniforms={
+  uRiftColor:{value:new THREE.Color(0xf43f5e)},
+  uRiftPower:{value:1.0},
+  uSpotPos:{value:new THREE.Vector3(0,-1.5,-2.0)},
+  uSpotPower:{value:0.0},
+};
+const trenchShaderMat=new THREE.ShaderMaterial({
+  uniforms:trenchUniforms,
+  vertexShader:`
+    varying vec3 vWorldPos;
+    varying vec3 vNorm;
+    varying vec3 vViewDir;
+    void main(){
+      vec4 wp=modelMatrix*vec4(position,1.0);
+      vWorldPos=wp.xyz;
+      vNorm=normalize(mat3(modelMatrix)*normal);
+      vec4 mv=viewMatrix*wp;
+      vViewDir=normalize(-mv.xyz);
+      gl_Position=projectionMatrix*mv;
+    }`,
+  fragmentShader:`
+    uniform vec3 uRiftColor;
+    uniform float uRiftPower;
+    uniform vec3 uSpotPos;
+    uniform float uSpotPower;
+    varying vec3 vWorldPos;
+    varying vec3 vNorm;
+    varying vec3 vViewDir;
+    void main(){
+      vec3 N=normalize(vNorm);
+      vec3 V=normalize(vViewDir);
+      vec3 L=normalize(vec3(0.45,0.85,0.35));
+      float diff=max(dot(N,L),0.0);
+      float rim=pow(1.0-max(dot(N,V),0.0),2.5);
 
-// Sleek razor-thin holographic sonar rings rising from Challenger Deep!
+      // Tactile rocky sapphire-navy subduction canyon walls
+      float hNorm=clamp((vWorldPos.y+6.2)/8.2,0.0,1.0);
+      vec3 col=mix(vec3(0.02,0.03,0.07),vec3(0.05,0.16,0.29),smoothstep(0.05,0.75,hNorm));
+      col=mix(col,vec3(0.09,0.28,0.44),smoothstep(0.70,1.0,hNorm));
+      col*=(0.40+0.78*diff);
+      col+=vec3(0.12,0.76,0.96)*rim*0.32;
+
+      // Crisp Topographic Isobath Elevation Contours descending into Challenger Deep!
+      float minorIso=1.0-smoothstep(0.0,0.048,abs(fract(vWorldPos.y*2.0)-0.5));
+      float majorIso=1.0-smoothstep(0.0,0.068,abs(fract(vWorldPos.y*0.5)-0.5));
+      vec3 isoTint=mix(uRiftColor,vec3(0.14,0.84,0.98),smoothstep(-4.8,-0.8,vWorldPos.y));
+      col+=isoTint*(minorIso*0.26+majorIso*0.64);
+
+      // Glowing Challenger Deep Tectonic Rift Seam at trench floor (y < -3.8)
+      float riftBand=pow(clamp((-3.2-vWorldPos.y)/2.8,0.0,1.0),1.8);
+      col+=uRiftColor*riftBand*0.92*uRiftPower;
+
+      // Live Moving 3D ROV Volumetric Spotlight Sweeping Across Canyon Walls in Berkas 04!
+      if(uSpotPower>0.01){
+        float dSpot=length(vWorldPos-uSpotPos);
+        float beam=exp(-dSpot*dSpot*0.09)*uSpotPower;
+        col+=vec3(0.24,0.88,1.0)*beam*0.95;
+      }
+
+      float camDist=length(cameraPosition-vWorldPos);
+      float fogF=1.0-exp(-pow(camDist*0.042,2.0));
+      col=mix(col,vec3(0.012,0.036,0.072),clamp(fogF,0.0,0.95));
+      gl_FragColor=vec4(col,1.0);
+    }`
+});
+sceneTrench.add(new THREE.Mesh(trenchGeo,trenchShaderMat));
+
+// Sleek Razor-Thin Holographic Rising Depth Rings inside Mariana Trench
 const trenchRings=[];
 for(let i=0;i<3;i++){
   const rm=new THREE.Mesh(
-    new THREE.RingGeometry(0.48,0.505,64),
-    new THREE.MeshBasicMaterial({color:i===1?0xf59e0b:0x22d3ee,side:THREE.DoubleSide,transparent:true,opacity:0.80})
+    new THREE.RingGeometry(0.485,0.505,64),
+    new THREE.MeshBasicMaterial({color:i===1?0xf59e0b:0x22d3ee,side:THREE.DoubleSide,transparent:true,opacity:0.82})
   );
   rm.rotation.x=-Math.PI/2;
   sceneTrench.add(rm);
   trenchRings.push(rm);
 }
-// 3D Deep-Sea Marine Snow Particles inside the Trench!
+// Soft Circular Deep-Sea Marine Snow Particles inside 3D Trench!
 const tSnowN=90;
 const tSnowGeo=new THREE.BufferGeometry();
 const tSnowPos=new Float32Array(tSnowN*3);
@@ -824,58 +970,67 @@ for(let i=0;i<tSnowN;i++){
   tSnowPos[i*3+2]=(hash2(i,73.7)-0.5)*22;
 }
 tSnowGeo.setAttribute('position',new THREE.BufferAttribute(tSnowPos,3));
-const tSnowMesh=new THREE.Points(tSnowGeo,new THREE.PointsMaterial({color:0x7dd3fc,size:0.09,transparent:true,opacity:0.55}));
+const tSnowMesh=new THREE.Points(tSnowGeo,new THREE.PointsMaterial({
+  map:bokehSprite,color:0x7dd3fc,size:0.24,transparent:true,opacity:0.60,blending:THREE.AdditiveBlending,depthWrite:false
+}));
 sceneTrench.add(tSnowMesh);
 
-// Helper: project a 3D world point to 2D stage pixels (1080x1920)
 const _proj=new THREE.Vector3();
 function toScreen(v3){
   _proj.copy(v3).project(camera3D);
   return {x:(_proj.x*0.5+0.5)*W,y:(-_proj.y*0.5+0.5)*H,z:_proj.z};
 }
 
-/* Deterministic 3D Render Function called strictly from applyCam(t)! */
+/* ========================================================================= */
+/* EXACT GACRUX TIMESTAMP ANCHORS (from cues.json, DUR = 159.65s!)           */
+/* ========================================================================= */
+const T={
+  b0_2:11.28,
+  s1:27.65,
+  s2:40.59, b2_2:51.66,
+  s3:65.34,
+  s4:83.73, b4_2:91.97, b4_c:100.64,
+  s5:108.00,
+  s6:126.96, b6_2:142.41,
+};
+
 function render3D(t){
-  // Determine which selective 3D Hero is active!
-  let glAlpha=0;
-  let trkAlpha=0;
+  let glAlpha=0,trkAlpha=0;
 
-  if(t<7.65){
-    // HERO 3D #1: 3D Globe Bumi + Moon (Berkas 00 Beat 1)
-    glAlpha=t<0.35?(t/0.35):(t>7.20?Math.max(0,(7.65-t)/0.45):1);
-    trkAlpha=t<1.10?0:(t<1.65?(t-1.10)/0.55:(t>7.10?Math.max(0,(7.55-t)/0.45):1));
+  if(t<T.b0_2+0.05){
+    // HERO 3D #1: v4 3D Globe Bumi (SRTM Relief + Rotating Clouds + Moon)
+    glAlpha=t<0.35?(t/0.35):(t>T.b0_2-0.45?Math.max(0,(T.b0_2+0.05-t)/0.50):1);
+    trkAlpha=t<1.20?0:(t<1.75?(t-1.20)/0.55:(t>T.b0_2-0.55?Math.max(0,(T.b0_2-0.05-t)/0.50):1));
 
-    // Rotate globe smoothly from Americas/Pacific -> locking Indonesia, Japan & Mariana Trench (142.2°E -> ry=+2.23 rad) center-front!
-    const u=Math.min(1,t/6.6);
+    const u=Math.min(1,t/(T.b0_2-1.2));
     const easeU=1-Math.pow(1-u,2.0);
-    earthMesh.rotation.y=0.35+easeU*1.88; // Sweeps 108° across the Pacific Ocean -> lands dead-center on Mariana Trench!
+    earthMesh.rotation.y=0.35+easeU*1.88; // Sweeps across Pacific -> locks Mariana Trench (142.2°E)!
     earthMesh.rotation.x=0.16-easeU*0.04;
-    orbitRing.rotation.z=t*0.18;
+    // Separate rotating 3D cloud atmosphere drifting subtly faster than Earth!
+    cloudMesh.rotation.y=0.35+easeU*1.88+t*0.025;
+    cloudMesh.rotation.x=earthMesh.rotation.x;
+    orbitRing.rotation.z=t*0.16;
 
-    // Pulse Mariana Trench beacon on globe surface
-    const bp=(t*0.85)%1;
+    const bp=(t*0.80)%1;
     beaconRing.scale.setScalar(0.8+bp*2.4);
     beaconRing.material.opacity=(1-bp)*0.95;
 
-    // Orbit 3D Moon cleanly OUTSIDE Earth's halo in upper-left space (ALWAYS strictly inside safe margins!)
     moonMesh.position.set(-1.46+u*0.18, 2.86-u*0.08, -0.55+u*0.25);
-    moonMesh.rotation.y=t*0.35;
+    moonMesh.rotation.y=t*0.32;
 
-    // Camera cleanly framed for 9:16 vertical!
     camera3D.position.set(0, 0, 9.25-easeU*0.40);
     camera3D.lookAt(0, 0, 0);
     camera3D.updateMatrixWorld();
 
     renderer.render(sceneGlobe,camera3D);
 
-    // Project 3D Moon & 3D Mariana Beacon to 2D SVG callouts (clamped inside safe bounds!)
     const mSc=toScreen(moonMesh.position);
     const mx=Math.max(150,Math.min(280,mSc.x)),my=Math.max(175,Math.min(310,mSc.y));
     $('#trkMoonRing').setAttribute('cx',mx.toFixed(1));$('#trkMoonRing').setAttribute('cy',my.toFixed(1));
-    $('#trkMoonLine').setAttribute('x1',(mx+52).toFixed(1));$('#trkMoonLine').setAttribute('y1',my.toFixed(1));
-    $('#trkMoonLine').setAttribute('x2',(mx+110).toFixed(1));$('#trkMoonLine').setAttribute('y2',my.toFixed(1));
-    const mbx=Math.min(545,mx+110);
-    $('#trkMoonBox').setAttribute('x',mbx.toFixed(1));$('#trkMoonBox').setAttribute('y',(my-27).toFixed(1));
+    $('#trkMoonLine').setAttribute('x1',(mx+46).toFixed(1));$('#trkMoonLine').setAttribute('y1',my.toFixed(1));
+    $('#trkMoonLine').setAttribute('x2',(mx+105).toFixed(1));$('#trkMoonLine').setAttribute('y2',my.toFixed(1));
+    const mbx=Math.min(545,mx+105);
+    $('#trkMoonBox').setAttribute('x',mbx.toFixed(1));$('#trkMoonBox').setAttribute('y',(my-26).toFixed(1));
     $('#trkMoonTxt').setAttribute('x',(mbx+20).toFixed(1));$('#trkMoonTxt').setAttribute('y',(my+8).toFixed(1));
 
     const bWorld=new THREE.Vector3();
@@ -886,125 +1041,125 @@ function render3D(t){
     const seaVis=bWorld.z>0.25?1:Math.max(0,(bWorld.z+0.25)/0.5);
     $('#trkSea').setAttribute('opacity',(seaVis*0.98).toFixed(2));
     const sbx=Math.max(105,Math.min(530,sx-120));
-    $('#trkSeaLine').setAttribute('x1',sx.toFixed(1));$('#trkSeaLine').setAttribute('y1',(sy+56).toFixed(1));
+    $('#trkSeaLine').setAttribute('x1',sx.toFixed(1));$('#trkSeaLine').setAttribute('y1',(sy+52).toFixed(1));
     $('#trkSeaLine').setAttribute('x2',(sbx+220).toFixed(1));$('#trkSeaLine').setAttribute('y2','895');
     $('#trkSeaBox').setAttribute('x',sbx.toFixed(1));$('#trkSeaBox').setAttribute('y','895');
-    $('#trkSeaTxt').setAttribute('x',(sbx+22).toFixed(1));$('#trkSeaTxt').setAttribute('y','930');
+    $('#trkSeaTxt').setAttribute('x',(sbx+22).toFixed(1));$('#trkSeaTxt').setAttribute('y','929');
 
-  }else if(t>=7.65 && t<17.75){
-    // HERO 3D #2: 3D Pegunungan Bawah Laut & Gunung Berapi Fly-Through (Berkas 00 Beat 2)
-    const lt=t-7.65;
-    glAlpha=lt<0.55?(lt/0.55):(t>17.15?Math.max(0,(17.75-t)/0.60):1);
+  }else if(t>=T.b0_2+0.05 && t<T.s1+0.05){
+    // HERO 3D #2: v4 3D Pegunungan Bawah Laut Isobath & Gunung Berapi Fly-Through!
+    const lt=t-(T.b0_2+0.05);
+    const span=T.s1-T.b0_2;
+    glAlpha=lt<0.55?(lt/0.55):(t>T.s1-0.55?Math.max(0,(T.s1+0.05-t)/0.60):1);
 
-    // Dramatic low-angle 3D fly-through framing towering mountain silhouettes & erupting subsea volcano against dark abyssal ocean!
-    const u=Math.min(1,lt/9.6);
-    camera3D.position.set(-2.4+u*3.6, 3.2-u*0.2, 13.4-u*2.8);
-    camera3D.lookAt(0.1+u*0.4, -0.35, -1.6); // Dark ocean visible above peaks (HUD stays crisp!) & glowing volcano front-and-center!
+    const u=Math.min(1,lt/span);
+    camera3D.position.set(-2.5+u*3.9, 3.25-u*0.25, 13.5-u*3.0);
+    camera3D.lookAt(0.1+u*0.45, -0.30, -1.6);
     camera3D.updateMatrixWorld();
 
-    // Pulse subsea volcano magma & rise 56 3D glowing ember particles!
-    magmaLight.intensity=4.4+Math.sin(t*5.5)*1.2;
-    const mp=(t*0.8)%1;
-    magmaRing.scale.setScalar(0.85+mp*1.5);
+    ridgeUniforms.uTime.value=t;
+    ridgeUniforms.uMagmaPulse.value=0.95+0.25*Math.sin(t*4.5);
+    const mp=(t*0.75)%1;
+    magmaRing.scale.setScalar(0.85+mp*1.55);
     magmaRing.material.opacity=(1-mp)*0.85;
     const ep=embGeo.attributes.position.array;
     for(let i=0;i<embCount;i++){
-      const ph=(t*0.38+i/embCount)%1;
-      const ang=i*2.399+t*1.3;
-      const rad=0.14+ph*1.05;
+      const ph=(t*0.34+i/embCount)%1;
+      const ang=i*2.399+t*1.2;
+      const rad=0.14+ph*1.10;
       ep[i*3]=1.4+Math.cos(ang)*rad;
-      ep[i*3+1]=1.75+ph*4.0;
+      ep[i*3+1]=1.70+ph*4.2;
       ep[i*3+2]=-1.8+Math.sin(ang)*rad;
     }
     embGeo.attributes.position.needsUpdate=true;
 
     renderer.render(sceneRidge,camera3D);
 
-  }else if(t>=17.75 && t<28.35){
-    // HERO 3D #3 (Part 1): 3D Palung Mariana Orbital Flyover (Berkas 01 — ABOVE 70% Panel!)
-    const lt=t-17.75;
-    glAlpha=lt<0.60?(lt/0.60):(t>27.70?Math.max(0,(28.35-t)/0.65):1);
-    const u=Math.min(1,lt/10.2);
+  }else if(t>=T.s1+0.05 && t<T.s2+0.05){
+    // HERO 3D #3 (Part 1): v4 3D Palung Mariana Isobath Orbital Flyover (Berkas 01!)
+    const lt=t-(T.s1+0.05);
+    const span=T.s2-T.s1;
+    glAlpha=lt<0.60?(lt/0.60):(t>T.s2-0.60?Math.max(0,(T.s2+0.05-t)/0.65):1);
+    const u=Math.min(1,lt/span);
 
-    // High angled bathymetric flyover framing the glowing Mariana Trench cleanly in y=155..865px!
     camera3D.position.set(Math.sin(u*1.15)*4.2, 7.6-u*0.9, 11.4-u*2.8);
-    camera3D.lookAt(0, -4.6, -1.0); // Look lower so 3D trench projects cleanly in UPPER viewport above 70% bar!
+    camera3D.lookAt(0, -4.6, -1.0);
     camera3D.updateMatrixWorld();
 
-    riftLight.color.setHex(0xf59e0b);
-    riftLight.intensity=2.6+Math.sin(t*3.2)*0.5;
+    trenchUniforms.uRiftColor.value.setHex(0xf43f5e);
+    trenchUniforms.uRiftPower.value=1.05+0.20*Math.sin(t*3.0);
+    trenchUniforms.uSpotPower.value=0.0;
     trenchRings.forEach((rm,i)=>{
-      const q=(t*0.42+i*0.33)%1;
+      const q=(t*0.40+i*0.33)%1;
       rm.position.set(0,-4.4+q*3.6,0);
       rm.scale.setScalar(0.8+q*3.2);
       rm.material.opacity=(1-q)*0.78;
     });
-    tSnowMesh.position.y=(t*0.35)%4-2;
+    tSnowMesh.position.y=(t*0.32)%4-2;
 
     renderer.render(sceneTrench,camera3D);
 
-  }else if(t>=53.95 && t<69.85){
-    // HERO 3D #3 (Part 2): 3D Palung Mariana Abyssal Dive (Berkas 04 Turning Point!)
-    const lt=t-53.95;
-    // Full 100% hero visibility during 54.0..58.65s unobstructed dive, then dims cleanly to 0.52 behind 2D ROV/Telemetry!
-    const baseFade=lt<0.55?(lt/0.55):(t>69.25?Math.max(0,(69.85-t)/0.60):1);
-    const bgDim=t<58.60?1:(t<59.35?1-0.46*((t-58.60)/0.75):0.54);
+  }else if(t>=T.s4-0.30 && t<T.s5+0.05){
+    // HERO 3D #3 (Part 2): v4 3D Palung Mariana Abyssal Dive + Live ROV Spotlight (Berkas 04!)
+    const lt=t-(T.s4-0.30);
+    const baseFade=lt<0.55?(lt/0.55):(t>T.s5-0.55?Math.max(0,(T.s5+0.05-t)/0.60):1);
+    const bgDim=t<T.b4_2-0.30?1:(t<T.b4_2+0.45?1-0.46*((t-(T.b4_2-0.30))/0.75):0.54);
     glAlpha=baseFade*bgDim;
 
-    const u=Math.min(1,lt/11.2);
-    // Physically plunge straight down into the towering 3D walls of Mariana Trench!
+    const u=Math.min(1,lt/(T.s5-T.s4));
     const diveY=4.2-u*7.4;
     const diveZ=10.5-u*6.8;
     camera3D.position.set(Math.sin(u*2.0)*0.65, diveY, diveZ);
     camera3D.lookAt(0, diveY-2.6, diveZ-8.5);
     camera3D.updateMatrixWorld();
 
-    // Shift trench glow crimson as pressure climbs to 1.100 ATM (flash bright on 64.55s hull crush!)
-    const crushFlash=t>=64.55&&t<65.4?(1-(t-64.55)/0.85)*4.5:0;
-    riftLight.color.setHex(0xf43f5e);
-    riftLight.intensity=2.6+u*2.0+crushFlash;
+    const crushFlash=t>=T.b4_c&&t<T.b4_c+0.9?(1-(t-T.b4_c)/0.9)*2.4:0;
+    trenchUniforms.uRiftColor.value.setHex(0xf43f5e);
+    trenchUniforms.uRiftPower.value=1.0+u*0.85+crushFlash;
+    // Live sweeping 3D ROV spotlight illuminating the canyon walls!
+    trenchUniforms.uSpotPos.value.set(Math.sin(t*1.1)*3.2, diveY-2.2, diveZ-6.5);
+    trenchUniforms.uSpotPower.value=t<T.b4_c?1.15:0.35;
+
     trenchRings.forEach((rm,i)=>{
-      const q=(t*0.58+i*0.33)%1;
+      const q=(t*0.54+i*0.33)%1;
       rm.position.set(0,-5.2+q*4.8,-2.0);
       rm.scale.setScalar(0.7+q*3.0);
       rm.material.opacity=(1-q)*0.72;
     });
-    tSnowMesh.position.y=((t*1.1)%5)-2.5;
+    tSnowMesh.position.y=((t*1.0)%5)-2.5;
 
     renderer.render(sceneTrench,camera3D);
 
-  }else if(t>=81.35){
-    // HERO 3D #3 (Part 3): 3D Palung Mariana -> Ocean Surface Grand Finale (Berkas 06!)
-    const lt=t-81.35;
+  }else if(t>=T.s6-0.30){
+    // HERO 3D #3 (Part 3): v4 3D Palung Mariana -> Surface Ascension Grand Finale (Berkas 06!)
+    const lt=t-(T.s6-0.30);
     glAlpha=lt<0.75?(lt/0.75):1;
-    const u=Math.min(1,lt/16.0);
+    const u=Math.min(1,lt/(DUR-T.s6));
 
-    // Majestic pull-back rising from Challenger Deep up to reveal the vast uncharted trench below our feet!
-    camera3D.position.set(Math.sin(u*1.0)*2.4, -1.6+u*7.2, 6.2+u*6.2);
-    camera3D.lookAt(0, -3.6+u*0.8, -1.5);
+    camera3D.position.set(Math.sin(u*1.1)*2.4, -1.6+u*7.4, 6.2+u*6.4);
+    camera3D.lookAt(0, -3.6+u*0.85, -1.5);
     camera3D.updateMatrixWorld();
 
-    riftLight.color.setHex(0x22d3ee);
-    riftLight.intensity=2.4+Math.sin(t*2.0)*0.45;
+    trenchUniforms.uRiftColor.value.setHex(0x22d3ee);
+    trenchUniforms.uRiftPower.value=0.95+0.20*Math.sin(t*2.0);
+    trenchUniforms.uSpotPower.value=0.0;
     trenchRings.forEach((rm,i)=>{
-      const q=(t*0.38+i*0.33)%1;
+      const q=(t*0.35+i*0.33)%1;
       rm.position.set(0,-4.8+q*4.5,-1.0);
       rm.scale.setScalar(0.9+q*3.8);
       rm.material.opacity=(1-q)*0.70;
     });
-    tSnowMesh.position.y=(t*0.28)%4-2;
+    tSnowMesh.position.y=(t*0.26)%4-2;
 
     renderer.render(sceneTrench,camera3D);
   }
-  // Else (Berkas 02 Hidrotermal, Berkas 03 Ekosistem Ekstrem, Berkas 05 Gambaran Besar):
-  // Selective 3D turns OFF completely (glAlpha = 0, ZERO WebGL overhead!)
 
   glCanvas.style.opacity=glAlpha.toFixed(3);
   $('#track3D').style.opacity=trkAlpha.toFixed(3);
 }
 
 /* ========================================================================= */
-/* 2. FAST 12FPS FILM GRAIN + SUBTLE MARINE SNOW + 2D MICRO-ANIMATIONS       */
+/* 2. FILM GRAIN, MARINE SNOW & 2D MICRO-ANIMATIONS                          */
 /* ========================================================================= */
 const gc=$('#grainLive'),gctx=gc.getContext('2d'),gimg=gctx.createImageData(256,256);
 let seed=10984;
@@ -1024,7 +1179,7 @@ for(let i=0;i<24;i++){
   const c=document.createElementNS(NS,'circle');
   c.setAttribute('fill',i%3===0?'#38BDF8':'#DDEFF9');
   snowRoot.appendChild(c);
-  specks.push({el:c,x0:((i*139+61)%960)+60,ph:(i*0.33)%1,spd:0.018+(i%4)*0.008,r:1.8+(i%3)*1.0,amp:14+(i%4)*4});
+  specks.push({el:c,x0:((i*139+61)%960)+60,ph:(i*0.33)%1,spd:0.016+(i%4)*0.007,r:1.8+(i%3)*1.0,amp:14+(i%4)*4});
 }
 function snowAt(t){
   for(const s of specks){
@@ -1037,29 +1192,12 @@ function snowAt(t){
   }
 }
 
-// Hydrothermal mineral sparks (Berkas 02), 24 species grid (Berkas 03), 5 reactive sonar blips (Berkas 05)
 const spkRoot=$('#b2Sparks'),ventSparks=[];
-for(let i=0;i<16;i++){
+for(let i=0;i<18;i++){
   const c=document.createElementNS(NS,'circle');
   c.setAttribute('fill',i%3===0?'#FDE68A':'#38BDF8');
   spkRoot.appendChild(c);
-  ventSparks.push({el:c,ph:i/16,x0:225+((i*37)%90)-45,r:2+(i%3)*1.2});
-}
-const specGrid=$('#b3SpecGrid'),specEls=[];
-for(let r=0;r<4;r++){
-  for(let c=0;c<6;c++){
-    const g=document.createElementNS(NS,'g');
-    g.setAttribute('transform',`translate(${34+c*66} ${36+r*66})`);
-    g.style.opacity='0';
-    const dome=document.createElementNS(NS,'path');
-    dome.setAttribute('d','M-14 0 A14 14 0 0 1 14 0 Z');
-    dome.setAttribute('fill',(r+c)%3===0?'#22D3EE':((r+c)%2===0?'#F59E0B':'#A5F3FC'));
-    const t1=document.createElementNS(NS,'path');
-    t1.setAttribute('d','M-8 0 Q-10 12 -6 22 M0 0 Q2 14 -1 24 M8 0 Q10 12 6 22');
-    t1.setAttribute('fill','none');t1.setAttribute('stroke','#93B0C9');t1.setAttribute('stroke-width','2');
-    g.appendChild(dome);g.appendChild(t1);specGrid.appendChild(g);
-    specEls.push(g);
-  }
+  ventSparks.push({el:c,ph:i/18,x0:225+((i*37)%95)-48,r:2+(i%3)*1.2});
 }
 const blipRoot=$('#b5Blips'),radarBlips=[];
 [[505,148],[575,280],[355,325],[322,175],[465,365]].forEach(([bx,by])=>{
@@ -1121,7 +1259,6 @@ const unsay=(sel,at,{dur=.24}={})=>{
   tl.to(ws,{opacity:0,yPercent:-38,duration:dur,ease:'power2.in',stagger:.016},at);
   tl.set(el,{opacity:0},at+dur+.08);
 };
-/* Crisp Flat 2D Editorial Slide-In (NO CSS 3D tilt, ZERO clipping!) */
 const fly2D=(sel,at,{from={x:0,y:65,scale:.95},dur=.68,ease='power4.out'}={})=>{
   const el=$(sel);
   tl.fromTo(el,{opacity:0,...from},{opacity:1,x:0,y:0,scale:1,duration:dur,ease,immediateRender:false},at);
@@ -1135,27 +1272,26 @@ const flash=(at)=>{
 };
 
 /* ========================================================================= */
-/* 4. ZERO-CLIPPING 2D EDITORIAL CAMERA (max zoom <= 1.035!)                 */
-/*    Pulls OUT slightly (0.90) during Berkas travel, settles cleanly at 1.0 */
+/* 4. ZERO-CLIPPING 2D EDITORIAL CAMERA (max zoom <= 1.03!)                  */
 /* ========================================================================= */
 const C={x:540,y:960,z:1};
-const SHAKES=[30.82,46.82,64.58];
+const SHAKES=[T.s2+2.42,T.s3+1.82,T.b4_c+0.03];
 const CENTERS=[
   [0,540,960,'00','DASAR LAUT'],
-  [17.5,2740,960,'01','SKALA 70%'],
-  [28.1,4940,960,'02','HIDROTERMAL'],
-  [44.8,4940,3960,'03','EKOSISTEM EKSTREM'],
-  [54.0,2740,3960,'04','TEKANAN EKSTREM'],
-  [69.5,540,3960,'05','GAMBARAN BESAR'],
-  [81.3,540,6960,'06','RAHASIA TERBESAR'],
+  [T.s1-0.2,2740,960,'01','SKALA 70%'],
+  [T.s2-0.2,4940,960,'02','HIDROTERMAL'],
+  [T.s3-0.2,4940,3960,'03','EKOSISTEM EKSTREM'],
+  [T.s4-0.2,2740,3960,'04','TEKANAN EKSTREM'],
+  [T.s5-0.2,540,3960,'05','GAMBARAN BESAR'],
+  [T.s6-0.2,540,6960,'06','RAHASIA TERBESAR'],
 ];
 const MOODS=[
-  [0,'radial-gradient(95% 75% at 50% 34%,#102b4a 0%,#051221 58%,#01060d 100%)'],
-  [28.0,'radial-gradient(95% 75% at 50% 34%,#261212 0%,#10080e 58%,#03050a 100%)'],
-  [44.7,'radial-gradient(95% 75% at 50% 34%,#0a1e33 0%,#040e1a 58%,#02050a 100%)'],
-  [53.9,'radial-gradient(95% 75% at 50% 34%,#14080e 0%,#05070d 58%,#010206 100%)'],
-  [69.4,'radial-gradient(95% 75% at 50% 34%,#0a263b 0%,#04111e 58%,#02060c 100%)'],
-  [81.2,'radial-gradient(95% 75% at 50% 32%,#0e2640 0%,#05101e 56%,#010409 100%)'],
+  [0,'radial-gradient(95% 75% at 50% 34%,#0f2c4c 0%,#051221 58%,#01060d 100%)'],
+  [T.s2-0.3,'radial-gradient(95% 75% at 50% 34%,#261212 0%,#10080e 58%,#03050a 100%)'],
+  [T.s3-0.3,'radial-gradient(95% 75% at 50% 34%,#0a1e33 0%,#040e1a 58%,#02050a 100%)'],
+  [T.s4-0.3,'radial-gradient(95% 75% at 50% 34%,#14080e 0%,#05070d 58%,#010206 100%)'],
+  [T.s5-0.3,'radial-gradient(95% 75% at 50% 34%,#0a263b 0%,#04111e 58%,#02060c 100%)'],
+  [T.s6-0.3,'radial-gradient(95% 75% at 50% 32%,#0e2640 0%,#05101e 56%,#010409 100%)'],
 ];
 const depthState={m:0};
 
@@ -1170,56 +1306,49 @@ function applyCam(){
   for(const st of SHAKES){
     if(t>=st&&t<st+.34){const k=(1-(t-st)/.34)*10;sx+=Math.sin(t*96)*k;sy+=Math.cos(t*82)*k;}
   }
-  // Crisp flat 2D editorial camera — strictly lens-centered, zero CSS tilt, max z <= 1.035!
   rig.style.transform=`translate3d(${(W/2+sx).toFixed(2)}px,${(H/2+sy).toFixed(2)}px,0) scale(${C.z.toFixed(4)}) translate3d(${(-C.x).toFixed(2)}px,${(-C.y).toFixed(2)}px,0)`;
 
   let num='00',tag='DASAR LAUT';
   for(const [st,tx,ty,n,tg] of CENTERS) if(t>=st){num=n;tag=tg;}
 
-  // God rays opacity
-  $('#godRays').style.opacity=(t>53.5&&t<69.5?0.05:(t<7.6?0.04:(0.16+0.05*Math.sin(t*0.5)))).toFixed(3);
+  $('#godRays').style.opacity=(t>T.s4-0.5&&t<T.s5?0.05:(t<T.b0_2?0.04:(0.15+0.05*Math.sin(t*0.5)))).toFixed(3);
 
-  // Hydrothermal sparks (Berkas 02)
-  const b2On=t>28.3&&t<45.0?1:0;
+  const b2On=t>T.s2&&t<T.s3?1:0;
   for(const sp of ventSparks){
-    const u=(t*0.44+sp.ph)%1;
+    const u=(t*0.42+sp.ph)%1;
     sp.el.setAttribute('cx',(sp.x0+Math.sin(u*9+sp.ph*12)*16).toFixed(1));
     sp.el.setAttribute('cy',(355-u*305).toFixed(1));
     sp.el.setAttribute('r',sp.r.toFixed(1));
-    sp.el.setAttribute('opacity',(b2On*Math.sin(u*Math.PI)*0.72).toFixed(2));
+    sp.el.setAttribute('opacity',(b2On*Math.sin(u*Math.PI)*0.74).toFixed(2));
   }
-  if(t>37.0&&t<45.0){
+  if(t>T.b2_2+1.8&&t<T.s3){
     const u=(t*0.9)%1;
     $('#b2Dot1').setAttribute('cy',(86+u*36).toFixed(1));$('#b2Dot1').setAttribute('opacity','0.95');
-    $('#b2Dot2').setAttribute('cy',(204+((u+.5)%1)*36).toFixed(1));$('#b2Dot2').setAttribute('opacity',t>39.2?'0.95':'0');
+    $('#b2Dot2').setAttribute('cy',(204+((u+.5)%1)*36).toFixed(1));$('#b2Dot2').setAttribute('opacity',t>T.b2_2+3.6?'0.95':'0');
   }else{$('#b2Dot1').setAttribute('opacity','0');$('#b2Dot2').setAttribute('opacity','0');}
 
-  // ROV spotlight sweep + inward pressure arrows (Berkas 04)
   $('#b4Beam').setAttribute('transform',`rotate(${(Math.sin(t*1.2)*12).toFixed(2)} 430 210)`);
-  const pScale=t>59.0&&t<64.55?(1.06-0.12*Math.abs(Math.sin(t*5.5))):(t>=64.55?0.90:1.05);
+  const pScale=t>T.b4_2&&t<T.b4_c?(1.06-0.12*Math.abs(Math.sin(t*5.5))):(t>=T.b4_c?0.90:1.05);
   $('#b4Arrows').setAttribute('transform',`scale(${pScale.toFixed(3)})`);
 
-  // Berkas 05 360° Sonar Sweep + Reactive Blips
-  const swAng=(t*86)%360;
+  const swAng=(t*82)%360;
   $('#b5Sweep').setAttribute('transform',`translate(440 242) rotate(${swAng.toFixed(1)})`);
   for(const bl of radarBlips){
     const diff=((swAng-bl.ang)%360+360)%360;
-    const glow=t>70.5&&t<81.6&&diff<115?(1-diff/115):0;
+    const glow=t>T.s5+0.4&&t<T.s6&&diff<115?(1-diff/115):0;
     bl.el.setAttribute('opacity',(glow*0.95).toFixed(2));
     bl.el.setAttribute('r',(5+glow*4.5).toFixed(1));
   }
 
-  // Berkas 06 Horizon Sine Wave + Concentric Sonar Rings
   const wy=Math.sin(t*2.4)*13;
   $('#b6Wave').setAttribute('d',`M0 245 Q135 ${(245-wy).toFixed(1)} 270 245 T540 245 T810 245 T1080 245`);
-  const endOn=t>82.5?1:0;
+  const endOn=t>T.s6+0.8?1:0;
   [['#b6R1',0],['#b6R2',.33],['#b6R3',.66]].forEach(([sel,off])=>{
-    const q=(t*0.42+off)%1;
+    const q=(t*0.40+off)%1;
     $(sel).setAttribute('r',(22+q*205).toFixed(1));
     $(sel).setAttribute('opacity',(endOn*(1-q)*0.72).toFixed(2));
   });
 
-  // Top HUD updates (100% single-line)
   $('#hudNum').textContent=num;
   $('#hudTag').textContent=tag;
   $('#hudRec').textContent=fmtTC(t);
@@ -1230,137 +1359,143 @@ function applyCam(){
   for(const [mt,mb] of MOODS) if(t>=mt) bg=mb;
   $('#bgMood').style.background=bg;
 
-  // Render selective Three.js 3D only when Hero 3D scene is active!
   render3D(t);
   grainAt(t);
   snowAt(t);
 }
 
-/* Smooth ZERO-CLIPPING travel between Berkas (pulls slightly OUT to 0.90 while traveling, settles cleanly to 1.00!) */
 const travelTo=(cutAt,tx,ty)=>{
   tl.to(C,{z:0.91,duration:.36,ease:'power2.in',onUpdate:applyCam},cutAt-.72);
   tl.to(C,{x:tx,y:ty,duration:.72,ease:'power2.inOut',onUpdate:applyCam},cutAt-.66);
   tl.to(C,{z:1.00,duration:.48,ease:'power3.out',onUpdate:applyCam},cutAt-.10);
 };
-/* Safe subtle breathing (max z = 1.03 -> 78px+ guaranteed safe margin on every single frame!) */
-const breath=(a,b,z=1.028)=>{
-  tl.to(C,{z,duration:b-a,ease:'sine.inOut',onUpdate:applyCam},a);
-};
+const breath=(a,b,z=1.026)=>tl.to(C,{z,duration:b-a,ease:'sine.inOut',onUpdate:applyCam},a);
 
 /* ========================================================================= */
-/* 5. CHOREOGRAPHY — 100% LOCKED TO cues.json (102.72s)                      */
+/* 5. CHOREOGRAPHY — 100% LOCKED TO GACRUX VO cues.json (159.65s!)           */
 /* ========================================================================= */
 
-/* --- BERKAS 00: 3D GLOBE BUMI (0..7.5s) -> 3D PEGUNUNGAN BAWAH LAUT (7.6..17.7s) --- */
+/* --- BERKAS 00 (0.00s..27.65s): 3D GLOBE BUMI -> 3D PEGUNUNGAN BAWAH LAUT --- */
 tl.set(C,{x:540,y:960,z:1.00,onUpdate:applyCam},0);
-tl.to(depthState,{m:250,duration:16.5,ease:'power1.inOut'},.5);
+tl.to(depthState,{m:280,duration:26.0,ease:'power1.inOut'},.6);
 tl.fromTo('#g0',{opacity:0,y:24},{opacity:1,y:0,duration:.9},.15);
 label('#b0GlobeCap',.85);
-label('#b0Ser1',3.75);
-say('#b0Line1',4.05);
-breath(0.2,7.1,1.025);
+label('#b0Ser1',3.20);
+say('#b0Line1',3.65);
+breath(0.2,T.b0_2-0.6,1.024);
 
-// Beat 2 (7.61s): Smooth handoff to 3D Underwater Mountains & Subsea Volcano!
-unsay('#b0Line1',7.25);
-tl.to('#b0Ser1,#b0GlobeCap',{opacity:0,duration:.35},7.30);
-tl.to(C,{z:1.00,duration:.45,ease:'power2.out',onUpdate:applyCam},7.40);
-label('#b0P1',8.60);
-label('#b0P2',10.60);
-label('#b0P3',12.80);
-label('#b0RidgeCap',9.20);
-label('#b0Ser2',14.35);
-say('#b0Line2',14.60);
-breath(14.5,17.0,1.025);
-unsay('#b0Line2',16.95);
-tl.to('#b0Ser2,#b0P1,#b0P2,#b0P3,#b0RidgeCap',{opacity:0,duration:.25},16.95);
+unsay('#b0Line1',T.b0_2-0.55);
+tl.to('#b0Ser1,#b0GlobeCap',{opacity:0,duration:.35},T.b0_2-0.45);
+tl.to(C,{z:1.00,duration:.45,ease:'power2.out',onUpdate:applyCam},T.b0_2-0.25);
 
-/* --- BERKAS 01: 3D PALUNG MARIANA ORBIT + 2D 70% PANEL (17.72s..28.31s) --- */
-flash(17.15);
-travelTo(17.72,2740,960);
-tl.to(depthState,{m:1200,duration:9.5,ease:'power1.inOut'},17.7);
-tl.fromTo('#g1',{opacity:0,y:24},{opacity:1,y:0,duration:.85},17.80);
-label('#b1Tag',18.10);
-label('#b1Sub',18.55);
-fly2D('#b1Panel',18.35,{from:{x:0,y:65,scale:.96},dur:.68});
+// Beat 2 (11.28s..27.65s): 3D Isobath Underwater Mountains & Volcano!
+label('#b0P1',T.b0_2+1.2);
+label('#b0RidgeCap',T.b0_2+1.8);
+label('#b0P2',T.b0_2+3.8);
+label('#b0P3',T.b0_2+6.8);
+label('#b0Ser2',T.b0_2+8.8);
+say('#b0Line2',T.b0_2+9.2);
+breath(T.b0_2+9.0,T.s1-0.7,1.024);
+unsay('#b0Line2',T.s1-0.75);
+tl.to('#b0Ser2,#b0P1,#b0P2,#b0P3,#b0RidgeCap',{opacity:0,duration:.25},T.s1-0.75);
+
+/* --- BERKAS 01 (27.65s..40.59s): 3D PALUNG MARIANA + 2D 70% PANEL --- */
+flash(T.s1-0.55);
+travelTo(T.s1,2740,960);
+tl.to(depthState,{m:1200,duration:11.5,ease:'power1.inOut'},T.s1);
+tl.fromTo('#g1',{opacity:0,y:24},{opacity:1,y:0,duration:.85},T.s1+0.1);
+label('#b1Tag',T.s1+0.35);
+label('#b1Sub',T.s1+0.75);
+fly2D('#b1Panel',T.s1+0.55,{from:{x:0,y:60,scale:.96},dur:.68});
 const pctO={v:0};
-tl.to(pctO,{v:70,duration:1.7,ease:'power2.out',onUpdate(){$('#b1Pct').textContent=Math.round(pctO.v);}},18.85);
-tl.to('#b1Fill',{attr:{width:574},duration:1.7,ease:'power2.out'},18.85);
-label('#b1Ser',21.85);
-say('#b1Line',22.10);
-label('#b1Cred',23.70);
-breath(22.0,27.5,1.026);
-unsay('#b1Line',27.45);
-tl.to('#b1Ser,#b1Cred,#b1Tag,#b1Sub',{opacity:0,duration:.24},27.45);
+tl.to(pctO,{v:70,duration:2.0,ease:'power2.out',onUpdate(){$('#b1Pct').textContent=Math.round(pctO.v);}},T.s1+1.0);
+tl.to('#b1Fill',{attr:{width:574},duration:2.0,ease:'power2.out'},T.s1+1.0);
+label('#b1Ser',T.s1+2.8);
+say('#b1Line',T.s1+3.1);
+label('#b1Cred',T.s1+5.8);
+breath(T.s1+3.2,T.s2-0.7,1.025);
+unsay('#b1Line',T.s2-0.75);
+tl.to('#b1Ser,#b1Cred,#b1Tag,#b1Sub',{opacity:0,duration:.24},T.s2-0.75);
 
-/* --- BERKAS 02: HIDROTERMAL — PURE 2D EDITORIAL (28.31s..45.04s) --- */
-flash(27.65);
-travelTo(28.31,4940,960);
-tl.to(depthState,{m:2850,duration:14.0,ease:'power1.inOut'},28.3);
-tl.fromTo('#g2',{opacity:0,y:24},{opacity:1,y:0,duration:.85},28.40);
-fly2D('#b2Vent',28.45,{from:{x:80,y:30,scale:.96},dur:.70});
-// Internal Ken Burns photo zoom inside crisp bordered frame (ZERO card clipping!)
-tl.fromTo('#b2VentImg',{scale:1.0},{scale:1.12,duration:15.5,ease:'none'},28.5);
-fly2D('#b2Therm',28.85,{from:{x:70,y:30,scale:.96},dur:.66});
+/* --- BERKAS 02 (40.59s..65.34s): HIDROTERMAL — PURE 2D EDITORIAL (ZERO DEAD AIR!) --- */
+flash(T.s2-0.55);
+travelTo(T.s2,4940,960);
+tl.to(depthState,{m:2850,duration:22.0,ease:'power1.inOut'},T.s2);
+tl.fromTo('#g2',{opacity:0,y:24},{opacity:1,y:0,duration:.85},T.s2+0.1);
+fly2D('#b2Vent',T.s2+0.15,{from:{x:70,y:30,scale:.96},dur:.68});
+tl.fromTo('#b2VentImg',{scale:1.0},{scale:1.12,duration:23.0,ease:'none'},T.s2+0.2);
+fly2D('#b2Therm',T.s2+0.45,{from:{x:65,y:30,scale:.96},dur:.64});
+// Immediate Beat 1 headline so bottom is NEVER empty while thermometer rises!
+label('#b2Ser0',T.s2+1.0);
+say('#b2Line0',T.s2+1.3);
 const tmpO={v:2};
-tl.to(tmpO,{v:400,duration:2.6,ease:'power2.inOut',onUpdate(){
+tl.to(tmpO,{v:400,duration:3.2,ease:'power2.inOut',onUpdate(){
   const v=Math.round(tmpO.v), frac=v/400;
   $('#b2TempNum').textContent=v+'°C';
   const col=v>180?'#F43F5E':(v>70?'#F59E0B':'#22D3EE');
   $('#b2TempNum').style.color=col;$('#b2Merc').setAttribute('fill',col);$('#b2Bulb').setAttribute('fill',col);
   const h=Math.max(20,Math.round(228*frac));
   $('#b2Merc').setAttribute('y',248-h);$('#b2Merc').setAttribute('height',h);
-}},29.4);
-slam('#b2Stamp',30.80,7);
+}},T.s2+1.0);
+slam('#b2Stamp',T.s2+2.4,7);
 
-// Beat 2 (34.54s): Tube Worms + Chemosynthesis Flow slide cleanly into lower row (camera stays centered -> ZERO clip!)
-fly2D('#b2Worms',34.50,{from:{x:-70,y:45,scale:.96},dur:.70});
-tl.fromTo('#b2WormsImg',{scale:1.0},{scale:1.10,duration:9.5,ease:'none'},34.5);
-fly2D('#b2Chem',35.10,{from:{x:70,y:45,scale:.96},dur:.70});
-tl.to('#b2Arr1',{opacity:1,duration:.4},36.9);
-tl.to('#b2Arr2',{opacity:1,duration:.4},39.0);
-label('#b2Ser',40.15);
-say('#b2Line',40.40);
-breath(40.2,44.2,1.026);
-unsay('#b2Line',44.15);tl.to('#b2Ser',{opacity:0,duration:.24},44.15);
+// Beat 2 (51.66s): Smooth swap to Tube Worms + Chemosynthesis + Main Headline!
+unsay('#b2Line0',T.b2_2-0.50);
+tl.to('#b2Ser0',{opacity:0,duration:.25},T.b2_2-0.45);
+fly2D('#b2Worms',T.b2_2,{from:{x:-65,y:40,scale:.96},dur:.68});
+tl.fromTo('#b2WormsImg',{scale:1.0},{scale:1.10,duration:12.5,ease:'none'},T.b2_2);
+fly2D('#b2Chem',T.b2_2+0.45,{from:{x:65,y:40,scale:.96},dur:.68});
+tl.to('#b2Arr1',{opacity:1,duration:.4},T.b2_2+1.6);
+tl.to('#b2Arr2',{opacity:1,duration:.4},T.b2_2+3.4);
+label('#b2Ser',T.b2_2+4.2);
+say('#b2Line',T.b2_2+4.6);
+breath(T.b2_2+4.5,T.s3-0.7,1.025);
+unsay('#b2Line',T.s3-0.75);tl.to('#b2Ser',{opacity:0,duration:.24},T.s3-0.75);
 
-/* --- BERKAS 03: EKOSISTEM EKSTREM — PURE 2D EDITORIAL (45.04s..54.24s) --- */
-flash(44.35);
-travelTo(45.04,4940,3960);
-tl.to(depthState,{m:4600,duration:8.5,ease:'power1.inOut'},45.0);
-tl.fromTo('#g3',{opacity:0,y:24},{opacity:1,y:0,duration:.85},45.10);
-fly2D('#b3Jelly',45.15,{from:{x:0,y:65,scale:.96},dur:.70});
-tl.fromTo('#b3JellyImg',{scale:1.0},{scale:1.12,duration:8.5,ease:'none'},45.2);
-slam('#b3Stamp',46.80,-7);
-fly2D('#b3Tel',47.25,{from:{x:-65,y:40,scale:.96},dur:.64});
-fly2D('#b3GridPanel',47.60,{from:{x:65,y:40,scale:.96},dur:.64});
-tl.to('#b3Bar1',{attr:{width:342},duration:1.1,ease:'power3.out'},47.85);
-tl.to('#b3Bar3',{attr:{width:72},duration:1.1,ease:'power3.out'},48.15);
-tl.fromTo(specEls,{opacity:0,scale:.3},{opacity:1,scale:1,duration:.35,stagger:.04,ease:'back.out(1.8)'},48.25);
-label('#b3Ser',49.65);
-say('#b3Line',49.90);
-breath(49.7,53.4,1.026);
-unsay('#b3Line',53.35);tl.to('#b3Ser',{opacity:0,duration:.24},53.35);
+/* --- BERKAS 03 (65.34s..83.73s): EKOSISTEM EKSTREM + 6 DISTINCT SPECIES (ZERO DEAD AIR!) --- */
+flash(T.s3-0.55);
+travelTo(T.s3,4940,3960);
+tl.to(depthState,{m:4600,duration:16.5,ease:'power1.inOut'},T.s3);
+tl.fromTo('#g3',{opacity:0,y:24},{opacity:1,y:0,duration:.85},T.s3+0.1);
+fly2D('#b3Jelly',T.s3+0.15,{from:{x:0,y:55,scale:.96},dur:.68});
+tl.fromTo('#b3JellyImg',{scale:1.0},{scale:1.12,duration:17.5,ease:'none'},T.s3+0.2);
+// Immediate habitat & 6-species catalog entry (NO empty 2-second gap!)
+fly2D('#b3Tel',T.s3+0.85,{from:{x:-55,y:35,scale:.96},dur:.62});
+fly2D('#b3GridPanel',T.s3+1.15,{from:{x:55,y:35,scale:.96},dur:.62});
+slam('#b3Stamp',T.s3+1.8,-7);
+tl.to('#b3Bar1',{attr:{width:324},duration:1.3,ease:'power3.out'},T.s3+1.7);
+tl.to('#b3Bar3',{attr:{width:68},duration:1.3,ease:'power3.out'},T.s3+2.0);
+tl.fromTo('#sp1,#sp2,#sp3,#sp4,#sp5,#sp6',{opacity:0,y:16},{opacity:1,y:0,duration:.40,stagger:.16,ease:'power3.out'},T.s3+1.9);
+label('#b3Ser',T.s3+4.2);
+say('#b3Line',T.s3+4.6);
+breath(T.s3+4.5,T.s4-0.7,1.025);
+unsay('#b3Line',T.s4-0.75);tl.to('#b3Ser',{opacity:0,duration:.24},T.s4-0.75);
 
-/* --- BERKAS 04: 3D PALUNG MARIANA DIVE (54.2..58.6s) + 2D CRUSH TELEMETRY (58.7..69.8s) --- */
-flash(53.55);
-travelTo(54.24,2740,3960);
-tl.fromTo('#g4',{opacity:0,y:24},{opacity:1,y:0,duration:.85},54.30);
-// Beat 1: Unobstructed 3D Mariana Trench Dive!
-label('#b4DiveTag',54.50);
-label('#b4DiveSub',55.00);
-tl.to(depthState,{m:6800,duration:4.1,ease:'power1.in'},54.5);
+/* --- BERKAS 04 (83.73s..108.00s): 3D PALUNG MARIANA + EVEREST SCALE -> ROV CRUSH! --- */
+flash(T.s4-0.55);
+travelTo(T.s4,2740,3960);
+tl.fromTo('#g4',{opacity:0,y:24},{opacity:1,y:0,duration:.85},T.s4+0.1);
+// Beat 1 (83.73s..91.80s): 3D Mariana Canyon + Inverted Everest Scale Comparison Panel!
+label('#b4DiveTag',T.s4+0.35);
+fly2D('#b4Everest',T.s4+0.65,{from:{x:0,y:65,scale:.96},dur:.70});
+tl.fromTo('#b4EvPeak',{opacity:0,y:-35},{opacity:1,y:0,duration:.85,ease:'power3.out'},T.s4+1.35);
+label('#b4DiveSer',T.s4+1.65);
+say('#b4DiveLine',T.s4+2.05);
+tl.to(depthState,{m:6800,duration:7.6,ease:'power1.in'},T.s4+0.4);
 
-// Beat 2 (58.65s): Fade dive pills cleanly -> Slide in crisp 2D ROV & Hydrostatic Telemetry!
-tl.to('#b4DiveTag,#b4DiveSub',{opacity:0,duration:.30},58.60);
-fly2D('#b4Rov',58.75,{from:{x:0,y:50,scale:.96},dur:.68});
-tl.fromTo('#b4RovImg',{scale:1.0},{scale:1.12,duration:10.5,ease:'none'},58.8);
-fly2D('#b4Inst',59.10,{from:{x:0,y:65,scale:.96},dur:.68});
-// Live Depth 6.800m -> 10.984m + Pressure 1 -> 1.100 ATM!
-tl.to(depthState,{m:10984,duration:5.2,ease:'power2.in'},59.2);
-tl.to('#b4DepthMark',{attr:{cy:322},duration:5.2,ease:'power2.in'},59.2);
-tl.to('#b4DepthFill',{attr:{y2:322},duration:5.2,ease:'power2.in'},59.2);
+// Beat 2 (91.97s): Clean handoff -> ROV Deep Discoverer + Hydrostatic Pressure Telemetry!
+unsay('#b4DiveLine',T.b4_2-0.45);
+tl.to('#b4DiveTag,#b4Everest,#b4DiveSer',{opacity:0,duration:.32},T.b4_2-0.40);
+fly2D('#b4Rov',T.b4_2,{from:{x:0,y:50,scale:.96},dur:.66});
+tl.fromTo('#b4RovImg',{scale:1.0},{scale:1.12,duration:15.5,ease:'none'},T.b4_2+0.1);
+fly2D('#b4Inst',T.b4_2+0.35,{from:{x:0,y:60,scale:.96},dur:.66});
+// Live Depth 6.800m -> 10.984m + Pressure 1 -> 1.100 ATM peaking RIGHT at turn_3 (100.64s)!
+const climbDur=T.b4_c-(T.b4_2+0.45);
+tl.to(depthState,{m:10984,duration:climbDur,ease:'power2.in'},T.b4_2+0.45);
+tl.to('#b4DepthMark',{attr:{cy:322},duration:climbDur,ease:'power2.in'},T.b4_2+0.45);
+tl.to('#b4DepthFill',{attr:{y2:322},duration:climbDur,ease:'power2.in'},T.b4_2+0.45);
 const atmO={v:1};
-tl.to(atmO,{v:1100,duration:5.2,ease:'power2.in',onUpdate(){
+tl.to(atmO,{v:1100,duration:climbDur,ease:'power2.in',onUpdate(){
   const v=Math.round(atmO.v);
   $('#b4Atm').textContent=v.toLocaleString('id-ID');
   const col=v>700?'#F43F5E':(v>300?'#F59E0B':'#22D3EE');
@@ -1368,49 +1503,59 @@ tl.to(atmO,{v:1100,duration:5.2,ease:'power2.in',onUpdate(){
   $('#b4DepthFill').setAttribute('stroke',col);
   $('#b4Warn').textContent=v>750?'PERINGATAN · KRITIS!':(v>250?'TEKANAN MENINGKAT':'MENYELAM...');
   $('#b4Warn').style.color=col;
-}},59.2);
-// AT 64.55s: HULL CRUSH IMPACT!
-tl.to('#b4Hull',{attr:{r:76},duration:.22,ease:'power4.out'},64.55);
-tl.fromTo('#b4Shock',{attr:{r:80},opacity:.9},{attr:{r:165},opacity:0,duration:.65,ease:'power2.out'},64.55);
-tl.fromTo('#alertStrobe',{opacity:0},{opacity:.85,duration:.16,ease:'power2.out'},64.55);
-tl.to('#alertStrobe',{opacity:0,duration:.65,ease:'power2.in'},64.72);
-tl.to('#b4Cracks',{opacity:1,duration:.18},64.55);
-slam('#b4Stamp',64.95,-6);
-label('#b4Ser',65.10);
-say('#b4Line',65.35);
-breath(65.2,69.0,1.026);
-unsay('#b4Line',68.90);tl.to('#b4Ser',{opacity:0,duration:.24},68.90);
+}},T.b4_2+0.45);
+// Show serif early so bottom stays balanced while pressure climbs!
+label('#b4Ser',T.b4_2+2.4);
 
-/* --- BERKAS 05: GAMBARAN BESAR — PURE 2D EDITORIAL (69.80s..81.61s) --- */
-flash(69.10);
-travelTo(69.80,540,3960);
-tl.to(depthState,{m:5400,duration:3.0,ease:'power2.out'},69.8);
-tl.fromTo('#g5',{opacity:0,y:24},{opacity:1,y:0,duration:.85},69.85);
-fly2D('#b5Nod',69.90,{from:{x:-70,y:30,scale:.96},dur:.70});
-tl.fromTo('#b5NodImg',{scale:1.0},{scale:1.10,duration:11.0,ease:'none'},70.0);
-tl.to('#b5Sonar',{opacity:1,duration:.6},70.4);
-tl.fromTo('#b5Ev1',{opacity:0,x:-55},{opacity:1,x:0,duration:.46,ease:'power3.out'},73.70);
-tl.fromTo('#b5Ev2',{opacity:0,x:-55},{opacity:1,x:0,duration:.46,ease:'power3.out'},75.40);
-tl.fromTo('#b5Ev3',{opacity:0,x:-55},{opacity:1,x:0,duration:.46,ease:'power3.out'},77.10);
-label('#b5Ser',77.45);
-say('#b5Line',77.70);
-breath(77.6,80.8,1.026);
-unsay('#b5Line',80.75);tl.to('#b5Ser',{opacity:0,duration:.24},80.75);
+// Beat 3 (100.64s = turn_3): HULL CRUSH CLIMAX!
+tl.to('#b4Hull',{attr:{r:76},duration:.22,ease:'power4.out'},T.b4_c);
+tl.fromTo('#b4Shock',{attr:{r:80},opacity:.9},{attr:{r:165},opacity:0,duration:.65,ease:'power2.out'},T.b4_c);
+tl.fromTo('#alertStrobe',{opacity:0},{opacity:.85,duration:.16,ease:'power2.out'},T.b4_c);
+tl.to('#alertStrobe',{opacity:0,duration:.65,ease:'power2.in'},T.b4_c+0.18);
+tl.to('#b4Cracks',{opacity:1,duration:.18},T.b4_c);
+slam('#b4Stamp',T.b4_c+0.45,-6);
+say('#b4Line',T.b4_c+0.35);
+breath(T.b4_c+0.5,T.s5-0.7,1.025);
+unsay('#b4Line',T.s5-0.75);tl.to('#b4Ser',{opacity:0,duration:.24},T.s5-0.75);
 
-/* --- BERKAS 06: 3D PALUNG MARIANA FINALE (81.61s..102.72s) --- */
-flash(80.95);
-travelTo(81.61,540,6960);
-tl.to(depthState,{m:10984,duration:10.0,ease:'power1.inOut'},82.0);
-tl.fromTo('#g6',{opacity:0,y:24},{opacity:1,y:0,duration:.95},81.70);
-tl.fromTo('#b6Overlay',{opacity:0,y:30},{opacity:1,y:0,duration:.95,ease:'power3.out'},82.20);
-label('#b6Ser',92.55);
-say('#b6Line',94.50,{dur:.55,st:.072});
-label('#b6End',98.40);
-breath(92.0,DUR,1.026);
+/* --- BERKAS 05 (108.00s..126.96s): GAMBARAN BESAR — PURE 2D (ZERO DEAD AIR!) --- */
+flash(T.s5-0.55);
+travelTo(T.s5,540,3960);
+tl.to(depthState,{m:5400,duration:3.5,ease:'power2.out'},T.s5);
+tl.fromTo('#g5',{opacity:0,y:24},{opacity:1,y:0,duration:.85},T.s5+0.1);
+fly2D('#b5Nod',T.s5+0.15,{from:{x:-65,y:30,scale:.96},dur:.68});
+tl.fromTo('#b5NodImg',{scale:1.0},{scale:1.10,duration:18.0,ease:'none'},T.s5+0.2);
+tl.to('#b5Sonar',{opacity:1,duration:.6},T.s5+0.55);
+// Bring evidence strips & headline in briskly so bottom NEVER sits empty!
+tl.fromTo('#b5Ev1',{opacity:0,x:-55},{opacity:1,x:0,duration:.46,ease:'power3.out'},T.s5+1.4);
+tl.fromTo('#b5Ev2',{opacity:0,x:-55},{opacity:1,x:0,duration:.46,ease:'power3.out'},T.s5+4.4);
+tl.fromTo('#b5Ev3',{opacity:0,x:-55},{opacity:1,x:0,duration:.46,ease:'power3.out'},T.s5+7.6);
+label('#b5Ser',T.s5+8.2);
+say('#b5Line',T.s5+8.6);
+breath(T.s5+8.5,T.s6-0.7,1.025);
+unsay('#b5Line',T.s6-0.75);tl.to('#b5Ser',{opacity:0,duration:.24},T.s6-0.75);
+
+/* --- BERKAS 06 (126.96s..159.65s): 3D MARIANA TRENCH FINALE! --- */
+flash(T.s6-0.55);
+travelTo(T.s6,540,6960);
+tl.to(depthState,{m:10984,duration:16.0,ease:'power1.inOut'},T.s6+0.4);
+tl.fromTo('#g6',{opacity:0,y:24},{opacity:1,y:0,duration:.95},T.s6+0.1);
+tl.fromTo('#b6Overlay',{opacity:0,y:30},{opacity:1,y:0,duration:.95,ease:'power3.out'},T.s6+0.55);
+// Beat 1 setup line (fills bottom cleanly during end_1!)
+label('#b6Ser0',T.s6+3.2);
+say('#b6Line0',T.s6+3.6,{dur:.52,st:.068});
+
+// Beat 2 (142.41s = end_2): Powerful Closing Punchline!
+unsay('#b6Line0',T.b6_2-0.55);
+tl.to('#b6Ser0',{opacity:0,duration:.30},T.b6_2-0.50);
+label('#b6Ser',T.b6_2+0.8);
+say('#b6Line',T.b6_2+3.6,{dur:.56,st:.072});
+label('#b6End',T.b6_2+9.8);
+breath(T.b6_2,DUR,1.025);
 tl.to({},{duration:.01},DUR);
 
 /* ========================================================================= */
-/* 6. DETERMINISTIC OPENER API — WAITS FOR FONTS + NASA 3D GLOBE TEXTURE!    */
+/* 6. DETERMINISTIC OPENER API — WAITS FOR FONTS + ALL 3 NASA GLOBE TEXTURES */
 /* ========================================================================= */
 const q=new URLSearchParams(location.search);
 function start(){tl.play(0);}
@@ -1431,7 +1576,7 @@ if(q.has('debug')){
   sc.addEventListener('input',()=>{tl.pause();tl.time(sc.value/1000*DUR);});
   $('#dPlay').onclick=()=>tl.paused()?tl.play():tl.pause();
 }
-Promise.all([document.fonts.ready,earthTexPromise]).then(()=>{
+Promise.all([document.fonts.ready,earthAssetsPromise]).then(()=>{
   applyCam();
   window.OPENER.ready=true;
   if(!q.has('clean'))start();
