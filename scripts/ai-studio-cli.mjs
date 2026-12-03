@@ -92,7 +92,7 @@ async function main() {
 Usage:
   node scripts/ai-studio-cli.mjs check
   node scripts/ai-studio-cli.mjs text "<prompt>" [--model gemini-2.5-flash] [--system "<instruction>"]
-  node scripts/ai-studio-cli.mjs tts "<text>" [--out public/vo.wav] [--voice Charon] [--model gemini-3.8-flash-tts] [--style "<gaya/aksen>"]
+  node scripts/ai-studio-cli.mjs tts "<text>" [--out public/vo.wav] [--voice Gacrux] [--model gemini-2.5-flash-preview-tts] [--style "<gaya/aksen>"]
 `);
     process.exit(0);
   }
@@ -151,22 +151,33 @@ Usage:
     const model = getArgValue(
       rest,
       "--model",
-      process.env.GEMINI_TTS_MODEL || "gemini-3.8-flash-tts",
+      process.env.GEMINI_TTS_MODEL || "gemini-2.5-flash-preview-tts",
     );
     const voice = getArgValue(
       rest,
       "--voice",
-      process.env.GEMINI_TTS_VOICE || "Charon",
+      process.env.GEMINI_TTS_VOICE || "Gacrux",
     );
     const lang = getArgValue(
       rest,
       "--lang",
       process.env.GEMINI_TTS_LANG || "id-ID",
     );
+    const styleFile = path.resolve(
+      process.cwd(),
+      process.env.GEMINI_TTS_STYLE_FILE || "scripts/gacrux-default-style.txt",
+    );
+    const defaultStyle = fs.existsSync(styleFile)
+      ? fs.readFileSync(styleFile, "utf8").trim()
+      : (process.env.GEMINI_TTS_STYLE || "").trim();
+    const style = getArgValue(rest, "--style", defaultStyle);
     const outPath = getArgValue(rest, "--out", "public/vo.wav");
+    const promptText = style
+      ? `Instruksi gaya suara:\n${style}\n\nBacakan naskah berikut dengan tepat kata demi kata tanpa menambah kata apa pun:\n${text}`
+      : text;
 
     const data = await callGemini(apiKey, model, {
-      contents: [{ role: "user", parts: [{ text }] }],
+      contents: [{ role: "user", parts: [{ text: promptText }] }],
       generationConfig: {
         responseModalities: ["AUDIO"],
         speechConfig: {
