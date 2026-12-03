@@ -553,7 +553,7 @@ html,body{margin:0;height:100%;background:#02060c;overflow:hidden}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const W=1080,H=1920,DUR=159.65,NS='http://www.w3.org/2000/svg';
+const W=1080,H=1920,DUR=117.54,NS='http://www.w3.org/2000/svg';
 function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
 addEventListener('resize',fit);fit();
 
@@ -982,16 +982,16 @@ function toScreen(v3){
 }
 
 /* ========================================================================= */
-/* EXACT GACRUX TIMESTAMP ANCHORS (from cues.json, DUR = 159.65s!)           */
+/* EXACT GACRUX OPTION-1 TIMESTAMP ANCHORS (from cues.json, DUR = 117.54s!)  */
 /* ========================================================================= */
 const T={
-  b0_2:11.28,
-  s1:27.65,
-  s2:40.59, b2_2:51.66,
-  s3:65.34,
-  s4:83.73, b4_2:91.97, b4_c:100.64,
-  s5:108.00,
-  s6:126.96, b6_2:142.41,
+  b0_2:8.33,
+  s1:20.58,
+  s2:30.57, b2_2:38.85,
+  s3:49.26,
+  s4:61.45, b4_2:67.36, b4_c:73.89,
+  s5:79.86,
+  s6:93.66, b6_2:104.88,
 };
 
 function render3D(t){
@@ -1372,128 +1372,124 @@ const travelTo=(cutAt,tx,ty)=>{
 const breath=(a,b,z=1.026)=>tl.to(C,{z,duration:b-a,ease:'sine.inOut',onUpdate:applyCam},a);
 
 /* ========================================================================= */
-/* 5. CHOREOGRAPHY — 100% LOCKED TO GACRUX VO cues.json (159.65s!)           */
+/* 5. CHOREOGRAPHY — 100% LOCKED TO GACRUX VO cues.json (117.54s!)           */
 /* ========================================================================= */
 
-/* --- BERKAS 00 (0.00s..27.65s): 3D GLOBE BUMI -> 3D PEGUNUNGAN BAWAH LAUT --- */
+/* --- BERKAS 00 (0.00s..20.58s): 3D GLOBE BUMI -> 3D PEGUNUNGAN BAWAH LAUT --- */
 tl.set(C,{x:540,y:960,z:1.00,onUpdate:applyCam},0);
-tl.to(depthState,{m:280,duration:26.0,ease:'power1.inOut'},.6);
-tl.fromTo('#g0',{opacity:0,y:24},{opacity:1,y:0,duration:.9},.15);
-label('#b0GlobeCap',.85);
-label('#b0Ser1',3.20);
-say('#b0Line1',3.65);
-breath(0.2,T.b0_2-0.6,1.024);
+tl.to(depthState,{m:280,duration:19.0,ease:'power1.inOut'},.5);
+tl.fromTo('#g0',{opacity:0,y:24},{opacity:1,y:0,duration:.8},.15);
+label('#b0GlobeCap',.75);
+label('#b0Ser1',2.40);
+say('#b0Line1',2.75);
+breath(0.2,T.b0_2-0.5,1.024);
 
-unsay('#b0Line1',T.b0_2-0.55);
-tl.to('#b0Ser1,#b0GlobeCap',{opacity:0,duration:.35},T.b0_2-0.45);
-tl.to(C,{z:1.00,duration:.45,ease:'power2.out',onUpdate:applyCam},T.b0_2-0.25);
+unsay('#b0Line1',T.b0_2-0.50);
+tl.to('#b0Ser1,#b0GlobeCap',{opacity:0,duration:.30},T.b0_2-0.42);
+tl.to(C,{z:1.00,duration:.40,ease:'power2.out',onUpdate:applyCam},T.b0_2-0.20);
 
-// Beat 2 (11.28s..27.65s): 3D Isobath Underwater Mountains & Volcano!
-label('#b0P1',T.b0_2+1.2);
-label('#b0RidgeCap',T.b0_2+1.8);
-label('#b0P2',T.b0_2+3.8);
-label('#b0P3',T.b0_2+6.8);
-label('#b0Ser2',T.b0_2+8.8);
-say('#b0Line2',T.b0_2+9.2);
-breath(T.b0_2+9.0,T.s1-0.7,1.024);
-unsay('#b0Line2',T.s1-0.75);
-tl.to('#b0Ser2,#b0P1,#b0P2,#b0P3,#b0RidgeCap',{opacity:0,duration:.25},T.s1-0.75);
+// Beat 2 (8.33s..20.58s): 3D Isobath Underwater Mountains & Volcano!
+label('#b0P1',T.b0_2+0.9);
+label('#b0RidgeCap',T.b0_2+1.4);
+label('#b0P2',T.b0_2+2.9);
+label('#b0P3',T.b0_2+5.2);
+label('#b0Ser2',T.b0_2+6.6);
+say('#b0Line2',T.b0_2+7.0);
+breath(T.b0_2+6.8,T.s1-0.65,1.024);
+unsay('#b0Line2',T.s1-0.70);
+tl.to('#b0Ser2,#b0P1,#b0P2,#b0P3,#b0RidgeCap',{opacity:0,duration:.24},T.s1-0.70);
 
-/* --- BERKAS 01 (27.65s..40.59s): 3D PALUNG MARIANA + 2D 70% PANEL --- */
-flash(T.s1-0.55);
+/* --- BERKAS 01 (20.58s..30.57s): 3D PALUNG MARIANA + 2D 70% PANEL --- */
+flash(T.s1-0.50);
 travelTo(T.s1,2740,960);
-tl.to(depthState,{m:1200,duration:11.5,ease:'power1.inOut'},T.s1);
-tl.fromTo('#g1',{opacity:0,y:24},{opacity:1,y:0,duration:.85},T.s1+0.1);
-label('#b1Tag',T.s1+0.35);
-label('#b1Sub',T.s1+0.75);
-fly2D('#b1Panel',T.s1+0.55,{from:{x:0,y:60,scale:.96},dur:.68});
+tl.to(depthState,{m:1200,duration:9.0,ease:'power1.inOut'},T.s1);
+tl.fromTo('#g1',{opacity:0,y:24},{opacity:1,y:0,duration:.75},T.s1+0.1);
+label('#b1Tag',T.s1+0.30);
+label('#b1Sub',T.s1+0.65);
+fly2D('#b1Panel',T.s1+0.45,{from:{x:0,y:60,scale:.96},dur:.62});
 const pctO={v:0};
-tl.to(pctO,{v:70,duration:2.0,ease:'power2.out',onUpdate(){$('#b1Pct').textContent=Math.round(pctO.v);}},T.s1+1.0);
-tl.to('#b1Fill',{attr:{width:574},duration:2.0,ease:'power2.out'},T.s1+1.0);
-label('#b1Ser',T.s1+2.8);
-say('#b1Line',T.s1+3.1);
-label('#b1Cred',T.s1+5.8);
-breath(T.s1+3.2,T.s2-0.7,1.025);
-unsay('#b1Line',T.s2-0.75);
-tl.to('#b1Ser,#b1Cred,#b1Tag,#b1Sub',{opacity:0,duration:.24},T.s2-0.75);
+tl.to(pctO,{v:70,duration:1.7,ease:'power2.out',onUpdate(){$('#b1Pct').textContent=Math.round(pctO.v);}},T.s1+0.85);
+tl.to('#b1Fill',{attr:{width:574},duration:1.7,ease:'power2.out'},T.s1+0.85);
+label('#b1Ser',T.s1+2.2);
+say('#b1Line',T.s1+2.5);
+label('#b1Cred',T.s1+4.4);
+breath(T.s1+2.6,T.s2-0.65,1.025);
+unsay('#b1Line',T.s2-0.70);
+tl.to('#b1Ser,#b1Cred,#b1Tag,#b1Sub',{opacity:0,duration:.22},T.s2-0.70);
 
-/* --- BERKAS 02 (40.59s..65.34s): HIDROTERMAL — PURE 2D EDITORIAL (ZERO DEAD AIR!) --- */
-flash(T.s2-0.55);
+/* --- BERKAS 02 (30.57s..49.26s): HIDROTERMAL — PURE 2D EDITORIAL (ZERO DEAD AIR!) --- */
+flash(T.s2-0.50);
 travelTo(T.s2,4940,960);
-tl.to(depthState,{m:2850,duration:22.0,ease:'power1.inOut'},T.s2);
-tl.fromTo('#g2',{opacity:0,y:24},{opacity:1,y:0,duration:.85},T.s2+0.1);
-fly2D('#b2Vent',T.s2+0.15,{from:{x:70,y:30,scale:.96},dur:.68});
-tl.fromTo('#b2VentImg',{scale:1.0},{scale:1.12,duration:23.0,ease:'none'},T.s2+0.2);
-fly2D('#b2Therm',T.s2+0.45,{from:{x:65,y:30,scale:.96},dur:.64});
-// Immediate Beat 1 headline so bottom is NEVER empty while thermometer rises!
-label('#b2Ser0',T.s2+1.0);
-say('#b2Line0',T.s2+1.3);
+tl.to(depthState,{m:2850,duration:17.0,ease:'power1.inOut'},T.s2);
+tl.fromTo('#g2',{opacity:0,y:24},{opacity:1,y:0,duration:.75},T.s2+0.1);
+fly2D('#b2Vent',T.s2+0.15,{from:{x:70,y:30,scale:.96},dur:.64});
+tl.fromTo('#b2VentImg',{scale:1.0},{scale:1.12,duration:18.0,ease:'none'},T.s2+0.2);
+fly2D('#b2Therm',T.s2+0.40,{from:{x:65,y:30,scale:.96},dur:.60});
+label('#b2Ser0',T.s2+0.85);
+say('#b2Line0',T.s2+1.15);
 const tmpO={v:2};
-tl.to(tmpO,{v:400,duration:3.2,ease:'power2.inOut',onUpdate(){
+tl.to(tmpO,{v:400,duration:2.6,ease:'power2.inOut',onUpdate(){
   const v=Math.round(tmpO.v), frac=v/400;
   $('#b2TempNum').textContent=v+'°C';
   const col=v>180?'#F43F5E':(v>70?'#F59E0B':'#22D3EE');
   $('#b2TempNum').style.color=col;$('#b2Merc').setAttribute('fill',col);$('#b2Bulb').setAttribute('fill',col);
   const h=Math.max(20,Math.round(228*frac));
   $('#b2Merc').setAttribute('y',248-h);$('#b2Merc').setAttribute('height',h);
-}},T.s2+1.0);
+}},T.s2+0.9);
 slam('#b2Stamp',T.s2+2.4,7);
 
-// Beat 2 (51.66s): Smooth swap to Tube Worms + Chemosynthesis + Main Headline!
-unsay('#b2Line0',T.b2_2-0.50);
-tl.to('#b2Ser0',{opacity:0,duration:.25},T.b2_2-0.45);
-fly2D('#b2Worms',T.b2_2,{from:{x:-65,y:40,scale:.96},dur:.68});
-tl.fromTo('#b2WormsImg',{scale:1.0},{scale:1.10,duration:12.5,ease:'none'},T.b2_2);
-fly2D('#b2Chem',T.b2_2+0.45,{from:{x:65,y:40,scale:.96},dur:.68});
-tl.to('#b2Arr1',{opacity:1,duration:.4},T.b2_2+1.6);
-tl.to('#b2Arr2',{opacity:1,duration:.4},T.b2_2+3.4);
-label('#b2Ser',T.b2_2+4.2);
-say('#b2Line',T.b2_2+4.6);
-breath(T.b2_2+4.5,T.s3-0.7,1.025);
-unsay('#b2Line',T.s3-0.75);tl.to('#b2Ser',{opacity:0,duration:.24},T.s3-0.75);
+// Beat 2 (38.85s): Tube Worms + Chemosynthesis + Main Headline!
+unsay('#b2Line0',T.b2_2-0.45);
+tl.to('#b2Ser0',{opacity:0,duration:.24},T.b2_2-0.40);
+fly2D('#b2Worms',T.b2_2,{from:{x:-65,y:40,scale:.96},dur:.64});
+tl.fromTo('#b2WormsImg',{scale:1.0},{scale:1.10,duration:9.8,ease:'none'},T.b2_2);
+fly2D('#b2Chem',T.b2_2+0.35,{from:{x:65,y:40,scale:.96},dur:.64});
+tl.to('#b2Arr1',{opacity:1,duration:.35},T.b2_2+1.3);
+tl.to('#b2Arr2',{opacity:1,duration:.35},T.b2_2+2.6);
+label('#b2Ser',T.b2_2+3.3);
+say('#b2Line',T.b2_2+3.65);
+breath(T.b2_2+3.6,T.s3-0.65,1.025);
+unsay('#b2Line',T.s3-0.70);tl.to('#b2Ser',{opacity:0,duration:.22},T.s3-0.70);
 
-/* --- BERKAS 03 (65.34s..83.73s): EKOSISTEM EKSTREM + 6 DISTINCT SPECIES (ZERO DEAD AIR!) --- */
-flash(T.s3-0.55);
+/* --- BERKAS 03 (49.26s..61.45s): EKOSISTEM EKSTREM + 6 DISTINCT SPECIES --- */
+flash(T.s3-0.50);
 travelTo(T.s3,4940,3960);
-tl.to(depthState,{m:4600,duration:16.5,ease:'power1.inOut'},T.s3);
-tl.fromTo('#g3',{opacity:0,y:24},{opacity:1,y:0,duration:.85},T.s3+0.1);
-fly2D('#b3Jelly',T.s3+0.15,{from:{x:0,y:55,scale:.96},dur:.68});
-tl.fromTo('#b3JellyImg',{scale:1.0},{scale:1.12,duration:17.5,ease:'none'},T.s3+0.2);
-// Immediate habitat & 6-species catalog entry (NO empty 2-second gap!)
-fly2D('#b3Tel',T.s3+0.85,{from:{x:-55,y:35,scale:.96},dur:.62});
-fly2D('#b3GridPanel',T.s3+1.15,{from:{x:55,y:35,scale:.96},dur:.62});
+tl.to(depthState,{m:4600,duration:11.0,ease:'power1.inOut'},T.s3);
+tl.fromTo('#g3',{opacity:0,y:24},{opacity:1,y:0,duration:.75},T.s3+0.1);
+fly2D('#b3Jelly',T.s3+0.15,{from:{x:0,y:55,scale:.96},dur:.62});
+tl.fromTo('#b3JellyImg',{scale:1.0},{scale:1.12,duration:11.5,ease:'none'},T.s3+0.2);
+fly2D('#b3Tel',T.s3+0.70,{from:{x:-55,y:35,scale:.96},dur:.56});
+fly2D('#b3GridPanel',T.s3+0.95,{from:{x:55,y:35,scale:.96},dur:.56});
 slam('#b3Stamp',T.s3+1.8,-7);
-tl.to('#b3Bar1',{attr:{width:324},duration:1.3,ease:'power3.out'},T.s3+1.7);
-tl.to('#b3Bar3',{attr:{width:68},duration:1.3,ease:'power3.out'},T.s3+2.0);
-tl.fromTo('#sp1,#sp2,#sp3,#sp4,#sp5,#sp6',{opacity:0,y:16},{opacity:1,y:0,duration:.40,stagger:.16,ease:'power3.out'},T.s3+1.9);
-label('#b3Ser',T.s3+4.2);
-say('#b3Line',T.s3+4.6);
-breath(T.s3+4.5,T.s4-0.7,1.025);
-unsay('#b3Line',T.s4-0.75);tl.to('#b3Ser',{opacity:0,duration:.24},T.s4-0.75);
+tl.to('#b3Bar1',{attr:{width:324},duration:1.1,ease:'power3.out'},T.s3+1.4);
+tl.to('#b3Bar3',{attr:{width:68},duration:1.1,ease:'power3.out'},T.s3+1.65);
+tl.fromTo('#sp1,#sp2,#sp3,#sp4,#sp5,#sp6',{opacity:0,y:16},{opacity:1,y:0,duration:.36,stagger:.12,ease:'power3.out'},T.s3+1.5);
+label('#b3Ser',T.s3+3.2);
+say('#b3Line',T.s3+3.55);
+breath(T.s3+3.5,T.s4-0.65,1.025);
+unsay('#b3Line',T.s4-0.70);tl.to('#b3Ser',{opacity:0,duration:.22},T.s4-0.70);
 
-/* --- BERKAS 04 (83.73s..108.00s): 3D PALUNG MARIANA + EVEREST SCALE -> ROV CRUSH! --- */
-flash(T.s4-0.55);
+/* --- BERKAS 04 (61.45s..79.86s): 3D PALUNG MARIANA + EVEREST SCALE -> ROV CRUSH! --- */
+flash(T.s4-0.50);
 travelTo(T.s4,2740,3960);
-tl.fromTo('#g4',{opacity:0,y:24},{opacity:1,y:0,duration:.85},T.s4+0.1);
-// Beat 1 (83.73s..91.80s): 3D Mariana Canyon + Inverted Everest Scale Comparison Panel!
-label('#b4DiveTag',T.s4+0.35);
-fly2D('#b4Everest',T.s4+0.65,{from:{x:0,y:65,scale:.96},dur:.70});
-tl.fromTo('#b4EvPeak',{opacity:0,y:-35},{opacity:1,y:0,duration:.85,ease:'power3.out'},T.s4+1.35);
-label('#b4DiveSer',T.s4+1.65);
-say('#b4DiveLine',T.s4+2.05);
-tl.to(depthState,{m:6800,duration:7.6,ease:'power1.in'},T.s4+0.4);
+tl.fromTo('#g4',{opacity:0,y:24},{opacity:1,y:0,duration:.75},T.s4+0.1);
+label('#b4DiveTag',T.s4+0.30);
+fly2D('#b4Everest',T.s4+0.55,{from:{x:0,y:65,scale:.96},dur:.64});
+tl.fromTo('#b4EvPeak',{opacity:0,y:-35},{opacity:1,y:0,duration:.75,ease:'power3.out'},T.s4+1.15);
+label('#b4DiveSer',T.s4+1.35);
+say('#b4DiveLine',T.s4+1.70);
+tl.to(depthState,{m:6800,duration:5.2,ease:'power1.in'},T.s4+0.35);
 
-// Beat 2 (91.97s): Clean handoff -> ROV Deep Discoverer + Hydrostatic Pressure Telemetry!
-unsay('#b4DiveLine',T.b4_2-0.45);
-tl.to('#b4DiveTag,#b4Everest,#b4DiveSer',{opacity:0,duration:.32},T.b4_2-0.40);
-fly2D('#b4Rov',T.b4_2,{from:{x:0,y:50,scale:.96},dur:.66});
-tl.fromTo('#b4RovImg',{scale:1.0},{scale:1.12,duration:15.5,ease:'none'},T.b4_2+0.1);
-fly2D('#b4Inst',T.b4_2+0.35,{from:{x:0,y:60,scale:.96},dur:.66});
-// Live Depth 6.800m -> 10.984m + Pressure 1 -> 1.100 ATM peaking RIGHT at turn_3 (100.64s)!
-const climbDur=T.b4_c-(T.b4_2+0.45);
-tl.to(depthState,{m:10984,duration:climbDur,ease:'power2.in'},T.b4_2+0.45);
-tl.to('#b4DepthMark',{attr:{cy:322},duration:climbDur,ease:'power2.in'},T.b4_2+0.45);
-tl.to('#b4DepthFill',{attr:{y2:322},duration:climbDur,ease:'power2.in'},T.b4_2+0.45);
+// Beat 2 (67.36s): ROV Deep Discoverer + Hydrostatic Pressure Telemetry!
+unsay('#b4DiveLine',T.b4_2-0.42);
+tl.to('#b4DiveTag,#b4Everest,#b4DiveSer',{opacity:0,duration:.28},T.b4_2-0.38);
+fly2D('#b4Rov',T.b4_2,{from:{x:0,y:50,scale:.96},dur:.60});
+tl.fromTo('#b4RovImg',{scale:1.0},{scale:1.12,duration:12.0,ease:'none'},T.b4_2+0.1);
+fly2D('#b4Inst',T.b4_2+0.30,{from:{x:0,y:60,scale:.96},dur:.60});
+const climbDur=T.b4_c-(T.b4_2+0.40);
+tl.to(depthState,{m:10984,duration:climbDur,ease:'power2.in'},T.b4_2+0.40);
+tl.to('#b4DepthMark',{attr:{cy:322},duration:climbDur,ease:'power2.in'},T.b4_2+0.40);
+tl.to('#b4DepthFill',{attr:{y2:322},duration:climbDur,ease:'power2.in'},T.b4_2+0.40);
 const atmO={v:1};
 tl.to(atmO,{v:1100,duration:climbDur,ease:'power2.in',onUpdate(){
   const v=Math.round(atmO.v);
@@ -1503,54 +1499,51 @@ tl.to(atmO,{v:1100,duration:climbDur,ease:'power2.in',onUpdate(){
   $('#b4DepthFill').setAttribute('stroke',col);
   $('#b4Warn').textContent=v>750?'PERINGATAN · KRITIS!':(v>250?'TEKANAN MENINGKAT':'MENYELAM...');
   $('#b4Warn').style.color=col;
-}},T.b4_2+0.45);
-// Show serif early so bottom stays balanced while pressure climbs!
-label('#b4Ser',T.b4_2+2.4);
+}},T.b4_2+0.40);
+label('#b4Ser',T.b4_2+1.8);
 
-// Beat 3 (100.64s = turn_3): HULL CRUSH CLIMAX!
+// Beat 3 (73.89s = turn_3): HULL CRUSH CLIMAX!
 tl.to('#b4Hull',{attr:{r:76},duration:.22,ease:'power4.out'},T.b4_c);
 tl.fromTo('#b4Shock',{attr:{r:80},opacity:.9},{attr:{r:165},opacity:0,duration:.65,ease:'power2.out'},T.b4_c);
 tl.fromTo('#alertStrobe',{opacity:0},{opacity:.85,duration:.16,ease:'power2.out'},T.b4_c);
 tl.to('#alertStrobe',{opacity:0,duration:.65,ease:'power2.in'},T.b4_c+0.18);
 tl.to('#b4Cracks',{opacity:1,duration:.18},T.b4_c);
-slam('#b4Stamp',T.b4_c+0.45,-6);
-say('#b4Line',T.b4_c+0.35);
-breath(T.b4_c+0.5,T.s5-0.7,1.025);
-unsay('#b4Line',T.s5-0.75);tl.to('#b4Ser',{opacity:0,duration:.24},T.s5-0.75);
+slam('#b4Stamp',T.b4_c+0.42,-6);
+say('#b4Line',T.b4_c+0.30);
+breath(T.b4_c+0.4,T.s5-0.65,1.025);
+unsay('#b4Line',T.s5-0.70);tl.to('#b4Ser',{opacity:0,duration:.22},T.s5-0.70);
 
-/* --- BERKAS 05 (108.00s..126.96s): GAMBARAN BESAR — PURE 2D (ZERO DEAD AIR!) --- */
-flash(T.s5-0.55);
+/* --- BERKAS 05 (79.86s..93.66s): GAMBARAN BESAR — PURE 2D --- */
+flash(T.s5-0.50);
 travelTo(T.s5,540,3960);
-tl.to(depthState,{m:5400,duration:3.5,ease:'power2.out'},T.s5);
-tl.fromTo('#g5',{opacity:0,y:24},{opacity:1,y:0,duration:.85},T.s5+0.1);
-fly2D('#b5Nod',T.s5+0.15,{from:{x:-65,y:30,scale:.96},dur:.68});
-tl.fromTo('#b5NodImg',{scale:1.0},{scale:1.10,duration:18.0,ease:'none'},T.s5+0.2);
-tl.to('#b5Sonar',{opacity:1,duration:.6},T.s5+0.55);
-// Bring evidence strips & headline in briskly so bottom NEVER sits empty!
-tl.fromTo('#b5Ev1',{opacity:0,x:-55},{opacity:1,x:0,duration:.46,ease:'power3.out'},T.s5+1.4);
-tl.fromTo('#b5Ev2',{opacity:0,x:-55},{opacity:1,x:0,duration:.46,ease:'power3.out'},T.s5+4.4);
-tl.fromTo('#b5Ev3',{opacity:0,x:-55},{opacity:1,x:0,duration:.46,ease:'power3.out'},T.s5+7.6);
-label('#b5Ser',T.s5+8.2);
-say('#b5Line',T.s5+8.6);
-breath(T.s5+8.5,T.s6-0.7,1.025);
-unsay('#b5Line',T.s6-0.75);tl.to('#b5Ser',{opacity:0,duration:.24},T.s6-0.75);
+tl.to(depthState,{m:5400,duration:3.0,ease:'power2.out'},T.s5);
+tl.fromTo('#g5',{opacity:0,y:24},{opacity:1,y:0,duration:.75},T.s5+0.1);
+fly2D('#b5Nod',T.s5+0.15,{from:{x:-65,y:30,scale:.96},dur:.62});
+tl.fromTo('#b5NodImg',{scale:1.0},{scale:1.10,duration:13.0,ease:'none'},T.s5+0.2);
+tl.to('#b5Sonar',{opacity:1,duration:.55},T.s5+0.45);
+tl.fromTo('#b5Ev1',{opacity:0,x:-55},{opacity:1,x:0,duration:.42,ease:'power3.out'},T.s5+1.0);
+tl.fromTo('#b5Ev2',{opacity:0,x:-55},{opacity:1,x:0,duration:.42,ease:'power3.out'},T.s5+3.2);
+tl.fromTo('#b5Ev3',{opacity:0,x:-55},{opacity:1,x:0,duration:.42,ease:'power3.out'},T.s5+5.5);
+label('#b5Ser',T.s5+6.1);
+say('#b5Line',T.s5+6.45);
+breath(T.s5+6.4,T.s6-0.65,1.025);
+unsay('#b5Line',T.s6-0.70);tl.to('#b5Ser',{opacity:0,duration:.22},T.s6-0.70);
 
-/* --- BERKAS 06 (126.96s..159.65s): 3D MARIANA TRENCH FINALE! --- */
-flash(T.s6-0.55);
+/* --- BERKAS 06 (93.66s..117.54s): 3D MARIANA TRENCH FINALE! --- */
+flash(T.s6-0.50);
 travelTo(T.s6,540,6960);
-tl.to(depthState,{m:10984,duration:16.0,ease:'power1.inOut'},T.s6+0.4);
-tl.fromTo('#g6',{opacity:0,y:24},{opacity:1,y:0,duration:.95},T.s6+0.1);
-tl.fromTo('#b6Overlay',{opacity:0,y:30},{opacity:1,y:0,duration:.95,ease:'power3.out'},T.s6+0.55);
-// Beat 1 setup line (fills bottom cleanly during end_1!)
-label('#b6Ser0',T.s6+3.2);
-say('#b6Line0',T.s6+3.6,{dur:.52,st:.068});
+tl.to(depthState,{m:10984,duration:12.0,ease:'power1.inOut'},T.s6+0.35);
+tl.fromTo('#g6',{opacity:0,y:24},{opacity:1,y:0,duration:.85},T.s6+0.1);
+tl.fromTo('#b6Overlay',{opacity:0,y:30},{opacity:1,y:0,duration:.85,ease:'power3.out'},T.s6+0.45);
+label('#b6Ser0',T.s6+2.2);
+say('#b6Line0',T.s6+2.55,{dur:.48,st:.062});
 
-// Beat 2 (142.41s = end_2): Powerful Closing Punchline!
-unsay('#b6Line0',T.b6_2-0.55);
-tl.to('#b6Ser0',{opacity:0,duration:.30},T.b6_2-0.50);
-label('#b6Ser',T.b6_2+0.8);
-say('#b6Line',T.b6_2+3.6,{dur:.56,st:.072});
-label('#b6End',T.b6_2+9.8);
+// Beat 2 (104.88s = end_2): Powerful Closing Punchline!
+unsay('#b6Line0',T.b6_2-0.50);
+tl.to('#b6Ser0',{opacity:0,duration:.28},T.b6_2-0.45);
+label('#b6Ser',T.b6_2+0.6);
+say('#b6Line',T.b6_2+2.6,{dur:.52,st:.066});
+label('#b6End',T.b6_2+7.4);
 breath(T.b6_2,DUR,1.025);
 tl.to({},{duration:.01},DUR);
 

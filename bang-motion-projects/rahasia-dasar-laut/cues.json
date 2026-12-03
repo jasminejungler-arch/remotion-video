@@ -3,49 +3,49 @@
   "model": "gemini-2.5-flash-preview-tts",
   "voice": "Gacrux",
   "style": "Berbicaralah dengan gaya dokumenter wanita dewasa, tenang, dan berwibawa. Gunakan tempo yang terkendali dan cenderung lambat, dengan pelafalan bahasa Indonesia yang jelas. Ciptakan suasana yang misterius dan penuh ketegangan, disertai jeda dramatis yang halus serta penekanan pada pengungkapan hal-hal penting. Tampilkan kesan yang alami, serius, dan sinematik. Hindari emosi yang berlebihan maupun cara penyampaian yang terdengar kaku seperti robot.",
-  "total_duration": 159.65,
+  "total_duration": 117.54,
   "sections": [
     {
       "berkas": 0,
       "tag": "DASAR LAUT",
       "start": 0.0,
-      "end": 27.649
+      "end": 20.58
     },
     {
       "berkas": 1,
       "tag": "SKALA 70%",
-      "start": 27.649,
-      "end": 40.594
+      "start": 20.58,
+      "end": 30.573
     },
     {
       "berkas": 2,
       "tag": "HIDROTERMAL",
-      "start": 40.594,
-      "end": 65.342
+      "start": 30.573,
+      "end": 49.263
     },
     {
       "berkas": 3,
       "tag": "EKOSISTEM EKSTREM",
-      "start": 65.342,
-      "end": 83.731
+      "start": 49.263,
+      "end": 61.452
     },
     {
       "berkas": 4,
       "tag": "TEKANAN EKSTREM",
-      "start": 83.731,
-      "end": 107.995
+      "start": 61.452,
+      "end": 79.856
     },
     {
       "berkas": 5,
       "tag": "GAMBARAN BESAR",
-      "start": 107.995,
-      "end": 126.956
+      "start": 79.856,
+      "end": 93.662
     },
     {
       "berkas": 6,
       "tag": "RAHASIA TERBESAR",
-      "start": 126.956,
-      "end": 159.648
+      "start": 93.662,
+      "end": 117.54
     }
   ],
   "cues": [
@@ -55,10 +55,10 @@
       "tag": "DASAR LAUT",
       "file": "vo_gacrux/hook_1.mp3",
       "text": "Manusia telah menjelajahi luar angkasa, tetapi sebagian besar dasar laut Bumi justru masih menjadi misteri.",
-      "start": 0.65,
-      "speech_dur": 10.075,
-      "end": 10.725,
-      "pause_after": 0.55
+      "start": 0.5,
+      "speech_dur": 7.479,
+      "end": 7.979,
+      "pause_after": 0.35
     },
     {
       "id": "hook_2",
@@ -66,10 +66,10 @@
       "tag": "DASAR LAUT",
       "file": "vo_gacrux/hook_2.mp3",
       "text": "Di bawah permukaan samudra, terdapat pegunungan raksasa, gunung berapi, makhluk aneh, bahkan ekosistem yang mampu bertahan tanpa sinar matahari.",
-      "start": 11.275,
-      "speech_dur": 15.524,
-      "end": 26.799,
-      "pause_after": 0.85
+      "start": 8.329,
+      "speech_dur": 11.701,
+      "end": 20.03,
+      "pause_after": 0.55
     },
     {
       "id": "intro_1",
@@ -77,10 +77,10 @@
       "tag": "SKALA 70%",
       "file": "vo_gacrux/intro_1.mp3",
       "text": "Laut menutupi lebih dari 70 persen permukaan Bumi. Namun, kedalaman samudra menyimpan dunia yang jauh berbeda dari kehidupan yang kita kenal.",
-      "start": 27.649,
-      "speech_dur": 12.095,
-      "end": 39.744,
-      "pause_after": 0.85
+      "start": 20.58,
+      "speech_dur": 9.443,
+      "end": 30.023,
+      "pause_after": 0.55
     },
     {
       "id": "vent_1",
@@ -88,10 +88,10 @@
       "tag": "HIDROTERMAL",
       "file": "vo_gacrux/vent_1.mp3",
       "text": "Di dasar laut terdapat lubang hidrotermal yang mengeluarkan air panas kaya mineral dari dalam kerak Bumi.",
-      "start": 40.594,
-      "speech_dur": 10.581,
-      "end": 51.175,
-      "pause_after": 0.48
+      "start": 30.573,
+      "speech_dur": 7.953,
+      "end": 38.526,
+      "pause_after": 0.32
     },
     {
       "id": "vent_2",
@@ -99,10 +99,10 @@
       "tag": "HIDROTERMAL",
       "file": "vo_gacrux/vent_2.mp3",
       "text": "Di sekitarnya, kehidupan berkembang tanpa bergantung langsung pada cahaya matahari. Mikroorganisme menggunakan energi kimia untuk bertahan hidup.",
-      "start": 51.655,
-      "speech_dur": 12.837,
-      "end": 64.492,
-      "pause_after": 0.85
+      "start": 38.846,
+      "speech_dur": 9.867,
+      "end": 48.713,
+      "pause_after": 0.55
     },
     {
       "id": "life_1",
@@ -110,10 +110,10 @@
       "tag": "EKOSISTEM EKSTREM",
       "file": "vo_gacrux/life_1.mp3",
       "text": "Lebih mengejutkan lagi, para ilmuwan menemukan makhluk yang mampu hidup di tekanan ekstrem, dalam kegelapan total, dan suhu yang sangat rendah.",
-      "start": 65.342,
-      "speech_dur": 17.489,
-      "end": 82.831,
-      "pause_after": 0.9
+      "start": 49.263,
+      "speech_dur": 11.639,
+      "end": 60.902,
+      "pause_after": 0.55
     },
     {
       "id": "turn_1",
@@ -121,10 +121,10 @@
       "tag": "TEKANAN EKSTREM",
       "file": "vo_gacrux/turn_1.mp3",
       "text": "Tetapi misteri terbesarnya adalah seberapa banyak yang belum kita ketahui.",
-      "start": 83.731,
-      "speech_dur": 7.734,
-      "end": 91.465,
-      "pause_after": 0.5
+      "start": 61.452,
+      "speech_dur": 5.593,
+      "end": 67.045,
+      "pause_after": 0.32
     },
     {
       "id": "turn_2",
@@ -132,10 +132,10 @@
       "tag": "TEKANAN EKSTREM",
       "file": "vo_gacrux/turn_2.mp3",
       "text": "Menjelajahi dasar laut sangat sulit karena tekanan air meningkat drastis seiring kedalaman.",
-      "start": 91.965,
-      "speech_dur": 8.155,
-      "end": 100.12,
-      "pause_after": 0.52
+      "start": 67.365,
+      "speech_dur": 6.178,
+      "end": 73.543,
+      "pause_after": 0.35
     },
     {
       "id": "turn_3",
@@ -143,10 +143,10 @@
       "tag": "TEKANAN EKSTREM",
       "file": "vo_gacrux/turn_3.mp3",
       "text": "Peralatan biasa bisa hancur sebelum mencapai bagian terdalam samudra.",
-      "start": 100.64,
-      "speech_dur": 6.405,
-      "end": 107.045,
-      "pause_after": 0.95
+      "start": 73.893,
+      "speech_dur": 5.363,
+      "end": 79.256,
+      "pause_after": 0.6
     },
     {
       "id": "big_1",
@@ -154,10 +154,10 @@
       "tag": "GAMBARAN BESAR",
       "file": "vo_gacrux/big_1.mp3",
       "text": "Dasar laut bukan sekadar tempat gelap yang kosong. Di sana mungkin masih terdapat spesies baru, sumber daya alam, dan petunjuk penting tentang asal-usul kehidupan di Bumi.",
-      "start": 107.995,
-      "speech_dur": 18.061,
-      "end": 126.056,
-      "pause_after": 0.9
+      "start": 79.856,
+      "speech_dur": 13.256,
+      "end": 93.112,
+      "pause_after": 0.55
     },
     {
       "id": "end_1",
@@ -165,10 +165,10 @@
       "tag": "RAHASIA TERBESAR",
       "file": "vo_gacrux/end_1.mp3",
       "text": "Kita sering melihat laut sebagai sesuatu yang sudah kita kenal. Padahal, tepat di bawah permukaannya, terdapat dunia yang sebagian besarnya masih belum terungkap.",
-      "start": 126.956,
-      "speech_dur": 14.8,
-      "end": 141.756,
-      "pause_after": 0.65
+      "start": 93.662,
+      "speech_dur": 10.799,
+      "end": 104.461,
+      "pause_after": 0.42
     },
     {
       "id": "end_2",
@@ -176,10 +176,11 @@
       "tag": "RAHASIA TERBESAR",
       "file": "vo_gacrux/end_2.mp3",
       "text": "Dan mungkin, salah satu penemuan terbesar dalam sejarah manusia bukan berada di luar angkasa, melainkan tersembunyi tepat di bawah kaki kita.",
-      "start": 142.406,
-      "speech_dur": 15.042,
-      "end": 157.448,
-      "pause_after": 2.2
+      "start": 104.881,
+      "speech_dur": 11.059,
+      "end": 115.94,
+      "pause_after": 1.6
     }
-  ]
+  ],
+  "tempo_note": "Option 1: internal silence tightened (>0.24s) + atempo=1.18"
 }
