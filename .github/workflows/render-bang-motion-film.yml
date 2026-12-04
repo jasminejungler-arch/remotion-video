@@ -131,6 +131,14 @@ jobs:
 
       - name: Install FFmpeg & Chromium dependencies
         run: |
+          if command -v ffmpeg >/dev/null 2>&1 && \
+             ldconfig -p | grep -q libnss3.so && \
+             ldconfig -p | grep -q libgbm.so && \
+             ldconfig -p | grep -q libatk-1.0.so && \
+             ldconfig -p | grep -q libxkbcommon.so; then
+            echo "FFmpeg & Chromium shared libs already pre-installed on runner — skipping apt-get!"
+            exit 0
+          fi
           export DEBIAN_FRONTEND=noninteractive
           APT_OPTS="-o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 -o Acquire::Retries=3 -o Acquire::ForceIPv4=true"
           for attempt in 1 2 3; do

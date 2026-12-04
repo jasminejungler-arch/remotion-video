@@ -358,10 +358,7 @@ html,body{margin:0;height:100%;background:#02060c;overflow:hidden}
 
     <!-- Beat 3B (44.11..49.52s): 2D Paleoclimate Atmospheric CO2 Crash Graph -->
     <div class="panel warn" id="b3Co2Panel" style="left:4500px;top:3250px;width:880px;height:690px">
-      <div class="pHead" style="display:flex;justify-content:space-between">
-        <span>KADAR KARBON DIOKSIDA (CO₂) BUMI</span>
-        <span style="color:var(--red)">ANJLOK DRASTIS · 34 JUTA THN</span>
-      </div>
+      <div class="pHead">KADAR KARBON DIOKSIDA (CO₂) BUMI</div>
       <svg viewBox="0 0 820 580" style="width:100%;display:block">
         <!-- Scientific Grid Lines -->
         <g stroke="rgba(255,255,255,.10)" stroke-width="1.5">
@@ -741,26 +738,26 @@ scenePolar.add(accGroup);
 const warmGroup=new THREE.Group();
 const warmArcs=[];
 const warmDefs=[
-  // Warm South Atlantic / Brazil current approaching from top-right -> curls away!
-  [new THREE.Vector3(5.6,0.28,-5.2), new THREE.Vector3(3.8,0.42,-3.4), new THREE.Vector3(5.5,0.28,-1.8)],
-  // Warm Agulhas / Indian Ocean current approaching from right -> deflects outward!
-  [new THREE.Vector3(6.6,0.28,1.8), new THREE.Vector3(4.6,0.42,1.2), new THREE.Vector3(5.8,0.28,3.8)],
-  // Warm East Australian / Pacific current approaching from bottom -> curls away!
-  [new THREE.Vector3(-1.4,0.28,6.6), new THREE.Vector3(-0.2,0.42,4.5), new THREE.Vector3(2.2,0.28,5.8)],
+  // Warm South Atlantic current descending from top-right -> deflects sharply off cyan Circumpolar Barrier!
+  [new THREE.Vector3(3.4,0.34,-5.4), new THREE.Vector3(2.8,0.44,-3.8), new THREE.Vector3(4.8,0.34,-3.4)],
+  // Warm Indian Ocean current approaching from upper-left/west -> curls outward away from Antarctica!
+  [new THREE.Vector3(-4.2,0.34,-2.6), new THREE.Vector3(-3.9,0.44,-0.8), new THREE.Vector3(-5.2,0.34,0.9)],
+  // Warm Pacific current rising from lower-left -> bounces cleanly off outer Circumpolar ring!
+  [new THREE.Vector3(-3.2,0.34,5.4), new THREE.Vector3(-1.4,0.44,4.2), new THREE.Vector3(1.1,0.34,5.3)],
 ];
 warmDefs.forEach(([a,b,c])=>{
   const curve=new THREE.QuadraticBezierCurve3(a,b,c);
-  const geo=new THREE.TubeGeometry(curve,48,0.062,8,false);
-  const mat=new THREE.MeshBasicMaterial({color:0xf59e0b,transparent:true,opacity:0.92});
+  const geo=new THREE.TubeGeometry(curve,48,0.082,10,false);
+  const mat=new THREE.MeshBasicMaterial({color:0xf59e0b,transparent:true,opacity:0.96});
   const mesh=new THREE.Mesh(geo,mat);
   warmGroup.add(mesh);
   warmArcs.push({curve,geo,mat,totalIdx:geo.index.count});
 });
 const warmPGeo=new THREE.BufferGeometry();
-const warmPPos=new Float32Array(24*3);
+const warmPPos=new Float32Array(30*3);
 warmPGeo.setAttribute('position',new THREE.BufferAttribute(warmPPos,3));
 warmGroup.add(new THREE.Points(warmPGeo,new THREE.PointsMaterial({
-  map:warmGlow,color:0xfde68a,size:0.64,transparent:true,opacity:0.95,blending:THREE.AdditiveBlending,depthWrite:false
+  map:warmGlow,color:0xfde68a,size:0.78,transparent:true,opacity:0.98,blending:THREE.AdditiveBlending,depthWrite:false
 })));
 warmGroup.visible=false;
 scenePolar.add(warmGroup);
@@ -900,9 +897,9 @@ function render3D(t){
       wa.geo.setDrawRange(0,Math.floor(wa.totalIdx*warmProg));
     });
     const wp=warmPGeo.attributes.position.array;
-    for(let i=0;i<24;i++){
+    for(let i=0;i<30;i++){
       const wa=warmArcs[i%3];
-      const q=(t*0.44+(i*0.13))%1;
+      const q=(t*0.46+(i*0.11))%1;
       const pt=wa.curve.getPoint(q*Math.max(0.05,warmProg));
       wp[i*3]=pt.x;wp[i*3+1]=pt.y+0.06;wp[i*3+2]=pt.z;
     }
