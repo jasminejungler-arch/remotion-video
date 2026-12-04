@@ -4,37 +4,43 @@
   "voice": "Gacrux",
   "style_file": "scripts/gacrux-default-style.txt",
   "style": "Berperanlah sebagai narator dokumenter wanita dewasa yang tenang, cerdas, dan berwibawa untuk video dokumenter\n\nKarakter Vokal:\n- Gunakan suara close-mic bergaya siaran dokumenter sinematik: hangat, jernih, intim, serius, dan terkendali.\n- Jaga level energi, warna suara, dan stabilitas emosi tetap konsisten dari awal hingga akhir (tidak tiba-tiba meninggi atau terdengar seperti pembawa berita cepat).\n\nTempo & Ritme:\n- Gunakan tempo sedang-tenang yang terukur dan mengalir — tidak terburu-buru, namun hindari menyeret suku kata atau berbicara terlalu lambat hingga terasa monoton.\n- Berikan jeda napas alami yang halus pada tanda koma, titik, dan pergantian paragraf; tahan jeda sedikit lebih lama pada tanda elipsis (…) dan pertanyaan retoris untuk membangun rasa ingin tahu dan ketegangan.\n\nIntonasi & Pelafalan:\n- Gunakan pelafalan bahasa Indonesia baku yang bersih, tegas, dan alami.\n- Lafalkan singkatan, istilah teknis, serta nama tokoh atau lokasi asing secara natural dan jelas sesuai konteks bahasanya.\n- Tutup kalimat pernyataan dengan intonasi turun yang mantap dan berbobot; berikan penekanan halus (bukan teriak) pada fakta kunci atau kalimat pengungkapan penting.\n\nHindari:\n- Emosi yang berlebihan, nada melodramatis atau horor murahan, gaya penyampaian seperti iklan/promosi, suara napas keras yang mengganggu, serta ritme kaku atau datar seperti robot.",
-  "total_duration": 81.12,
+  "shorts_pacing": {
+    "tempo": 1.1,
+    "max_internal_pause_s": 0.34,
+    "target_internal_pause_s": 0.24,
+    "aligned": true
+  },
+  "total_duration": 68.0,
   "sections": [
     {
       "berkas": 0,
       "tag": "SUMATERA · ABAD KE-7",
       "start": 0.0,
-      "end": 11.73
+      "end": 9.857
     },
     {
       "berkas": 1,
       "tag": "SELAT MALAKA",
-      "start": 11.73,
-      "end": 23.295
+      "start": 9.857,
+      "end": 19.18
     },
     {
       "berkas": 2,
       "tag": "CATATAN YIJING · 671",
-      "start": 23.295,
-      "end": 42.239
+      "start": 19.18,
+      "end": 36.267
     },
     {
       "berkas": 3,
       "tag": "JEJAK YANG HILANG",
-      "start": 42.239,
-      "end": 60.542
+      "start": 36.267,
+      "end": 51.905
     },
     {
       "berkas": 4,
       "tag": "PENEMUAN 1918",
-      "start": 60.542,
-      "end": 81.12
+      "start": 51.905,
+      "end": 68.0
     }
   ],
   "cues": [
@@ -44,10 +50,52 @@
       "tag": "SUMATERA · ABAD KE-7",
       "file": "vo_gacrux/b0_hook.mp3",
       "text": "Sampai awal abad ke-20, bahkan para sejarawan sempat nggak tahu kalau kerajaan maritim terbesar Asia Tenggara pernah berpusat di Sumatera.",
-      "start": 0.55,
-      "speech_dur": 10.73,
-      "end": 11.28,
-      "pause_after": 0.45
+      "start": 0.35,
+      "speech_dur": 9.207,
+      "end": 9.557,
+      "pause_after": 0.3,
+      "phrases": [
+        {
+          "id": "p0_a",
+          "beat": "b0_hook",
+          "berkas": 0,
+          "text": "Sampai awal abad ke-20,",
+          "rel_start": 0.0,
+          "rel_end": 2.07,
+          "start": 0.35,
+          "end": 2.42
+        },
+        {
+          "id": "p0_b",
+          "beat": "b0_hook",
+          "berkas": 0,
+          "text": "bahkan para sejarawan sempat nggak tahu",
+          "rel_start": 2.28,
+          "rel_end": 4.48,
+          "start": 2.63,
+          "end": 4.83
+        },
+        {
+          "id": "p0_c",
+          "beat": "b0_hook",
+          "berkas": 0,
+          "text": "kalau kerajaan maritim terbesar Asia Tenggara",
+          "rel_start": 4.7,
+          "rel_end": 7.47,
+          "start": 5.05,
+          "end": 7.82
+        },
+        {
+          "id": "p0_d",
+          "beat": "b0_hook",
+          "berkas": 0,
+          "text": "pernah berpusat di Sumatera.",
+          "rel_start": 7.67,
+          "rel_end": 9.207,
+          "start": 8.02,
+          "end": 9.557
+        }
+      ]
     },
     {
       "id": "b1_trade",
@@ -55,10 +103,52 @@
       "tag": "SELAT MALAKA",
       "file": "vo_gacrux/b1_trade.mp3",
       "text": "Namanya Sriwijaya. Sejak abad ke-7, armada mereka mendominasi Selat Malaka dan mengendalikan jalur dagang antara Tiongkok dan India.",
-      "start": 11.73,
-      "speech_dur": 11.065,
-      "end": 22.795,
-      "pause_after": 0.5
+      "start": 9.857,
+      "speech_dur": 9.003,
+      "end": 18.86,
+      "pause_after": 0.32,
+      "phrases": [
+        {
+          "id": "p1_a",
+          "beat": "b1_trade",
+          "berkas": 1,
+          "text": "Namanya Sriwijaya.",
+          "rel_start": 0.0,
+          "rel_end": 1.68,
+          "start": 9.857,
+          "end": 11.537
+        },
+        {
+          "id": "p1_b",
+          "beat": "b1_trade",
+          "berkas": 1,
+          "text": "Sejak abad ke-7,",
+          "rel_start": 1.89,
+          "rel_end": 3.07,
+          "start": 11.747,
+          "end": 12.927
+        },
+        {
+          "id": "p1_c",
+          "beat": "b1_trade",
+          "berkas": 1,
+          "text": "armada mereka mendominasi Selat Malaka",
+          "rel_start": 3.28,
+          "rel_end": 5.54,
+          "start": 13.137,
+          "end": 15.397
+        },
+        {
+          "id": "p1_d",
+          "beat": "b1_trade",
+          "berkas": 1,
+          "text": "dan mengendalikan jalur dagang antara Tiongkok dan India.",
+          "rel_start": 5.75,
+          "rel_end": 8.6,
+          "start": 15.607,
+          "end": 18.457
+        }
+      ]
     },
     {
       "id": "b2_yijing",
@@ -66,10 +156,62 @@
       "tag": "CATATAN YIJING · 671",
       "file": "vo_gacrux/b2_yijing.mp3",
       "text": "Bukan cuma soal perdagangan—pada tahun 671, biksu Tiongkok bernama Yijing mencatat lebih dari seribu biksu tinggal di Palembang. Ia bahkan menyarankan biksu lain belajar bahasa Sanskerta di sana dulu sebelum berangkat ke India.",
-      "start": 23.295,
-      "speech_dur": 18.444,
-      "end": 41.739,
-      "pause_after": 0.5
+      "start": 19.18,
+      "speech_dur": 16.767,
+      "end": 35.947,
+      "pause_after": 0.32,
+      "phrases": [
+        {
+          "id": "p2_a",
+          "beat": "b2_yijing",
+          "berkas": 2,
+          "text": "Bukan cuma soal perdagangan—",
+          "rel_start": 0.0,
+          "rel_end": 1.93,
+          "start": 19.18,
+          "end": 21.11
+        },
+        {
+          "id": "p2_b",
+          "beat": "b2_yijing",
+          "berkas": 2,
+          "text": "pada tahun 671, biksu Tiongkok bernama Yijing mencatat",
+          "rel_start": 2.14,
+          "rel_end": 9.03,
+          "start": 21.32,
+          "end": 28.21
+        },
+        {
+          "id": "p2_c",
+          "beat": "b2_yijing",
+          "berkas": 2,
+          "text": "lebih dari seribu biksu tinggal di Palembang.",
+          "rel_start": 9.13,
+          "rel_end": 10.58,
+          "start": 28.31,
+          "end": 29.76
+        },
+        {
+          "id": "p2_d",
+          "beat": "b2_yijing",
+          "berkas": 2,
+          "text": "Ia bahkan menyarankan biksu lain",
+          "rel_start": 10.84,
+          "rel_end": 12.75,
+          "start": 30.02,
+          "end": 31.93
+        },
+        {
+          "id": "p2_e",
+          "beat": "b2_yijing",
+          "berkas": 2,
+          "text": "belajar bahasa Sanskerta di sana dulu sebelum berangkat ke India.",
+          "rel_start": 12.75,
+          "rel_end": 16.767,
+          "start": 31.93,
+          "end": 35.947
+        }
+      ]
     },
     {
       "id": "b3_wood",
@@ -77,10 +219,52 @@
       "tag": "JEJAK YANG HILANG",
       "file": "vo_gacrux/b3_wood.mp3",
       "text": "Lalu kenapa jejak kotanya nggak seterkenal candi batu di Jawa? Karena permukiman pesisirnya banyak memakai kayu yang lapuk dimakan zaman.",
-      "start": 42.239,
-      "speech_dur": 10.264,
-      "end": 52.503,
-      "pause_after": 0.4
+      "start": 36.267,
+      "speech_dur": 8.58,
+      "end": 44.847,
+      "pause_after": 0.28,
+      "phrases": [
+        {
+          "id": "p3_q1",
+          "beat": "b3_wood",
+          "berkas": 3,
+          "text": "Lalu kenapa jejak kotanya",
+          "rel_start": 0.0,
+          "rel_end": 2.14,
+          "start": 36.267,
+          "end": 38.407
+        },
+        {
+          "id": "p3_q2",
+          "beat": "b3_wood",
+          "berkas": 3,
+          "text": "nggak seterkenal candi batu di Jawa?",
+          "rel_start": 2.14,
+          "rel_end": 4.0,
+          "start": 38.407,
+          "end": 40.267
+        },
+        {
+          "id": "p3_a1",
+          "beat": "b3_wood",
+          "berkas": 3,
+          "text": "Karena permukiman pesisirnya",
+          "rel_start": 4.2,
+          "rel_end": 6.04,
+          "start": 40.467,
+          "end": 42.307
+        },
+        {
+          "id": "p3_a2",
+          "beat": "b3_wood",
+          "berkas": 3,
+          "text": "banyak memakai kayu yang lapuk dimakan zaman.",
+          "rel_start": 6.04,
+          "rel_end": 8.52,
+          "start": 42.307,
+          "end": 44.787
+        }
+      ]
     },
     {
       "id": "b3_chola",
@@ -88,10 +272,42 @@
       "tag": "SERANGAN CHOLA · 1025",
       "file": "vo_gacrux/b3_chola.mp3",
       "text": "Pusat kekuasaannya lalu melemah setelah digempur armada Chola dari India pada tahun 1025.",
-      "start": 52.903,
-      "speech_dur": 7.089,
-      "end": 59.992,
-      "pause_after": 0.55
+      "start": 45.127,
+      "speech_dur": 6.438,
+      "end": 51.565,
+      "pause_after": 0.34,
+      "phrases": [
+        {
+          "id": "p3_c1",
+          "beat": "b3_chola",
+          "berkas": 3,
+          "text": "Pusat kekuasaannya lalu melemah",
+          "rel_start": 0.0,
+          "rel_end": 2.16,
+          "start": 45.127,
+          "end": 47.287
+        },
+        {
+          "id": "p3_c2",
+          "beat": "b3_chola",
+          "berkas": 3,
+          "text": "setelah digempur armada Chola dari India",
+          "rel_start": 2.16,
+          "rel_end": 4.94,
+          "start": 47.287,
+          "end": 50.067
+        },
+        {
+          "id": "p3_c3",
+          "beat": "b3_chola",
+          "berkas": 3,
+          "text": "pada tahun 1025.",
+          "rel_start": 4.94,
+          "rel_end": 6.438,
+          "start": 50.067,
+          "end": 51.565
+        }
+      ]
     },
     {
       "id": "b4_coedes",
@@ -99,10 +315,314 @@
       "tag": "PENEMUAN 1918",
       "file": "vo_gacrux/b4_coedes.mp3",
       "text": "Selama berabad-abad, catatan Tiongkok dan Arab soal negeri ini terputus dari bukti lokal. Baru pada 1918, sejarawan Prancis George Cœdès menyatukan catatan asing dan prasasti kuno—dan membuktikan kerajaan raksasa itu nyata.",
-      "start": 60.542,
-      "speech_dur": 18.828,
-      "end": 79.37,
-      "pause_after": 1.75
+      "start": 51.905,
+      "speech_dur": 14.845,
+      "end": 66.75,
+      "pause_after": 1.25,
+      "phrases": [
+        {
+          "id": "p4_a",
+          "beat": "b4_coedes",
+          "berkas": 4,
+          "text": "Selama berabad-abad, catatan Tiongkok dan Arab soal negeri ini",
+          "rel_start": 0.0,
+          "rel_end": 3.88,
+          "start": 51.905,
+          "end": 55.785
+        },
+        {
+          "id": "p4_b",
+          "beat": "b4_coedes",
+          "berkas": 4,
+          "text": "terputus dari bukti lokal.",
+          "rel_start": 4.02,
+          "rel_end": 5.47,
+          "start": 55.925,
+          "end": 57.375
+        },
+        {
+          "id": "p4_c",
+          "beat": "b4_coedes",
+          "berkas": 4,
+          "text": "Baru pada 1918, sejarawan Prancis George Cœdès",
+          "rel_start": 5.66,
+          "rel_end": 9.48,
+          "start": 57.565,
+          "end": 61.385
+        },
+        {
+          "id": "p4_d",
+          "beat": "b4_coedes",
+          "berkas": 4,
+          "text": "menyatukan catatan asing dan prasasti kuno—",
+          "rel_start": 9.67,
+          "rel_end": 11.96,
+          "start": 61.575,
+          "end": 63.865
+        },
+        {
+          "id": "p4_e",
+          "beat": "b4_coedes",
+          "berkas": 4,
+          "text": "dan membuktikan kerajaan raksasa itu nyata.",
+          "rel_start": 12.16,
+          "rel_end": 14.8,
+          "start": 64.065,
+          "end": 66.705
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p0_a",
+      "beat": "b0_hook",
+      "berkas": 0,
+      "text": "Sampai awal abad ke-20,",
+      "rel_start": 0.0,
+      "rel_end": 2.07,
+      "start": 0.35,
+      "end": 2.42
+    },
+    {
+      "id": "p0_b",
+      "beat": "b0_hook",
+      "berkas": 0,
+      "text": "bahkan para sejarawan sempat nggak tahu",
+      "rel_start": 2.28,
+      "rel_end": 4.48,
+      "start": 2.63,
+      "end": 4.83
+    },
+    {
+      "id": "p0_c",
+      "beat": "b0_hook",
+      "berkas": 0,
+      "text": "kalau kerajaan maritim terbesar Asia Tenggara",
+      "rel_start": 4.7,
+      "rel_end": 7.47,
+      "start": 5.05,
+      "end": 7.82
+    },
+    {
+      "id": "p0_d",
+      "beat": "b0_hook",
+      "berkas": 0,
+      "text": "pernah berpusat di Sumatera.",
+      "rel_start": 7.67,
+      "rel_end": 9.207,
+      "start": 8.02,
+      "end": 9.557
+    },
+    {
+      "id": "p1_a",
+      "beat": "b1_trade",
+      "berkas": 1,
+      "text": "Namanya Sriwijaya.",
+      "rel_start": 0.0,
+      "rel_end": 1.68,
+      "start": 9.857,
+      "end": 11.537
+    },
+    {
+      "id": "p1_b",
+      "beat": "b1_trade",
+      "berkas": 1,
+      "text": "Sejak abad ke-7,",
+      "rel_start": 1.89,
+      "rel_end": 3.07,
+      "start": 11.747,
+      "end": 12.927
+    },
+    {
+      "id": "p1_c",
+      "beat": "b1_trade",
+      "berkas": 1,
+      "text": "armada mereka mendominasi Selat Malaka",
+      "rel_start": 3.28,
+      "rel_end": 5.54,
+      "start": 13.137,
+      "end": 15.397
+    },
+    {
+      "id": "p1_d",
+      "beat": "b1_trade",
+      "berkas": 1,
+      "text": "dan mengendalikan jalur dagang antara Tiongkok dan India.",
+      "rel_start": 5.75,
+      "rel_end": 8.6,
+      "start": 15.607,
+      "end": 18.457
+    },
+    {
+      "id": "p2_a",
+      "beat": "b2_yijing",
+      "berkas": 2,
+      "text": "Bukan cuma soal perdagangan—",
+      "rel_start": 0.0,
+      "rel_end": 1.93,
+      "start": 19.18,
+      "end": 21.11
+    },
+    {
+      "id": "p2_b",
+      "beat": "b2_yijing",
+      "berkas": 2,
+      "text": "pada tahun 671, biksu Tiongkok bernama Yijing mencatat",
+      "rel_start": 2.14,
+      "rel_end": 9.03,
+      "start": 21.32,
+      "end": 28.21
+    },
+    {
+      "id": "p2_c",
+      "beat": "b2_yijing",
+      "berkas": 2,
+      "text": "lebih dari seribu biksu tinggal di Palembang.",
+      "rel_start": 9.13,
+      "rel_end": 10.58,
+      "start": 28.31,
+      "end": 29.76
+    },
+    {
+      "id": "p2_d",
+      "beat": "b2_yijing",
+      "berkas": 2,
+      "text": "Ia bahkan menyarankan biksu lain",
+      "rel_start": 10.84,
+      "rel_end": 12.75,
+      "start": 30.02,
+      "end": 31.93
+    },
+    {
+      "id": "p2_e",
+      "beat": "b2_yijing",
+      "berkas": 2,
+      "text": "belajar bahasa Sanskerta di sana dulu sebelum berangkat ke India.",
+      "rel_start": 12.75,
+      "rel_end": 16.767,
+      "start": 31.93,
+      "end": 35.947
+    },
+    {
+      "id": "p3_q1",
+      "beat": "b3_wood",
+      "berkas": 3,
+      "text": "Lalu kenapa jejak kotanya",
+      "rel_start": 0.0,
+      "rel_end": 2.14,
+      "start": 36.267,
+      "end": 38.407
+    },
+    {
+      "id": "p3_q2",
+      "beat": "b3_wood",
+      "berkas": 3,
+      "text": "nggak seterkenal candi batu di Jawa?",
+      "rel_start": 2.14,
+      "rel_end": 4.0,
+      "start": 38.407,
+      "end": 40.267
+    },
+    {
+      "id": "p3_a1",
+      "beat": "b3_wood",
+      "berkas": 3,
+      "text": "Karena permukiman pesisirnya",
+      "rel_start": 4.2,
+      "rel_end": 6.04,
+      "start": 40.467,
+      "end": 42.307
+    },
+    {
+      "id": "p3_a2",
+      "beat": "b3_wood",
+      "berkas": 3,
+      "text": "banyak memakai kayu yang lapuk dimakan zaman.",
+      "rel_start": 6.04,
+      "rel_end": 8.52,
+      "start": 42.307,
+      "end": 44.787
+    },
+    {
+      "id": "p3_c1",
+      "beat": "b3_chola",
+      "berkas": 3,
+      "text": "Pusat kekuasaannya lalu melemah",
+      "rel_start": 0.0,
+      "rel_end": 2.16,
+      "start": 45.127,
+      "end": 47.287
+    },
+    {
+      "id": "p3_c2",
+      "beat": "b3_chola",
+      "berkas": 3,
+      "text": "setelah digempur armada Chola dari India",
+      "rel_start": 2.16,
+      "rel_end": 4.94,
+      "start": 47.287,
+      "end": 50.067
+    },
+    {
+      "id": "p3_c3",
+      "beat": "b3_chola",
+      "berkas": 3,
+      "text": "pada tahun 1025.",
+      "rel_start": 4.94,
+      "rel_end": 6.438,
+      "start": 50.067,
+      "end": 51.565
+    },
+    {
+      "id": "p4_a",
+      "beat": "b4_coedes",
+      "berkas": 4,
+      "text": "Selama berabad-abad, catatan Tiongkok dan Arab soal negeri ini",
+      "rel_start": 0.0,
+      "rel_end": 3.88,
+      "start": 51.905,
+      "end": 55.785
+    },
+    {
+      "id": "p4_b",
+      "beat": "b4_coedes",
+      "berkas": 4,
+      "text": "terputus dari bukti lokal.",
+      "rel_start": 4.02,
+      "rel_end": 5.47,
+      "start": 55.925,
+      "end": 57.375
+    },
+    {
+      "id": "p4_c",
+      "beat": "b4_coedes",
+      "berkas": 4,
+      "text": "Baru pada 1918, sejarawan Prancis George Cœdès",
+      "rel_start": 5.66,
+      "rel_end": 9.48,
+      "start": 57.565,
+      "end": 61.385
+    },
+    {
+      "id": "p4_d",
+      "beat": "b4_coedes",
+      "berkas": 4,
+      "text": "menyatukan catatan asing dan prasasti kuno—",
+      "rel_start": 9.67,
+      "rel_end": 11.96,
+      "start": 61.575,
+      "end": 63.865
+    },
+    {
+      "id": "p4_e",
+      "beat": "b4_coedes",
+      "berkas": 4,
+      "text": "dan membuktikan kerajaan raksasa itu nyata.",
+      "rel_start": 12.16,
+      "rel_end": 14.8,
+      "start": 64.065,
+      "end": 66.705
     }
   ]
 }

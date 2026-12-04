@@ -1,0 +1,83 @@
+{
+  "beats": [
+    {
+      "id": "b0_hook",
+      "berkas": 0,
+      "tag": "SUMATERA · ABAD KE-7",
+      "pause_after": 0.30,
+      "text": "Sampai awal abad ke-20, bahkan para sejarawan sempat nggak tahu kalau kerajaan maritim terbesar Asia Tenggara pernah berpusat di Sumatera.",
+      "clauses": [
+        {"id": "p0_a", "text": "Sampai awal abad ke-20,"},
+        {"id": "p0_b", "text": "bahkan para sejarawan sempat nggak tahu"},
+        {"id": "p0_c", "text": "kalau kerajaan maritim terbesar Asia Tenggara"},
+        {"id": "p0_d", "text": "pernah berpusat di Sumatera."}
+      ]
+    },
+    {
+      "id": "b1_trade",
+      "berkas": 1,
+      "tag": "SELAT MALAKA",
+      "pause_after": 0.32,
+      "text": "Namanya Sriwijaya. Sejak abad ke-7, armada mereka mendominasi Selat Malaka dan mengendalikan jalur dagang antara Tiongkok dan India.",
+      "clauses": [
+        {"id": "p1_a", "text": "Namanya Sriwijaya."},
+        {"id": "p1_b", "text": "Sejak abad ke-7,"},
+        {"id": "p1_c", "text": "armada mereka mendominasi Selat Malaka"},
+        {"id": "p1_d", "text": "dan mengendalikan jalur dagang antara Tiongkok dan India."}
+      ]
+    },
+    {
+      "id": "b2_yijing",
+      "berkas": 2,
+      "tag": "CATATAN YIJING · 671",
+      "pause_after": 0.32,
+      "text": "Bukan cuma soal perdagangan—pada tahun 671, biksu Tiongkok bernama Yijing mencatat lebih dari seribu biksu tinggal di Palembang. Ia bahkan menyarankan biksu lain belajar bahasa Sanskerta di sana dulu sebelum berangkat ke India.",
+      "clauses": [
+        {"id": "p2_a", "text": "Bukan cuma soal perdagangan—"},
+        {"id": "p2_b", "text": "pada tahun 671, biksu Tiongkok bernama Yijing mencatat"},
+        {"id": "p2_c", "text": "lebih dari seribu biksu tinggal di Palembang."},
+        {"id": "p2_d", "text": "Ia bahkan menyarankan biksu lain"},
+        {"id": "p2_e", "text": "belajar bahasa Sanskerta di sana dulu sebelum berangkat ke India."}
+      ]
+    },
+    {
+      "id": "b3_wood",
+      "berkas": 3,
+      "tag": "JEJAK YANG HILANG",
+      "pause_after": 0.28,
+      "text": "Lalu kenapa jejak kotanya nggak seterkenal candi batu di Jawa? Karena permukiman pesisirnya banyak memakai kayu yang lapuk dimakan zaman.",
+      "clauses": [
+        {"id": "p3_q1", "text": "Lalu kenapa jejak kotanya"},
+        {"id": "p3_q2", "text": "nggak seterkenal candi batu di Jawa?"},
+        {"id": "p3_a1", "text": "Karena permukiman pesisirnya"},
+        {"id": "p3_a2", "text": "banyak memakai kayu yang lapuk dimakan zaman."}
+      ]
+    },
+    {
+      "id": "b3_chola",
+      "berkas": 3,
+      "tag": "SERANGAN CHOLA · 1025",
+      "pause_after": 0.34,
+      "text": "Pusat kekuasaannya lalu melemah setelah digempur armada Chola dari India pada tahun 1025.",
+      "clauses": [
+        {"id": "p3_c1", "text": "Pusat kekuasaannya lalu melemah"},
+        {"id": "p3_c2", "text": "setelah digempur armada Chola dari India"},
+        {"id": "p3_c3", "text": "pada tahun 1025."}
+      ]
+    },
+    {
+      "id": "b4_coedes",
+      "berkas": 4,
+      "tag": "PENEMUAN 1918",
+      "pause_after": 1.25,
+      "text": "Selama berabad-abad, catatan Tiongkok dan Arab soal negeri ini terputus dari bukti lokal. Baru pada 1918, sejarawan Prancis George Cœdès menyatukan catatan asing dan prasasti kuno—dan membuktikan kerajaan raksasa itu nyata.",
+      "clauses": [
+        {"id": "p4_a", "text": "Selama berabad-abad, catatan Tiongkok dan Arab soal negeri ini"},
+        {"id": "p4_b", "text": "terputus dari bukti lokal."},
+        {"id": "p4_c", "text": "Baru pada 1918, sejarawan Prancis George Cœdès"},
+        {"id": "p4_d", "text": "menyatukan catatan asing dan prasasti kuno—"},
+        {"id": "p4_e", "text": "dan membuktikan kerajaan raksasa itu nyata."}
+      ]
+    }
+  ]
+}

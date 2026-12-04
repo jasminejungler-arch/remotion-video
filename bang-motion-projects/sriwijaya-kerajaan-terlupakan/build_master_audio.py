@@ -156,11 +156,24 @@ class MiniMidi:
 def get_anchors(cues_data: dict) -> dict:
     sec = {int(s["berkas"]): (float(s["start"]), float(s["end"])) for s in cues_data["sections"]}
     by_id = {c["id"]: c for c in cues_data["cues"]}
+    p_by_id = {p["id"]: p for p in cues_data.get("phrases", [])}
+    t_chola = float(by_id["b3_chola"]["start"])
+    t_chola_strike = float(p_by_id["p3_c2"]["start"]) if "p3_c2" in p_by_id else (t_chola + 2.15)
+    t_chola_1025 = float(p_by_id["p3_c3"]["start"]) if "p3_c3" in p_by_id else (t_chola + 4.90)
+    t_yijing_671 = float(p_by_id["p2_b"]["start"]) if "p2_b" in p_by_id else (sec[2][0] + 2.15)
+    t_proof = float(p_by_id["p4_c"]["start"]) if "p4_c" in p_by_id else (
+        float(by_id["b4_coedes"]["start"]) + float(by_id["b4_coedes"]["speech_dur"]) * 0.45
+    )
+    t_nyata = float(p_by_id["p4_e"]["start"]) + 0.95 if "p4_e" in p_by_id else (t_proof + 6.5)
     return {
         "total": float(cues_data["total_duration"]),
         "sec": sec,
-        "chola": float(by_id["b3_chola"]["start"]),
-        "coedes_proof": float(by_id["b4_coedes"]["start"]) + float(by_id["b4_coedes"]["speech_dur"]) * 0.45,
+        "chola": t_chola,
+        "chola_strike": t_chola_strike,
+        "chola_1025": t_chola_1025,
+        "yijing_671": t_yijing_671,
+        "coedes_proof": t_proof,
+        "nyata": t_nyata,
     }
 
 
@@ -475,29 +488,31 @@ def generate_historical_sfx(anchors: dict, rng: np.random.Generator) -> tuple[np
 
     # 1. Nusantara Bronze Gongs on grand chapter openings & Cœdès 1918 proof!
     for tg, fr, gn, pn in [
-        (0.30, 146.83, 0.24, 0.0),
-        (sec[1][0] + 0.15, 174.61, 0.22, -0.15),
-        (sec[2][0] + 0.25, 220.00, 0.22, 0.18),
-        (t_proof + 0.10, 146.83, 0.30, 0.0),
+        (0.20, 146.83, 0.24, 0.0),
+        (sec[1][0] + 0.08, 174.61, 0.22, -0.15),
+        (sec[2][0] + 0.15, 220.00, 0.22, 0.18),
+        (t_proof, 146.83, 0.28, 0.0),
+        (anchors["nyata"], 293.66, 0.26, 0.0),
     ]:
         add_bronze_gong(tg, f0=fr, gain=gn, pan=pn)
 
     # 2. Parchment transition whooshes between all 5 Berkas
     for idx, b in enumerate([1, 2, 3, 4]):
-        add_parchment_whoosh(max(0.0, sec[b][0] - 0.58), gain=0.26, pan_dir=1.0 if idx % 2 == 0 else -1.0)
+        add_parchment_whoosh(max(0.0, sec[b][0] - 0.52), gain=0.26, pan_dir=1.0 if idx % 2 == 0 else -1.0)
 
-    # 3. Chola 1025 M Naval Raid Strike Impact!
-    add_parchment_whoosh(t_chola - 0.35, gain=0.30, pan_dir=-1.0)
-    add_naval_impact(t_chola + 0.25, gain=0.54)
+    # 3. Chola 1025 M Naval Raid Strike Impact (synced right to "setelah digempur armada Chola"!)
+    add_parchment_whoosh(t_chola - 0.30, gain=0.30, pan_dir=-1.0)
+    add_naval_impact(anchors["chola_strike"], gain=0.54)
 
-    # 4. Archival Stamp Thumps (671 M, 1025 M, 1918 TERBUKTI NYATA)
-    for ts in [sec[2][0] + 2.2, t_chola + 1.25, t_proof + 1.65]:
+    # 4. Archival Stamp Thumps locked 1:1 to spoken timestamps (671 M, 1025 M, TERBUKTI NYATA)
+    for ts in [anchors["yijing_671"] + 0.08, anchors["chola_1025"], anchors["nyata"]]:
         add_stamp_thump(ts, gain=0.38)
 
     # 5. Subtle cartographic & evidence-thread lock ticks
     for tt_ in [
-        2.1, sec[1][0] + 1.4, sec[1][0] + 3.2, sec[2][0] + 5.5,
-        sec[3][0] + 1.2, sec[4][0] + 1.2, sec[4][0] + 3.2, sec[4][0] + 5.2, t_proof + 0.5,
+        2.58, 7.95, sec[1][0] + 3.24, sec[1][0] + 5.72,
+        sec[2][0] + 7.05, sec[3][0] + 2.10, sec[3][0] + 4.18,
+        sec[4][0] + 1.0, sec[4][0] + 2.0, sec[4][0] + 3.0, t_proof + 4.0,
     ]:
         add_map_tick(tt_)
 
