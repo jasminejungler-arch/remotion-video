@@ -1,0 +1,1339 @@
+<!doctype html>
+<html lang="id">
+<!-- Made with the Bang Motion skill — Antartika, Benua Hijau yang Membeku: Selective 3D Paleoclimate + Real-Time 1:1 Phrase Sync (9:16 Shorts) -->
+<head>
+<meta charset="utf-8">
+<title>Antartika, Benua Hijau yang Membeku — Selective 3D Paleoclimate Edition (9:16)</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050d17;
+  --ink:#F2F6FA;
+  --mute:#9FB3C8;
+  --ice:#67E8F9;
+  --iceHi:#CFFAFE;
+  --green:#34D399;
+  --greenHi:#A7F3D0;
+  --amber:#F59E0B;
+  --amberHi:#FDE68A;
+  --red:#FB7185;
+}
+html,body{margin:0;height:100%;background:#02060c;overflow:hidden}
+#stage{
+  position:absolute;left:50%;top:50%;width:1080px;height:1920px;overflow:hidden;
+  background:var(--bg);font-family:"Barlow Condensed",system-ui,sans-serif;color:var(--ink);
+}
+#bgMood{
+  position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(95% 75% at 50% 34%,#0f2740 0%,#071322 58%,#03070e 100%);
+}
+#auroraGlow{
+  position:absolute;inset:0;pointer-events:none;z-index:2;opacity:.18;
+  background:radial-gradient(65% 45% at 50% 24%,rgba(103,232,249,.26) 0%,transparent 75%);
+}
+/* SELECTIVE THREE.JS 3D PALEOCLIMATE CANVAS — Used ONLY for Antarctica's 3 Planetary/Tectonic Heroes:
+   (1) 3D South Polar Continent Ice -> Emerald Forest Morph (Berkas 00)
+   (2) 3D Tectonic Plate Separation & Drake Passage Cold Circumpolar Vortex (Berkas 03 Beat 2)
+   (3) 3D Thermal Isolation & Glacial Deep-Freeze Sweep (Berkas 04)
+   Berkas 01 (2017 Drilling), Berkas 02 (Cretaceous Rainforest), Berkas 03 Beat 1 (Question & CO2) are 100% CRISP FLAT 2D! */
+#glStage{
+  position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;z-index:4;opacity:0;
+}
+#textPocket{
+  position:absolute;left:0;right:0;bottom:0;height:800px;pointer-events:none;z-index:6;
+  background:linear-gradient(0deg,rgba(3,8,15,.97) 0%,rgba(4,10,18,.84) 54%,transparent 100%);
+}
+#world{
+  position:absolute;inset:0;transform-origin:0 0;will-change:transform;z-index:10;
+}
+#filters{position:fixed;width:0;height:0;opacity:0;pointer-events:none}
+.t{position:absolute;opacity:0}
+.w{display:inline-block;white-space:nowrap;margin:0 .09em;opacity:0;will-change:transform,opacity}
+.plx{position:absolute;inset:0;pointer-events:none;will-change:transform}
+
+.gridBg{
+  position:absolute;left:-2000px;top:-2000px;width:11000px;height:12500px;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(103,232,249,.048) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(103,232,249,.048) 1px,transparent 1px);
+  background-size:120px 120px;
+}
+
+.card{
+  position:absolute;overflow:hidden;border:2px solid rgba(103,232,249,.42);
+  background:#060f1a;box-shadow:0 26px 50px rgba(0,0,0,.68),0 0 0 1px rgba(103,232,249,.12);
+  opacity:0;will-change:transform,filter;box-sizing:border-box;
+}
+.card.green{border-color:rgba(52,211,153,.52);box-shadow:0 26px 50px rgba(0,0,0,.68),0 0 0 1px rgba(52,211,153,.16)}
+.card.amber{border-color:rgba(245,158,11,.52);box-shadow:0 26px 50px rgba(0,0,0,.68),0 0 0 1px rgba(245,158,11,.16)}
+.card img{display:block;width:100%;height:100%;object-fit:cover;will-change:transform}
+.card .cap{
+  position:absolute;left:0;right:0;bottom:0;padding:11px 16px;
+  background:linear-gradient(0deg,rgba(4,9,16,.96) 0%,rgba(4,9,16,.76) 72%,transparent 100%);
+  font-family:"IBM Plex Mono",monospace;font-size:18px;font-weight:600;letter-spacing:.06em;
+  color:rgba(232,244,252,.95);white-space:nowrap;
+}
+.cardBadge{
+  position:absolute;left:14px;top:14px;padding:6px 12px;border-radius:4px;
+  font-family:"IBM Plex Mono",monospace;font-size:16px;font-weight:700;letter-spacing:.08em;
+  background:rgba(5,13,23,.92);border:1.5px solid var(--ice);color:var(--iceHi);
+}
+.cardBadge.green{border-color:var(--green);color:var(--greenHi);background:rgba(5,20,16,.92)}
+.cardBadge.amber{border-color:var(--amber);color:var(--amberHi);background:rgba(24,15,5,.92)}
+
+.stamp{
+  position:absolute;padding:6px 18px;border:5px solid var(--ice);border-radius:6px;
+  background:rgba(6,16,28,.94);color:var(--ice);font-family:"IBM Plex Mono",monospace;
+  font-weight:700;font-size:30px;letter-spacing:.14em;opacity:0;will-change:transform;
+  box-shadow:0 10px 24px rgba(0,0,0,.60);white-space:nowrap;
+}
+.stamp.amber{border-color:var(--amber);color:var(--amberHi);background:rgba(22,14,5,.94)}
+.stamp.green{border-color:var(--green);color:var(--greenHi);background:rgba(5,22,16,.94)}
+.stamp.red{border-color:var(--red);color:var(--red);background:rgba(24,7,12,.94)}
+
+.panel{
+  position:absolute;padding:20px 24px;border:2px solid rgba(103,232,249,.40);
+  background:rgba(6,15,27,.92);box-shadow:0 22px 44px rgba(0,0,0,.64),inset 0 0 28px rgba(103,232,249,.05);
+  opacity:0;box-sizing:border-box;will-change:transform,filter;
+}
+.panel.green{border-color:rgba(52,211,153,.46);background:rgba(6,19,18,.92)}
+.panel.warn{border-color:rgba(251,113,133,.58);background:rgba(20,8,14,.92)}
+.pHead{
+  font-family:"IBM Plex Mono",monospace;font-size:20px;font-weight:700;
+  letter-spacing:.11em;color:var(--ice);margin-bottom:12px;text-transform:uppercase;
+}
+.panel.green .pHead{color:var(--green)}
+.panel.warn .pHead{color:var(--red)}
+
+.line{
+  position:absolute;width:880px;font-family:"Barlow Condensed",sans-serif;font-weight:800;
+  font-size:84px;line-height:.98;letter-spacing:-.01em;color:var(--ink);opacity:0;
+  text-shadow:0 10px 28px rgba(0,0,0,.86);
+}
+.br{position:relative;display:inline-block;padding:4px 18px 8px;margin:0 .04em;color:var(--ice)}
+.br.green{color:var(--green)}
+.br.amber{color:var(--amberHi)}
+.br.red{color:var(--red)}
+.br i{position:absolute;inset:-2px;pointer-events:none;opacity:0;transform:scale(1.26)}
+.br i::before,.br i::after{
+  content:"";position:absolute;left:0;right:0;height:20px;
+  border-left:5px solid currentColor;border-right:5px solid currentColor;
+}
+.br i::before{top:0;border-top:5px solid currentColor}
+.br i::after{bottom:0;border-bottom:5px solid currentColor}
+
+.serif{
+  position:absolute;width:880px;font-family:"Newsreader",Georgia,serif;font-style:italic;
+  font-weight:500;font-size:40px;line-height:1.22;color:#C6D8EA;opacity:0;
+  text-shadow:0 6px 20px rgba(0,0,0,.86);
+}
+.pill{
+  position:absolute;padding:8px 16px;background:rgba(5,13,24,.92);
+  border:2px solid rgba(103,232,249,.72);color:var(--iceHi);
+  font-family:"IBM Plex Mono",monospace;font-size:21px;font-weight:600;
+  letter-spacing:.08em;opacity:0;white-space:nowrap;
+  box-shadow:0 12px 24px rgba(0,0,0,.62);
+}
+.pill.green{border-color:rgba(52,211,153,.80);color:var(--greenHi);background:rgba(5,20,16,.92)}
+.pill.red{border-color:rgba(251,113,133,.84);color:#FECDD3;background:rgba(22,7,12,.92)}
+.credit{
+  position:absolute;font-family:"IBM Plex Mono",monospace;font-size:21px;font-weight:500;
+  letter-spacing:.08em;color:rgba(198,216,234,.86);opacity:0;white-space:nowrap;
+}
+.ghost{
+  position:absolute;font-family:"Barlow Condensed",sans-serif;font-weight:900;
+  font-size:240px;line-height:.84;letter-spacing:-.02em;color:rgba(103,232,249,.070);
+  white-space:nowrap;opacity:0;pointer-events:none;
+}
+
+#mapLabels{position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;z-index:11;opacity:0}
+#snowLayer{position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;z-index:13}
+#frostStrobe{
+  position:absolute;inset:0;pointer-events:none;opacity:0;z-index:16;
+  background:radial-gradient(80% 70% at 50% 50%,transparent 46%,rgba(103,232,249,.42) 100%);
+}
+#vig{
+  position:absolute;inset:0;pointer-events:none;z-index:17;
+  background:radial-gradient(86% 80% at 50% 44%,transparent 52%,rgba(2,5,10,.68) 100%);
+}
+#grainLive{
+  position:absolute;inset:-64px;width:1208px;height:2048px;pointer-events:none;
+  opacity:.062;mix-blend-mode:overlay;will-change:transform;z-index:18;
+}
+#iceFlash{
+  position:absolute;inset:0;pointer-events:none;opacity:0;z-index:19;
+  background:radial-gradient(70% 60% at 50% 45%,rgba(103,232,249,.32),rgba(52,211,153,.14) 55%,transparent 82%);
+}
+
+#hudTop{
+  position:absolute;left:54px;right:54px;top:42px;display:flex;justify-content:space-between;
+  align-items:center;padding-bottom:12px;border-bottom:1px solid rgba(103,232,249,.28);
+  font-family:"IBM Plex Mono",monospace;font-size:20px;font-weight:600;letter-spacing:.07em;
+  color:#E6F2FA;pointer-events:none;z-index:22;white-space:nowrap;
+}
+#hudTop > div{white-space:nowrap}
+.recDot{
+  display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--red);
+  margin-right:10px;vertical-align:middle;box-shadow:0 0 12px var(--red);
+}
+.hudNum{color:var(--ice);font-variant-numeric:tabular-nums}
+.hudEra{color:var(--greenHi);font-variant-numeric:tabular-nums}
+
+#dbg{
+  position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:none;gap:12px;
+  align-items:center;padding:10px 16px;border-radius:14px;background:rgba(14,16,22,.92);
+  color:#cfd5e3;font:14px system-ui;z-index:50;
+}
+#dbg input{width:340px}#dbg span{font-variant-numeric:tabular-nums;min-width:7ch}
+</style>
+</head>
+<body>
+<svg id="filters"><defs></defs></svg>
+<div id="stage">
+  <div id="bgMood"></div>
+  <div id="auroraGlow"></div>
+  <!-- SELECTIVE 3D WEBGL PALEOCLIMATE CANVAS (Berkas 00 Morph, Berkas 03 Tectonic Rift & Drake, Berkas 04 Deep Freeze) -->
+  <canvas id="glStage" width="1080" height="1920"></canvas>
+  <div id="textPocket"></div>
+
+  <div id="world">
+    <div class="gridBg"></div>
+
+    <div class="plx" id="planeDeep">
+      <div class="ghost" id="g0" style="left:100px;top:155px">ANTARTIKA</div>
+      <div class="ghost" id="g1" style="left:2300px;top:155px">2017</div>
+      <div class="ghost" id="g2" style="left:4500px;top:155px">90 JUTA</div>
+      <div class="ghost" id="g3" style="left:4500px;top:3155px">34 JUTA</div>
+      <div class="ghost" id="g4" style="left:2300px;top:3155px">BEKU</div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- BERKAS 00 (center 540, 960) — 0.00s..7.39s                                -->
+    <!-- SELECTIVE 3D HERO #1: 3D South Polar Continent Morph (ICE -> GREEN!)      -->
+    <!-- ========================================================================= -->
+    <div class="pill" id="b0Tag" style="left:100px;top:205px">MODEL RELIEF 3D · KUTUB SELATAN</div>
+    <div class="credit" id="b0Cap" style="left:100px;width:880px;top:1035px;text-align:left;color:var(--greenHi)">REKONSTRUKSI PALEOKLIMAT · 90 JUTA TAHUN LALU</div>
+
+    <!-- Phrase 0A (0.35..2.79s): Ice Continent (ZERO early spoiler of green!) -->
+    <div class="serif" id="b0Ser1" style="left:100px;top:1165px">Bagaimana mungkin</div>
+    <div class="line t" id="b0Line1" style="left:100px;top:1245px">benua <span class="br"><i></i>paling dingin</span><br>di Bumi</div>
+
+    <!-- Phrase 0B-C (3.03..7.09s): Green New Zealand + Trees -->
+    <div class="serif" id="b0Ser2" style="left:100px;top:1165px">dulunya bisa sejuk</div>
+    <div class="line t" id="b0Line2a" style="left:100px;top:1245px">seperti <span class="br green"><i></i>Selandia Baru</span></div>
+    <div class="line t" id="b0Line2b" style="left:100px;top:1342px">dan dipenuhi pepohonan?</div>
+
+    <!-- ========================================================================= -->
+    <!-- BERKAS 01 (center 2740, 960) — 7.39s..26.20s — PURE 2D EDITORIAL          -->
+    <!-- EKSPEDISI PENGEBORAN 2017 · GLETSER PINE ISLAND · FOSIL 90 JUTA TAHUN     -->
+    <!-- ========================================================================= -->
+    <div class="card" id="b1Glacier" style="left:2300px;top:195px;width:426px;height:435px;border-radius:8px">
+      <img id="b1GlacierImg" src="img/pine_island_glacier.jpg" alt="Gletser Pine Island NASA">
+      <div class="cardBadge">75°LS · PINE ISLAND</div>
+      <div class="cap">GLETSER PINE ISLAND · NASA</div>
+    </div>
+    <div class="card" id="b1Ship" style="left:2754px;top:195px;width:426px;height:435px;border-radius:8px">
+      <img id="b1ShipImg" src="img/polarstern_drill.jpg" alt="Kapal Riset RV Polarstern">
+      <div class="cardBadge amber">BOR DASAR LAUT</div>
+      <div class="cap">KAPAL RISET RV POLARSTERN</div>
+    </div>
+    <div class="stamp amber" id="b1Stamp" style="left:2955px;top:178px">2017</div>
+
+    <!-- Bottom Row: Macro Fossil Core (hidden until p1_d!) + Drilling Telemetry Panel -->
+    <div class="card amber" id="b1Core" style="left:2300px;top:660px;width:410px;height:425px;border-radius:8px">
+      <img id="b1CoreImg" src="img/fossil_core_roots.jpg" alt="Fosil Akar dan Spora 90 Juta Tahun">
+      <div class="cardBadge amber">FOSIL AKAR &amp; SPORA</div>
+      <div class="cap">INTI SEDIMEN · 90 JUTA THN</div>
+    </div>
+
+    <div class="panel" id="b1Stats" style="left:2734px;top:660px;width:446px;height:425px">
+      <div class="pHead">DATA INTI SEDIMEN</div>
+      <div id="b1DistBox" style="opacity:0;margin-bottom:14px;border-bottom:1px solid rgba(103,232,249,.22);padding-bottom:12px">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:17px;color:var(--mute);margin-bottom:4px">JARAK DARI KUTUB SELATAN</div>
+        <div style="display:flex;align-items:baseline;gap:10px">
+          <span id="b1DistNum" style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:70px;line-height:.88;color:var(--ice);font-variant-numeric:tabular-nums">0</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:21px;font-weight:700;color:var(--ink)">KILOMETER</span>
+        </div>
+      </div>
+
+      <div id="b1SpecBox" style="opacity:0;margin-bottom:14px;border-bottom:1px solid rgba(103,232,249,.22);padding-bottom:12px">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:var(--amberHi);margin-bottom:8px;font-weight:700">SPESIMEN DITEMUKAN:</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:16px;font-weight:700">
+          <span style="padding:5px 10px;border:1.5px solid var(--green);color:var(--greenHi);border-radius:4px;background:rgba(52,211,153,.12)">AKAR PURBA</span>
+          <span style="padding:5px 10px;border:1.5px solid var(--amber);color:var(--amberHi);border-radius:4px;background:rgba(245,158,11,.12)">SERBUK SARI</span>
+          <span style="padding:5px 10px;border:1.5px solid var(--ice);color:var(--iceHi);border-radius:4px;background:rgba(103,232,249,.12)">SPORA PAKIS</span>
+        </div>
+      </div>
+
+      <div id="b1AgeBox" style="opacity:0">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:16px;color:var(--mute);margin-bottom:2px">USIA FOSIL TERAWETKAN</div>
+        <div style="display:flex;align-items:baseline;gap:10px">
+          <span id="b1AgeNum" style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:66px;line-height:.9;color:var(--green);font-variant-numeric:tabular-nums">0</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:700;color:var(--greenHi)">JUTA TAHUN</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Real-Time Phrase-Synced Headlines for Berkas 01 -->
+    <!-- 1A (7.39..10.53s) -->
+    <div class="serif" id="b1Ser1" style="left:2300px;top:1165px">Misteri itu akhirnya mulai terungkap</div>
+    <div class="line t" id="b1Line1" style="left:2300px;top:1245px">Jawabannya ditemukan<br>pada <span class="br amber"><i></i>tahun 2017</span></div>
+    <!-- 1B (10.73..15.45s) -->
+    <div class="serif" id="b1Ser2" style="left:2300px;top:1165px">Tim peneliti internasional mengebor sedimen laut</div>
+    <div class="line t" id="b1Line2" style="left:2300px;top:1245px">di dekat Gletser<br><span class="br"><i></i>Pine Island</span></div>
+    <!-- 1C (15.65..18.57s) -->
+    <div class="serif" id="b1Ser3" style="left:2300px;top:1165px">Titik pengeboran ekstrem di dasar laut</div>
+    <div class="line t" id="b1Line3" style="left:2300px;top:1245px">sekitar <span class="br"><i></i>900 kilometer</span><br>dari Kutub Selatan</div>
+    <!-- 1D (18.77..22.54s) -->
+    <div class="serif" id="b1Ser4" style="left:2300px;top:1165px">Di dalam inti sedimen mereka menemukan</div>
+    <div class="line t" id="b1Line4" style="left:2300px;top:1245px">jaringan <span class="br green"><i></i>akar</span>, serbuk<br>sari, serta spora</div>
+    <!-- 1E (22.54..25.88s) -->
+    <div class="serif" id="b1Ser5" style="left:2300px;top:1165px">Seluruh jejak hutan purba itu terawetkan sempurna</div>
+    <div class="line t" id="b1Line5" style="left:2300px;top:1245px">berumur <span class="br amber"><i></i>90 juta tahun</span></div>
+
+    <!-- ========================================================================= -->
+    <!-- BERKAS 02 (center 4940, 960) — 26.20s..40.24s — PURE 2D EDITORIAL         -->
+    <!-- HUTAN HUJAN ZAMAN KAPUR (+12°C) -> 4 BULAN MALAM KUTUB TANPA MATAHARI     -->
+    <!-- ========================================================================= -->
+    <div class="card green" id="b2Main" style="left:4500px;top:195px;width:880px;height:475px;border-radius:8px">
+      <img id="b2ForestImg" src="img/cretaceous_antarctica.jpg" alt="Hutan Hujan Antartika Barat Zaman Kapur">
+      <img id="b2NightImg" src="img/polar_night_forest.jpg" alt="Hutan Antartika 4 Bulan Malam Kutub" style="position:absolute;inset:0;opacity:0">
+      <div class="cap" id="b2CapTxt">REKONSTRUKSI · HUTAN HUJAN ANTARTIKA BARAT · ZAMAN KAPUR</div>
+    </div>
+    <div class="stamp green" id="b2Stamp" style="left:5155px;top:178px">+12°C</div>
+
+    <!-- Bottom Climate & Polar Night Telemetry Panel -->
+    <div class="panel green" id="b2Panel" style="left:4500px;top:700px;width:880px;height:395px">
+      <div class="pHead" style="display:flex;justify-content:space-between">
+        <span>PROFIL IKLIM ANTARTIKA BARAT</span>
+        <span id="b2PanelTag" style="color:var(--greenHi)">ZAMAN KAPUR · 90 JUTA THN</span>
+      </div>
+      <svg viewBox="0 0 820 295" style="width:100%;display:block">
+        <!-- Row 1: Cretaceous +12°C Bar (reveals on p2_d!) -->
+        <g id="b2TempRows" opacity="0">
+          <text x="0" y="28" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="20" fill="#A7F3D0">ZAMAN KAPUR · HUTAN HUJAN BERAWA</text>
+          <rect x="0" y="42" width="820" height="32" rx="4" fill="rgba(255,255,255,.08)"/>
+          <rect id="b2BarWarm" x="0" y="42" width="0" height="32" rx="4" fill="#34D399"/>
+          <text x="804" y="65" text-anchor="end" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="18" fill="#051310">RATA-RATA +12°C · SETARA SELANDIA BARU</text>
+
+          <text x="0" y="114" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="20" fill="#CFFAFE">ANTARTIKA MODERN · HARI INI</text>
+          <rect x="0" y="128" width="820" height="32" rx="4" fill="rgba(255,255,255,.08)"/>
+          <rect id="b2BarCold" x="0" y="128" width="0" height="32" rx="4" fill="#38BDF8"/>
+          <text x="200" y="151" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="18" fill="#CFFAFE">-30°C · GURUN ES EKSTREM</text>
+        </g>
+
+        <!-- Row 2: 4-Month Polar Night Cycle (HIDDEN until p2_e 36.60s — zero early spoiler!) -->
+        <g id="b2NightRow" opacity="0">
+          <line x1="0" y1="184" x2="820" y2="184" stroke="rgba(103,232,249,.26)" stroke-width="1.5"/>
+          <text x="0" y="216" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="20" fill="#FDE68A">SIKLUS CAHAYA KUTUB · 12 BULAN / TAHUN</text>
+          <rect x="0" y="232" width="546" height="44" rx="5" fill="rgba(245,158,11,.20)" stroke="#F59E0B" stroke-width="2"/>
+          <text x="273" y="261" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="19" fill="#FDE68A">8 BULAN TERANG MATAHARI</text>
+          <rect x="556" y="232" width="264" height="44" rx="5" fill="rgba(56,189,248,.16)" stroke="#67E8F9" stroke-width="2.5"/>
+          <text x="688" y="261" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="19" fill="#CFFAFE">4 BULAN GELAP</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Real-Time Phrase-Synced Headlines for Berkas 02 -->
+    <!-- 2A-B (26.20..31.57s) -->
+    <div class="serif" id="b2Ser1" style="left:4500px;top:1165px">Temuan itu membuktikan pada zaman Kapur,</div>
+    <div class="line t" id="b2Line1" style="left:4500px;top:1245px">Antartika Barat<br><span class="br green"><i></i>tidak tertutup es</span></div>
+    <!-- 2C-D (31.77..36.41s) -->
+    <div class="serif" id="b2Ser2" style="left:4500px;top:1165px">Melainkan hutan hujan berawa dengan</div>
+    <div class="line t" id="b2Line2a" style="left:4500px;top:1245px">hutan hujan <span class="br green"><i></i>berawa</span></div>
+    <div class="line t" id="b2Line2b" style="left:4500px;top:1342px">suhu rata-rata <span class="br amber"><i></i>12°C</span></div>
+    <!-- 2E (36.60..39.90s: Polar Night!) -->
+    <div class="serif" id="b2Ser3" style="left:4500px;top:1165px">Meski tetap mengalami siklus kutub ekstrem</div>
+    <div class="line t" id="b2Line3" style="left:4500px;top:1245px"><span class="br"><i></i>4 bulan malam</span><br>tanpa matahari</div>
+
+    <!-- ========================================================================= -->
+    <!-- BERKAS 03 (center 4940, 3960) — 40.24s..59.15s                            -->
+    <!-- Beat 3A (40.24..43.83s): Focused Question (NO SPOILERS!)                  -->
+    <!-- Beat 3B (44.11..49.52s): 2D CO2 Atmospheric Plunge Chart (34 Ma)          -->
+    <!-- Beat 3C (49.72..59.15s): SELECTIVE 3D HERO #2 — Tectonic Rift & Drake!    -->
+    <!-- ========================================================================= -->
+    <!-- Beat 3A: Centered dramatic question card -->
+    <div class="serif" id="b3SerQ" style="left:4500px;top:3720px;font-size:48px">Lalu, kenapa benua hijau ini</div>
+    <div class="line t" id="b3LineQ" style="left:4500px;top:3810px;font-size:102px">berubah jadi<br><span class="br"><i></i>gurun es?</span></div>
+
+    <!-- Beat 3B (44.11..49.52s): 2D Paleoclimate Atmospheric CO2 Crash Graph -->
+    <div class="panel warn" id="b3Co2Panel" style="left:4500px;top:3250px;width:880px;height:690px">
+      <div class="pHead" style="display:flex;justify-content:space-between">
+        <span>KADAR KARBON DIOKSIDA (CO₂) BUMI</span>
+        <span style="color:var(--red)">ANJLOK DRASTIS · 34 JUTA THN</span>
+      </div>
+      <svg viewBox="0 0 820 580" style="width:100%;display:block">
+        <!-- Scientific Grid Lines -->
+        <g stroke="rgba(255,255,255,.10)" stroke-width="1.5">
+          <line x1="70" y1="60" x2="790" y2="60"/>
+          <line x1="70" y1="180" x2="790" y2="180"/>
+          <line x1="70" y1="300" x2="790" y2="300"/>
+          <line x1="70" y1="420" x2="790" y2="420"/>
+          <line x1="70" y1="510" x2="790" y2="510"/>
+        </g>
+        <!-- Y Axis PPM labels -->
+        <text x="58" y="67" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="18" fill="#A7F3D0">1.200</text>
+        <text x="58" y="187" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="18" fill="#9FB3C8">900</text>
+        <text x="58" y="307" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="18" fill="#FDE68A">600</text>
+        <text x="58" y="427" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="18" fill="#FECDD3">350</text>
+        <text x="70" y="34" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="17" fill="#9FB3C8">CO₂ ATMOSFER (PPM)</text>
+
+        <!-- Freezing Threshold Line (~600 ppm glaciation trigger) -->
+        <line x1="70" y1="315" x2="790" y2="315" stroke="#67E8F9" stroke-width="2" stroke-dasharray="10 8"/>
+        <text x="784" y="304" text-anchor="end" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="17" fill="#67E8F9">AMBANG PEMBEKUAN ANTARTIKA</text>
+
+        <!-- Warm High-CO2 Era -> Steep Crash at 34 Ma! -->
+        <path id="b3Co2Curve" d="M 85 95 C 210 105, 310 135, 430 170 C 485 190, 520 355, 575 428 C 635 462, 710 472, 775 480" fill="none" stroke="#FB7185" stroke-width="7" stroke-linecap="round"/>
+
+        <!-- Milestone Markers -->
+        <circle cx="85" cy="95" r="10" fill="#34D399" stroke="#fff" stroke-width="3"/>
+        <text x="105" y="88" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="18" fill="#A7F3D0">90 JUTA THN · HANGAT (+12°C)</text>
+
+        <g id="b3CrashNode" opacity="0">
+          <line x1="540" y1="60" x2="540" y2="510" stroke="#FB7185" stroke-width="2.5" stroke-dasharray="6 6"/>
+          <circle cx="575" cy="428" r="13" fill="#FB7185" stroke="#fff" stroke-width="3"/>
+          <rect x="468" y="352" width="310" height="54" rx="6" fill="rgba(26,7,14,.94)" stroke="#FB7185" stroke-width="2"/>
+          <text x="623" y="386" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="20" fill="#FECDD3">34 JUTA THN · ANJLOK</text>
+        </g>
+
+        <!-- X Axis Geological Timeline -->
+        <text x="85" y="548" text-anchor="start" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="18" fill="#9FB3C8">90 JUTA THN</text>
+        <text x="430" y="548" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="18" fill="#9FB3C8">50 JUTA THN</text>
+        <text x="575" y="548" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="19" fill="#FB7185">34 JUTA THN</text>
+        <text x="775" y="548" text-anchor="end" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="18" fill="#67E8F9">KINI</text>
+      </svg>
+    </div>
+    <div class="stamp red" id="b3Co2Stamp" style="left:5075px;top:3230px">34 JUTA THN</div>
+    <div class="serif" id="b3SerCo2" style="left:4500px;top:4165px">Sekitar 34 juta tahun lalu,</div>
+    <div class="line t" id="b3LineCo2" style="left:4500px;top:4245px">kadar <span class="br red"><i></i>CO₂ Bumi</span><br>turun drastis</div>
+
+    <!-- Beat 3C (49.72..59.15s): Selective 3D Hero #2 — Tectonic Rift & Drake Passage Overlay -->
+    <div class="pill red" id="b3DrakeTag" style="left:4500px;top:3205px">TEKTONIK 3D · 34 JUTA THN</div>
+    <div class="stamp" id="b3DrakeStamp" style="left:5070px;top:3195px">SELAT DRAKE</div>
+    <div class="credit" id="b3DrakeCap" style="left:4500px;width:880px;top:4040px;color:var(--iceHi)">ARUS SIRKUMPOLAR ANTARTIKA · MENGELILINGI KUTUB 360°</div>
+
+    <!-- 3C-1 (49.72..54.49s): Plate Separation -->
+    <div class="serif" id="b3SerPlate" style="left:4500px;top:4165px">Di saat bersamaan, pergeseran lempeng</div>
+    <div class="line t" id="b3LinePlate" style="left:4500px;top:4245px">memisahkan <span class="br amber"><i></i>Amerika</span><br>dari Antartika</div>
+
+    <!-- 3C-2 (54.69..58.83s): Opens Drake Passage -> Triggers Cold Current -->
+    <div class="serif" id="b3SerDrake" style="left:4500px;top:4165px">Celah samudra terbuka di antara dua benua</div>
+    <div class="line t" id="b3LineDrakeA" style="left:4500px;top:4245px">membuka <span class="br"><i></i>Selat Drake</span></div>
+    <div class="line t" id="b3LineDrakeB" style="left:4500px;top:4342px">&amp; arus laut dingin</div>
+
+    <!-- ========================================================================= -->
+    <!-- BERKAS 04 (center 2740, 3960) — 59.15s..65.78s                            -->
+    <!-- SELECTIVE 3D HERO #3: THERMAL ISOLATION & GLACIAL DEEP FREEZE FINALE!     -->
+    <!-- ========================================================================= -->
+    <div class="pill" id="b4Tag" style="left:2300px;top:3205px">ISOLASI TERMAL 3D · BEKU</div>
+    <div class="stamp" id="b4Stamp" style="left:2840px;top:3195px">MEMBEKU TOTAL</div>
+    <div class="credit" id="b4Cap" style="left:2300px;width:880px;top:4040px;color:var(--amberHi)">ARUS HANGAT TROPIS TERHALANG BENTENG ARUS DINGIN</div>
+
+    <!-- 4A (59.15..61.71s): Isolated from Warm Tropical Currents -->
+    <div class="serif" id="b4Ser1" style="left:2300px;top:4165px">Terisolasi dari arus laut hangat tropis,</div>
+    <div class="line t" id="b4Line1" style="left:2300px;top:4245px">panas tropis <span class="br amber"><i></i>terhalang</span></div>
+
+    <!-- 4B (61.91..65.78s): Antartika pun membeku hingga hari ini -->
+    <div class="serif" id="b4Ser2" style="left:2300px;top:4165px">Terisolasi dari arus laut hangat tropis,</div>
+    <div class="line t" id="b4Line2" style="left:2300px;top:4245px">Antartika pun <span class="br"><i></i>membeku</span><br>hingga hari ini</div>
+    <div class="credit" id="b4End" style="left:2300px;width:880px;top:4485px;text-align:left;color:var(--ice)">BERKAS DITUTUP · ARSIP PALEOKLIMATOLOGI</div>
+  </div>
+
+  <!-- Stage-space 3D Map Projected Labels (Mathematically Sized & Clamped strictly inside x=95..985!) -->
+  <svg id="mapLabels" viewBox="0 0 1080 1920">
+    <!-- Berkas 00 Label (switches Ice -> Green at p0_b!) -->
+    <g id="mlAnt" opacity="0">
+      <circle id="mlARing" cx="540" cy="600" r="32" fill="none" stroke="#67E8F9" stroke-width="3" stroke-dasharray="8 6"/>
+      <line id="mlALine" x1="540" y1="568" x2="540" y2="490" stroke="#67E8F9" stroke-width="2.5"/>
+      <rect id="mlABox" x="290" y="435" width="495" height="54" rx="6" fill="rgba(5,13,24,.93)" stroke="#67E8F9" stroke-width="2.2"/>
+      <text id="mlATxt" x="537" y="470" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="19" fill="#CFFAFE">ANTARTIKA · BENUA ES (-30°C)</text>
+    </g>
+
+    <!-- Berkas 03C & 04 Tectonic Labels -->
+    <g id="mlSA" opacity="0">
+      <rect id="mlSABox" x="115" y="340" width="235" height="44" rx="5" fill="rgba(22,14,5,.93)" stroke="#F59E0B" stroke-width="2"/>
+      <text id="mlSATxt" x="232" y="369" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="19" fill="#FDE68A">AMERIKA SELATAN</text>
+    </g>
+    <g id="mlDrake" opacity="0">
+      <rect id="mlDBox" x="380" y="460" width="310" height="44" rx="5" fill="rgba(6,16,28,.94)" stroke="#67E8F9" stroke-width="2.2"/>
+      <text id="mlDTxt" x="535" y="489" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="19" fill="#CFFAFE">SELAT DRAKE · TERBUKA</text>
+    </g>
+    <g id="mlACC" opacity="0">
+      <rect id="mlACCBox" x="580" y="840" width="330" height="44" rx="5" fill="rgba(6,16,28,.94)" stroke="#67E8F9" stroke-width="2.2"/>
+      <text id="mlACCTxt" x="745" y="869" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="19" fill="#67E8F9">ARUS DINGIN SIRKUMPOLAR</text>
+    </g>
+    <g id="mlWarm" opacity="0">
+      <rect id="mlWBox" x="620" y="365" width="330" height="44" rx="5" fill="rgba(24,14,5,.94)" stroke="#F59E0B" stroke-width="2.2"/>
+      <text id="mlWTxt" x="785" y="394" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="19" fill="#FDE68A">ARUS HANGAT · TERHALANG</text>
+    </g>
+  </svg>
+
+  <!-- Subtle Polar Snow / Organic Mist Motes -->
+  <svg id="snowLayer" viewBox="0 0 1080 1920"></svg>
+  <div id="frostStrobe"></div>
+  <div id="vig"></div>
+  <canvas id="grainLive" width="256" height="256"></canvas>
+  <div id="iceFlash"></div>
+
+  <div id="hudTop">
+    <div><span class="recDot" id="recDot"></span>BERKAS <span class="hudNum" id="hudNum">00</span> · <span id="hudTag">ANTARTIKA</span></div>
+    <div><span class="hudEra" id="hudEra">90 JUTA THN</span> · REC <span id="hudRec">00:00:00:00</span></div>
+  </div>
+
+  <div id="dbg"><button id="dPlay">Pause</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1080,H=1920,DUR=65.78,NS='http://www.w3.org/2000/svg';
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+
+/* ========================================================================= */
+/* EXACT WAVEFORM-VERIFIED GACRUX TIMESTAMPS (65.78s Shorts 1:1 Voice Sync!) */
+/* ========================================================================= */
+const T={
+  // Berkas 00 (0.00..7.39s)
+  p0_a:0.35, p0_b:3.03, p0_c:5.68,
+  // Berkas 01 (7.39..26.20s)
+  s1:7.39, p1_b:10.73, p1_c:15.65, p1_d:18.77, p1_e:22.54,
+  // Berkas 02 (26.20..40.24s)
+  s2:26.20, p2_noice:29.43, p2_rain:31.77, p2_12c:33.02, p2_night:36.60,
+  // Berkas 03 (40.24..59.15s)
+  s3:40.24, p3_q2:42.26, p3_co2:44.11, p3_drop:46.63,
+  p3_plate:49.72, p3_drake:54.69, p3_acc:56.13,
+  // Berkas 04 (59.15..65.78s)
+  s4:59.15, p4_freeze:61.91,
+};
+
+/* ========================================================================= */
+/* 1. SELECTIVE THREE.JS 3D SOUTH POLAR PALEOCLIMATE & TECTONIC ENGINE       */
+/*    Strictly 3 Geographic Heroes tailored ONLY to Antarctica:              */
+/*      (A) 3D South Polar Continent Morph: Glacial Ice -> Emerald Forest    */
+/*      (B) 3D Tectonic Rift: South America Separating -> Opening Drake      */
+/*          Passage + 3D Antarctic Circumpolar Current (ACC) Vortex!         */
+/*      (C) 3D Thermal Isolation (Warm Currents Deflect) -> Glacial Freeze!  */
+/*    Berkas 01 (2017 Core), Berkas 02 (Rainforest), Berkas 03A-B (Q & CO2)  */
+/*    run 100% CRISP FLAT 2D EDITORIAL (WebGL OFF)!                          */
+/* ========================================================================= */
+const glCanvas=$('#glStage');
+const renderer=new THREE.WebGLRenderer({canvas:glCanvas,alpha:true,antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(W,H,false);
+renderer.setPixelRatio(1);
+renderer.setClearColor(0x000000,0);
+
+const camera3D=new THREE.PerspectiveCamera(42,W/H,0.1,160);
+const scenePolar=new THREE.Scene();
+
+function makeGlowSprite(inner,mid){
+  const cv=document.createElement('canvas');cv.width=64;cv.height=64;
+  const ctx=cv.getContext('2d');
+  const g=ctx.createRadialGradient(32,32,2,32,32,30);
+  g.addColorStop(0,inner);g.addColorStop(0.38,mid);g.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=g;ctx.fillRect(0,0,64,64);
+  const tex=new THREE.CanvasTexture(cv);tex.needsUpdate=true;return tex;
+}
+const cyanGlow=makeGlowSprite('rgba(240,254,255,1)','rgba(103,232,249,0.82)');
+const warmGlow=makeGlowSprite('rgba(255,250,230,1)','rgba(245,158,11,0.85)');
+
+/* Dark Polar Ocean Floor Grid Plane (sits cleanly beneath the 2 tectonic plates!) */
+const oceanGeo=new THREE.PlaneGeometry(18,18,1,1);
+oceanGeo.rotateX(-Math.PI/2);
+const oceanMat=new THREE.ShaderMaterial({
+  transparent:true,
+  uniforms:{uCold:{value:0.0}},
+  vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
+  fragmentShader:`
+    uniform float uCold;
+    varying vec2 vUv;
+    void main(){
+      vec2 p=(vUv-0.5)*2.0;
+      float r=length(p);
+      vec3 deep=mix(vec3(0.020,0.055,0.095),vec3(0.015,0.072,0.130),uCold);
+      // Polar latitude concentric circles + meridians
+      float circ=1.0-smoothstep(0.0,0.012,abs(fract(r*4.0)-0.5));
+      float ang=atan(p.y,p.x)/(3.14159265*2.0)+0.5;
+      float mer=1.0-smoothstep(0.0,0.008,abs(fract(ang*12.0)-0.5))*smoothstep(0.08,0.22,r);
+      vec3 gridCol=mix(vec3(0.20,0.82,0.62),vec3(0.40,0.90,0.98),uCold);
+      vec3 col=deep+gridCol*max(circ,mer)*0.11;
+      float mask=smoothstep(1.0,0.72,r);
+      gl_FragColor=vec4(col,mask*0.92);
+    }`
+});
+const oceanMesh=new THREE.Mesh(oceanGeo,oceanMat);
+oceanMesh.position.y=-0.04;
+scenePolar.add(oceanMesh);
+
+/* Reusable Custom GLSL 3D Displaced Relief Plate Shader (NASA Polar Plates!)
+   plateChannel: 0 = Antarctica (Green channel), 1 = South America (Blue channel)
+   uIce: 0.0 = Lush Emerald Cretaceous Forest, 1.0 = Gleaming Glacial White Ice Sheet!
+   uSweepOrigin: radial point where morph/freeze wave radiates outward cleanly! */
+function makePolarPlateShader(plateChannel){
+  return new THREE.ShaderMaterial({
+    transparent:true,
+    depthWrite:true,
+    uniforms:{
+      uData:{value:null},
+      uCol:{value:null},
+      uIce:{value:1.0},
+      uDisp:{value:0.85},
+      uOrigin:{value:new THREE.Vector2(0.5,0.5)},
+      uPlate:{value:plateChannel},
+    },
+    vertexShader:`
+      uniform sampler2D uData;
+      uniform float uDisp;
+      uniform float uPlate;
+      varying vec2 vUv;
+      varying float vMask;
+      varying float vElev;
+      void main(){
+        vUv=uv;
+        vec3 d=texture2D(uData,uv).rgb;
+        float m=(uPlate<0.5)?d.g:d.b;
+        vMask=m;
+        vElev=d.r;
+        vec3 pos=position;
+        pos.y+=m*(0.14+d.r*uDisp);
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(pos,1.0);
+      }`,
+    fragmentShader:`
+      uniform sampler2D uData;
+      uniform sampler2D uCol;
+      uniform float uIce;
+      uniform float uDisp;
+      uniform vec2 uOrigin;
+      uniform float uPlate;
+      varying vec2 vUv;
+      varying float vMask;
+      varying float vElev;
+      void main(){
+        vec3 d=texture2D(uData,vUv).rgb;
+        float m=(uPlate<0.5)?d.g:d.b;
+        if(m<0.06) discard;
+
+        // Crisp hillshade normal from DEM + plate rim
+        float eps=0.0028;
+        vec3 dL=texture2D(uData,vUv-vec2(eps,0.0)).rgb;
+        vec3 dR=texture2D(uData,vUv+vec2(eps,0.0)).rgb;
+        vec3 dD=texture2D(uData,vUv-vec2(0.0,eps)).rgb;
+        vec3 dU=texture2D(uData,vUv+vec2(0.0,eps)).rgb;
+        float hL=(uPlate<0.5?dL.g:dL.b)*(0.2+dL.r*uDisp);
+        float hR=(uPlate<0.5?dR.g:dR.b)*(0.2+dR.r*uDisp);
+        float hD=(uPlate<0.5?dD.g:dD.b)*(0.2+dD.r*uDisp);
+        float hU=(uPlate<0.5?dU.g:dU.b)*(0.2+dU.r*uDisp);
+        vec3 N=normalize(vec3((hL-hR)*9.0,1.0,(hD-hU)*9.0));
+        vec3 L=normalize(vec3(-0.48,0.82,0.42));
+        float shade=0.58+0.62*max(dot(N,L),0.0);
+
+        // Organic spatial sweep mask so ICE <-> GREEN transforms dramatically across the landmass!
+        float dist=length(vUv-uOrigin)*1.85;
+        float noise=sin(vUv.x*42.0)*cos(vUv.y*38.0)*0.05;
+        float iceBlend=smoothstep(dist-0.14,dist+0.14,uIce*1.45-0.18+noise);
+
+        // Palette 1: Lush Cretaceous Temperate Emerald Rainforest (rich moss + deep conifer + warm golden highlands)
+        vec3 greenLo=vec3(0.07,0.30,0.20);
+        vec3 greenHi=vec3(0.24,0.58,0.34);
+        vec3 greenPeak=vec3(0.46,0.56,0.28);
+        vec3 forestCol=mix(greenLo,greenHi,smoothstep(0.05,0.45,vElev));
+        forestCol=mix(forestCol,greenPeak,smoothstep(0.45,0.85,vElev))*shade;
+        // South America uses slightly warmer Patagonian bronze-olive tone so plates are visually distinct!
+        if(uPlate>0.5){
+          forestCol=mix(vec3(0.26,0.30,0.18),vec3(0.56,0.44,0.24),smoothstep(0.05,0.65,vElev))*shade;
+        }
+
+        // Palette 2: Gleaming Glacial Antarctic White/Cyan Ice Sheet!
+        vec3 satIce=texture2D(uCol,vUv).rgb;
+        vec3 iceCol=mix(vec3(0.58,0.84,0.94),vec3(0.92,0.97,1.00),clamp(vElev*1.2+satIce.b*0.35,0.0,1.0))*shade;
+
+        vec3 col=mix(forestCol,iceCol,uPlate>0.5?0.0:iceBlend);
+
+        // Subtle topographic contour lines
+        float iso=1.0-smoothstep(0.0,0.07,abs(fract(vElev*12.0)-0.5));
+        col+=mix(vec3(0.28,0.90,0.64),vec3(0.45,0.90,1.00),iceBlend)*iso*0.18;
+
+        // Luminous glowing transformation front line during morph/freeze!
+        float front=smoothstep(0.04,0.48,iceBlend)*(1.0-smoothstep(0.52,0.96,iceBlend));
+        col+=vec3(0.55,0.98,1.00)*front*0.65*(1.0-uPlate);
+
+        // Crisp illuminated coastline edge!
+        float coast=smoothstep(0.06,0.32,m)*(1.0-smoothstep(0.52,0.88,m));
+        vec3 rimCol=uPlate>0.5?vec3(0.96,0.68,0.18):mix(vec3(0.24,0.88,0.62),vec3(0.45,0.92,1.00),iceBlend);
+        col+=rimCol*coast*0.90;
+
+        float alpha=smoothstep(0.06,0.28,m);
+        gl_FragColor=vec4(col,alpha);
+      }`
+  });
+}
+
+// Mesh 1: REAL NASA ANTARCTICA 3D RELIEF PLATE
+const antGeo=new THREE.PlaneGeometry(14,14,148,148);
+antGeo.rotateX(-Math.PI/2);
+const antMat=makePolarPlateShader(0.0);
+const antMesh=new THREE.Mesh(antGeo,antMat);
+scenePolar.add(antMesh);
+
+// Mesh 2: REAL NASA SOUTH AMERICA TIP 3D TECTONIC PLATE (moves away from Antarctica to open Drake Passage!)
+const saGeo=new THREE.PlaneGeometry(14,14,120,120);
+saGeo.rotateX(-Math.PI/2);
+const saMat=makePolarPlateShader(1.0);
+const saMesh=new THREE.Mesh(saGeo,saMat);
+saMesh.visible=false;
+scenePolar.add(saMesh);
+
+// Convert normalized polar coords (nx, ny in -1..+1) -> 3D world coords on 14x14 plane!
+// Note: PlaneGeometry rotated -PI/2 has UV (0..1, 0..1) where u -> x (-7..+7), v=1 -> z=-7 (top of image!), v=0 -> z=+7!
+// Wait: Image top (ny=-1) maps to Texture v=1 (z=-7)! Let's match exact image pixel (nx, ny):
+function polPos(nx,ny,y=0.22){
+  return new THREE.Vector3(nx*7.0, y, ny*7.0);
+}
+const vPole=polPos(0.0,0.0,0.35);
+const vPine=polPos(-0.255,-0.103,0.32);     // Real Pine Island Glacier (-75.17S, -100W)
+const vPenin=polPos(-0.226,-0.425,0.28);    // Real Antarctic Peninsula (-64S, -60W)
+const vDrake=polPos(-0.310,-0.487,0.22);    // Real Drake Passage (-58.8S, -64.5W)
+const vSA=polPos(-0.46,-0.62,0.30);         // Southern South America tip label anchor
+
+// Glowing Crimson Tectonic Rift Fault Line (appears in Drake Passage as South America separates!)
+const riftCurve=new THREE.QuadraticBezierCurve3(
+  polPos(-0.42,-0.34,0.18), polPos(-0.31,-0.49,0.24), polPos(-0.18,-0.58,0.18)
+);
+const riftGeo=new THREE.TubeGeometry(riftCurve,40,0.048,8,false);
+const riftMat=new THREE.MeshBasicMaterial({color:0xfb7185,transparent:true,opacity:0});
+const riftMesh=new THREE.Mesh(riftGeo,riftMat);
+scenePolar.add(riftMesh);
+
+// 3D ANTARCTIC CIRCUMPOLAR CURRENT (ACC) — 2 luminous concentric 3D vortex rings + 88 swirling cold-water orbs!
+const accGroup=new THREE.Group();
+const accCurves=[];
+const accTubes=[];
+[3.45, 4.15].forEach((rad,ri)=>{
+  const pts=[];
+  for(let i=0;i<=64;i++){
+    const th=(i/64)*Math.PI*2;
+    // Slight organic elliptical wrap passing right through Drake Passage (top-left)!
+    const rx=rad*(1.0+0.06*Math.sin(th*2.0));
+    const rz=rad*(1.0+0.05*Math.cos(th*3.0));
+    pts.push(new THREE.Vector3(Math.cos(th)*rx, 0.24+ri*0.05, Math.sin(th)*rz));
+  }
+  const curve=new THREE.CatmullRomCurve3(pts,true);
+  const geo=new THREE.TubeGeometry(curve,96,ri===0?0.055:0.036,8,true);
+  const mat=new THREE.MeshBasicMaterial({color:ri===0?0x67e8f9:0x38bdf8,transparent:true,opacity:0.86});
+  const mesh=new THREE.Mesh(geo,mat);
+  accGroup.add(mesh);
+  accCurves.push(curve);
+  accTubes.push({geo,mat,totalIdx:geo.index.count});
+});
+const accCount=88;
+const accPGeo=new THREE.BufferGeometry();
+const accPPos=new Float32Array(accCount*3);
+accPGeo.setAttribute('position',new THREE.BufferAttribute(accPPos,3));
+const accPoints=new THREE.Points(accPGeo,new THREE.PointsMaterial({
+  map:cyanGlow,color:0xa5f3fc,size:0.56,transparent:true,opacity:0.95,blending:THREE.AdditiveBlending,depthWrite:false
+}));
+accGroup.add(accPoints);
+accGroup.visible=false;
+scenePolar.add(accGroup);
+
+// 3D WARM TROPICAL OCEAN CURRENTS DEFLECTING OFF CIRCUMPOLAR BARRIER (Berkas 04!)
+const warmGroup=new THREE.Group();
+const warmArcs=[];
+const warmDefs=[
+  // Warm South Atlantic / Brazil current approaching from top-right -> curls away!
+  [new THREE.Vector3(5.6,0.28,-5.2), new THREE.Vector3(3.8,0.42,-3.4), new THREE.Vector3(5.5,0.28,-1.8)],
+  // Warm Agulhas / Indian Ocean current approaching from right -> deflects outward!
+  [new THREE.Vector3(6.6,0.28,1.8), new THREE.Vector3(4.6,0.42,1.2), new THREE.Vector3(5.8,0.28,3.8)],
+  // Warm East Australian / Pacific current approaching from bottom -> curls away!
+  [new THREE.Vector3(-1.4,0.28,6.6), new THREE.Vector3(-0.2,0.42,4.5), new THREE.Vector3(2.2,0.28,5.8)],
+];
+warmDefs.forEach(([a,b,c])=>{
+  const curve=new THREE.QuadraticBezierCurve3(a,b,c);
+  const geo=new THREE.TubeGeometry(curve,48,0.062,8,false);
+  const mat=new THREE.MeshBasicMaterial({color:0xf59e0b,transparent:true,opacity:0.92});
+  const mesh=new THREE.Mesh(geo,mat);
+  warmGroup.add(mesh);
+  warmArcs.push({curve,geo,mat,totalIdx:geo.index.count});
+});
+const warmPGeo=new THREE.BufferGeometry();
+const warmPPos=new Float32Array(24*3);
+warmPGeo.setAttribute('position',new THREE.BufferAttribute(warmPPos,3));
+warmGroup.add(new THREE.Points(warmPGeo,new THREE.PointsMaterial({
+  map:warmGlow,color:0xfde68a,size:0.64,transparent:true,opacity:0.95,blending:THREE.AdditiveBlending,depthWrite:false
+})));
+warmGroup.visible=false;
+scenePolar.add(warmGroup);
+
+// Pine Island Beacon Ring on Antarctica (Berkas 00!)
+const hookRings=[];
+for(let i=0;i<3;i++){
+  const rm=new THREE.Mesh(
+    new THREE.RingGeometry(0.28,0.34,48),
+    new THREE.MeshBasicMaterial({color:0x67e8f9,side:THREE.DoubleSide,transparent:true,opacity:0.8})
+  );
+  rm.rotation.x=-Math.PI/2;
+  rm.position.set(vPine.x,0.38,vPine.z);
+  scenePolar.add(rm);
+  hookRings.push(rm);
+}
+
+// Load NASA Polar Plate textures deterministically before OPENER.ready!
+const texLoader=new THREE.TextureLoader();
+const loadTex=url=>new Promise(res=>texLoader.load(url,t=>{t.minFilter=THREE.LinearFilter;t.magFilter=THREE.LinearFilter;res(t);},undefined,()=>res(null)));
+const polarAssetsPromise=Promise.all([
+  loadTex('img/polar_plates_data.png'),
+  loadTex('img/polar_full_col.jpg'),
+]).then(([dat,col])=>{
+  antMat.uniforms.uData.value=dat;antMat.uniforms.uCol.value=col;
+  saMat.uniforms.uData.value=dat;saMat.uniforms.uCol.value=col;
+});
+
+const _proj=new THREE.Vector3();
+function toScreen(v3){
+  _proj.copy(v3).project(camera3D);
+  return {x:(_proj.x*0.5+0.5)*W,y:(-_proj.y*0.5+0.5)*H};
+}
+
+function render3D(t){
+  let glAlpha=0,lblAlpha=0;
+  $('#mlAnt').setAttribute('opacity','0');
+  $('#mlSA').setAttribute('opacity','0');
+  $('#mlDrake').setAttribute('opacity','0');
+  $('#mlACC').setAttribute('opacity','0');
+  $('#mlWarm').setAttribute('opacity','0');
+
+  if(t<T.s1+0.05){
+    // =========================================================================
+    // SELECTIVE 3D HERO #1 (Berkas 00): South Polar Relief ICE -> EMERALD MORPH
+    // =========================================================================
+    glAlpha=t<0.28?(t/0.28):(t>T.s1-0.38?Math.max(0,(T.s1+0.05-t)/0.42):1);
+    lblAlpha=t<0.55?0:(t<0.95?(t-0.55)/0.40:(t>T.s1-0.40?Math.max(0,(T.s1-0.05-t)/0.35):1));
+
+    saMesh.visible=false;accGroup.visible=false;warmGroup.visible=false;riftMat.opacity=0;
+    // Ice = 1.0 during p0_a ("benua paling dingin"), sweeps smoothly to 0.0 (Lush Green!) during p0_b-c!
+    const greenProg=Math.max(0,Math.min(1,(t-T.p0_b)/2.6));
+    antMat.uniforms.uIce.value=1.0-greenProg;
+    antMat.uniforms.uOrigin.value.set(0.37,0.55); // Radiates from West Antarctica / Pine Island!
+    oceanMat.uniforms.uCold.value=1.0-greenProg;
+
+    const u=Math.min(1,t/T.s1);
+    const ang=u*0.26;
+    camera3D.position.set(Math.sin(ang)*2.6, 10.2-u*1.4, 8.6-u*0.9);
+    camera3D.lookAt(0.0, -2.5, 0.9);
+    camera3D.updateMatrixWorld();
+
+    hookRings.forEach((rm,i)=>{
+      rm.visible=true;
+      const q=(t*0.58+i*0.33)%1;
+      rm.scale.setScalar(0.8+q*5.0);
+      rm.material.color.setHex(greenProg>0.35?0x34d399:0x67e8f9);
+      rm.material.opacity=(1-q)*0.82;
+    });
+
+    renderer.render(scenePolar,camera3D);
+
+    // Update projected Antarctica badge cleanly (switches Ice -> Green right at p0_b!)
+    const pSc=toScreen(vPine);
+    const px=Math.max(220,Math.min(820,pSc.x)), py=Math.max(360,Math.min(820,pSc.y));
+    const isGreen=t>=T.p0_b;
+    $('#mlAnt').setAttribute('opacity','1');
+    $('#mlARing').setAttribute('cx',px.toFixed(1));$('#mlARing').setAttribute('cy',py.toFixed(1));
+    $('#mlARing').setAttribute('stroke',isGreen?'#34D399':'#67E8F9');
+    $('#mlALine').setAttribute('stroke',isGreen?'#34D399':'#67E8F9');
+    const bx=Math.max(95,Math.min(485,px-247));
+    const by=Math.max(285,py-135);
+    $('#mlALine').setAttribute('x1',px.toFixed(1));$('#mlALine').setAttribute('y1',(py-32).toFixed(1));
+    $('#mlALine').setAttribute('x2',(bx+247).toFixed(1));$('#mlALine').setAttribute('y2',(by+54).toFixed(1));
+    $('#mlABox').setAttribute('x',bx.toFixed(1));$('#mlABox').setAttribute('y',by.toFixed(1));
+    $('#mlABox').setAttribute('stroke',isGreen?'#34D399':'#67E8F9');
+    $('#mlATxt').setAttribute('x',(bx+247).toFixed(1));$('#mlATxt').setAttribute('y',(by+34).toFixed(1));
+    $('#mlATxt').setAttribute('fill',isGreen?'#A7F3D0':'#CFFAFE');
+    $('#mlATxt').textContent=isGreen?'ANTARTIKA PURBA · HUTAN HIJAU (+12°C)':'ANTARTIKA · BENUA ES (-30°C)';
+
+  }else if(t>=T.p3_plate-0.25){
+    // =========================================================================
+    // SELECTIVE 3D HERO #2 (Berkas 03C: 49.72..59.15s) & HERO #3 (Berkas 04: 59.15..65.78s)
+    // REAL 3D TECTONIC SEPARATION -> DRAKE PASSAGE -> ACC VORTEX -> DEEP FREEZE!
+    // =========================================================================
+    const lt=t-(T.p3_plate-0.25);
+    glAlpha=lt<0.38?(lt/0.38):1.0;
+    lblAlpha=lt<0.45?0:(lt<0.85?(lt-0.45)/0.40:1.0);
+
+    hookRings.forEach(rm=>rm.visible=false);
+    saMesh.visible=true;
+
+    // 1. Tectonic Plate Separation (South America starts tucked against Antarctic Peninsula -> drifts NW during p3_plate..p3_drake!)
+    const sepRaw=Math.max(0,Math.min(1,(t-T.p3_plate)/4.8));
+    const sep=sepRaw*sepRaw*(3-2*sepRaw); // smoothstep
+    // When sep=0: South America shifted SE (+1.05, +0.95) so Tierra del Fuego touches Antarctic Peninsula (CLOSED Drake Passage!)
+    // When sep=1: South America rests at real present-day position (0, 0) -> WIDE OPEN Drake Passage!
+    saMesh.position.set((1-sep)*1.12, 0, (1-sep)*1.02);
+    saMesh.rotation.y=(1-sep)*0.11;
+
+    // Crimson tectonic rift glow peaks while separating, then fades once Drake opens!
+    const riftVis=Math.sin(Math.min(1,sepRaw)*Math.PI);
+    riftMat.opacity=riftVis*0.92;
+
+    // 2. Antarctic Circumpolar Current (ACC) Vortex rushes through Drake Passage right on p3_acc (56.13s)!
+    const accProg=Math.max(0,Math.min(1,(t-T.p3_acc)/2.1));
+    accGroup.visible=accProg>0.01;
+    accTubes.forEach((tb,ri)=>{
+      const p=Math.max(0,Math.min(1,(accProg-ri*0.15)/0.85));
+      tb.geo.setDrawRange(0,Math.floor(tb.totalIdx*p));
+    });
+    const ap=accPGeo.attributes.position.array;
+    for(let i=0;i<accCount;i++){
+      const c=accCurves[i%2];
+      // Clockwise around South Pole (Eastward Circumpolar Current!)
+      const q=((t*0.24+(i/accCount))%1);
+      const pt=c.getPoint(q);
+      ap[i*3]=pt.x;ap[i*3+1]=pt.y+0.05;ap[i*3+2]=pt.z;
+    }
+    accPGeo.attributes.position.needsUpdate=true;
+    accPoints.material.opacity=Math.min(1,accProg*1.5)*0.95;
+
+    // 3. Berkas 04A: Warm Tropical Ocean Currents deflecting off the Circumpolar Barrier (59.15s..end)
+    const warmProg=Math.max(0,Math.min(1,(t-T.s4)/1.4));
+    warmGroup.visible=warmProg>0.01;
+    warmArcs.forEach(wa=>{
+      wa.geo.setDrawRange(0,Math.floor(wa.totalIdx*warmProg));
+    });
+    const wp=warmPGeo.attributes.position.array;
+    for(let i=0;i<24;i++){
+      const wa=warmArcs[i%3];
+      const q=(t*0.44+(i*0.13))%1;
+      const pt=wa.curve.getPoint(q*Math.max(0.05,warmProg));
+      wp[i*3]=pt.x;wp[i*3+1]=pt.y+0.06;wp[i*3+2]=pt.z;
+    }
+    warmPGeo.attributes.position.needsUpdate=true;
+
+    // 4. Berkas 04B: GLACIAL DEEP FREEZE SWEEP (uIce: 0.0 -> 1.0 starting right at p4_freeze 61.91s!)
+    const frzRaw=Math.max(0,Math.min(1,(t-T.p4_freeze)/2.6));
+    const frz=frzRaw*frzRaw*(3-2*frzRaw);
+    antMat.uniforms.uIce.value=frz;
+    antMat.uniforms.uOrigin.value.set(0.50,0.50); // Freezes outward from the South Pole!
+    oceanMat.uniforms.uCold.value=Math.min(1,accProg*0.7+frz*0.3);
+
+    // Smooth camera choreography: tracks Tectonic Rift -> zooms slightly over Antarctica for Thermal Isolation & Freeze!
+    const uAll=Math.max(0,Math.min(1,(t-T.p3_plate)/(DUR-T.p3_plate)));
+    const camX=-1.6+uAll*2.4;
+    const camY=12.4-uAll*2.0;
+    const camZ=10.6-uAll*1.8;
+    camera3D.position.set(camX, camY, camZ);
+    camera3D.lookAt(-0.4+uAll*0.5, -2.8, 0.2+uAll*0.5);
+    camera3D.updateMatrixWorld();
+
+    renderer.render(scenePolar,camera3D);
+
+    // Projected Tectonic & Ocean Current Labels (Strictly Clamped inside safe margins!)
+    const curSA=vSA.clone().add(saMesh.position);
+    const sSA=toScreen(curSA), sDr=toScreen(vDrake);
+    if(t<T.s4+0.6){
+      $('#mlSA').setAttribute('opacity','1');
+      const sx=Math.max(98,Math.min(340,sSA.x-115)), sy=Math.max(295,Math.min(540,sSA.y-30));
+      $('#mlSABox').setAttribute('x',sx.toFixed(1));$('#mlSABox').setAttribute('y',sy.toFixed(1));
+      $('#mlSATxt').setAttribute('x',(sx+117).toFixed(1));$('#mlSATxt').setAttribute('y',(sy+29).toFixed(1));
+    }
+    if(t>=T.p3_drake-0.05 && t<T.s4+0.4){
+      $('#mlDrake').setAttribute('opacity','1');
+      const dx=Math.max(280,Math.min(660,sDr.x-110)), dy=Math.max(390,Math.min(660,sDr.y-20));
+      $('#mlDBox').setAttribute('x',dx.toFixed(1));$('#mlDBox').setAttribute('y',dy.toFixed(1));
+      $('#mlDTxt').setAttribute('x',(dx+155).toFixed(1));$('#mlDTxt').setAttribute('y',(dy+29).toFixed(1));
+    }
+    if(t>=T.p3_acc){
+      $('#mlACC').setAttribute('opacity','1');
+      const ax=Math.max(540,Math.min(645,610)), ay=855;
+      $('#mlACCBox').setAttribute('x',ax.toFixed(1));$('#mlACCBox').setAttribute('y',ay.toFixed(1));
+      $('#mlACCTxt').setAttribute('x',(ax+165).toFixed(1));$('#mlACCTxt').setAttribute('y',(ay+29).toFixed(1));
+    }
+    if(t>=T.s4+0.10){
+      $('#mlWarm').setAttribute('opacity','1');
+      const wx=642, wy=372;
+      $('#mlWBox').setAttribute('x',wx.toFixed(1));$('#mlWBox').setAttribute('y',wy.toFixed(1));
+      $('#mlWTxt').setAttribute('x',(wx+165).toFixed(1));$('#mlWTxt').setAttribute('y',(wy+29).toFixed(1));
+    }
+  }
+  // Else (Berkas 01, Berkas 02, Berkas 03A-B): WebGL OFF -> 100% CRISP FLAT 2D EDITORIAL!
+
+  glCanvas.style.opacity=glAlpha.toFixed(3);
+  $('#mapLabels').style.opacity=lblAlpha.toFixed(3);
+}
+
+/* ========================================================================= */
+/* 2. ARCHIVAL FILM GRAIN & POLAR SNOW / FOREST MIST MOTES                   */
+/* ========================================================================= */
+const gc=$('#grainLive'),gctx=gc.getContext('2d'),gimg=gctx.createImageData(256,256);
+let seed=20179034;
+for(let i=0;i<gimg.data.length;i+=4){
+  seed=(seed*1664525+1013904223)>>>0;
+  const v=(seed>>>24);
+  gimg.data[i]=v;gimg.data[i+1]=v;gimg.data[i+2]=v;gimg.data[i+3]=70;
+}
+gctx.putImageData(gimg,0,0);
+gc.style.backgroundImage=`url(${gc.toDataURL()})`;
+gc.style.backgroundSize='256px 256px';
+gctx.clearRect(0,0,256,256);
+const grainAt=t=>{const f=Math.floor(t*12);gc.style.transform=`translate(${((f*53)%64)-32}px,${((f*89)%64)-32}px)`;};
+
+const snowRoot=$('#snowLayer'),motes=[];
+for(let i=0;i<24;i++){
+  const c=document.createElementNS(NS,'circle');
+  snowRoot.appendChild(c);
+  motes.push({el:c,x0:((i*149+53)%960)+60,ph:(i*0.37)%1,spd:0.018+(i%4)*0.007,r:1.6+(i%3)*0.9,amp:16+(i%4)*5});
+}
+function motesAt(t){
+  const isGreen=(t>=T.p0_b && t<T.s1) || (t>=T.s2 && t<T.p2_night);
+  const col=isGreen?'#A7F3D0':'#CFFAFE';
+  for(const s of motes){
+    const u=(t*s.spd+s.ph)%1;
+    // Polar snow drifts gently down; green forest spores/mist drift gently upward!
+    const y=isGreen?(1940-u*1980):(u*1980-20);
+    const x=s.x0+Math.sin(t*0.65+s.ph*14)*s.amp;
+    const pocketFade=y>1120?Math.max(0.10,1-(y-1120)/360):1;
+    s.el.setAttribute('fill',col);
+    s.el.setAttribute('cx',x.toFixed(1));s.el.setAttribute('cy',y.toFixed(1));
+    s.el.setAttribute('r',s.r.toFixed(1));s.el.setAttribute('opacity',(Math.sin(u*Math.PI)*0.24*pocketFade).toFixed(3));
+  }
+}
+
+/* ========================================================================= */
+/* 3. MOTION BLUR, KINETIC TYPOGRAPHY & CRISP 2D EDITORIAL HELPERS           */
+/* ========================================================================= */
+const defs=$('#filters defs');let fc=0;
+function makeBlur(){
+  const id='mb'+(fc++),f=document.createElementNS(NS,'filter');f.id=id;
+  f.setAttribute('x','-60%');f.setAttribute('y','-60%');f.setAttribute('width','220%');f.setAttribute('height','220%');
+  const g=document.createElementNS(NS,'feGaussianBlur');g.setAttribute('stdDeviation','0 0');
+  f.appendChild(g);defs.appendChild(f);return {url:`url(#${id})`,node:g};
+}
+function blurTween(tl,targets,at,from,to,dur,{ease='power3.out',ax=1,ay=.08}={}){
+  const b=makeBlur(),o={v:from};
+  tl.set(targets,{filter:b.url},at);
+  tl.to(o,{v:to,duration:dur,ease,onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v*ax).toFixed(2)} ${(o.v*ay).toFixed(2)}`);}},at);
+  tl.set(targets,{filter:'none'},at+dur);
+}
+const VERT={ax:.1,ay:1},HORZ={ax:1,ay:.1};
+
+$$('.line').forEach(el=>{
+  const out=[];
+  el.childNodes.forEach(n=>{
+    if(n.nodeType===3){
+      n.textContent.split(/\s+/).filter(Boolean).forEach(w=>{
+        const s=document.createElement('span');s.className='w';s.textContent=w;out.push(s);
+      });
+    }else if(n.nodeName==='BR'){
+      out.push(document.createElement('br'));
+    }else{
+      const s=document.createElement('span');s.className='w';s.appendChild(n.cloneNode(true));out.push(s);
+    }
+  });
+  el.textContent='';out.forEach(s=>el.appendChild(s));
+});
+
+const tl=gsap.timeline({paused:true});
+const rig=$('#world');
+const words=el=>$$('.w',el);
+
+const say=(sel,at,{dur=.40,st=.052}={})=>{
+  const el=$(sel),ws=words(el);
+  tl.set(el,{opacity:1},at);
+  tl.fromTo(ws,{opacity:0,yPercent:52,scaleY:1.16},{opacity:1,yPercent:0,scaleY:1,duration:dur,ease:'power4.out',stagger:st,immediateRender:false},at);
+  blurTween(tl,el,at,14,0,Math.min(.54,dur+st*ws.length*.55),VERT);
+  $$('.br i',el).forEach((br,i)=>tl.fromTo(br,{opacity:0,scale:1.26},{opacity:1,scale:1,duration:.32,ease:'back.out(1.8)',immediateRender:false},at+st*ws.length+.05+i*.12));
+};
+const unsay=(sel,at,{dur=.16}={})=>{
+  const el=$(sel),ws=words(el);
+  tl.to(ws,{opacity:0,yPercent:-38,duration:dur,ease:'power2.in',stagger:.014},at);
+  tl.set(el,{opacity:0},at+dur+.06);
+};
+const fly2D=(sel,at,{from={x:0,y:52,scale:.96},dur=.54,ease='power4.out'}={})=>{
+  const el=$(sel);
+  tl.fromTo(el,{opacity:0,...from},{opacity:1,x:0,y:0,scale:1,duration:dur,ease,immediateRender:false},at);
+  blurTween(tl,el,at,13,0,dur*.42,Math.abs(from.x||0)>Math.abs(from.y||0)?HORZ:VERT);
+};
+const label=(sel,at)=>tl.fromTo($(sel),{opacity:0,y:14},{opacity:1,y:0,duration:.32,ease:'power3.out',immediateRender:false},at);
+const slam=(sel,at,rot=-6)=>tl.fromTo($(sel),{opacity:0,scale:1.9,rotate:rot-10},{opacity:1,scale:1,rotate:rot,duration:.24,ease:'back.out(1.6)',immediateRender:false},at);
+const drawStroke=(sel,at,dur=1.2)=>{
+  const p=$(sel),L=p.getTotalLength();
+  tl.set(p,{opacity:0,strokeDasharray:L,strokeDashoffset:L},0);
+  tl.set(p,{opacity:1},at);
+  tl.to(p,{strokeDashoffset:0,duration:dur,ease:'power2.inOut'},at);
+};
+const flash=(at)=>{
+  tl.fromTo('#iceFlash',{opacity:0},{opacity:.58,duration:.22,ease:'power2.out'},at);
+  tl.to('#iceFlash',{opacity:0,duration:.38,ease:'power2.in'},at+.22);
+};
+
+/* ========================================================================= */
+/* 4. ZERO-CLIPPING 2D EDITORIAL CAMERA (max zoom <= 1.024!)                 */
+/* ========================================================================= */
+const C={x:540,y:960,z:1};
+const SHAKES=[T.p3_plate+0.25, T.p4_freeze+0.12];
+const CENTERS=[
+  [0,540,960,'00','ANTARTIKA','90 JUTA THN'],
+  [T.s1-0.18,2740,960,'01','PINE ISLAND','EKSPEDISI 2017'],
+  [T.s2-0.18,4940,960,'02','HUTAN KAPUR','+12°C · 90 JT'],
+  [T.p2_night-0.10,4940,960,'02','MALAM KUTUB','4 BULAN GELAP'],
+  [T.s3-0.18,4940,3960,'03','PERUBAHAN IKLIM','34 JUTA THN'],
+  [T.p3_plate-0.15,4940,3960,'03','SELAT DRAKE','34 JUTA THN'],
+  [T.s4-0.18,2740,3960,'04','ISOLASI TERMAL','HINGGA KINI'],
+];
+const MOODS=[
+  [0,'radial-gradient(95% 75% at 50% 34%,#0f2740 0%,#071322 58%,#03070e 100%)'],
+  [T.p0_b,'radial-gradient(95% 75% at 50% 34%,#0b2e26 0%,#061816 58%,#03090a 100%)'],
+  [T.s1-0.25,'radial-gradient(95% 75% at 50% 34%,#0e2338 0%,#06111e 58%,#02070d 100%)'],
+  [T.s2-0.25,'radial-gradient(95% 75% at 50% 34%,#0d2d22 0%,#061714 58%,#030908 100%)'],
+  [T.p2_night-0.10,'radial-gradient(95% 75% at 50% 34%,#0a1833 0%,#050b1a 58%,#02050c 100%)'],
+  [T.p3_co2-0.20,'radial-gradient(95% 75% at 50% 34%,#260e19 0%,#10070e 58%,#040307 100%)'],
+  [T.p3_plate-0.20,'radial-gradient(95% 75% at 50% 34%,#0c253c 0%,#051220 58%,#02060d 100%)'],
+  [T.p4_freeze-0.10,'radial-gradient(95% 75% at 50% 34%,#10334d 0%,#061828 58%,#020810 100%)'],
+];
+
+function fmtTC(t){
+  const tot=Math.max(0,t), mm=Math.floor(tot/60), ss=Math.floor(tot%60), ff=Math.floor((tot-Math.floor(tot))*30);
+  return `00:${String(mm).padStart(2,'0')}:${String(ss).padStart(2,'0')}:${String(ff).padStart(2,'0')}`;
+}
+
+function applyCam(){
+  const t=tl.time();
+  let sx=0,sy=0;
+  for(const st of SHAKES){
+    if(t>=st&&t<st+.34){const k=(1-(t-st)/.34)*10;sx+=Math.sin(t*96)*k;sy+=Math.cos(t*82)*k;}
+  }
+  rig.style.transform=`translate3d(${(W/2+sx).toFixed(2)}px,${(H/2+sy).toFixed(2)}px,0) scale(${C.z.toFixed(4)}) translate3d(${(-C.x).toFixed(2)}px,${(-C.y).toFixed(2)}px,0)`;
+
+  let num='00',tag='ANTARTIKA',era='90 JUTA THN';
+  for(const [st,tx,ty,n,tg,er] of CENTERS) if(t>=st){num=n;tag=tg;era=er;}
+
+  $('#hudNum').textContent=num;
+  $('#hudTag').textContent=tag;
+  $('#hudEra').textContent=era;
+  $('#hudRec').textContent=fmtTC(t);
+  $('#recDot').style.opacity=(0.45+0.55*Math.abs(Math.sin(t*3.14))).toFixed(2);
+
+  // Stateless caption switch on Berkas 02 Polar Night crossfade (100% seek-deterministic!)
+  const isNight=t>=T.p2_night;
+  $('#b2CapTxt').textContent=isNight?'4 BULAN MALAM KUTUB · TANPA MATAHARI · ZAMAN KAPUR':'REKONSTRUKSI · HUTAN HUJAN ANTARTIKA BARAT · ZAMAN KAPUR';
+  $('#b2PanelTag').textContent=isNight?'SIKLUS 4 BULAN MALAM KUTUB':'ZAMAN KAPUR · 90 JUTA THN';
+  $('#b2PanelTag').style.color=isNight?'#67E8F9':'#A7F3D0';
+
+  let bg=MOODS[0][1];
+  for(const [mt,mb] of MOODS) if(t>=mt) bg=mb;
+  $('#bgMood').style.background=bg;
+
+  render3D(t);
+  grainAt(t);
+  motesAt(t);
+}
+
+const travelTo=(cutAt,tx,ty)=>{
+  tl.to(C,{z:0.91,duration:.28,ease:'power2.in',onUpdate:applyCam},cutAt-.56);
+  tl.to(C,{x:tx,y:ty,duration:.56,ease:'power2.inOut',onUpdate:applyCam},cutAt-.52);
+  tl.to(C,{z:1.00,duration:.36,ease:'power3.out',onUpdate:applyCam},cutAt-.08);
+};
+const breath=(a,b,z=1.024)=>tl.to(C,{z,duration:b-a,ease:'sine.inOut',onUpdate:applyCam},a);
+
+/* ========================================================================= */
+/* 5. REAL-TIME PHRASE-SYNCED CHOREOGRAPHY (65.78s — 1:1 VOICE LOCK!)        */
+/* ========================================================================= */
+
+/* --- BERKAS 00 (0.00..7.39s): 3D SOUTH POLAR MORPH (ICE -> GREEN!) --- */
+tl.set(C,{x:540,y:960,z:1.00,onUpdate:applyCam},0);
+tl.fromTo('#g0',{opacity:0,y:24},{opacity:1,y:0,duration:.60},.08);
+label('#b0Tag',.20);
+// Phrase 0A (0.35..2.79s): "Bagaimana benua paling dingin di Bumi"
+label('#b0Ser1',T.p0_a);
+say('#b0Line1',T.p0_a+0.42,{dur:.36,st:.052});
+unsay('#b0Line1',T.p0_b-0.22,{dur:.16});
+tl.to('#b0Ser1',{opacity:0,duration:.16},T.p0_b-0.22);
+// Phrase 0B-C (3.03..7.09s): "dulunya bisa sejuk seperti Selandia Baru" -> "dan dipenuhi pepohonan?"
+label('#b0Ser2',T.p0_b);
+label('#b0Cap',T.p0_b+0.35);
+say('#b0Line2a',T.p0_b+0.80,{dur:.38,st:.052});
+say('#b0Line2b',T.p0_c-0.05,{dur:.36,st:.050});
+breath(0.25,T.s1-0.45,1.024);
+unsay('#b0Line2a',T.s1-0.38,{dur:.16});
+unsay('#b0Line2b',T.s1-0.36,{dur:.16});
+tl.to('#b0Ser2,#b0Tag,#b0Cap',{opacity:0,duration:.18},T.s1-0.38);
+
+/* --- BERKAS 01 (7.39..26.20s): 2017 PINE ISLAND DRILLING — PURE 2D --- */
+flash(T.s1-0.38);
+travelTo(T.s1,2740,960);
+tl.fromTo('#g1',{opacity:0,y:24},{opacity:1,y:0,duration:.60},T.s1+0.05);
+// Phrase 1A (7.39..10.53s): "Jawabannya ditemukan pada 2017."
+fly2D('#b1Glacier',T.s1+0.10,{from:{x:-45,y:30,scale:.96},dur:.50});
+tl.fromTo('#b1GlacierImg',{scale:1.0},{scale:1.10,duration:18.5,ease:'none'},T.s1+0.12);
+label('#b1Ser1',T.s1);
+say('#b1Line1',T.s1+0.10,{dur:.38,st:.052});
+slam('#b1Stamp',T.s1+1.50,-6);
+unsay('#b1Line1',T.p1_b-0.22,{dur:.16});
+tl.to('#b1Ser1',{opacity:0,duration:.16},T.p1_b-0.22);
+
+// Phrase 1B (10.73..15.45s): "Tim peneliti internasional mengebor sedimen laut di dekat Gletser Pine Island,"
+fly2D('#b1Ship',T.p1_b,{from:{x:45,y:30,scale:.96},dur:.50});
+tl.fromTo('#b1ShipImg',{scale:1.0},{scale:1.10,duration:15.0,ease:'none'},T.p1_b+0.05);
+fly2D('#b1Stats',T.p1_b+0.35,{from:{x:0,y:40,scale:.96},dur:.48});
+label('#b1Ser2',T.p1_b);
+say('#b1Line2',T.p1_b+1.85,{dur:.38,st:.052});
+unsay('#b1Line2',T.p1_c-0.22,{dur:.16});
+tl.to('#b1Ser2',{opacity:0,duration:.16},T.p1_c-0.22);
+
+// Phrase 1C (15.65..18.57s): "sekitar 900 kilometer dari Kutub Selatan,"
+tl.to('#b1DistBox',{opacity:1,duration:.30},T.p1_c);
+const dO={v:0};
+tl.to(dO,{v:900,duration:1.35,ease:'power2.out',onUpdate(){$('#b1DistNum').textContent=String(Math.round(dO.v));}},T.p1_c);
+label('#b1Ser3',T.p1_c);
+say('#b1Line3',T.p1_c+0.04,{dur:.38,st:.050});
+unsay('#b1Line3',T.p1_d-0.22,{dur:.16});
+tl.to('#b1Ser3',{opacity:0,duration:.16},T.p1_d-0.22);
+
+// Phrase 1D (18.77..22.54s): "dan menemukan jaringan akar, serbuk sari, serta spora" -> Core Image Reveals HERE!
+fly2D('#b1Core',T.p1_d,{from:{x:-50,y:35,scale:.95},dur:.52});
+tl.fromTo('#b1CoreImg',{scale:1.0},{scale:1.10,duration:7.2,ease:'none'},T.p1_d+0.05);
+tl.to('#b1SpecBox',{opacity:1,duration:.35},T.p1_d+0.35);
+label('#b1Ser4',T.p1_d);
+say('#b1Line4',T.p1_d+0.30,{dur:.38,st:.052});
+unsay('#b1Line4',T.p1_e-0.22,{dur:.16});
+tl.to('#b1Ser4',{opacity:0,duration:.16},T.p1_e-0.22);
+
+// Phrase 1E (22.54..25.88s): "berumur 90 juta tahun yang terawetkan sempurna."
+tl.to('#b1AgeBox',{opacity:1,duration:.30},T.p1_e);
+const aO={v:0};
+tl.to(aO,{v:90,duration:1.30,ease:'power2.out',onUpdate(){$('#b1AgeNum').textContent=String(Math.round(aO.v));}},T.p1_e);
+label('#b1Ser5',T.p1_e);
+say('#b1Line5',T.p1_e+0.05,{dur:.38,st:.052});
+breath(T.s1+0.5,T.s2-0.45,1.024);
+unsay('#b1Line5',T.s2-0.38,{dur:.16});
+tl.to('#b1Ser5',{opacity:0,duration:.18},T.s2-0.38);
+
+/* --- BERKAS 02 (26.20..40.24s): HUTAN HUJAN ZAMAN KAPUR — PURE 2D --- */
+flash(T.s2-0.38);
+travelTo(T.s2,4940,960);
+tl.fromTo('#g2',{opacity:0,y:24},{opacity:1,y:0,duration:.60},T.s2+0.05);
+fly2D('#b2Main',T.s2+0.08,{from:{x:0,y:45,scale:.96},dur:.54});
+tl.fromTo('#b2ForestImg',{scale:1.0},{scale:1.10,duration:11.0,ease:'none'},T.s2+0.10);
+fly2D('#b2Panel',T.s2+0.40,{from:{x:0,y:40,scale:.96},dur:.50});
+
+// Phrase 2A-B (26.20..31.57s): "pada zaman Kapur," -> "Antartika Barat tidak tertutup es—"
+label('#b2Ser1',T.s2);
+say('#b2Line1',T.p2_noice-0.05,{dur:.38,st:.052});
+unsay('#b2Line1',T.p2_rain-0.22,{dur:.16});
+tl.to('#b2Ser1',{opacity:0,duration:.16},T.p2_rain-0.22);
+
+// Phrase 2C-D (31.77..36.41s): "melainkan hutan hujan berawa" -> "suhu rata-rata sekitar 12°C"
+label('#b2Ser2',T.p2_rain);
+say('#b2Line2a',T.p2_rain-0.04,{dur:.36,st:.052});
+tl.to('#b2TempRows',{opacity:1,duration:.30},T.p2_12c-0.04);
+tl.to('#b2BarWarm',{attr:{width:820},duration:1.15,ease:'power3.out'},T.p2_12c);
+tl.to('#b2BarCold',{attr:{width:185},duration:1.15,ease:'power3.out'},T.p2_12c+0.35);
+say('#b2Line2b',T.p2_12c-0.04,{dur:.38,st:.052});
+slam('#b2Stamp',T.p2_12c+0.10,-6);
+unsay('#b2Line2a',T.p2_night-0.22,{dur:.16});
+unsay('#b2Line2b',T.p2_night-0.20,{dur:.16});
+tl.to('#b2Ser2',{opacity:0,duration:.16},T.p2_night-0.22);
+
+// Phrase 2E (36.60..39.90s): "meski tetap mengalami empat bulan malam kutub tanpa matahari."
+// Crossfade lush rainforest -> haunting polar night aurora forest!
+tl.to('#b2NightImg',{opacity:1,duration:.75,ease:'power2.inOut'},T.p2_night-0.05);
+tl.fromTo('#b2NightImg',{scale:1.0},{scale:1.08,duration:3.8,ease:'none'},T.p2_night);
+tl.to('#b2NightRow',{opacity:1,duration:.35},T.p2_night);
+label('#b2Ser3',T.p2_night);
+say('#b2Line3',T.p2_night+0.15,{dur:.38,st:.052});
+breath(T.s2+0.5,T.s3-0.45,1.024);
+unsay('#b2Line3',T.s3-0.38,{dur:.16});
+tl.to('#b2Ser3',{opacity:0,duration:.18},T.s3-0.38);
+
+/* --- BERKAS 03 (40.24..59.15s): QUESTION -> CO2 CRASH -> 3D TECTONIC RIFT! --- */
+flash(T.s3-0.38);
+travelTo(T.s3,4940,3960);
+// Beat 3A (40.24..43.83s): Focused Mystery Question (NO SPOILERS!)
+label('#b3SerQ',T.s3);
+say('#b3LineQ',T.p3_q2-0.05,{dur:.38,st:.055});
+unsay('#b3LineQ',T.p3_co2-0.24,{dur:.16});
+tl.to('#b3SerQ',{opacity:0,duration:.16},T.p3_co2-0.24);
+
+// Beat 3B (44.11..49.52s): 2D Atmospheric CO2 Plunge at 34 Ma!
+tl.fromTo('#g3',{opacity:0,y:24},{opacity:1,y:0,duration:.55},T.p3_co2);
+fly2D('#b3Co2Panel',T.p3_co2,{from:{x:0,y:45,scale:.96},dur:.50});
+label('#b3SerCo2',T.p3_co2);
+slam('#b3Co2Stamp',T.p3_co2+0.55,-6);
+drawStroke('#b3Co2Curve',T.p3_drop-0.08,1.55);
+tl.to('#b3CrashNode',{opacity:1,duration:.35},T.p3_drop+0.75);
+say('#b3LineCo2',T.p3_drop-0.05,{dur:.38,st:.052});
+// Clean fade out of 2D CO2 chart -> Ignite 3D HERO #2 (Tectonic Plate Separation!)
+unsay('#b3LineCo2',T.p3_plate-0.26,{dur:.16});
+tl.to('#b3Co2Panel,#b3Co2Stamp,#b3SerCo2',{opacity:0,duration:.24},T.p3_plate-0.24);
+
+// Beat 3C (49.72..59.15s): 3D Tectonic Rift -> Opens Drake Passage -> Triggers ACC Vortex!
+label('#b3DrakeTag',T.p3_plate);
+label('#b3SerPlate',T.p3_plate);
+say('#b3LinePlate',T.p3_plate+1.15,{dur:.40,st:.052});
+unsay('#b3LinePlate',T.p3_drake-0.22,{dur:.16});
+tl.to('#b3SerPlate',{opacity:0,duration:.16},T.p3_drake-0.22);
+
+// Phrase p3_drake (54.69s): "membuka Selat Drake" -> Phrase p3_acc (56.13s): "& arus laut dingin!"
+label('#b3SerDrake',T.p3_drake);
+say('#b3LineDrakeA',T.p3_drake-0.04,{dur:.36,st:.052});
+slam('#b3DrakeStamp',T.p3_drake+0.05,-6);
+say('#b3LineDrakeB',T.p3_acc-0.04,{dur:.38,st:.052});
+label('#b3DrakeCap',T.p3_acc+0.05);
+tl.fromTo('#frostStrobe',{opacity:0},{opacity:.72,duration:.18,ease:'power2.out'},T.p3_acc);
+tl.to('#frostStrobe',{opacity:0,duration:.65,ease:'power2.in'},T.p3_acc+0.20);
+breath(T.p3_plate,T.s4-0.45,1.024);
+unsay('#b3LineDrakeA',T.s4-0.36,{dur:.16});
+unsay('#b3LineDrakeB',T.s4-0.34,{dur:.16});
+tl.to('#b3DrakeTag,#b3DrakeStamp,#b3DrakeCap,#b3SerDrake',{opacity:0,duration:.18},T.s4-0.36);
+
+/* --- BERKAS 04 (59.15..65.78s): 3D THERMAL ISOLATION & GLACIAL DEEP FREEZE! --- */
+flash(T.s4-0.36);
+travelTo(T.s4,2740,3960);
+tl.fromTo('#g4',{opacity:0,y:24},{opacity:1,y:0,duration:.60},T.s4+0.05);
+label('#b4Tag',T.s4);
+label('#b4Cap',T.s4+0.15);
+// Phrase 4A (59.15..61.71s): "Terisolasi dari arus laut hangat tropis,"
+label('#b4Ser1',T.s4);
+say('#b4Line1',T.s4+0.45,{dur:.38,st:.055});
+unsay('#b4Line1',T.p4_freeze-0.22,{dur:.16});
+tl.to('#b4Ser1',{opacity:0,duration:.16},T.p4_freeze-0.22);
+
+// Phrase 4B FINALE (61.91..65.78s): "Antartika pun membeku hingga hari ini."
+tl.fromTo('#frostStrobe',{opacity:0},{opacity:.85,duration:.18,ease:'power2.out'},T.p4_freeze);
+tl.to('#frostStrobe',{opacity:0,duration:.75,ease:'power2.in'},T.p4_freeze+0.20);
+label('#b4Ser2',T.p4_freeze);
+say('#b4Line2',T.p4_freeze-0.04,{dur:.42,st:.056});
+slam('#b4Stamp',T.p4_freeze+0.15,-6);
+label('#b4End',T.p4_freeze+2.10);
+breath(T.s4,DUR,1.024);
+tl.to({},{duration:.01},DUR);
+
+/* ========================================================================= */
+/* 6. DETERMINISTIC OPENER API — WAITS FOR FONTS + NASA POLAR TEXTURES       */
+/* ========================================================================= */
+const q=new URLSearchParams(location.search);
+function start(){tl.play(0);}
+tl.eventCallback('onComplete',()=>start());
+window.OPENER={
+  W,H,DURATION:DUR,tl,ready:false,
+  seek(t){tl.pause(t,false);applyCam();if(gsap.ticker.tick)gsap.ticker.tick();},
+  play:start,
+};
+addEventListener('keydown',e=>{
+  if(/^[rR]$/.test(e.key))start();
+  if(e.code==='Space'){e.preventDefault();tl.paused()?tl.play():tl.pause();}
+});
+if(q.has('debug')){
+  const dbg=$('#dbg');dbg.style.display='flex';const sc=$('#dScrub'),ck=$('#dClock');let drag=false;
+  gsap.ticker.add(()=>{if(!drag)sc.value=String(tl.time()/DUR*1000);ck.textContent=tl.time().toFixed(2)+'s';$('#dPlay').textContent=tl.paused()?'Play':'Pause';});
+  sc.addEventListener('pointerdown',()=>{drag=true;tl.pause();});addEventListener('pointerup',()=>drag=false);
+  sc.addEventListener('input',()=>{tl.pause();tl.time(sc.value/1000*DUR);});
+  $('#dPlay').onclick=()=>tl.paused()?tl.play():tl.pause();
+}
+Promise.all([document.fonts.ready,polarAssetsPromise]).then(()=>{
+  applyCam();
+  window.OPENER.ready=true;
+  if(!q.has('clean'))start();
+});
+</script>
+</body>
+</html>

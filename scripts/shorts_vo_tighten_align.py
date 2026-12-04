@@ -212,7 +212,7 @@ def align_clauses_gemini(api_key: str, mp3_path: str, clauses: list[dict], clip_
         },
     }
 
-    models = ["gemini-3.5-flash", "gemini-3.8-flash", "gemini-flash-latest", "gemini-3.5-flash-lite"]
+    models = ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-flash-latest"]
     for attempt in range(1, 5):
         mdl = models[(attempt - 1) % len(models)]
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{mdl}:generateContent"
@@ -223,7 +223,7 @@ def align_clauses_gemini(api_key: str, mp3_path: str, clauses: list[dict], clip_
                 headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
                 method="POST",
             )
-            with urllib.request.urlopen(req, timeout=90) as resp:
+            with urllib.request.urlopen(req, timeout=35) as resp:
                 res = json.loads(resp.read().decode("utf-8"))
             txt = res["candidates"][0]["content"]["parts"][0]["text"]
             parsed = json.loads(txt)

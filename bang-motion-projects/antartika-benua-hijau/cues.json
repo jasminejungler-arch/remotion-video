@@ -1,0 +1,568 @@
+{
+  "provider": "Google AI Studio (Gemini TTS)",
+  "model": "gemini-2.5-flash-preview-tts",
+  "voice": "Gacrux",
+  "style_file": "scripts/gacrux-default-style.txt",
+  "style": "Berperanlah sebagai narator dokumenter wanita dewasa yang tenang, cerdas, dan berwibawa untuk video dokumenter\n\nKarakter Vokal:\n- Gunakan suara close-mic bergaya siaran dokumenter sinematik: hangat, jernih, intim, serius, dan terkendali.\n- Jaga level energi, warna suara, dan stabilitas emosi tetap konsisten dari awal hingga akhir (tidak tiba-tiba meninggi atau terdengar seperti pembawa berita cepat).\n\nTempo & Ritme:\n- Gunakan tempo sedang-tenang yang terukur dan mengalir — tidak terburu-buru, namun hindari menyeret suku kata atau berbicara terlalu lambat hingga terasa monoton.\n- Berikan jeda napas alami yang halus pada tanda koma, titik, dan pergantian paragraf; tahan jeda sedikit lebih lama pada tanda elipsis (…) dan pertanyaan retoris untuk membangun rasa ingin tahu dan ketegangan.\n\nIntonasi & Pelafalan:\n- Gunakan pelafalan bahasa Indonesia baku yang bersih, tegas, dan alami.\n- Lafalkan singkatan, istilah teknis, serta nama tokoh atau lokasi asing secara natural dan jelas sesuai konteks bahasanya.\n- Tutup kalimat pernyataan dengan intonasi turun yang mantap dan berbobot; berikan penekanan halus (bukan teriak) pada fakta kunci atau kalimat pengungkapan penting.\n\nHindari:\n- Emosi yang berlebihan, nada melodramatis atau horor murahan, gaya penyampaian seperti iklan/promosi, suara napas keras yang mengganggu, serta ritme kaku atau datar seperti robot.",
+  "shorts_pacing": {
+    "tempo": 1.1,
+    "max_internal_pause_s": 0.34,
+    "target_internal_pause_s": 0.24,
+    "aligned": true
+  },
+  "total_duration": 65.78,
+  "sections": [
+    {
+      "berkas": 0,
+      "tag": "ANTARTIKA · 90 JUTA TAHUN LALU",
+      "start": 0.0,
+      "end": 7.392
+    },
+    {
+      "berkas": 1,
+      "tag": "EKSPEDISI PINE ISLAND · 2017",
+      "start": 7.392,
+      "end": 26.205
+    },
+    {
+      "berkas": 2,
+      "tag": "HUTAN ZAMAN KAPUR",
+      "start": 26.205,
+      "end": 40.242
+    },
+    {
+      "berkas": 3,
+      "tag": "PERUBAHAN IKLIM EKSTREM",
+      "start": 40.242,
+      "end": 59.154
+    },
+    {
+      "berkas": 4,
+      "tag": "ISOLASI TERMAL · HINGGA KINI",
+      "start": 59.154,
+      "end": 65.781
+    }
+  ],
+  "cues": [
+    {
+      "id": "b0_hook",
+      "berkas": 0,
+      "tag": "ANTARTIKA · 90 JUTA TAHUN LALU",
+      "file": "vo_gacrux/b0_hook.mp3",
+      "text": "Bagaimana benua paling dingin di Bumi dulunya bisa sejuk seperti Selandia Baru dan dipenuhi pepohonan?",
+      "start": 0.35,
+      "speech_dur": 6.742,
+      "end": 7.092,
+      "pause_after": 0.3,
+      "phrases": [
+        {
+          "id": "p0_a",
+          "beat": "b0_hook",
+          "berkas": 0,
+          "text": "Bagaimana benua paling dingin di Bumi",
+          "rel_start": 0.0,
+          "rel_end": 2.44,
+          "start": 0.35,
+          "end": 2.79
+        },
+        {
+          "id": "p0_b",
+          "beat": "b0_hook",
+          "berkas": 0,
+          "text": "dulunya bisa sejuk seperti Selandia Baru",
+          "rel_start": 2.68,
+          "rel_end": 5.07,
+          "start": 3.03,
+          "end": 5.42
+        },
+        {
+          "id": "p0_c",
+          "beat": "b0_hook",
+          "berkas": 0,
+          "text": "dan dipenuhi pepohonan?",
+          "rel_start": 5.33,
+          "rel_end": 6.74,
+          "start": 5.68,
+          "end": 7.09
+        }
+      ]
+    },
+    {
+      "id": "b1_drill",
+      "berkas": 1,
+      "tag": "EKSPEDISI PINE ISLAND · 2017",
+      "file": "vo_gacrux/b1_drill.mp3",
+      "text": "Jawabannya ditemukan pada 2017. Tim peneliti internasional mengebor sedimen laut di dekat Gletser Pine Island, sekitar 900 kilometer dari Kutub Selatan, dan menemukan jaringan akar, serbuk sari, serta spora berumur 90 juta tahun yang terawetkan sempurna.",
+      "start": 7.392,
+      "speech_dur": 18.493,
+      "end": 25.885,
+      "pause_after": 0.32,
+      "phrases": [
+        {
+          "id": "p1_a",
+          "beat": "b1_drill",
+          "berkas": 1,
+          "text": "Jawabannya ditemukan pada 2017.",
+          "rel_start": -0.002,
+          "rel_end": 3.138,
+          "start": 7.39,
+          "end": 10.53
+        },
+        {
+          "id": "p1_b",
+          "beat": "b1_drill",
+          "berkas": 1,
+          "text": "Tim peneliti internasional mengebor sedimen laut di dekat Gletser Pine Island,",
+          "rel_start": 3.34,
+          "rel_end": 8.06,
+          "start": 10.732,
+          "end": 15.452
+        },
+        {
+          "id": "p1_c",
+          "beat": "b1_drill",
+          "berkas": 1,
+          "text": "sekitar 900 kilometer dari Kutub Selatan,",
+          "rel_start": 8.26,
+          "rel_end": 11.18,
+          "start": 15.652,
+          "end": 18.572
+        },
+        {
+          "id": "p1_d",
+          "beat": "b1_drill",
+          "berkas": 1,
+          "text": "dan menemukan jaringan akar, serbuk sari, serta spora",
+          "rel_start": 11.378,
+          "rel_end": 15.148,
+          "start": 18.77,
+          "end": 22.54
+        },
+        {
+          "id": "p1_e",
+          "beat": "b1_drill",
+          "berkas": 1,
+          "text": "berumur 90 juta tahun yang terawetkan sempurna.",
+          "rel_start": 15.148,
+          "rel_end": 18.488,
+          "start": 22.54,
+          "end": 25.88
+        }
+      ]
+    },
+    {
+      "id": "b2_forest",
+      "berkas": 2,
+      "tag": "HUTAN ZAMAN KAPUR",
+      "file": "vo_gacrux/b2_forest.mp3",
+      "text": "Temuan itu membuktikan bahwa pada zaman Kapur, Antartika Barat tidak tertutup es—melainkan hutan hujan berawa dengan suhu rata-rata sekitar 12 derajat Celsius, meski tetap mengalami empat bulan malam kutub tanpa matahari.",
+      "start": 26.205,
+      "speech_dur": 13.697,
+      "end": 39.902,
+      "pause_after": 0.34,
+      "phrases": [
+        {
+          "id": "p2_a",
+          "beat": "b2_forest",
+          "berkas": 2,
+          "text": "Temuan itu membuktikan bahwa pada zaman Kapur,",
+          "rel_start": 0.0,
+          "rel_end": 2.97,
+          "start": 26.205,
+          "end": 29.175
+        },
+        {
+          "id": "p2_b",
+          "beat": "b2_forest",
+          "berkas": 2,
+          "text": "Antartika Barat tidak tertutup es—",
+          "rel_start": 3.23,
+          "rel_end": 5.36,
+          "start": 29.435,
+          "end": 31.565
+        },
+        {
+          "id": "p2_c",
+          "beat": "b2_forest",
+          "berkas": 2,
+          "text": "melainkan hutan hujan berawa",
+          "rel_start": 5.56,
+          "rel_end": 6.81,
+          "start": 31.765,
+          "end": 33.015
+        },
+        {
+          "id": "p2_d",
+          "beat": "b2_forest",
+          "berkas": 2,
+          "text": "dengan suhu rata-rata sekitar 12 derajat Celsius,",
+          "rel_start": 6.81,
+          "rel_end": 10.2,
+          "start": 33.015,
+          "end": 36.405
+        },
+        {
+          "id": "p2_e",
+          "beat": "b2_forest",
+          "berkas": 2,
+          "text": "meski tetap mengalami empat bulan malam kutub tanpa matahari.",
+          "rel_start": 10.4,
+          "rel_end": 13.697,
+          "start": 36.605,
+          "end": 39.902
+        }
+      ]
+    },
+    {
+      "id": "b3_why",
+      "berkas": 3,
+      "tag": "PERUBAHAN IKLIM EKSTREM",
+      "file": "vo_gacrux/b3_why.mp3",
+      "text": "Lalu, kenapa benua hijau ini berubah jadi gurun es?",
+      "start": 40.242,
+      "speech_dur": 3.585,
+      "end": 43.827,
+      "pause_after": 0.28,
+      "phrases": [
+        {
+          "id": "p3_q1",
+          "beat": "b3_why",
+          "berkas": 3,
+          "text": "Lalu, kenapa benua hijau ini",
+          "rel_start": 0.0,
+          "rel_end": 2.02,
+          "start": 40.242,
+          "end": 42.262
+        },
+        {
+          "id": "p3_q2",
+          "beat": "b3_why",
+          "berkas": 3,
+          "text": "berubah jadi gurun es?",
+          "rel_start": 2.02,
+          "rel_end": 3.42,
+          "start": 42.262,
+          "end": 43.662
+        }
+      ]
+    },
+    {
+      "id": "b3_drake",
+      "berkas": 3,
+      "tag": "SELAT DRAKE · 34 JUTA TAHUN LALU",
+      "file": "vo_gacrux/b3_drake.mp3",
+      "text": "Sekitar 34 juta tahun lalu, kadar karbon dioksida Bumi turun drastis. Di saat bersamaan, pergeseran lempeng memisahkan Amerika Selatan dari Antartika—membuka Selat Drake dan memicu arus laut dingin yang mengelilingi kutub.",
+      "start": 44.107,
+      "speech_dur": 14.727,
+      "end": 58.834,
+      "pause_after": 0.32,
+      "phrases": [
+        {
+          "id": "p3_co2_a",
+          "beat": "b3_drake",
+          "berkas": 3,
+          "text": "Sekitar 34 juta tahun lalu,",
+          "rel_start": 0.0,
+          "rel_end": 2.33,
+          "start": 44.107,
+          "end": 46.437
+        },
+        {
+          "id": "p3_co2_b",
+          "beat": "b3_drake",
+          "berkas": 3,
+          "text": "kadar karbon dioksida Bumi turun drastis.",
+          "rel_start": 2.523,
+          "rel_end": 5.413,
+          "start": 46.63,
+          "end": 49.52
+        },
+        {
+          "id": "p3_plate",
+          "beat": "b3_drake",
+          "berkas": 3,
+          "text": "Di saat bersamaan, pergeseran lempeng memisahkan Amerika Selatan dari Antartika—",
+          "rel_start": 5.613,
+          "rel_end": 10.383,
+          "start": 49.72,
+          "end": 54.49
+        },
+        {
+          "id": "p3_drake",
+          "beat": "b3_drake",
+          "berkas": 3,
+          "text": "membuka Selat Drake",
+          "rel_start": 10.583,
+          "rel_end": 11.743,
+          "start": 54.69,
+          "end": 55.85
+        },
+        {
+          "id": "p3_acc",
+          "beat": "b3_drake",
+          "berkas": 3,
+          "text": "dan memicu arus laut dingin yang mengelilingi kutub.",
+          "rel_start": 12.023,
+          "rel_end": 14.723,
+          "start": 56.13,
+          "end": 58.83
+        }
+      ]
+    },
+    {
+      "id": "b4_freeze",
+      "berkas": 4,
+      "tag": "ISOLASI TERMAL · HINGGA KINI",
+      "file": "vo_gacrux/b4_freeze.mp3",
+      "text": "Terisolasi dari arus laut hangat tropis, Antartika pun membeku hingga hari ini.",
+      "start": 59.154,
+      "speech_dur": 5.327,
+      "end": 64.481,
+      "pause_after": 1.3,
+      "phrases": [
+        {
+          "id": "p4_a",
+          "beat": "b4_freeze",
+          "berkas": 4,
+          "text": "Terisolasi dari arus laut hangat tropis,",
+          "rel_start": 0.0,
+          "rel_end": 2.56,
+          "start": 59.154,
+          "end": 61.714
+        },
+        {
+          "id": "p4_b",
+          "beat": "b4_freeze",
+          "berkas": 4,
+          "text": "Antartika pun membeku hingga hari ini.",
+          "rel_start": 2.76,
+          "rel_end": 5.327,
+          "start": 61.914,
+          "end": 64.481
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p0_a",
+      "beat": "b0_hook",
+      "berkas": 0,
+      "text": "Bagaimana benua paling dingin di Bumi",
+      "rel_start": 0.0,
+      "rel_end": 1.14,
+      "start": 0.35,
+      "end": 2.79
+    },
+    {
+      "id": "p0_b",
+      "beat": "b0_hook",
+      "berkas": 0,
+      "text": "dulunya bisa sejuk seperti Selandia Baru",
+      "rel_start": 1.24,
+      "rel_end": 5.07,
+      "start": 3.03,
+      "end": 5.42
+    },
+    {
+      "id": "p0_c",
+      "beat": "b0_hook",
+      "berkas": 0,
+      "text": "dan dipenuhi pepohonan?",
+      "rel_start": 5.33,
+      "rel_end": 6.74,
+      "start": 5.68,
+      "end": 7.09
+    },
+    {
+      "id": "p1_a",
+      "beat": "b1_drill",
+      "berkas": 1,
+      "text": "Jawabannya ditemukan pada 2017.",
+      "rel_start": 0.0,
+      "rel_end": 2.89,
+      "start": 7.39,
+      "end": 10.53
+    },
+    {
+      "id": "p1_b",
+      "beat": "b1_drill",
+      "berkas": 1,
+      "text": "Tim peneliti internasional mengebor sedimen laut di dekat Gletser Pine Island,",
+      "rel_start": 3.34,
+      "rel_end": 8.06,
+      "start": 10.732,
+      "end": 15.452
+    },
+    {
+      "id": "p1_c",
+      "beat": "b1_drill",
+      "berkas": 1,
+      "text": "sekitar 900 kilometer dari Kutub Selatan,",
+      "rel_start": 8.26,
+      "rel_end": 11.18,
+      "start": 15.652,
+      "end": 18.572
+    },
+    {
+      "id": "p1_d",
+      "beat": "b1_drill",
+      "berkas": 1,
+      "text": "dan menemukan jaringan akar, serbuk sari, serta spora",
+      "rel_start": 11.38,
+      "rel_end": 13.03,
+      "start": 18.77,
+      "end": 22.54
+    },
+    {
+      "id": "p1_e",
+      "beat": "b1_drill",
+      "berkas": 1,
+      "text": "berumur 90 juta tahun yang terawetkan sempurna.",
+      "rel_start": 13.23,
+      "rel_end": 18.49,
+      "start": 22.54,
+      "end": 25.88
+    },
+    {
+      "id": "p2_a",
+      "beat": "b2_forest",
+      "berkas": 2,
+      "text": "Temuan itu membuktikan bahwa pada zaman Kapur,",
+      "rel_start": 0.0,
+      "rel_end": 2.97,
+      "start": 26.205,
+      "end": 29.175
+    },
+    {
+      "id": "p2_b",
+      "beat": "b2_forest",
+      "berkas": 2,
+      "text": "Antartika Barat tidak tertutup es—",
+      "rel_start": 3.23,
+      "rel_end": 5.36,
+      "start": 29.435,
+      "end": 31.565
+    },
+    {
+      "id": "p2_c",
+      "beat": "b2_forest",
+      "berkas": 2,
+      "text": "melainkan hutan hujan berawa",
+      "rel_start": 5.56,
+      "rel_end": 6.81,
+      "start": 31.765,
+      "end": 33.015
+    },
+    {
+      "id": "p2_d",
+      "beat": "b2_forest",
+      "berkas": 2,
+      "text": "dengan suhu rata-rata sekitar 12 derajat Celsius,",
+      "rel_start": 6.81,
+      "rel_end": 10.2,
+      "start": 33.015,
+      "end": 36.405
+    },
+    {
+      "id": "p2_e",
+      "beat": "b2_forest",
+      "berkas": 2,
+      "text": "meski tetap mengalami empat bulan malam kutub tanpa matahari.",
+      "rel_start": 10.4,
+      "rel_end": 13.697,
+      "start": 36.605,
+      "end": 39.902
+    },
+    {
+      "id": "p3_q1",
+      "beat": "b3_why",
+      "berkas": 3,
+      "text": "Lalu, kenapa benua hijau ini",
+      "rel_start": 0.0,
+      "rel_end": 2.02,
+      "start": 40.242,
+      "end": 42.262
+    },
+    {
+      "id": "p3_q2",
+      "beat": "b3_why",
+      "berkas": 3,
+      "text": "berubah jadi gurun es?",
+      "rel_start": 2.02,
+      "rel_end": 3.42,
+      "start": 42.262,
+      "end": 43.662
+    },
+    {
+      "id": "p3_co2_a",
+      "beat": "b3_drake",
+      "berkas": 3,
+      "text": "Sekitar 34 juta tahun lalu,",
+      "rel_start": 0.0,
+      "rel_end": 2.33,
+      "start": 44.107,
+      "end": 46.437
+    },
+    {
+      "id": "p3_co2_b",
+      "beat": "b3_drake",
+      "berkas": 3,
+      "text": "kadar karbon dioksida Bumi turun drastis.",
+      "rel_start": 2.53,
+      "rel_end": 4.24,
+      "start": 46.63,
+      "end": 49.52
+    },
+    {
+      "id": "p3_plate",
+      "beat": "b3_drake",
+      "berkas": 3,
+      "text": "Di saat bersamaan, pergeseran lempeng memisahkan Amerika Selatan dari Antartika—",
+      "rel_start": 4.45,
+      "rel_end": 5.41,
+      "start": 49.72,
+      "end": 54.49
+    },
+    {
+      "id": "p3_drake",
+      "beat": "b3_drake",
+      "berkas": 3,
+      "text": "membuka Selat Drake",
+      "rel_start": 5.61,
+      "rel_end": 6.59,
+      "start": 54.69,
+      "end": 55.85
+    },
+    {
+      "id": "p3_acc",
+      "beat": "b3_drake",
+      "berkas": 3,
+      "text": "dan memicu arus laut dingin yang mengelilingi kutub.",
+      "rel_start": 6.78,
+      "rel_end": 14.727,
+      "start": 56.13,
+      "end": 58.83
+    },
+    {
+      "id": "p4_a",
+      "beat": "b4_freeze",
+      "berkas": 4,
+      "text": "Terisolasi dari arus laut hangat tropis,",
+      "rel_start": 0.0,
+      "rel_end": 2.56,
+      "start": 59.154,
+      "end": 61.714
+    },
+    {
+      "id": "p4_b",
+      "beat": "b4_freeze",
+      "berkas": 4,
+      "text": "Antartika pun membeku hingga hari ini.",
+      "rel_start": 2.76,
+      "rel_end": 5.327,
+      "start": 61.914,
+      "end": 64.481
+    }
+  ]
+}

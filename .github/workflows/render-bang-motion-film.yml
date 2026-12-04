@@ -131,15 +131,24 @@ jobs:
 
       - name: Install FFmpeg & Chromium dependencies
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends \
-            ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 \
-            libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
-            libxrandr2 libgbm1 libasound2t64 fonts-liberation || \
-          sudo apt-get install -y --no-install-recommends \
-            ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 \
-            libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
-            libxrandr2 libgbm1 libasound2 fonts-liberation
+          export DEBIAN_FRONTEND=noninteractive
+          APT_OPTS="-o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15 -o Acquire::Retries=3 -o Acquire::ForceIPv4=true"
+          for attempt in 1 2 3; do
+            echo "apt-get attempt $attempt/3..."
+            if timeout 120 sudo apt-get $APT_OPTS update -qq && \
+               timeout 180 sudo apt-get $APT_OPTS install -y --no-install-recommends \
+                 ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 \
+                 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+                 libxrandr2 libgbm1 libasound2t64 fonts-liberation 2>/dev/null || \
+               timeout 180 sudo apt-get $APT_OPTS install -y --no-install-recommends \
+                 ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 \
+                 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 \
+                 libxrandr2 libgbm1 libasound2 fonts-liberation; then
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
 
       - uses: actions/setup-node@v4
         with:
