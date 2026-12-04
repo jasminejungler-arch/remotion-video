@@ -1,0 +1,1160 @@
+<!doctype html>
+<html lang="id">
+<!-- Made with the Bang Motion skill v1.19.0 — Sriwijaya: Selective 3D Historical Cartography + Museum 2D Editorial (9:16) -->
+<head>
+<meta charset="utf-8">
+<title>Sriwijaya, Kerajaan Raksasa yang Dilupakan — Selective 3D Editorial Edition (9:16)</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07101c;
+  --ink:#F6F0E2;
+  --mute:#B8AA92;
+  --gold:#E8B34A;
+  --goldHi:#FCE09B;
+  --teal:#2DD4BF;
+  --red:#E13B4B;
+}
+html,body{margin:0;height:100%;background:#03070d;overflow:hidden}
+#stage{
+  position:absolute;left:50%;top:50%;width:1080px;height:1920px;overflow:hidden;
+  background:var(--bg);font-family:"Barlow Condensed",system-ui,sans-serif;color:var(--ink);
+}
+#bgMood{
+  position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(95% 75% at 50% 34%,#13283d 0%,#081320 58%,#03070e 100%);
+}
+/* Subtle warm archival vignette light */
+#warmGlow{
+  position:absolute;inset:0;pointer-events:none;z-index:2;opacity:.16;
+  background:radial-gradient(65% 45% at 50% 24%,rgba(232,179,74,.28) 0%,transparent 75%);
+}
+/* SELECTIVE THREE.JS WEBGL 3D CANVAS — Used ONLY for 3 Geographic Heroes:
+   (1) 3D Sumatra Relief Map, (2) 3D Maritime Trade Corridor, (3) 3D Chola 1025 Naval Strike Map! */
+#glStage{
+  position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;z-index:4;opacity:0;
+}
+/* Bottom contrast pocket BEHIND #world text so headlines stay 100% pure crisp */
+#textPocket{
+  position:absolute;left:0;right:0;bottom:0;height:800px;pointer-events:none;z-index:6;
+  background:linear-gradient(0deg,rgba(4,8,15,.97) 0%,rgba(5,10,18,.82) 54%,transparent 100%);
+}
+/* Crisp Flat 2D Editorial World — NEVER tilted, NEVER zoomed past safe bounds! */
+#world{
+  position:absolute;inset:0;transform-origin:0 0;will-change:transform;z-index:10;
+}
+#filters{position:fixed;width:0;height:0;opacity:0;pointer-events:none}
+.t{position:absolute;opacity:0}
+.w{display:inline-block;white-space:nowrap;margin:0 .09em;opacity:0;will-change:transform,opacity}
+.plx{position:absolute;inset:0;pointer-events:none;will-change:transform}
+
+.gridBg{
+  position:absolute;left:-2000px;top:-2000px;width:11000px;height:12500px;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(232,179,74,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(232,179,74,.055) 1px,transparent 1px);
+  background-size:120px 120px;
+}
+
+/* Museum-Grade Flat 2D Archival Cards (strictly inside 880px safe zone x=100..980!) */
+.card{
+  position:absolute;overflow:hidden;border:2px solid rgba(232,179,74,.44);
+  background:#070d16;box-shadow:0 26px 50px rgba(0,0,0,.66),0 0 0 1px rgba(232,179,74,.14);
+  opacity:0;will-change:transform,filter;box-sizing:border-box;
+}
+.card img{display:block;width:100%;height:100%;object-fit:cover;will-change:transform}
+.card .cap{
+  position:absolute;left:0;right:0;bottom:0;padding:11px 16px;
+  background:linear-gradient(0deg,rgba(5,9,16,.96) 0%,rgba(5,9,16,.76) 72%,transparent 100%);
+  font-family:"IBM Plex Mono",monospace;font-size:19px;font-weight:600;letter-spacing:.06em;
+  color:rgba(246,236,214,.95);white-space:nowrap;
+}
+.cardBadge{
+  position:absolute;left:14px;top:14px;padding:6px 12px;border-radius:4px;
+  font-family:"IBM Plex Mono",monospace;font-size:16px;font-weight:700;letter-spacing:.08em;
+  background:rgba(6,13,22,.92);border:1.5px solid var(--gold);color:var(--goldHi);
+}
+.cardBadge.red{border-color:var(--red);color:#FDA4AF;background:rgba(24,7,11,.92)}
+
+.stamp{
+  position:absolute;padding:6px 18px;border:5px solid var(--gold);border-radius:6px;
+  background:rgba(16,12,6,.94);color:var(--gold);font-family:"IBM Plex Mono",monospace;
+  font-weight:700;font-size:30px;letter-spacing:.14em;opacity:0;will-change:transform;
+  box-shadow:0 10px 24px rgba(0,0,0,.58);white-space:nowrap;
+}
+.stamp.red{border-color:var(--red);color:var(--red);background:rgba(22,6,10,.94)}
+
+.panel{
+  position:absolute;padding:20px 24px;border:2px solid rgba(232,179,74,.42);
+  background:rgba(8,16,28,.91);box-shadow:0 22px 44px rgba(0,0,0,.62),inset 0 0 28px rgba(232,179,74,.05);
+  opacity:0;box-sizing:border-box;will-change:transform,filter;
+}
+.panel.warn{border-color:rgba(225,59,75,.64);background:rgba(22,8,12,.92)}
+.pHead{
+  font-family:"IBM Plex Mono",monospace;font-size:21px;font-weight:700;
+  letter-spacing:.12em;color:var(--gold);margin-bottom:12px;text-transform:uppercase;
+}
+.panel.warn .pHead{color:var(--red)}
+
+.line{
+  position:absolute;width:880px;font-family:"Barlow Condensed",sans-serif;font-weight:800;
+  font-size:84px;line-height:.98;letter-spacing:-.01em;color:var(--ink);opacity:0;
+  text-shadow:0 10px 28px rgba(0,0,0,.84);
+}
+.line.ctr{text-align:center}
+.br{position:relative;display:inline-block;padding:4px 18px 8px;margin:0 .04em;color:var(--gold)}
+.br.red{color:var(--red)}
+.br.teal{color:var(--teal)}
+.br i{position:absolute;inset:-2px;pointer-events:none;opacity:0;transform:scale(1.26)}
+.br i::before,.br i::after{
+  content:"";position:absolute;left:0;right:0;height:20px;
+  border-left:5px solid currentColor;border-right:5px solid currentColor;
+}
+.br i::before{top:0;border-top:5px solid currentColor}
+.br i::after{bottom:0;border-bottom:5px solid currentColor}
+
+.serif{
+  position:absolute;width:880px;font-family:"Newsreader",Georgia,serif;font-style:italic;
+  font-weight:500;font-size:40px;line-height:1.22;color:#D8CCB4;opacity:0;
+  text-shadow:0 6px 20px rgba(0,0,0,.86);
+}
+.serif.ctr{text-align:center}
+
+.pill{
+  position:absolute;padding:8px 16px;background:rgba(7,14,24,.92);
+  border:2px solid rgba(232,179,74,.74);color:var(--goldHi);
+  font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:600;
+  letter-spacing:.08em;opacity:0;white-space:nowrap;
+  box-shadow:0 12px 24px rgba(0,0,0,.60);
+}
+.pill.red{border-color:rgba(225,59,75,.86);color:#FDA4AF;background:rgba(22,7,11,.92)}
+.credit{
+  position:absolute;font-family:"IBM Plex Mono",monospace;font-size:22px;font-weight:500;
+  letter-spacing:.08em;color:rgba(216,204,180,.84);opacity:0;white-space:nowrap;
+}
+.ghost{
+  position:absolute;font-family:"Barlow Condensed",sans-serif;font-weight:900;
+  font-size:245px;line-height:.84;letter-spacing:-.02em;color:rgba(232,179,74,.075);
+  white-space:nowrap;opacity:0;pointer-events:none;
+}
+
+/* Stage-space 3D Map Projected Labels (ALWAYS clamped strictly inside safe margins!) */
+#mapLabels{position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;z-index:11;opacity:0}
+#dustLayer{position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;z-index:13}
+#alertStrobe{
+  position:absolute;inset:0;pointer-events:none;opacity:0;z-index:16;
+  background:radial-gradient(80% 70% at 50% 50%,transparent 48%,rgba(225,59,75,.42) 100%);
+}
+#vig{
+  position:absolute;inset:0;pointer-events:none;z-index:17;
+  background:radial-gradient(86% 80% at 50% 44%,transparent 52%,rgba(2,5,10,.68) 100%);
+}
+#grainLive{
+  position:absolute;inset:-64px;width:1208px;height:2048px;pointer-events:none;
+  opacity:.068;mix-blend-mode:overlay;will-change:transform;z-index:18;
+}
+#goldFlash{
+  position:absolute;inset:0;pointer-events:none;opacity:0;z-index:19;
+  background:radial-gradient(70% 60% at 50% 45%,rgba(232,179,74,.30),rgba(225,59,75,.14) 55%,transparent 82%);
+}
+
+/* Guaranteed Single-Line Archival Investigative HUD */
+#hudTop{
+  position:absolute;left:54px;right:54px;top:42px;display:flex;justify-content:space-between;
+  align-items:center;padding-bottom:12px;border-bottom:1px solid rgba(232,179,74,.28);
+  font-family:"IBM Plex Mono",monospace;font-size:20px;font-weight:600;letter-spacing:.07em;
+  color:#EDE4D1;pointer-events:none;z-index:22;white-space:nowrap;
+}
+#hudTop > div{white-space:nowrap}
+.recDot{
+  display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--red);
+  margin-right:10px;vertical-align:middle;box-shadow:0 0 12px var(--red);
+}
+.hudNum{color:var(--gold);font-variant-numeric:tabular-nums}
+.hudEra{color:var(--goldHi);font-variant-numeric:tabular-nums}
+
+#dbg{
+  position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:none;gap:12px;
+  align-items:center;padding:10px 16px;border-radius:14px;background:rgba(14,16,22,.92);
+  color:#cfd5e3;font:14px system-ui;z-index:50;
+}
+#dbg input{width:340px}#dbg span{font-variant-numeric:tabular-nums;min-width:7ch}
+</style>
+</head>
+<body>
+<svg id="filters"><defs></defs></svg>
+<div id="stage">
+  <div id="bgMood"></div>
+  <div id="warmGlow"></div>
+  <!-- SELECTIVE THREE.JS 3D CARTOGRAPHY CANVAS (Sumatra Relief, Maritime Trade Corridor, Chola 1025 Naval Strike) -->
+  <canvas id="glStage" width="1080" height="1920"></canvas>
+  <div id="textPocket"></div>
+
+  <div id="world">
+    <div class="gridBg"></div>
+
+    <div class="plx" id="planeDeep">
+      <div class="ghost" id="g0" style="left:100px;top:155px">SUMATERA</div>
+      <div class="ghost" id="g1" style="left:2300px;top:155px">MALAKA</div>
+      <div class="ghost" id="g2" style="left:4500px;top:155px">671 M</div>
+      <div class="ghost" id="g3" style="left:4500px;top:3155px">1025 M</div>
+      <div class="ghost" id="g4" style="left:2300px;top:3155px">1918</div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- BERKAS 00 (center 540, 960) — 0.00s..11.73s                               -->
+    <!-- SELECTIVE 3D HERO #1: 3D Relief Topografi Sumatera & Palembang            -->
+    <!-- ========================================================================= -->
+    <div class="pill" id="b0Tag" style="left:100px;top:205px">PETA RELIEF 3D · SUMATERA &amp; NUSANTARA</div>
+    <div class="credit" id="b0Cap" style="left:100px;width:880px;top:1030px;text-align:left;color:var(--gold)">KOORDINAT · 2°59'LS 104°45'BT · CEKUNGAN SUNGAI MUSI</div>
+    <div class="serif" id="b0Ser" style="left:100px;top:1165px">Sampai awal abad ke-20, sejarawan sempat tak tahu</div>
+    <div class="line t" id="b0Line" style="left:100px;top:1245px">kerajaan maritim terbesar<br>berpusat di <span class="br"><i></i>Sumatera</span></div>
+
+    <!-- ========================================================================= -->
+    <!-- BERKAS 01 (center 2740, 960) — 11.73s..23.30s                             -->
+    <!-- SELECTIVE 3D HERO #2: 3D Koridor Jalur Dagang India - Malaka - Tiongkok   -->
+    <!-- ========================================================================= -->
+    <div class="pill" id="b1Tag" style="left:2300px;top:205px">KORIDOR MARITIM 3D · ABAD KE-7 — KE-11</div>
+
+    <div class="panel" id="b1Panel" style="left:2300px;top:880px;width:880px">
+      <div class="pHead" style="display:flex;justify-content:space-between">
+        <span>KENDALI JALUR DAGANG MARITIM</span>
+        <span style="color:var(--goldHi)">INDIA ↔ SRIWIJAYA ↔ TIONGKOK</span>
+      </div>
+      <svg viewBox="0 0 820 76" style="width:100%;display:block">
+        <line x1="60" y1="30" x2="760" y2="30" stroke="rgba(232,179,74,.28)" stroke-width="4"/>
+        <line id="b1RouteLine" x1="60" y1="30" x2="60" y2="30" stroke="#E8B34A" stroke-width="5"/>
+        <circle cx="60" cy="30" r="10" fill="#2DD4BF" stroke="#fff" stroke-width="2.5"/>
+        <circle cx="410" cy="30" r="14" fill="#E8B34A" stroke="#fff" stroke-width="3"/>
+        <circle cx="760" cy="30" r="10" fill="#2DD4BF" stroke="#fff" stroke-width="2.5"/>
+        <text x="60" y="64" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="18" fill="#B8AA92">INDIA</text>
+        <text x="410" y="66" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="20" fill="#FCE09B">SELAT MALAKA · SRIWIJAYA</text>
+        <text x="760" y="64" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="18" fill="#B8AA92">TIONGKOK</text>
+      </svg>
+    </div>
+
+    <div class="serif" id="b1Ser" style="left:2300px;top:1165px">Sejak abad ke-7, armada Sriwijaya mendominasi</div>
+    <div class="line t" id="b1Line" style="left:2300px;top:1245px"><span class="br"><i></i>Selat Malaka</span> &amp;<br>jalur dagang Asia</div>
+
+    <!-- ========================================================================= -->
+    <!-- BERKAS 02 (center 4940, 960) — 23.30s..42.24s — PURE 2D EDITORIAL         -->
+    <!-- CATATAN YIJING (671 M) & 1.000+ BIKSU DI PALEMBANG                        -->
+    <!-- ========================================================================= -->
+    <div class="card" id="b2Main" style="left:4500px;top:195px;width:880px;height:465px;border-radius:8px">
+      <img id="b2MainImg" src="img/palembang_monastery.jpg" alt="Biara Palembang Abad ke-7">
+      <div class="cap">REKONSTRUKSI · PUSAT STUDI BUDDHA PALEMBANG · ABAD KE-7</div>
+    </div>
+    <div class="stamp" id="b2Stamp" style="left:5155px;top:178px">671 M</div>
+
+    <!-- Bottom Row: Real Archival Candi Muaro Jambi + 1.000+ Monks Telemetry -->
+    <div class="card" id="b2Muaro" style="left:4500px;top:690px;width:396px;height:405px;border-radius:8px">
+      <img id="b2MuaroImg" src="img/candi_muaro_jambi.jpg" alt="Candi Muaro Jambi Sumatera">
+      <div class="cap">CANDI MUARO JAMBI · ARSIP</div>
+    </div>
+
+    <div class="panel" id="b2Stats" style="left:4920px;top:690px;width:460px;height:405px">
+      <div class="pHead">CATATAN BIKSU YIJING</div>
+      <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:14px;border-bottom:1px solid rgba(232,179,74,.24);padding-bottom:12px">
+        <span id="b2MonkNum" style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:74px;line-height:.9;color:var(--gold);font-variant-numeric:tabular-nums">0</span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:20px;font-weight:700;color:var(--ink)">BIKSU DI PALEMBANG</span>
+      </div>
+      <svg viewBox="0 0 410 198" style="width:100%;display:block">
+        <rect x="2" y="4" width="406" height="48" rx="5" fill="rgba(45,212,191,.12)" stroke="#2DD4BF" stroke-width="2"/>
+        <text x="205" y="35" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="18" fill="#A7F3D0">1. TIONGKOK · BERANGKAT 671 M</text>
+        <path id="b2A1" d="M205 54 L205 74" stroke="#E8B34A" stroke-width="3.5" opacity="0"/>
+        <rect x="2" y="76" width="406" height="48" rx="5" fill="rgba(232,179,74,.18)" stroke="#E8B34A" stroke-width="2.5"/>
+        <text x="205" y="107" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="18" fill="#FCE09B">2. PALEMBANG · BAHASA SANSKERTA</text>
+        <path id="b2A2" d="M205 126 L205 146" stroke="#E8B34A" stroke-width="3.5" opacity="0"/>
+        <rect x="2" y="148" width="406" height="48" rx="5" fill="rgba(246,240,226,.08)" stroke="#B8AA92" stroke-width="2"/>
+        <text x="205" y="179" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="18" fill="#E5DEC9">3. UNIVERSITAS NALANDA · INDIA</text>
+      </svg>
+    </div>
+
+    <!-- Zero-dead-air Beat 1 -> Beat 2 Headlines -->
+    <div class="serif" id="b2Ser1" style="left:4500px;top:1165px">Tahun 671, biksu Tiongkok Yijing mencatat</div>
+    <div class="line t" id="b2Line1" style="left:4500px;top:1245px">lebih dari <span class="br"><i></i>seribu biksu</span><br>tinggal di Palembang</div>
+
+    <div class="serif" id="b2Ser2" style="left:4500px;top:1165px">Ia menyarankan biksu lain belajar dulu</div>
+    <div class="line t" id="b2Line2" style="left:4500px;top:1245px">bahasa <span class="br teal"><i></i>Sanskerta</span><br>sebelum ke India</div>
+
+    <!-- ========================================================================= -->
+    <!-- BERKAS 03 (center 4940, 3960) — 42.24s..60.54s                            -->
+    <!-- Beat 1 (42.24..52.50s): PURE 2D Comparison (Candi Batu vs Kota Kayu)      -->
+    <!-- Beat 2 (52.90..60.54s): SELECTIVE 3D HERO #3 — Chola 1025 Naval Strike!   -->
+    <!-- ========================================================================= -->
+    <div class="card" id="b3Stone" style="left:4500px;top:3195px;width:426px;height:495px;border-radius:8px">
+      <img id="b3StoneImg" src="img/candi_borobudur.jpg" alt="Candi Batu Jawa Borobudur">
+      <div class="cardBadge">BATU ANDESIT · AWET</div>
+      <div class="cap">CANDI BATU JAWA · ARSIP</div>
+    </div>
+    <div class="card" id="b3Wood" style="left:4954px;top:3195px;width:426px;height:495px;border-radius:8px">
+      <img id="b3WoodImg" src="img/wood_stilt_city.jpg" alt="Kota Kayu Pesisir Sriwijaya">
+      <div class="cardBadge red">KAYU PESISIR · LAPUK</div>
+      <div class="cap">PERMUKIMAN KAYU · SRIWIJAYA</div>
+    </div>
+
+    <div class="panel" id="b3Comp" style="left:4500px;top:3720px;width:880px;height:365px">
+      <div class="pHead" style="display:flex;justify-content:space-between">
+        <span>KETAHANAN ARSITEKTUR TERHADAP ZAMAN</span>
+        <span style="color:var(--red)">FAKTOR MATERIAL</span>
+      </div>
+      <svg viewBox="0 0 820 250" style="width:100%;display:block">
+        <text x="0" y="34" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="22" fill="#FCE09B">CANDI BATU JAWA · MONUMEN VULKANIK</text>
+        <rect x="0" y="50" width="820" height="32" rx="4" fill="rgba(255,255,255,.08)"/>
+        <rect id="b3BarStone" x="0" y="50" width="0" height="32" rx="4" fill="#E8B34A"/>
+        <text x="812" y="73" text-anchor="end" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="19" fill="#07101c">BERTAHAN RIBUAN TAHUN</text>
+
+        <text x="0" y="148" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="22" fill="#FDA4AF">PERMUKIMAN PESISIR SUMATERA · STRUKTUR KAYU</text>
+        <rect x="0" y="164" width="820" height="32" rx="4" fill="rgba(255,255,255,.08)"/>
+        <rect id="b3BarWood" x="0" y="164" width="0" height="32" rx="4" fill="#E13B4B"/>
+        <text x="155" y="187" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="19" fill="#FDA4AF">LAPUK DIMAKAN ZAMAN &amp; AIR PASANG</text>
+      </svg>
+    </div>
+
+    <div class="serif" id="b3Ser1" style="left:4500px;top:4165px">Jejak kotanya tak seterkenal candi batu karena</div>
+    <div class="line t" id="b3Line1" style="left:4500px;top:4245px">permukiman pesisirnya<br>memakai <span class="br red"><i></i>kayu lapuk</span></div>
+
+    <!-- Beat 2 (52.90s..60.54s): Selective 3D Tactical Chola 1025 Naval Raid Overlay! -->
+    <div class="pill red" id="b3CholaTag" style="left:4500px;top:3205px">PETA TAKTIS 3D · SERANGAN ARMADA CHOLA</div>
+    <div class="stamp red" id="b3CholaStamp" style="left:5125px;top:3195px">1025 M</div>
+    <div class="credit" id="b3CholaCap" style="left:4502px;top:4040px;color:#FDA4AF">EKSPEDISI RAJENDRA CHOLA I · TELUK BENGGALA → PALEMBANG</div>
+    <div class="serif" id="b3Ser2" style="left:4500px;top:4165px">Pusat kekuasaan Sriwijaya melemah setelah</div>
+    <div class="line t" id="b3Line2" style="left:4500px;top:4245px">digempur <span class="br red"><i></i>armada Chola</span><br>pada tahun 1025</div>
+
+    <!-- ========================================================================= -->
+    <!-- BERKAS 04 (center 2740, 3960) — 60.54s..81.12s — PURE 2D EVIDENCE BOARD!  -->
+    <!-- REKONSTRUKSI GEORGE CŒDÈS (1918): BUKTI KERAJAAN RAKSASA ITU NYATA!       -->
+    <!-- ========================================================================= -->
+    <div class="card" id="b4Prasasti" style="left:2300px;top:3195px;width:426px;height:415px;border-radius:8px">
+      <img id="b4PrasastiImg" src="img/prasasti_kedukan.jpg" alt="Prasasti Kedukan Bukit 682 M">
+      <div class="cap">PRASASTI KEDUKAN BUKIT · 682 M</div>
+    </div>
+    <div class="card" id="b4Desk" style="left:2754px;top:3195px;width:426px;height:415px;border-radius:8px">
+      <img id="b4DeskImg" src="img/coedes_archive.jpg" alt="Arsip Penelitian George Coedes 1918">
+      <div class="cap">ARSIP SEJARAWAN · 1918</div>
+    </div>
+    <div class="stamp" id="b4Stamp" style="left:2820px;top:3178px">TERBUKTI NYATA</div>
+
+    <!-- Investigative Evidence Board connecting Chinese, Arabic, and Local Inscriptions -> George Coedes 1918 -->
+    <div class="panel" id="b4Board" style="left:2300px;top:3640px;width:880px;height:460px">
+      <div class="pHead" style="display:flex;justify-content:space-between">
+        <span>PAPAN BUKTI SEJARAH · REKONSTRUKSI</span>
+        <span id="b4Stat" style="color:var(--red)">TERPUTUS BERABAD-ABAD</span>
+      </div>
+      <svg viewBox="0 0 820 365" style="width:100%;display:block">
+        <!-- 3 Archival Source Boxes -->
+        <g id="b4Src1" opacity="0">
+          <rect x="4" y="8" width="252" height="92" rx="6" fill="rgba(45,212,191,.11)" stroke="#2DD4BF" stroke-width="2.2"/>
+          <text x="130" y="42" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="18" fill="#A7F3D0">ARSIP TIONGKOK</text>
+          <text x="130" y="72" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="17" fill="#D8CCB4">"SHI-LI-FO-SHI"</text>
+        </g>
+        <g id="b4Src2" opacity="0">
+          <rect x="284" y="8" width="252" height="92" rx="6" fill="rgba(232,179,74,.12)" stroke="#E8B34A" stroke-width="2.2"/>
+          <text x="410" y="42" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="18" fill="#FCE09B">ARSIP ARAB</text>
+          <text x="410" y="72" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="17" fill="#D8CCB4">"ZABAJ / SRIBUZA"</text>
+        </g>
+        <g id="b4Src3" opacity="0">
+          <rect x="564" y="8" width="252" height="92" rx="6" fill="rgba(225,59,75,.12)" stroke="#E13B4B" stroke-width="2.2"/>
+          <text x="690" y="42" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="18" fill="#FDA4AF">PRASASTI LOKAL</text>
+          <text x="690" y="72" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="17" fill="#D8CCB4">"ŚRĪVIJAYA · 682 M"</text>
+        </g>
+
+        <!-- Disconnected breaks (fade out when Coedes 1918 connects them!) -->
+        <g id="b4Breaks" stroke="#E13B4B" stroke-width="3" opacity="0">
+          <line x1="130" y1="112" x2="130" y2="152" stroke-dasharray="6 6"/>
+          <line x1="410" y1="112" x2="410" y2="152" stroke-dasharray="6 6"/>
+          <line x1="690" y1="112" x2="690" y2="152" stroke-dasharray="6 6"/>
+          <text x="410" y="182" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="19" fill="#FDA4AF">✕ BELUM PERNAH DISATUKAN HINGGA AWAL ABAD KE-20</text>
+        </g>
+
+        <!-- Golden Investigative Threads drawn by George Coedes in 1918! -->
+        <path id="b4Link1" d="M130 100 C130 175 260 180 340 225" fill="none" stroke="#E8B34A" stroke-width="4" opacity="0"/>
+        <path id="b4Link2" d="M410 100 L410 225" fill="none" stroke="#E8B34A" stroke-width="4.5" opacity="0"/>
+        <path id="b4Link3" d="M690 100 C690 175 560 180 480 225" fill="none" stroke="#E8B34A" stroke-width="4" opacity="0"/>
+
+        <!-- Central Proof Node: GEORGE COEDES · 1918 -->
+        <g id="b4CoedesBox" opacity="0">
+          <rect x="95" y="226" width="630" height="122" rx="8" fill="rgba(232,179,74,.18)" stroke="#E8B34A" stroke-width="3.5"/>
+          <text x="410" y="268" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="22" letter-spacing="2" fill="#FCE09B">GEORGE CŒDÈS · SEJARAWAN PRANCIS · 1918</text>
+          <text x="410" y="308" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="40" fill="#F6F0E2">KERAJAAN MARITIM SRIWIJAYA · TERBUKTI NYATA</text>
+          <text x="410" y="336" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="16" fill="#D8CCB4">LE ROYAUME DE ÇRĪVIJAYA · BEFEO 1918</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- Zero-dead-air Beat 1 -> Finale Beat 2 Headlines -->
+    <div class="serif" id="b4Ser1" style="left:2300px;top:4165px">Selama berabad-abad, catatan Tiongkok &amp; Arab</div>
+    <div class="line t" id="b4Line1" style="left:2300px;top:4245px"><span class="br red"><i></i>terputus</span> dari bukti<br>prasasti lokal</div>
+
+    <div class="serif" id="b4Ser2" style="left:2300px;top:4165px">Tahun 1918, George Cœdès menyatukan semuanya</div>
+    <div class="line t" id="b4Line2" style="left:2300px;top:4245px">membuktikan kerajaan<br>raksasa itu <span class="br"><i></i>nyata</span></div>
+    <div class="credit" id="b4End" style="left:2300px;width:880px;top:4490px;text-align:left;color:var(--gold)">BERKAS DITUTUP · ARSIP MARITIM NUSANTARA</div>
+  </div>
+
+  <!-- Stage-space 3D Map Projected Labels (Strictly Clamped inside x=95..985!) -->
+  <svg id="mapLabels" viewBox="0 0 1080 1920">
+    <!-- Sumatra 3D Hook Pin Label -->
+    <g id="mlPalembang" opacity="0">
+      <circle id="mlPRing" cx="540" cy="600" r="34" fill="none" stroke="#E8B34A" stroke-width="3" stroke-dasharray="8 6"/>
+      <line id="mlPLine" x1="574" y1="600" x2="640" y2="540" stroke="#E8B34A" stroke-width="2.5"/>
+      <rect id="mlPBox" x="540" y="485" width="420" height="54" rx="6" fill="rgba(7,14,24,.92)" stroke="#E8B34A" stroke-width="2"/>
+      <text id="mlPTxt" x="562" y="520" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="21" letter-spacing="1.5" fill="#FCE09B">PALEMBANG · PUSAT SRIWIJAYA</text>
+    </g>
+    <!-- Maritime Asia 3D Labels (Berkas 01 Trade & Berkas 03 Chola 1025!) -->
+    <g id="mlIndia" opacity="0">
+      <rect id="mlIBox" x="95" y="340" width="235" height="44" rx="5" fill="rgba(7,14,24,.92)" stroke="#2DD4BF" stroke-width="2"/>
+      <text id="mlITxt" x="115" y="369" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="19" fill="#A7F3D0">INDIA · CHOLA</text>
+    </g>
+    <g id="mlMalaka" opacity="0">
+      <rect id="mlMBox" x="380" y="540" width="290" height="44" rx="5" fill="rgba(16,12,6,.94)" stroke="#E8B34A" stroke-width="2.2"/>
+      <text id="mlMTxt" x="400" y="569" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="19" fill="#FCE09B">SELAT MALAKA · SRIWIJAYA</text>
+    </g>
+    <g id="mlChina" opacity="0">
+      <rect id="mlCBox" x="720" y="290" width="245" height="44" rx="5" fill="rgba(7,14,24,.92)" stroke="#2DD4BF" stroke-width="2"/>
+      <text id="mlCTxt" x="740" y="319" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="19" fill="#A7F3D0">TIONGKOK · TANG</text>
+    </g>
+  </svg>
+
+  <!-- Subtle Golden Archival Dust Motes -->
+  <svg id="dustLayer" viewBox="0 0 1080 1920"></svg>
+  <div id="alertStrobe"></div>
+  <div id="vig"></div>
+  <canvas id="grainLive" width="256" height="256"></canvas>
+  <div id="goldFlash"></div>
+
+  <div id="hudTop">
+    <div><span class="recDot" id="recDot"></span>BERKAS <span class="hudNum" id="hudNum">00</span> · <span id="hudTag">SUMATERA</span></div>
+    <div><span class="hudEra" id="hudEra">ABAD KE-7</span> · REC <span id="hudRec">00:00:00:00</span></div>
+  </div>
+
+  <div id="dbg"><button id="dPlay">Pause</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1080,H=1920,DUR=81.12,NS='http://www.w3.org/2000/svg';
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+
+/* ========================================================================= */
+/* EXACT GACRUX TIMESTAMPS (from cues.json — 81.12s!)                        */
+/* ========================================================================= */
+const T={
+  s1:11.73,
+  s2:23.30, b2_mid:32.20,
+  s3:42.24, b3_chola:52.90,
+  s4:60.54, b4_proof:69.10,
+};
+
+/* ========================================================================= */
+/* 1. SELECTIVE THREE.JS 3D HISTORICAL CARTOGRAPHY ENGINE                    */
+/*    Strictly 3 Geographic Heroes tailored ONLY to Sriwijaya:               */
+/*      (A) 3D Sumatra Relief Map (Berkas 00: 0..11.73s)                     */
+/*      (B) 3D Maritime Trade Corridor India-Malacca-China (Berkas 01)       */
+/*      (C) 3D Chola 1025 Naval Strike War-Room Map (Berkas 03 Beat 2)       */
+/*    Berkas 02 (Yijing), Berkas 03 Beat 1 (Wood/Stone), Berkas 04 (Coedes)  */
+/*    are 100% CRISP FLAT 2D EDITORIAL (WebGL OFF)!                          */
+/* ========================================================================= */
+const glCanvas=$('#glStage');
+const renderer=new THREE.WebGLRenderer({canvas:glCanvas,alpha:true,antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(W,H,false);
+renderer.setPixelRatio(1);
+renderer.setClearColor(0x000000,0);
+
+const camera3D=new THREE.PerspectiveCamera(42,W/H,0.1,160);
+
+function makeGlowSprite(inner='rgba(255,248,220,1)',mid='rgba(232,179,74,0.72)'){
+  const cv=document.createElement('canvas');cv.width=64;cv.height=64;
+  const ctx=cv.getContext('2d');
+  const g=ctx.createRadialGradient(32,32,2,32,32,30);
+  g.addColorStop(0,inner);g.addColorStop(0.38,mid);g.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=g;ctx.fillRect(0,0,64,64);
+  const tex=new THREE.CanvasTexture(cv);tex.needsUpdate=true;return tex;
+}
+const goldGlow=makeGlowSprite('rgba(255,250,224,1)','rgba(232,179,74,0.76)');
+const redGlow=makeGlowSprite('rgba(255,235,235,1)','rgba(225,59,75,0.82)');
+
+/* Reusable Custom GLSL Tactile Cartographic 3D Relief Shader (NASA Blue Marble + SRTM DEM!) */
+function makeCartoShader(colTex,demTex,dispScale,gridFreq,warTint=0.0){
+  return new THREE.ShaderMaterial({
+    uniforms:{
+      uCol:{value:colTex},
+      uDem:{value:demTex},
+      uDisp:{value:dispScale},
+      uGridFreq:{value:gridFreq},
+      uWar:{value:warTint},
+    },
+    vertexShader:`
+      uniform sampler2D uDem;
+      uniform float uDisp;
+      varying vec2 vUv;
+      varying float vElev;
+      varying vec3 vWorldPos;
+      void main(){
+        vUv=uv;
+        float h=texture2D(uDem,uv).r;
+        vElev=h;
+        vec3 pos=position;
+        pos.y+=h*uDisp;
+        vec4 wp=modelMatrix*vec4(pos,1.0);
+        vWorldPos=wp.xyz;
+        gl_Position=projectionMatrix*viewMatrix*wp;
+      }`,
+    fragmentShader:`
+      uniform sampler2D uCol;
+      uniform sampler2D uDem;
+      uniform float uDisp;
+      uniform float uGridFreq;
+      uniform float uWar;
+      varying vec2 vUv;
+      varying float vElev;
+      varying vec3 vWorldPos;
+      void main(){
+        vec3 sat=texture2D(uCol,vUv).rgb;
+        // Detect ocean vs land cleanly from NASA Blue Marble color (deep navy ocean has low G/R and higher B)
+        float landMask=smoothstep(0.06,0.22,(sat.r+sat.g)*0.65-sat.b*0.28+vElev*0.8);
+
+        // Compute relief hillshade normal from DEM neighbors
+        float eps=0.0025;
+        float hL=texture2D(uDem,vUv-vec2(eps,0.0)).r;
+        float hR=texture2D(uDem,vUv+vec2(eps,0.0)).r;
+        float hD=texture2D(uDem,vUv-vec2(0.0,eps)).r;
+        float hU=texture2D(uDem,vUv+vec2(0.0,eps)).r;
+        vec3 N=normalize(vec3((hL-hR)*uDisp*10.0,1.0,(hD-hU)*uDisp*10.0));
+        vec3 L=normalize(vec3(-0.55,0.78,0.45));
+        float shade=0.58+0.68*max(dot(N,L),0.0);
+
+        // Rich maritime historical atlas palette (dark indigo ocean + warm bronze/olive terrain)
+        vec3 seaCol=mix(vec3(0.025,0.068,0.125),vec3(0.06,0.028,0.045),uWar*0.55);
+        vec3 landCol=mix(vec3(0.11,0.19,0.16),vec3(0.42,0.34,0.20),clamp(vElev*2.6+sat.r*0.5,0.0,1.0))*shade;
+        // Golden topographic elevation contours along real Bukit Barisan / Himalayan highlands!
+        float iso=1.0-smoothstep(0.0,0.075,abs(fract(vElev*14.0)-0.5));
+        landCol+=mix(vec3(0.92,0.72,0.30),vec3(0.95,0.32,0.38),uWar)*iso*0.26*smoothstep(0.04,0.25,vElev);
+
+        // Crisp illuminated shoreline border where sea meets land!
+        float coast=smoothstep(0.18,0.52,landMask)*(1.0-smoothstep(0.52,0.88,landMask));
+        vec3 col=mix(seaCol,landCol,landMask);
+        col+=mix(vec3(0.91,0.70,0.29),vec3(0.90,0.28,0.34),uWar)*coast*0.82;
+
+        // Subtle maritime cartographic lat/lon graticule over ocean
+        float gx=1.0-smoothstep(0.0,0.014,abs(fract(vUv.x*uGridFreq)-0.5));
+        float gy=1.0-smoothstep(0.0,0.014,abs(fract(vUv.y*uGridFreq)-0.5));
+        col+=vec3(0.90,0.72,0.32)*max(gx,gy)*0.11*(1.0-landMask*0.7);
+
+        // Smooth edge fade into dark obsidian studio backdrop
+        float edgeX=smoothstep(0.0,0.10,vUv.x)*smoothstep(1.0,0.90,vUv.x);
+        float edgeY=smoothstep(0.0,0.12,vUv.y)*smoothstep(1.0,0.88,vUv.y);
+        float edgeMask=edgeX*edgeY;
+        col=mix(vec3(0.022,0.045,0.078),col,edgeMask);
+
+        gl_FragColor=vec4(col,edgeMask);
+      }`
+  });
+}
+
+/* ------------------------------------------------------------------------- */
+/* SCENE A: 3D RELIEF SUMATERA & PALEMBANG (lon 93..113E, lat -9..+11N)      */
+/* ------------------------------------------------------------------------- */
+const sceneSumatra=new THREE.Scene();
+const sumGeo=new THREE.PlaneGeometry(14,14,128,128);
+sumGeo.rotateX(-Math.PI/2);
+const sumMat=makeCartoShader(null,null,1.25,6.0,0.0);
+sumMat.transparent=true;
+sceneSumatra.add(new THREE.Mesh(sumGeo,sumMat));
+
+function sumPos(lon,lat,y=0.08){
+  return new THREE.Vector3(((lon-93)/20-0.5)*14, y, ((11-lat)/20-0.5)*14);
+}
+// Palembang 3D Golden Sovereignty Beacon (104.75°E, -2.99°S)
+const palVec=sumPos(104.75,-2.99,0.12);
+const palPin=new THREE.Group();
+palPin.position.copy(palVec);
+const palStem=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.035,1.25,16),new THREE.MeshBasicMaterial({color:0xe8b34a}));
+palStem.position.y=0.62;
+const palOrb=new THREE.Mesh(new THREE.SphereGeometry(0.14,20,20),new THREE.MeshBasicMaterial({color:0xfce09b}));
+palOrb.position.y=1.28;
+palPin.add(palStem,palOrb);
+sceneSumatra.add(palPin);
+
+const sumRings=[];
+for(let i=0;i<3;i++){
+  const r=new THREE.Mesh(
+    new THREE.RingGeometry(0.32,0.37,64),
+    new THREE.MeshBasicMaterial({color:0xe8b34a,side:THREE.DoubleSide,transparent:true,opacity:0.85})
+  );
+  r.rotation.x=-Math.PI/2;
+  r.position.set(palVec.x,0.10,palVec.z);
+  sceneSumatra.add(r);
+  sumRings.push(r);
+}
+
+/* ------------------------------------------------------------------------- */
+/* SCENE B: 3D MARITIME ASIA (lon 74..124E, lat -10..+28N)                   */
+/*   Mode 1 (Berkas 01): 3D Golden Trade Corridor India <-> Malaka <-> China */
+/*   Mode 2 (Berkas 03 Beat 2): 3D Crimson Chola 1025 Naval Strike Map!      */
+/* ------------------------------------------------------------------------- */
+const sceneAsia=new THREE.Scene();
+const asiaGeo=new THREE.PlaneGeometry(18,13.68,140,110);
+asiaGeo.rotateX(-Math.PI/2);
+const asiaMat=makeCartoShader(null,null,1.05,8.0,0.0);
+asiaMat.transparent=true;
+sceneAsia.add(new THREE.Mesh(asiaGeo,asiaMat));
+
+function asiaPos(lon,lat,y=0.10){
+  return new THREE.Vector3(((lon-74)/50-0.5)*18, y, ((28-lat)/38-0.5)*13.68);
+}
+const pIndia=asiaPos(79.85,10.77,0.12);   // Chola / South India
+const pMalaka=asiaPos(100.40,5.60,0.12);  // Kedah / Malacca Strait
+const pPalem=asiaPos(104.75,-2.99,0.12);  // Palembang / Sriwijaya
+const pChina=asiaPos(113.26,23.13,0.12);  // Guangzhou / Tang China
+
+function make3DArc(pA,pB,lift,colorHex,radius=0.055){
+  const mid=pA.clone().lerp(pB,0.5);mid.y+=lift;
+  const curve=new THREE.QuadraticBezierCurve3(pA,mid,pB);
+  const geo=new THREE.TubeGeometry(curve,64,radius,10,false);
+  const mat=new THREE.MeshBasicMaterial({color:colorHex,transparent:true,opacity:0.92});
+  const mesh=new THREE.Mesh(geo,mat);
+  return {mesh,curve,geo,totalIdx:geo.index.count};
+}
+
+// Mode 1 (Berkas 01): Golden Maritime Trade Arcs (India <-> Malaka <-> Palembang <-> China)
+const tradeGroup=new THREE.Group();
+const arcIndMal=make3DArc(pIndia,pMalaka,1.55,0xe8b34a,0.058);
+const arcMalPal=make3DArc(pMalaka,pPalem,0.85,0xfce09b,0.064);
+const arcPalChi=make3DArc(pPalem,pChina,2.15,0xe8b34a,0.058);
+tradeGroup.add(arcIndMal.mesh,arcMalPal.mesh,arcPalChi.mesh);
+
+// 12 Glowing Golden Fleet Vessels gliding along the 3D maritime trade arcs!
+const fleetGeo=new THREE.BufferGeometry();
+const fleetPos=new Float32Array(12*3);
+fleetGeo.setAttribute('position',new THREE.BufferAttribute(fleetPos,3));
+tradeGroup.add(new THREE.Points(fleetGeo,new THREE.PointsMaterial({
+  map:goldGlow,color:0xffe599,size:0.62,transparent:true,opacity:0.95,blending:THREE.AdditiveBlending,depthWrite:false
+})));
+// City beacons on Asia map
+[pIndia,pMalaka,pPalem,pChina].forEach((pt,i)=>{
+  const m=new THREE.Mesh(
+    new THREE.SphereGeometry(i===1||i===2?0.15:0.11,16,16),
+    new THREE.MeshBasicMaterial({color:i===1||i===2?0xfce09b:0x2dd4bf})
+  );
+  m.position.copy(pt);tradeGroup.add(m);
+});
+sceneAsia.add(tradeGroup);
+
+// Mode 2 (Berkas 03 Beat 2): Crimson Chola 1025 Naval Strike Trajectories!
+const cholaGroup=new THREE.Group();
+const raidArc1=make3DArc(pIndia,pMalaka,1.75,0xe13b4b,0.072);
+const raidArc2=make3DArc(pIndia,pPalem,2.65,0xff4d5e,0.082);
+const raidArc3=make3DArc(pMalaka,pPalem,0.95,0xe13b4b,0.068);
+cholaGroup.add(raidArc1.mesh,raidArc2.mesh,raidArc3.mesh);
+
+// 10 Glowing Crimson War-Fleet Strike Orbs surging across Bay of Bengal!
+const raidGeo=new THREE.BufferGeometry();
+const raidPos=new Float32Array(10*3);
+raidGeo.setAttribute('position',new THREE.BufferAttribute(raidPos,3));
+cholaGroup.add(new THREE.Points(raidGeo,new THREE.PointsMaterial({
+  map:redGlow,color:0xff6b7a,size:0.68,transparent:true,opacity:0.95,blending:THREE.AdditiveBlending,depthWrite:false
+})));
+// Shockwave impact rings bursting at Palembang & Kedah!
+const raidRings=[];
+for(let i=0;i<3;i++){
+  const rm=new THREE.Mesh(
+    new THREE.RingGeometry(0.30,0.38,48),
+    new THREE.MeshBasicMaterial({color:0xe13b4b,side:THREE.DoubleSide,transparent:true,opacity:0.9})
+  );
+  rm.rotation.x=-Math.PI/2;
+  rm.position.set(pPalem.x,0.14,pPalem.z);
+  cholaGroup.add(rm);
+  raidRings.push(rm);
+}
+sceneAsia.add(cholaGroup);
+
+// Load all 4 NASA cartographic textures deterministically before OPENER.ready!
+const texLoader=new THREE.TextureLoader();
+const loadTex=url=>new Promise(res=>texLoader.load(url,t=>{t.minFilter=THREE.LinearFilter;t.magFilter=THREE.LinearFilter;res(t);},undefined,()=>res(null)));
+const mapAssetsPromise=Promise.all([
+  loadTex('img/map_sumatra_col.jpg'),
+  loadTex('img/map_sumatra_dem.jpg'),
+  loadTex('img/map_asia_col.jpg'),
+  loadTex('img/map_asia_dem.jpg'),
+]).then(([sc,sd,ac,ad])=>{
+  sumMat.uniforms.uCol.value=sc;sumMat.uniforms.uDem.value=sd;
+  asiaMat.uniforms.uCol.value=ac;asiaMat.uniforms.uDem.value=ad;
+});
+
+const _proj=new THREE.Vector3();
+function toScreen(v3){
+  _proj.copy(v3).project(camera3D);
+  return {x:(_proj.x*0.5+0.5)*W,y:(-_proj.y*0.5+0.5)*H};
+}
+
+function render3D(t){
+  let glAlpha=0,lblAlpha=0;
+  $('#mlPalembang').setAttribute('opacity','0');
+  $('#mlIndia').setAttribute('opacity','0');
+  $('#mlMalaka').setAttribute('opacity','0');
+  $('#mlChina').setAttribute('opacity','0');
+
+  if(t<T.s1+0.05){
+    // SELECTIVE 3D HERO #1: 3D Relief Topografi Sumatera & Palembang (Berkas 00!)
+    glAlpha=t<0.35?(t/0.35):(t>T.s1-0.45?Math.max(0,(T.s1+0.05-t)/0.50):1);
+    lblAlpha=t<1.0?0:(t<1.5?(t-1.0)/0.5:(t>T.s1-0.55?Math.max(0,(T.s1-0.05-t)/0.5):1));
+
+    const u=Math.min(1,t/T.s1);
+    const eu=1-Math.pow(1-u,1.8);
+    // Smooth elevated 3D fly-in framing Sumatra & Palembang in upper-middle viewport (y=200..980px)!
+    camera3D.position.set(2.4-eu*1.1, 10.6-eu*2.4, 12.2-eu*2.2);
+    camera3D.lookAt(0.4+eu*0.4, -2.4, 1.4+eu*0.6);
+    camera3D.updateMatrixWorld();
+
+    sumRings.forEach((rm,i)=>{
+      const q=(t*0.52+i*0.33)%1;
+      rm.scale.setScalar(0.8+q*5.8);
+      rm.material.opacity=(1-q)*0.85;
+    });
+    palOrb.scale.setScalar(1.0+0.15*Math.sin(t*4.5));
+
+    renderer.render(sceneSumatra,camera3D);
+
+    const pSc=toScreen(new THREE.Vector3(palVec.x,1.28,palVec.z));
+    const px=Math.max(200,Math.min(820,pSc.x)),py=Math.max(330,Math.min(840,pSc.y));
+    $('#mlPalembang').setAttribute('opacity','1');
+    $('#mlPRing').setAttribute('cx',px.toFixed(1));$('#mlPRing').setAttribute('cy',py.toFixed(1));
+    const bx=Math.max(105,Math.min(550,px-140));
+    const by=Math.max(290,py-130);
+    $('#mlPLine').setAttribute('x1',px.toFixed(1));$('#mlPLine').setAttribute('y1',(py-34).toFixed(1));
+    $('#mlPLine').setAttribute('x2',(bx+210).toFixed(1));$('#mlPLine').setAttribute('y2',(by+54).toFixed(1));
+    $('#mlPBox').setAttribute('x',bx.toFixed(1));$('#mlPBox').setAttribute('y',by.toFixed(1));
+    $('#mlPTxt').setAttribute('x',(bx+22).toFixed(1));$('#mlPTxt').setAttribute('y',(by+35).toFixed(1));
+
+  }else if(t>=T.s1+0.05 && t<T.s2+0.05){
+    // SELECTIVE 3D HERO #2: 3D Koridor Jalur Dagang Maritim (Berkas 01!)
+    const lt=t-(T.s1+0.05), span=T.s2-T.s1;
+    glAlpha=lt<0.50?(lt/0.50):(t>T.s2-0.50?Math.max(0,(T.s2+0.05-t)/0.55):1);
+    lblAlpha=lt<0.70?0:(lt<1.15?(lt-0.70)/0.45:(t>T.s2-0.55?Math.max(0,(T.s2-0.05-t)/0.5):1));
+
+    tradeGroup.visible=true;cholaGroup.visible=false;
+    asiaMat.uniforms.uWar.value=0.0;
+
+    const u=Math.min(1,lt/span);
+    // Elevated diagonal maritime view framing India -> Malacca Strait -> Palembang -> Tang China above the 2D panel!
+    camera3D.position.set(-1.5+u*2.6, 13.8-u*1.8, 14.5-u*1.8);
+    camera3D.lookAt(-0.4+u*0.6, -4.6, 0.2);
+    camera3D.updateMatrixWorld();
+
+    // Grow 3D trade arcs progressively
+    const d1=Math.min(1,lt/1.8), d2=Math.min(1,Math.max(0,(lt-0.9)/1.2)), d3=Math.min(1,Math.max(0,(lt-1.6)/2.0));
+    arcIndMal.geo.setDrawRange(0,Math.floor(arcIndMal.totalIdx*d1));
+    arcMalPal.geo.setDrawRange(0,Math.floor(arcMalPal.totalIdx*d2));
+    arcPalChi.geo.setDrawRange(0,Math.floor(arcPalChi.totalIdx*d3));
+
+    // Animate 12 glowing golden trade fleet orbs along all 3 arcs!
+    const fp=fleetGeo.attributes.position.array;
+    const curves=[arcIndMal.curve,arcMalPal.curve,arcPalChi.curve];
+    for(let i=0;i<12;i++){
+      const c=curves[i%3];
+      const q=(t*0.26+i*0.23)%1;
+      const pt=c.getPoint(q);
+      fp[i*3]=pt.x;fp[i*3+1]=pt.y+0.05;fp[i*3+2]=pt.z;
+    }
+    fleetGeo.attributes.position.needsUpdate=true;
+
+    renderer.render(sceneAsia,camera3D);
+
+    // Project clean city tags strictly clamped inside safe zone!
+    const sInd=toScreen(pIndia),sMal=toScreen(pMalaka),sChi=toScreen(pChina);
+    $('#mlIndia').setAttribute('opacity','1');
+    $('#mlITxt').textContent='INDIA · BARAT';
+    const ix=Math.max(100,Math.min(260,sInd.x-80)),iy=Math.max(280,Math.min(620,sInd.y-55));
+    $('#mlIBox').setAttribute('x',ix.toFixed(1));$('#mlIBox').setAttribute('y',iy.toFixed(1));
+    $('#mlITxt').setAttribute('x',(ix+20).toFixed(1));$('#mlITxt').setAttribute('y',(iy+29).toFixed(1));
+
+    $('#mlMalaka').setAttribute('opacity','1');
+    const mx=Math.max(300,Math.min(650,sMal.x-120)),my=Math.max(460,Math.min(760,sMal.y+28));
+    $('#mlMBox').setAttribute('x',mx.toFixed(1));$('#mlMBox').setAttribute('y',my.toFixed(1));
+    $('#mlMTxt').setAttribute('x',(mx+20).toFixed(1));$('#mlMTxt').setAttribute('y',(my+29).toFixed(1));
+
+    $('#mlChina').setAttribute('opacity','1');
+    const cx=Math.max(660,Math.min(730,sChi.x-100)),cy=Math.max(275,Math.min(500,sChi.y-48));
+    $('#mlCBox').setAttribute('x',cx.toFixed(1));$('#mlCBox').setAttribute('y',cy.toFixed(1));
+    $('#mlCTxt').setAttribute('x',(cx+20).toFixed(1));$('#mlCTxt').setAttribute('y',(cy+29).toFixed(1));
+
+  }else if(t>=T.b3_chola-0.30 && t<T.s4+0.05){
+    // SELECTIVE 3D HERO #3: 3D Peta Taktis Serangan Armada Chola 1025 M (Berkas 03 Beat 2!)
+    const lt=t-(T.b3_chola-0.30), span=T.s4-T.b3_chola;
+    glAlpha=lt<0.45?(lt/0.45):(t>T.s4-0.45?Math.max(0,(T.s4+0.05-t)/0.50):1);
+    lblAlpha=lt<0.55?0:(lt<0.95?(lt-0.55)/0.40:(t>T.s4-0.45?Math.max(0,(T.s4-t)/0.45):1));
+
+    tradeGroup.visible=false;cholaGroup.visible=true;
+    asiaMat.uniforms.uWar.value=1.0;
+
+    const u=Math.min(1,lt/span);
+    // Dramatic tactical camera tracking Chola's naval strike across the Bay of Bengal into Palembang!
+    camera3D.position.set(-3.2+u*4.2, 12.6-u*2.8, 13.5-u*2.2);
+    camera3D.lookAt(-1.2+u*2.6, -2.6, 1.4+u*1.8);
+    camera3D.updateMatrixWorld();
+
+    // Launch crimson 3D strike trajectories straight into Kedah & Palembang!
+    const r1=Math.min(1,lt/1.25), r2=Math.min(1,Math.max(0,(lt-0.25)/1.45)), r3=Math.min(1,Math.max(0,(lt-0.95)/1.1));
+    raidArc1.geo.setDrawRange(0,Math.floor(raidArc1.totalIdx*r1));
+    raidArc2.geo.setDrawRange(0,Math.floor(raidArc2.totalIdx*r2));
+    raidArc3.geo.setDrawRange(0,Math.floor(raidArc3.totalIdx*r3));
+
+    const rp=raidGeo.attributes.position.array;
+    const rCurves=[raidArc1.curve,raidArc2.curve,raidArc3.curve];
+    for(let i=0;i<10;i++){
+      const c=rCurves[i%3];
+      const q=(t*0.52+i*0.19)%1;
+      const pt=c.getPoint(q);
+      rp[i*3]=pt.x;rp[i*3+1]=pt.y+0.06;rp[i*3+2]=pt.z;
+    }
+    raidGeo.attributes.position.needsUpdate=true;
+
+    // Crimson shockwave rings bursting outward from Palembang upon Chola impact!
+    const impOn=lt>0.85?1:0;
+    raidRings.forEach((rm,i)=>{
+      const q=(t*0.78+i*0.33)%1;
+      rm.scale.setScalar(0.8+q*6.2);
+      rm.material.opacity=impOn*(1-q)*0.92;
+    });
+
+    renderer.render(sceneAsia,camera3D);
+
+    const sInd=toScreen(pIndia),sPal=toScreen(pPalem);
+    $('#mlIndia').setAttribute('opacity','1');
+    $('#mlITxt').textContent='CHOLA · INDIA (1025)';
+    $('#mlIBox').setAttribute('stroke','#E13B4B');$('#mlITxt').setAttribute('fill','#FDA4AF');
+    const ix=Math.max(100,Math.min(280,sInd.x-70)),iy=Math.max(300,Math.min(620,sInd.y-50));
+    $('#mlIBox').setAttribute('x',ix.toFixed(1));$('#mlIBox').setAttribute('y',iy.toFixed(1));
+    $('#mlIBox').setAttribute('width','275');
+    $('#mlITxt').setAttribute('x',(ix+18).toFixed(1));$('#mlITxt').setAttribute('y',(iy+29).toFixed(1));
+
+    $('#mlMalaka').setAttribute('opacity','1');
+    const mx=Math.max(320,Math.min(640,sPal.x-130)),my=Math.max(540,Math.min(860,sPal.y+28));
+    $('#mlMBox').setAttribute('x',mx.toFixed(1));$('#mlMBox').setAttribute('y',my.toFixed(1));
+    $('#mlMTxt').setAttribute('x',(mx+20).toFixed(1));$('#mlMTxt').setAttribute('y',(my+29).toFixed(1));
+  }
+  // Else (Berkas 02 Yijing, Berkas 03 Beat 1 Wood/Stone, Berkas 04 Coedes 1918):
+  // Selective 3D turns OFF completely -> 100% CRISP FLAT 2D EDITORIAL!
+
+  // Reset mlIBox style when back to Trade mode
+  if(t<T.s2+0.1){
+    $('#mlIBox').setAttribute('stroke','#2DD4BF');$('#mlITxt').setAttribute('fill','#A7F3D0');$('#mlIBox').setAttribute('width','235');
+  }
+  glCanvas.style.opacity=glAlpha.toFixed(3);
+  $('#mapLabels').style.opacity=lblAlpha.toFixed(3);
+}
+
+/* ========================================================================= */
+/* 2. ARCHIVAL FILM GRAIN & GOLDEN DUST MOTES                                */
+/* ========================================================================= */
+const gc=$('#grainLive'),gctx=gc.getContext('2d'),gimg=gctx.createImageData(256,256);
+let seed=6821918;
+for(let i=0;i<gimg.data.length;i+=4){
+  seed=(seed*1664525+1013904223)>>>0;
+  const v=(seed>>>24);
+  gimg.data[i]=v;gimg.data[i+1]=v;gimg.data[i+2]=v;gimg.data[i+3]=74;
+}
+gctx.putImageData(gimg,0,0);
+gc.style.backgroundImage=`url(${gc.toDataURL()})`;
+gc.style.backgroundSize='256px 256px';
+gctx.clearRect(0,0,256,256);
+const grainAt=t=>{const f=Math.floor(t*12);gc.style.transform=`translate(${((f*53)%64)-32}px,${((f*89)%64)-32}px)`;};
+
+const dustRoot=$('#dustLayer'),motes=[];
+for(let i=0;i<22;i++){
+  const c=document.createElementNS(NS,'circle');
+  c.setAttribute('fill',i%3===0?'#FCE09B':'#E8B34A');
+  dustRoot.appendChild(c);
+  motes.push({el:c,x0:((i*149+53)%960)+60,ph:(i*0.37)%1,spd:0.015+(i%4)*0.006,r:1.7+(i%3)*0.9,amp:14+(i%4)*4});
+}
+function dustAt(t){
+  for(const s of motes){
+    const u=(t*s.spd+s.ph)%1;
+    const y=1940-u*1980;
+    const x=s.x0+Math.sin(t*0.55+s.ph*14)*s.amp;
+    const pocketFade=y>1120?Math.max(0.10,1-(y-1120)/360):1;
+    s.el.setAttribute('cx',x.toFixed(1));s.el.setAttribute('cy',y.toFixed(1));
+    s.el.setAttribute('r',s.r.toFixed(1));s.el.setAttribute('opacity',(Math.sin(u*Math.PI)*0.22*pocketFade).toFixed(3));
+  }
+}
+
+/* ========================================================================= */
+/* 3. MOTION BLUR, KINETIC TYPOGRAPHY & CRISP 2D EDITORIAL HELPERS           */
+/* ========================================================================= */
+const defs=$('#filters defs');let fc=0;
+function makeBlur(){
+  const id='mb'+(fc++),f=document.createElementNS(NS,'filter');f.id=id;
+  f.setAttribute('x','-60%');f.setAttribute('y','-60%');f.setAttribute('width','220%');f.setAttribute('height','220%');
+  const g=document.createElementNS(NS,'feGaussianBlur');g.setAttribute('stdDeviation','0 0');
+  f.appendChild(g);defs.appendChild(f);return {url:`url(#${id})`,node:g};
+}
+function blurTween(tl,targets,at,from,to,dur,{ease='power3.out',ax=1,ay=.08}={}){
+  const b=makeBlur(),o={v:from};
+  tl.set(targets,{filter:b.url},at);
+  tl.to(o,{v:to,duration:dur,ease,onUpdate(){b.node.setAttribute('stdDeviation',`${(o.v*ax).toFixed(2)} ${(o.v*ay).toFixed(2)}`);}},at);
+  tl.set(targets,{filter:'none'},at+dur);
+}
+const VERT={ax:.1,ay:1},HORZ={ax:1,ay:.1};
+
+$$('.line').forEach(el=>{
+  const out=[];
+  el.childNodes.forEach(n=>{
+    if(n.nodeType===3){
+      n.textContent.split(/\s+/).filter(Boolean).forEach(w=>{
+        const s=document.createElement('span');s.className='w';s.textContent=w;out.push(s);
+      });
+    }else if(n.nodeName==='BR'){
+      out.push(document.createElement('br'));
+    }else{
+      const s=document.createElement('span');s.className='w';s.appendChild(n.cloneNode(true));out.push(s);
+    }
+  });
+  el.textContent='';out.forEach(s=>el.appendChild(s));
+});
+
+const tl=gsap.timeline({paused:true});
+const rig=$('#world');
+const words=el=>$$('.w',el);
+
+const say=(sel,at,{dur=.48,st=.062}={})=>{
+  const el=$(sel),ws=words(el);
+  tl.set(el,{opacity:1},at);
+  tl.fromTo(ws,{opacity:0,yPercent:52,scaleY:1.16},{opacity:1,yPercent:0,scaleY:1,duration:dur,ease:'power4.out',stagger:st,immediateRender:false},at);
+  blurTween(tl,el,at,14,0,Math.min(.62,dur+st*ws.length*.55),VERT);
+  $$('.br i',el).forEach((br,i)=>tl.fromTo(br,{opacity:0,scale:1.26},{opacity:1,scale:1,duration:.36,ease:'back.out(1.8)',immediateRender:false},at+st*ws.length+.08+i*.14));
+};
+const unsay=(sel,at,{dur=.24}={})=>{
+  const el=$(sel),ws=words(el);
+  tl.to(ws,{opacity:0,yPercent:-38,duration:dur,ease:'power2.in',stagger:.016},at);
+  tl.set(el,{opacity:0},at+dur+.08);
+};
+const fly2D=(sel,at,{from={x:0,y:60,scale:.96},dur=.64,ease='power4.out'}={})=>{
+  const el=$(sel);
+  tl.fromTo(el,{opacity:0,...from},{opacity:1,x:0,y:0,scale:1,duration:dur,ease,immediateRender:false},at);
+  blurTween(tl,el,at,14,0,dur*.44,Math.abs(from.x||0)>Math.abs(from.y||0)?HORZ:VERT);
+};
+const label=(sel,at)=>tl.fromTo($(sel),{opacity:0,y:16},{opacity:1,y:0,duration:.38,ease:'power3.out',immediateRender:false},at);
+const slam=(sel,at,rot=-6)=>tl.fromTo($(sel),{opacity:0,scale:1.9,rotate:rot-10},{opacity:1,scale:1,rotate:rot,duration:.25,ease:'back.out(1.6)',immediateRender:false},at);
+const drawStroke=(sel,at,dur=0.85)=>{
+  const p=$(sel),L=p.getTotalLength();
+  tl.set(p,{opacity:0,strokeDasharray:L,strokeDashoffset:L},0);
+  tl.set(p,{opacity:1},at);
+  tl.to(p,{strokeDashoffset:0,duration:dur,ease:'power2.inOut'},at);
+};
+const flash=(at)=>{
+  tl.fromTo('#goldFlash',{opacity:0},{opacity:.62,duration:.26,ease:'power2.out'},at);
+  tl.to('#goldFlash',{opacity:0,duration:.44,ease:'power2.in'},at+.26);
+};
+
+/* ========================================================================= */
+/* 4. ZERO-CLIPPING 2D EDITORIAL CAMERA (max zoom <= 1.03!)                  */
+/* ========================================================================= */
+const C={x:540,y:960,z:1};
+const SHAKES=[T.b3_chola+0.30, T.b4_proof+1.65];
+const CENTERS=[
+  [0,540,960,'00','SUMATERA','ABAD KE-7'],
+  [T.s1-0.2,2740,960,'01','SELAT MALAKA','ABAD KE-7 — XI'],
+  [T.s2-0.2,4940,960,'02','CATATAN YIJING','671 M'],
+  [T.s3-0.2,4940,3960,'03','JEJAK YANG HILANG','ABAD KE-7 — X'],
+  [T.b3_chola-0.15,4940,3960,'03','SERANGAN CHOLA','1025 M'],
+  [T.s4-0.2,2740,3960,'04','PENEMUAN ARSIP','1918 M'],
+];
+const MOODS=[
+  [0,'radial-gradient(95% 75% at 50% 34%,#13283d 0%,#081320 58%,#03070e 100%)'],
+  [T.s2-0.3,'radial-gradient(95% 75% at 50% 34%,#1f1a14 0%,#0d0c10 58%,#040508 100%)'],
+  [T.s3-0.3,'radial-gradient(95% 75% at 50% 34%,#1a1816 0%,#0c0c12 58%,#040509 100%)'],
+  [T.b3_chola-0.2,'radial-gradient(95% 75% at 50% 34%,#2a0e14 0%,#11070b 58%,#040205 100%)'],
+  [T.s4-0.3,'radial-gradient(95% 75% at 50% 34%,#1d1810 0%,#0c0d14 58%,#03050a 100%)'],
+];
+
+function fmtTC(t){
+  const tot=Math.max(0,t), mm=Math.floor(tot/60), ss=Math.floor(tot%60), ff=Math.floor((tot-Math.floor(tot))*30);
+  return `00:${String(mm).padStart(2,'0')}:${String(ss).padStart(2,'0')}:${String(ff).padStart(2,'0')}`;
+}
+
+function applyCam(){
+  const t=tl.time();
+  let sx=0,sy=0;
+  for(const st of SHAKES){
+    if(t>=st&&t<st+.34){const k=(1-(t-st)/.34)*10;sx+=Math.sin(t*96)*k;sy+=Math.cos(t*82)*k;}
+  }
+  rig.style.transform=`translate3d(${(W/2+sx).toFixed(2)}px,${(H/2+sy).toFixed(2)}px,0) scale(${C.z.toFixed(4)}) translate3d(${(-C.x).toFixed(2)}px,${(-C.y).toFixed(2)}px,0)`;
+
+  let num='00',tag='SUMATERA',era='ABAD KE-7';
+  for(const [st,tx,ty,n,tg,er] of CENTERS) if(t>=st){num=n;tag=tg;era=er;}
+
+  $('#hudNum').textContent=num;
+  $('#hudTag').textContent=tag;
+  $('#hudEra').textContent=era;
+  $('#hudRec').textContent=fmtTC(t);
+  $('#recDot').style.opacity=(0.45+0.55*Math.abs(Math.sin(t*3.14))).toFixed(2);
+  $('#b4Stat').textContent=t>=T.b4_proof?'DISATUKAN · 1918':'TERPUTUS BERABAD-ABAD';
+  $('#b4Stat').style.color=t>=T.b4_proof?'#2DD4BF':'#E13B4B';
+
+  let bg=MOODS[0][1];
+  for(const [mt,mb] of MOODS) if(t>=mt) bg=mb;
+  $('#bgMood').style.background=bg;
+
+  render3D(t);
+  grainAt(t);
+  dustAt(t);
+}
+
+const travelTo=(cutAt,tx,ty)=>{
+  tl.to(C,{z:0.91,duration:.36,ease:'power2.in',onUpdate:applyCam},cutAt-.72);
+  tl.to(C,{x:tx,y:ty,duration:.72,ease:'power2.inOut',onUpdate:applyCam},cutAt-.66);
+  tl.to(C,{z:1.00,duration:.48,ease:'power3.out',onUpdate:applyCam},cutAt-.10);
+};
+const breath=(a,b,z=1.025)=>tl.to(C,{z,duration:b-a,ease:'sine.inOut',onUpdate:applyCam},a);
+
+/* ========================================================================= */
+/* 5. CHOREOGRAPHY — 100% LOCKED TO GACRUX VO cues.json (81.12s!)            */
+/* ========================================================================= */
+
+/* --- BERKAS 00 (0.00s..11.73s): 3D RELIEF SUMATERA & PALEMBANG --- */
+tl.set(C,{x:540,y:960,z:1.00,onUpdate:applyCam},0);
+tl.fromTo('#g0',{opacity:0,y:24},{opacity:1,y:0,duration:.85},.12);
+label('#b0Tag',.40);
+label('#b0Cap',1.20);
+label('#b0Ser',2.20);
+say('#b0Line',2.65);
+breath(0.3,T.s1-0.65,1.024);
+unsay('#b0Line',T.s1-0.70);
+tl.to('#b0Ser,#b0Tag,#b0Cap',{opacity:0,duration:.24},T.s1-0.70);
+
+/* --- BERKAS 01 (11.73s..23.30s): 3D KORIDOR JALUR DAGANG MARITIM --- */
+flash(T.s1-0.50);
+travelTo(T.s1,2740,960);
+tl.fromTo('#g1',{opacity:0,y:24},{opacity:1,y:0,duration:.80},T.s1+0.1);
+label('#b1Tag',T.s1+0.30);
+fly2D('#b1Panel',T.s1+0.50,{from:{x:0,y:55,scale:.96},dur:.64});
+tl.to('#b1RouteLine',{attr:{x2:760},duration:2.2,ease:'power2.inOut'},T.s1+0.95);
+label('#b1Ser',T.s1+2.1);
+say('#b1Line',T.s1+2.45);
+breath(T.s1+2.5,T.s2-0.65,1.024);
+unsay('#b1Line',T.s2-0.70);
+tl.to('#b1Ser,#b1Tag',{opacity:0,duration:.24},T.s2-0.70);
+
+/* --- BERKAS 02 (23.30s..42.24s): CATATAN YIJING 671 M — PURE 2D EDITORIAL --- */
+flash(T.s2-0.50);
+travelTo(T.s2,4940,960);
+tl.fromTo('#g2',{opacity:0,y:24},{opacity:1,y:0,duration:.80},T.s2+0.1);
+fly2D('#b2Main',T.s2+0.15,{from:{x:0,y:55,scale:.96},dur:.66});
+tl.fromTo('#b2MainImg',{scale:1.0},{scale:1.10,duration:18.0,ease:'none'},T.s2+0.2);
+fly2D('#b2Muaro',T.s2+0.80,{from:{x:-55,y:35,scale:.96},dur:.60});
+tl.fromTo('#b2MuaroImg',{scale:1.0},{scale:1.10,duration:17.0,ease:'none'},T.s2+0.85);
+fly2D('#b2Stats',T.s2+1.05,{from:{x:55,y:35,scale:.96},dur:.60});
+slam('#b2Stamp',T.s2+2.2,-6);
+// Live animated counter 0 -> 1.000+ Biksu!
+const mkO={v:0};
+tl.to(mkO,{v:1000,duration:2.4,ease:'power2.out',onUpdate(){
+  const v=Math.round(mkO.v);
+  $('#b2MonkNum').textContent=v>=1000?'1.000+':v.toLocaleString('id-ID');
+}},T.s2+2.0);
+tl.to('#b2A1',{opacity:1,duration:.35},T.s2+4.2);
+tl.to('#b2A2',{opacity:1,duration:.35},T.b2_mid+0.8);
+// Beat 1 headline (25.2s..32.0s)
+label('#b2Ser1',T.s2+2.1);
+say('#b2Line1',T.s2+2.5);
+// Beat 2 headline (32.4s..41.5s: Bahasa Sanskerta sebelum ke India!)
+unsay('#b2Line1',T.b2_mid-0.45);
+tl.to('#b2Ser1',{opacity:0,duration:.24},T.b2_mid-0.40);
+label('#b2Ser2',T.b2_mid+0.25);
+say('#b2Line2',T.b2_mid+0.60);
+breath(T.b2_mid+0.6,T.s3-0.65,1.024);
+unsay('#b2Line2',T.s3-0.70);tl.to('#b2Ser2',{opacity:0,duration:.24},T.s3-0.70);
+
+/* --- BERKAS 03 (42.24s..60.54s): KAYU VS BATU (2D) -> CHOLA 1025 (3D WAR-ROOM!) --- */
+flash(T.s3-0.50);
+travelTo(T.s3,4940,3960);
+tl.fromTo('#g3',{opacity:0,y:24},{opacity:1,y:0,duration:.80},T.s3+0.1);
+// Beat 1 (42.24..52.50s): Crisp 2D Comparison (Candi Batu Jawa vs Kota Kayu Pesisir)
+fly2D('#b3Stone',T.s3+0.15,{from:{x:-55,y:40,scale:.96},dur:.62});
+tl.fromTo('#b3StoneImg',{scale:1.0},{scale:1.10,duration:10.0,ease:'none'},T.s3+0.2);
+fly2D('#b3Wood',T.s3+0.40,{from:{x:55,y:40,scale:.96},dur:.62});
+tl.fromTo('#b3WoodImg',{scale:1.0},{scale:1.10,duration:10.0,ease:'none'},T.s3+0.45);
+fly2D('#b3Comp',T.s3+0.80,{from:{x:0,y:45,scale:.96},dur:.60});
+tl.to('#b3BarStone',{attr:{width:795},duration:1.3,ease:'power3.out'},T.s3+1.3);
+tl.to('#b3BarWood',{attr:{width:138},duration:1.3,ease:'power3.out'},T.s3+1.7);
+label('#b3Ser1',T.s3+2.2);
+say('#b3Line1',T.s3+2.6);
+
+// Beat 2 (52.90s = b3_chola): Fade 2D comparison cleanly -> Reveal 3D Chola 1025 Naval Strike Map!
+unsay('#b3Line1',T.b3_chola-0.55);
+tl.to('#b3Stone,#b3Wood,#b3Comp,#b3Ser1',{opacity:0,duration:.35},T.b3_chola-0.45);
+tl.fromTo('#alertStrobe',{opacity:0},{opacity:.78,duration:.18,ease:'power2.out'},T.b3_chola+0.25);
+tl.to('#alertStrobe',{opacity:0,duration:.65,ease:'power2.in'},T.b3_chola+0.44);
+label('#b3CholaTag',T.b3_chola+0.15);
+label('#b3CholaCap',T.b3_chola+0.60);
+slam('#b3CholaStamp',T.b3_chola+1.25,-7);
+label('#b3Ser2',T.b3_chola+1.0);
+say('#b3Line2',T.b3_chola+1.35);
+breath(T.b3_chola+1.0,T.s4-0.65,1.024);
+unsay('#b3Line2',T.s4-0.70);
+tl.to('#b3CholaTag,#b3CholaStamp,#b3CholaCap,#b3Ser2',{opacity:0,duration:.24},T.s4-0.70);
+
+/* --- BERKAS 04 (60.54s..81.12s): GEORGE CŒDÈS 1918 — PURE 2D EVIDENCE BOARD FINALE --- */
+flash(T.s4-0.50);
+travelTo(T.s4,2740,3960);
+tl.fromTo('#g4',{opacity:0,y:24},{opacity:1,y:0,duration:.80},T.s4+0.1);
+fly2D('#b4Prasasti',T.s4+0.15,{from:{x:-55,y:35,scale:.96},dur:.62});
+tl.fromTo('#b4PrasastiImg',{scale:1.0},{scale:1.10,duration:19.0,ease:'none'},T.s4+0.2);
+fly2D('#b4Desk',T.s4+0.40,{from:{x:55,y:35,scale:.96},dur:.62});
+tl.fromTo('#b4DeskImg',{scale:1.0},{scale:1.10,duration:19.0,ease:'none'},T.s4+0.45);
+fly2D('#b4Board',T.s4+0.75,{from:{x:0,y:50,scale:.96},dur:.62});
+
+// Beat 1 (60.54..68.9s): Disconnected Chinese, Arabic & Local archives!
+tl.to('#b4Src1',{opacity:1,duration:.40},T.s4+1.2);
+tl.to('#b4Src2',{opacity:1,duration:.40},T.s4+2.1);
+tl.to('#b4Src3',{opacity:1,duration:.40},T.s4+3.0);
+tl.to('#b4Breaks',{opacity:1,duration:.45},T.s4+3.6);
+label('#b4Ser1',T.s4+1.6);
+say('#b4Line1',T.s4+2.0);
+
+// Beat 2 (69.10s = b4_proof): GEORGE CŒDÈS 1918 CONNECTS ALL 3 SOURCES -> TERBUKTI NYATA!
+unsay('#b4Line1',T.b4_proof-0.50);
+tl.to('#b4Ser1,#b4Breaks',{opacity:0,duration:.28},T.b4_proof-0.45);
+drawStroke('#b4Link1',T.b4_proof+0.15,0.85);
+drawStroke('#b4Link2',T.b4_proof+0.30,0.75);
+drawStroke('#b4Link3',T.b4_proof+0.45,0.85);
+tl.fromTo('#b4CoedesBox',{opacity:0,scale:.92,transformOrigin:'410px 287px'},{opacity:1,scale:1,duration:.55,ease:'back.out(1.6)'},T.b4_proof+0.95);
+slam('#b4Stamp',T.b4_proof+1.65,-6);
+label('#b4Ser2',T.b4_proof+1.15);
+say('#b4Line2',T.b4_proof+1.60,{dur:.54,st:.068});
+label('#b4End',T.b4_proof+5.8);
+breath(T.b4_proof+1.2,DUR,1.024);
+tl.to({},{duration:.01},DUR);
+
+/* ========================================================================= */
+/* 6. DETERMINISTIC OPENER API — WAITS FOR FONTS + ALL 4 NASA MAP TEXTURES   */
+/* ========================================================================= */
+const q=new URLSearchParams(location.search);
+function start(){tl.play(0);}
+tl.eventCallback('onComplete',()=>start());
+window.OPENER={
+  W,H,DURATION:DUR,tl,ready:false,
+  seek(t){tl.pause(t,false);applyCam();if(gsap.ticker.tick)gsap.ticker.tick();},
+  play:start,
+};
+addEventListener('keydown',e=>{
+  if(/^[rR]$/.test(e.key))start();
+  if(e.code==='Space'){e.preventDefault();tl.paused()?tl.play():tl.pause();}
+});
+if(q.has('debug')){
+  const dbg=$('#dbg');dbg.style.display='flex';const sc=$('#dScrub'),ck=$('#dClock');let drag=false;
+  gsap.ticker.add(()=>{if(!drag)sc.value=String(tl.time()/DUR*1000);ck.textContent=tl.time().toFixed(2)+'s';$('#dPlay').textContent=tl.paused()?'Play':'Pause';});
+  sc.addEventListener('pointerdown',()=>{drag=true;tl.pause();});addEventListener('pointerup',()=>drag=false);
+  sc.addEventListener('input',()=>{tl.pause();tl.time(sc.value/1000*DUR);});
+  $('#dPlay').onclick=()=>tl.paused()?tl.play():tl.pause();
+}
+Promise.all([document.fonts.ready,mapAssetsPromise]).then(()=>{
+  applyCam();
+  window.OPENER.ready=true;
+  if(!q.has('clean'))start();
+});
+</script>
+</body>
+</html>

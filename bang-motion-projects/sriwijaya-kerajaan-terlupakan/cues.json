@@ -1,0 +1,108 @@
+{
+  "provider": "Google AI Studio (Gemini TTS)",
+  "model": "gemini-2.5-flash-preview-tts",
+  "voice": "Gacrux",
+  "style_file": "scripts/gacrux-default-style.txt",
+  "style": "Berperanlah sebagai narator dokumenter wanita dewasa yang tenang, cerdas, dan berwibawa untuk video dokumenter\n\nKarakter Vokal:\n- Gunakan suara close-mic bergaya siaran dokumenter sinematik: hangat, jernih, intim, serius, dan terkendali.\n- Jaga level energi, warna suara, dan stabilitas emosi tetap konsisten dari awal hingga akhir (tidak tiba-tiba meninggi atau terdengar seperti pembawa berita cepat).\n\nTempo & Ritme:\n- Gunakan tempo sedang-tenang yang terukur dan mengalir — tidak terburu-buru, namun hindari menyeret suku kata atau berbicara terlalu lambat hingga terasa monoton.\n- Berikan jeda napas alami yang halus pada tanda koma, titik, dan pergantian paragraf; tahan jeda sedikit lebih lama pada tanda elipsis (…) dan pertanyaan retoris untuk membangun rasa ingin tahu dan ketegangan.\n\nIntonasi & Pelafalan:\n- Gunakan pelafalan bahasa Indonesia baku yang bersih, tegas, dan alami.\n- Lafalkan singkatan, istilah teknis, serta nama tokoh atau lokasi asing secara natural dan jelas sesuai konteks bahasanya.\n- Tutup kalimat pernyataan dengan intonasi turun yang mantap dan berbobot; berikan penekanan halus (bukan teriak) pada fakta kunci atau kalimat pengungkapan penting.\n\nHindari:\n- Emosi yang berlebihan, nada melodramatis atau horor murahan, gaya penyampaian seperti iklan/promosi, suara napas keras yang mengganggu, serta ritme kaku atau datar seperti robot.",
+  "total_duration": 81.12,
+  "sections": [
+    {
+      "berkas": 0,
+      "tag": "SUMATERA · ABAD KE-7",
+      "start": 0.0,
+      "end": 11.73
+    },
+    {
+      "berkas": 1,
+      "tag": "SELAT MALAKA",
+      "start": 11.73,
+      "end": 23.295
+    },
+    {
+      "berkas": 2,
+      "tag": "CATATAN YIJING · 671",
+      "start": 23.295,
+      "end": 42.239
+    },
+    {
+      "berkas": 3,
+      "tag": "JEJAK YANG HILANG",
+      "start": 42.239,
+      "end": 60.542
+    },
+    {
+      "berkas": 4,
+      "tag": "PENEMUAN 1918",
+      "start": 60.542,
+      "end": 81.12
+    }
+  ],
+  "cues": [
+    {
+      "id": "b0_hook",
+      "berkas": 0,
+      "tag": "SUMATERA · ABAD KE-7",
+      "file": "vo_gacrux/b0_hook.mp3",
+      "text": "Sampai awal abad ke-20, bahkan para sejarawan sempat nggak tahu kalau kerajaan maritim terbesar Asia Tenggara pernah berpusat di Sumatera.",
+      "start": 0.55,
+      "speech_dur": 10.73,
+      "end": 11.28,
+      "pause_after": 0.45
+    },
+    {
+      "id": "b1_trade",
+      "berkas": 1,
+      "tag": "SELAT MALAKA",
+      "file": "vo_gacrux/b1_trade.mp3",
+      "text": "Namanya Sriwijaya. Sejak abad ke-7, armada mereka mendominasi Selat Malaka dan mengendalikan jalur dagang antara Tiongkok dan India.",
+      "start": 11.73,
+      "speech_dur": 11.065,
+      "end": 22.795,
+      "pause_after": 0.5
+    },
+    {
+      "id": "b2_yijing",
+      "berkas": 2,
+      "tag": "CATATAN YIJING · 671",
+      "file": "vo_gacrux/b2_yijing.mp3",
+      "text": "Bukan cuma soal perdagangan—pada tahun 671, biksu Tiongkok bernama Yijing mencatat lebih dari seribu biksu tinggal di Palembang. Ia bahkan menyarankan biksu lain belajar bahasa Sanskerta di sana dulu sebelum berangkat ke India.",
+      "start": 23.295,
+      "speech_dur": 18.444,
+      "end": 41.739,
+      "pause_after": 0.5
+    },
+    {
+      "id": "b3_wood",
+      "berkas": 3,
+      "tag": "JEJAK YANG HILANG",
+      "file": "vo_gacrux/b3_wood.mp3",
+      "text": "Lalu kenapa jejak kotanya nggak seterkenal candi batu di Jawa? Karena permukiman pesisirnya banyak memakai kayu yang lapuk dimakan zaman.",
+      "start": 42.239,
+      "speech_dur": 10.264,
+      "end": 52.503,
+      "pause_after": 0.4
+    },
+    {
+      "id": "b3_chola",
+      "berkas": 3,
+      "tag": "SERANGAN CHOLA · 1025",
+      "file": "vo_gacrux/b3_chola.mp3",
+      "text": "Pusat kekuasaannya lalu melemah setelah digempur armada Chola dari India pada tahun 1025.",
+      "start": 52.903,
+      "speech_dur": 7.089,
+      "end": 59.992,
+      "pause_after": 0.55
+    },
+    {
+      "id": "b4_coedes",
+      "berkas": 4,
+      "tag": "PENEMUAN 1918",
+      "file": "vo_gacrux/b4_coedes.mp3",
+      "text": "Selama berabad-abad, catatan Tiongkok dan Arab soal negeri ini terputus dari bukti lokal. Baru pada 1918, sejarawan Prancis George Cœdès menyatukan catatan asing dan prasasti kuno—dan membuktikan kerajaan raksasa itu nyata.",
+      "start": 60.542,
+      "speech_dur": 18.828,
+      "end": 79.37,
+      "pause_after": 1.75
+    }
+  ]
+}
