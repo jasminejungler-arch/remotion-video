@@ -336,16 +336,16 @@ html,body{margin:0;height:100%;background:#02060c;overflow:hidden}
           <text x="725" y="601" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="22" fill="#f43f5e">✕</text>
         </g>
 
-        <!-- Missing Persons Data Panel right below map -->
-        <g id="triDataBox" opacity="0">
-          <rect x="88" y="925" width="904" height="190" rx="8" fill="rgba(22,7,12,.92)" stroke="#f43f5e" stroke-width="2.2"/>
-          <text x="116" y="965" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="19" fill="#fecdd3">LAPORAN ORANG HILANG · SEGITIGA ALASKA</text>
-          <text id="triStatNum" x="116" y="1044" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="78" fill="#f43f5e">0</text>
-          <text x="385" y="1018" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="21" fill="#f4f7fb">LAPORAN TERCATAT</text>
-          <text x="385" y="1048" font-family="IBM Plex Mono,monospace" font-size="18" fill="#9db4cc">TERTINGGI PER KAPITA DI AMERIKA SERIKAT</text>
-          <rect x="116" y="1072" width="848" height="22" rx="4" fill="rgba(255,255,255,0.08)"/>
-          <rect id="triBar" x="116" y="1072" width="0" height="22" rx="4" fill="#f43f5e"/>
-        </g>
+        <!-- Missing Persons Data Panel pinned cleanly in stage space (never clipped by map zoom!) -->
+      </g>
+      <g id="triDataBox" opacity="0">
+        <rect x="88" y="925" width="904" height="190" rx="8" fill="rgba(22,7,12,.94)" stroke="#f43f5e" stroke-width="2.2"/>
+        <text x="116" y="965" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="19" fill="#fecdd3">LAPORAN ORANG HILANG · SEGITIGA ALASKA</text>
+        <text id="triStatNum" x="116" y="1044" font-family="Barlow Condensed,sans-serif" font-weight="900" font-size="78" fill="#f43f5e">0</text>
+        <text x="385" y="1018" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="21" fill="#f4f7fb">LAPORAN TERCATAT</text>
+        <text x="385" y="1048" font-family="IBM Plex Mono,monospace" font-size="18" fill="#9db4cc">TERTINGGI PER KAPITA DI AMERIKA SERIKAT</text>
+        <rect x="116" y="1072" width="848" height="22" rx="4" fill="rgba(255,255,255,0.08)"/>
+        <rect id="triBar" x="116" y="1072" width="0" height="22" rx="4" fill="#f43f5e"/>
       </g>
     </svg>
   </div>
@@ -450,7 +450,7 @@ const T={
   // Berkas 01 (4.23..21.48s)
   s1:4.23, p1_b:7.17, p1_c:11.94, p1_d:14.66, p1_e:16.77, p1_f:18.69,
   // Berkas 02 (21.48..32.02s)
-  s2:21.48, p2_b:25.03, p2_c:27.80,
+  s2:21.48, p2_a:21.48, p2_b:25.03, p2_c:27.80,
   // Berkas 03 (#mapCW: 32.02..48.41s)
   s3:32.02, p3_b:33.54, p3_c:39.63, p3_d:41.50,
   // Berkas 04 (48.41..73.88s)
@@ -569,14 +569,14 @@ addWorldObj($('#deepWorldObjs'),0.72,1180,T.p1_d-0.4,520,T.p1_d+5.5,g=>{
 
 // (B) Giant World Scale Landmark #1 ("negara bagian terbesar" @ p2_a = 21.48s)
 addWorldObj($('#deepWorldObjs'),0.62,1180,T.p2_a-0.3,960,T.p2_b+2.5,g=>{
-  T_('#1',0,720,{style:'font-family:"Barlow Condensed",sans-serif;font-weight:900;font-size:340px;fill:rgba(245,158,11,0.22);stroke:#f59e0b;stroke-width:3px'},g);
-  T_('TERBESAR DI AS · 1.7 JUTA KM²',28,775,{style:'font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:26px;fill:#fde68a;letter-spacing:2px'},g);
+  T_('#1',0,595,{style:'font-family:"Barlow Condensed",sans-serif;font-weight:900;font-size:320px;fill:rgba(245,158,11,0.22);stroke:#f59e0b;stroke-width:3px'},g);
+  T_('TERBESAR DI AS · 1.7 JUTA KM²',22,650,{style:'font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:25px;fill:#fde68a;letter-spacing:2px'},g);
 });
 
 // (C) Giant World Distance Monolith ("ratusan kilometer dari pemukiman" @ p2_c = 27.80s)
 addWorldObj($('#deepWorldObjs'),0.75,1160,T.p2_c-0.3,920,T.s3+0.5,g=>{
-  T_('500+ KM',0,740,{style:'font-family:"Barlow Condensed",sans-serif;font-weight:900;font-size:235px;fill:rgba(103,232,249,0.20);stroke:#67e8f9;stroke-width:3px'},g);
-  T_('TANPA JALAN RAYA · TERISOLASI',10,795,{style:'font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:24px;fill:#cffafe;letter-spacing:2px'},g);
+  T_('500+ KM',0,600,{style:'font-family:"Barlow Condensed",sans-serif;font-weight:900;font-size:225px;fill:rgba(103,232,249,0.20);stroke:#67e8f9;stroke-width:3px'},g);
+  T_('TANPA JALAN RAYA · TERISOLASI',10,655,{style:'font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:24px;fill:#cffafe;letter-spacing:2px'},g);
 });
 
 // (D) Wilderness Cabin & Emergency Flare ("risiko tersesat / kecelakaan" @ p4_f = 66.50s)
@@ -927,7 +927,7 @@ unsay('#l5a',T.p5_b-0.20);
 tl.to('#s5a',{opacity:0,duration:.16},T.p5_b-0.20);
 
 // Phrase p5_c..d (84.70..89.83s): Menghilang tanpa petunjuk
-tl.to('#mapTriCam',{attr:{transform:'translate(540 540) scale(1.18) translate(-720 -580)'},duration:3.5,ease:'sine.inOut'},T.p5_c);
+tl.to('#mapTriCam',{attr:{transform:'translate(540 540) scale(1.10) translate(-630 -525)'},duration:3.5,ease:'sine.inOut'},T.p5_c);
 label('#s5b',T.p5_c);
 say('#l5b',T.p5_d-0.06);
 unsay('#l5b',T.s6-0.26);
