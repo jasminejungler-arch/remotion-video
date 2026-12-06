@@ -1,0 +1,1453 @@
+<!doctype html>
+<html lang="id">
+<!-- Made with the Bang Motion skill — Rahasia Kelam Alaska: Dark Investigative Visual Journalism (Vox / Johnny Harris Edition, 9:16 YouTube) -->
+<head>
+<meta charset="utf-8">
+<title>Rahasia Kelam Alaska — Investigasi Visual (9:16 YouTube)</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,600&family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06090E;
+  --ink:#F4F1E8;
+  --mute:#9DB0C4;
+  --vox:#FACC15;      /* Signature Vox / Johnny Harris Yellow Highlighter */
+  --voxInk:#0A0D12;
+  --red:#EF4444;      /* Classified / Danger Red */
+  --redHi:#FCA5A5;
+  --cyan:#38BDF8;     /* Arctic Tactical Cyan */
+  --cyanHi:#BAE6FD;
+  --aur:#34D399;      /* Aurora Emerald */
+  --paper:#EFE8D8;    /* Archival Dossier Paper */
+  --paperInk:#161A20;
+}
+html,body{margin:0;height:100%;background:#020408;overflow:hidden}
+#stage{
+  position:absolute;left:50%;top:50%;width:1080px;height:1920px;overflow:hidden;
+  background:var(--bg);font-family:"Barlow Condensed",system-ui,sans-serif;color:var(--ink);
+}
+
+/* ========================================================================= */
+/* LAYER 1: FULL-BLEED CINEMA DOCUMENTARY PHOTOGRAPHY STAGE                  */
+/* ========================================================================= */
+#photoStage{position:absolute;inset:0;z-index:2;overflow:hidden;background:#05080D}
+.plate{
+  position:absolute;inset:-48px;width:1176px;height:2016px;opacity:0;
+  will-change:transform,opacity,filter;overflow:hidden;
+}
+.plate img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
+.plate.archival img{filter:contrast(1.12) saturate(0.84) brightness(0.86)}
+.plate.calm img{filter:contrast(1.06) saturate(1.08) brightness(0.94)}
+.plate.moody img{filter:contrast(1.14) saturate(0.88) brightness(0.84)}
+.plate.bw img{filter:grayscale(1) contrast(1.24) brightness(0.84)}
+
+/* Editorial Photo Triptych & Split-Screen Frames */
+#triptychWrap,#splitWildWrap,#pillarWrap{
+  position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;
+}
+.tripPane{
+  position:absolute;top:0;height:1920px;width:366px;overflow:hidden;
+  border-right:3px solid rgba(250,204,21,.55);box-shadow:0 0 40px rgba(0,0,0,.85);
+  will-change:transform,opacity,filter;opacity:0;
+}
+.tripPane:last-child{border-right:none}
+.tripPane img{width:100%;height:100%;object-fit:cover;filter:contrast(1.12) saturate(0.85) brightness(0.84)}
+.tripTag{
+  position:absolute;left:22px;top:240px;padding:8px 14px;background:rgba(7,10,16,.90);
+  border-left:5px solid var(--vox);font-family:"IBM Plex Mono",monospace;font-weight:700;
+  font-size:21px;letter-spacing:.08em;color:var(--vox);text-transform:uppercase;
+}
+
+.splitPane{
+  position:absolute;top:150px;height:1060px;width:490px;overflow:hidden;
+  border:2px solid rgba(56,189,248,.48);background:#070B12;
+  box-shadow:0 28px 60px rgba(0,0,0,.78);opacity:0;will-change:transform,opacity;
+}
+.splitPane img{width:100%;height:100%;object-fit:cover;filter:contrast(1.14) saturate(0.86) brightness(0.86)}
+.splitCap{
+  position:absolute;left:0;right:0;bottom:0;padding:14px 18px;
+  background:linear-gradient(0deg,rgba(4,7,12,.96) 0%,rgba(4,7,12,.76) 72%,transparent 100%);
+  font-family:"IBM Plex Mono",monospace;font-size:21px;font-weight:700;letter-spacing:.07em;color:var(--ink);
+}
+
+/* ========================================================================= */
+/* LAYER 2: SELECTIVE 3D TOPOGRAPHIC SATELLITE MAP ENGINE (Three.js WebGL)   */
+/* ========================================================================= */
+#glStage{
+  position:absolute;inset:0;width:1080px;height:1920px;z-index:4;
+  pointer-events:none;opacity:0;will-change:opacity;
+}
+#mapOverlaySvg{
+  position:absolute;inset:0;width:1080px;height:1920px;z-index:6;
+  pointer-events:none;opacity:0;overflow:visible;
+}
+
+/* ========================================================================= */
+/* LAYER 3: TACTILE INVESTIGATIVE PROPS (DOSSIERS, EVIDENCE BOARD, CHARTS)   */
+/* ========================================================================= */
+#propsLayer{position:absolute;inset:0;z-index:9;pointer-events:none}
+
+/* Archival Evidence Photo Cards (Berkas 01 & Cold War) */
+.evCard{
+  position:absolute;background:#0C1119;border:2px solid rgba(244,241,232,.36);
+  padding:12px 12px 54px;box-shadow:0 30px 64px rgba(0,0,0,.84);
+  opacity:0;will-change:transform,opacity;box-sizing:border-box;
+}
+.evCard.red{border-color:rgba(239,68,68,.72)}
+.evCard.vox{border-color:rgba(250,204,21,.72)}
+.evCard img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.14) saturate(0.84)}
+.evCard.bw img{filter:grayscale(1) contrast(1.24) brightness(0.92)}
+.evFoot{
+  position:absolute;left:14px;right:14px;bottom:11px;display:flex;justify-content:space-between;
+  font-family:"IBM Plex Mono",monospace;font-size:18px;font-weight:700;letter-spacing:.06em;color:var(--ink);
+}
+.evPin{
+  position:absolute;left:50%;top:-12px;width:22px;height:22px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#FCA5A5,#DC2626 70%,#7F1D1D);
+  transform:translateX(-50%);box-shadow:0 6px 14px rgba(0,0,0,.75);
+}
+
+/* Authentic Paper Classified Dossier Sheet (Johnny Harris / Vox signature!) */
+.dossier{
+  position:absolute;background:var(--paper);color:var(--paperInk);
+  border:2px solid #C8BEA8;padding:24px 28px;box-sizing:border-box;
+  box-shadow:0 34px 72px rgba(0,0,0,.88),inset 0 0 40px rgba(120,100,70,.16);
+  font-family:"IBM Plex Mono",monospace;opacity:0;will-change:transform,opacity;
+}
+.dosTop{
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:3px solid #1E242C;padding-bottom:10px;margin-bottom:14px;
+  font-size:19px;font-weight:700;letter-spacing:.09em;
+}
+.dosTitle{
+  font-family:"Barlow Condensed",sans-serif;font-weight:900;font-size:48px;
+  line-height:.96;letter-spacing:.01em;margin:0 0 12px;color:#0F131A;
+}
+.dosRow{
+  font-size:20px;line-height:1.42;font-weight:600;color:#272F3A;margin:6px 0;
+  position:relative;display:block;
+}
+.redact{
+  display:inline-block;position:relative;padding:0 6px;background:#11151B;color:#FACC15;
+}
+.redactCover{
+  position:absolute;inset:0;background:#11151B;transform-origin:100% 50%;
+}
+
+/* Slammed Rubber Stamp */
+.stamp{
+  position:absolute;padding:8px 22px;border:6px solid var(--red);border-radius:6px;
+  background:rgba(20,6,8,.90);color:var(--red);font-family:"IBM Plex Mono",monospace;
+  font-weight:700;font-size:32px;letter-spacing:.14em;text-transform:uppercase;
+  box-shadow:0 16px 34px rgba(0,0,0,.72);opacity:0;will-change:transform,opacity;
+  white-space:nowrap;
+}
+.stamp.paper{background:rgba(239,232,216,.92);box-shadow:none}
+.stamp.vox{border-color:var(--vox);color:var(--vox);background:rgba(16,14,5,.92)}
+.stamp.cyan{border-color:var(--cyan);color:var(--cyan);background:rgba(6,16,26,.92)}
+
+/* Data Telemetry Panels (Scale Counter, Temp Drop Chart, Per-Capita Missing Chart, 3-Risk Cards) */
+.dataPanel{
+  position:absolute;background:rgba(7,11,18,.93);border:2px solid rgba(56,189,248,.48);
+  padding:22px 26px;box-sizing:border-box;box-shadow:0 28px 60px rgba(0,0,0,.82);
+  opacity:0;will-change:transform,opacity;
+}
+.dataPanel.red{border-color:rgba(239,68,68,.64);background:rgba(18,7,10,.94)}
+.dataPanel.vox{border-color:rgba(250,204,21,.64);background:rgba(12,11,6,.94)}
+.dpHead{
+  font-family:"IBM Plex Mono",monospace;font-size:20px;font-weight:700;
+  letter-spacing:.10em;color:var(--cyan);margin-bottom:10px;text-transform:uppercase;
+}
+.dataPanel.red .dpHead{color:var(--redHi)}
+.dataPanel.vox .dpHead{color:var(--vox)}
+.dpBig{
+  font-family:"Barlow Condensed",sans-serif;font-weight:900;font-size:96px;
+  line-height:.88;letter-spacing:-.01em;font-variant-numeric:tabular-nums;
+}
+
+/* 3-Risk Investigative Checklist Cards (Berkas 04F) */
+.riskRow{
+  position:absolute;left:76px;width:928px;padding:18px 24px;box-sizing:border-box;
+  background:rgba(9,13,20,.93);border-left:7px solid var(--red);border-top:1px solid rgba(255,255,255,.12);
+  border-right:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);
+  display:flex;align-items:center;gap:22px;box-shadow:0 20px 44px rgba(0,0,0,.78);
+  opacity:0;will-change:transform,opacity;
+}
+.riskNum{
+  font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:32px;color:var(--vox);
+  padding:8px 14px;background:rgba(250,204,21,.12);border:1.5px solid rgba(250,204,21,.48);
+}
+.riskTxt b{
+  display:block;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:44px;
+  letter-spacing:.01em;color:var(--ink);line-height:1.0;
+}
+.riskTxt span{
+  display:block;font-family:"IBM Plex Mono",monospace;font-size:19px;color:var(--mute);margin-top:4px;
+}
+
+/* Cold War Year Date Block (1947-1991) */
+#eraBanner{
+  position:absolute;left:76px;top:380px;width:928px;padding:28px 34px;box-sizing:border-box;
+  background:rgba(9,12,18,.94);border-top:6px solid var(--red);border-bottom:6px solid var(--red);
+  text-align:center;opacity:0;will-change:transform,opacity;
+}
+
+/* ========================================================================= */
+/* LAYER 4: ATMOSPHERE, SNOW BLIZZARD, FILM GRAIN & EDITORIAL TYPOGRAPHY     */
+/* ========================================================================= */
+#dimTop{
+  position:absolute;left:0;right:0;top:0;height:310px;pointer-events:none;z-index:11;
+  background:linear-gradient(180deg,rgba(4,7,12,.92) 0%,rgba(4,7,12,.52) 55%,transparent 100%);
+}
+#textPocket{
+  position:absolute;left:0;right:0;bottom:0;height:730px;pointer-events:none;z-index:11;
+  background:linear-gradient(0deg,rgba(4,6,10,.98) 0%,rgba(5,8,14,.90) 58%,transparent 100%);
+}
+#snowCanvas{position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;z-index:12}
+#redPulse{
+  position:absolute;inset:0;pointer-events:none;z-index:13;opacity:0;
+  background:radial-gradient(75% 65% at 50% 45%,rgba(239,68,68,.30),transparent 80%);
+}
+#shutterFlash{
+  position:absolute;inset:0;pointer-events:none;z-index:14;opacity:0;background:#F4F1E8;
+}
+
+/* Editorial Typography Layer */
+#ui{position:absolute;inset:0;pointer-events:none;z-index:16}
+
+.serif{
+  position:absolute;left:84px;width:912px;font-family:"Newsreader",Georgia,serif;
+  font-style:italic;font-weight:500;font-size:40px;line-height:1.22;color:#D4DFE9;
+  opacity:0;text-shadow:0 6px 22px rgba(0,0,0,.92);
+}
+.line{
+  position:absolute;left:84px;width:912px;font-family:"Barlow Condensed",sans-serif;
+  font-weight:900;font-size:86px;line-height:.96;letter-spacing:-.01em;color:var(--ink);
+  opacity:0;text-shadow:0 12px 30px rgba(0,0,0,.92);
+}
+.line.xl{font-size:98px;line-height:.94}
+.w{display:inline-block;white-space:nowrap;margin:0 .09em;opacity:0;will-change:transform,opacity}
+
+/* Signature Vox Yellow Highlighter Sweep! */
+.hl{position:relative;display:inline-block;padding:2px 14px 6px;margin:0 .04em;color:var(--voxInk);z-index:1}
+.hl i{
+  position:absolute;inset:4px 0 2px;background:var(--vox);z-index:-1;
+  transform:scaleX(0);transform-origin:0 50%;border-radius:3px;
+}
+.hl.red{color:#FFF}
+.hl.red i{background:var(--red)}
+.hl.cyan{color:#06111C}
+.hl.cyan i{background:var(--cyan)}
+.hl.aur{color:#041A12}
+.hl.aur i{background:var(--aur)}
+
+/* Editorial Corner Bracket Highlight */
+.br{position:relative;display:inline-block;padding:4px 18px 8px;margin:0 .04em;color:var(--vox)}
+.br.red{color:var(--redHi)}
+.br.cyan{color:var(--cyanHi)}
+.br.aur{color:var(--aur)}
+.br i{position:absolute;inset:-2px;pointer-events:none;opacity:0;transform:scale(1.24)}
+.br i::before,.br i::after{
+  content:"";position:absolute;left:0;right:0;height:20px;
+  border-left:5px solid currentColor;border-right:5px solid currentColor;
+}
+.br i::before{top:0;border-top:5px solid currentColor}
+.br i::after{bottom:0;border-bottom:5px solid currentColor}
+
+/* Section Kicker Pill */
+#kickerPill{
+  position:absolute;left:84px;top:148px;padding:9px 18px;
+  background:rgba(7,11,18,.92);border-left:6px solid var(--vox);
+  border-top:1px solid rgba(255,255,255,.18);border-right:1px solid rgba(255,255,255,.18);
+  border-bottom:1px solid rgba(255,255,255,.18);
+  font-family:"IBM Plex Mono",monospace;font-size:21px;font-weight:700;
+  letter-spacing:.09em;color:var(--vox);text-transform:uppercase;
+  box-shadow:0 14px 28px rgba(0,0,0,.68);white-space:nowrap;opacity:0;
+}
+#kickerPill.red{border-left-color:var(--red);color:var(--redHi)}
+#kickerPill.cyan{border-left-color:var(--cyan);color:var(--cyanHi)}
+#kickerPill.aur{border-left-color:var(--aur);color:#A7F3D0}
+
+/* Top Broadcast Newsroom HUD (Single-Line Guaranteed) */
+#hudTop{
+  position:absolute;left:54px;right:54px;top:40px;display:flex;justify-content:space-between;
+  align-items:center;padding-bottom:12px;border-bottom:1px solid rgba(244,241,232,.22);
+  font-family:"IBM Plex Mono",monospace;font-size:19px;font-weight:600;letter-spacing:.07em;
+  color:#EAE6DC;pointer-events:none;z-index:22;white-space:nowrap;
+}
+.recDot{
+  display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--red);
+  margin-right:10px;vertical-align:middle;box-shadow:0 0 12px var(--red);
+}
+.hudVox{color:var(--vox);font-variant-numeric:tabular-nums}
+.hudCoord{color:var(--cyanHi);font-variant-numeric:tabular-nums}
+
+/* Archival Source Credit Line (Authentic YouTube Visual Journalism) */
+#srcCredit{
+  position:absolute;left:84px;right:84px;bottom:48px;display:flex;justify-content:space-between;
+  font-family:"IBM Plex Mono",monospace;font-size:18px;font-weight:600;letter-spacing:.08em;
+  color:rgba(212,223,233,.66);pointer-events:none;z-index:22;white-space:nowrap;
+}
+
+#vig{
+  position:absolute;inset:0;pointer-events:none;z-index:18;
+  background:radial-gradient(88% 82% at 50% 44%,transparent 52%,rgba(2,4,8,.68) 100%);
+}
+#grainLive{
+  position:absolute;inset:-64px;width:1208px;height:2048px;pointer-events:none;
+  opacity:.06;mix-blend-mode:overlay;will-change:transform;z-index:19;
+}
+#dbg{
+  position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:none;gap:12px;
+  align-items:center;padding:10px 16px;border-radius:14px;background:rgba(14,16,22,.92);
+  color:#cfd5e3;font:14px system-ui;z-index:50;
+}
+#dbg input{width:340px}#dbg span{font-variant-numeric:tabular-nums;min-width:7ch}
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- ======================================================================= -->
+  <!-- LAYER 1: FULL-BLEED PHOTOGRAPHY PLATES (KEN BURNS + ARCHIVAL GRADING)   -->
+  <!-- ======================================================================= -->
+  <div id="photoStage">
+    <div class="plate moody" id="plHook"><img src="assets/alaska_hook_glacier.jpg" alt=""></div>
+    <div class="plate calm" id="plCalm"><img src="assets/alaska_calm_paradise.jpg" alt=""></div>
+    <div class="plate archival" id="plNasaSat"><img src="assets/pd_nasa_alaska_sat.jpg" alt=""></div>
+    <div class="plate archival" id="plBeringSat"><img src="assets/pd_nasa_bering_strait.jpg" alt=""></div>
+    <div class="plate moody" id="plRadarPeak"><img src="assets/alaska_radar_coldwar.jpg" alt=""></div>
+    <div class="plate moody" id="plTaiga"><img src="assets/alaska_dark_taiga.jpg" alt=""></div>
+    <div class="plate moody" id="plBlizz"><img src="assets/alaska_blizzard_chasm.jpg" alt=""></div>
+    <div class="plate moody" id="plLost"><img src="assets/alaska_lost_trail.jpg" alt=""></div>
+    <div class="plate calm" id="plBeauty2"><img src="assets/alaska_calm_paradise.jpg" alt=""></div>
+    <div class="plate moody" id="plLost2"><img src="assets/alaska_lost_trail.jpg" alt=""></div>
+    <div class="plate moody" id="plMuldrow"><img src="assets/pd_nps_muldrow_glacier.jpg" alt=""></div>
+    <div class="plate moody" id="plAurora"><img src="assets/alaska_aurora_finale.jpg" alt=""></div>
+  </div>
+
+  <!-- RAPID 3-PHOTO TRIPTYCH (Berkas 01B: Pegunungan -> Hutan Luas -> Salju) -->
+  <div id="triptychWrap">
+    <div class="tripPane" id="tr1" style="left:0"><img src="assets/pd_nps_muldrow_glacier.jpg" alt=""><div class="tripTag">01 · PEGUNUNGAN</div></div>
+    <div class="tripPane" id="tr2" style="left:360px"><img src="assets/alaska_dark_taiga.jpg" alt=""><div class="tripTag">02 · HUTAN TAIGA</div></div>
+    <div class="tripPane" id="tr3" style="left:720px"><img src="assets/alaska_blizzard_chasm.jpg" alt=""><div class="tripTag">03 · HAMPARAN ES</div></div>
+  </div>
+
+  <!-- DUAL WILDERNESS SPLIT-SCREEN (Berkas 04C: Hutan Lebat + Pegunungan Terpencil) -->
+  <div id="splitWildWrap">
+    <div class="splitPane" id="spLeft" style="left:42px"><img src="assets/alaska_dark_taiga.jpg" alt=""><div class="splitCap">HUTAN TAIGA · TANPA JALUR</div></div>
+    <div class="splitPane" id="spRight" style="right:42px"><img src="assets/alaska_blizzard_chasm.jpg" alt=""><div class="splitCap">PEGUNUNGAN TERPENCIL · ES CURAM</div></div>
+  </div>
+
+  <!-- 3-PILLAR FINALE SYNTHESIS COLLAGE (Berkas 06B: Keindahan · Geopolitik · Bahaya Alam) -->
+  <div id="pillarWrap">
+    <div class="tripPane" id="pi1" style="left:0"><img src="assets/alaska_calm_paradise.jpg" alt=""><div class="tripTag" style="border-left-color:var(--cyan);color:var(--cyanHi)">KEINDAHAN</div></div>
+    <div class="tripPane" id="pi2" style="left:360px"><img src="assets/pd_usaf_bmews_radar.jpg" alt="" style="filter:grayscale(1) contrast(1.22) brightness(0.84)"><div class="tripTag" style="border-left-color:var(--vox);color:var(--vox)">GEOPOLITIK</div></div>
+    <div class="tripPane" id="pi3" style="left:720px"><img src="assets/alaska_blizzard_chasm.jpg" alt=""><div class="tripTag" style="border-left-color:var(--red);color:var(--redHi)">BAHAYA ALAM</div></div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- LAYER 2: THREE.JS 3D TOPOGRAPHIC RELIEF & TACTICAL MAP + SVG CALLOUTS   -->
+  <!-- ======================================================================= -->
+  <canvas id="glStage" width="1080" height="1920"></canvas>
+  <svg id="mapOverlaySvg" viewBox="0 0 1080 1920">
+    <!-- Red Investigative Evidence String (Connects 3 Evidence Cards in Berkas 01D-F) -->
+    <g id="evStringGrp" opacity="0">
+      <path id="evStr1" d="M 305,465 L 775,585" stroke="#EF4444" stroke-width="4" stroke-dasharray="10 8" fill="none"/>
+      <path id="evStr2" d="M 775,585 L 490,895" stroke="#EF4444" stroke-width="4" stroke-dasharray="10 8" fill="none"/>
+    </g>
+
+    <!-- 3D Map Projected Tactical Labels (Dynamically positioned from Three.js camera!) -->
+    <g id="lblAnc" opacity="0">
+      <circle id="cAnc" cx="0" cy="0" r="9" fill="#38BDF8" stroke="#FFF" stroke-width="2.5"/>
+      <line id="lAnc" x1="0" y1="0" x2="0" y2="0" stroke="#38BDF8" stroke-width="2"/>
+      <rect id="bAnc" x="0" y="0" width="210" height="40" rx="4" fill="rgba(6,13,22,.92)" stroke="#38BDF8" stroke-width="2"/>
+      <text id="tAnc" x="0" y="0" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="18" fill="#BAE6FD">ANCHORAGE</text>
+    </g>
+    <g id="lblInt" opacity="0">
+      <circle id="cInt" cx="0" cy="0" r="10" fill="#FACC15" stroke="#FFF" stroke-width="2.5"/>
+      <line id="lInt" x1="0" y1="0" x2="0" y2="0" stroke="#FACC15" stroke-width="2.5"/>
+      <rect id="bInt" x="0" y="0" width="320" height="44" rx="4" fill="rgba(18,14,4,.94)" stroke="#FACC15" stroke-width="2.2"/>
+      <text id="tInt" x="0" y="0" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="18" fill="#FACC15">500+ KM · TANPA PEMUKIMAN</text>
+    </g>
+    <g id="lblRus" opacity="0">
+      <circle id="cRus" cx="0" cy="0" r="10" fill="#EF4444" stroke="#FFF" stroke-width="2.5"/>
+      <rect id="bRus" x="0" y="0" width="230" height="44" rx="4" fill="rgba(26,7,10,.94)" stroke="#EF4444" stroke-width="2.2"/>
+      <text id="tRus" x="0" y="0" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="19" fill="#FCA5A5">RUSIA (USSR)</text>
+    </g>
+    <g id="lblBering" opacity="0">
+      <rect id="bBer" x="0" y="0" width="290" height="50" rx="5" fill="rgba(20,15,4,.96)" stroke="#FACC15" stroke-width="2.5"/>
+      <text id="tBer" x="0" y="0" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="21" fill="#FACC15">SELAT BERING · 88 KM</text>
+    </g>
+    <g id="lblDew" opacity="0">
+      <circle id="cDew" cx="0" cy="0" r="9" fill="#38BDF8" stroke="#FFF" stroke-width="2.5"/>
+      <rect id="bDew" x="0" y="0" width="268" height="42" rx="4" fill="rgba(6,16,28,.94)" stroke="#38BDF8" stroke-width="2"/>
+      <text id="tDew" x="0" y="0" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="18" fill="#BAE6FD">DEW LINE · NORAD</text>
+    </g>
+    <g id="lblUtq" opacity="0">
+      <circle id="cUtq" cx="0" cy="0" r="9" fill="#FACC15" stroke="#EF4444" stroke-width="3"/>
+      <rect id="bUtq" x="0" y="0" width="232" height="38" rx="4" fill="rgba(24,7,10,.94)" stroke="#EF4444" stroke-width="2"/>
+      <text id="tUtq" x="0" y="0" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="17" fill="#FCA5A5">UTQIAĠVIK</text>
+    </g>
+    <g id="lblJun" opacity="0">
+      <circle id="cJun" cx="0" cy="0" r="9" fill="#FACC15" stroke="#EF4444" stroke-width="3"/>
+      <rect id="bJun" x="0" y="0" width="160" height="38" rx="4" fill="rgba(24,7,10,.94)" stroke="#EF4444" stroke-width="2"/>
+      <text id="tJun" x="0" y="0" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="17" fill="#FCA5A5">JUNEAU</text>
+    </g>
+    <g id="lblTriCenter" opacity="0">
+      <circle id="cTriX" cx="0" cy="0" r="24" fill="none" stroke="#EF4444" stroke-width="3" stroke-dasharray="6 4"/>
+      <text id="tTriX" x="0" y="0" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-weight="700" font-size="22" fill="#EF4444">✕</text>
+    </g>
+  </svg>
+
+  <!-- ======================================================================= -->
+  <!-- LAYER 3: TACTILE INVESTIGATIVE PROPS (DOSSIERS, ARCHIVE CARDS, CHARTS)  -->
+  <!-- ======================================================================= -->
+  <div id="propsLayer">
+    <!-- SHOT 2 (p0_b): Hook Classified Dossier Card -->
+    <div class="dossier" id="dosHook" style="left:92px;top:360px;width:896px;transform:rotate(-1.2deg)">
+      <div class="dosTop"><span>ARSIP ARKTIK · NO. AK-49</span><span style="color:#B91C1C">RAHASIA TERBUKA</span></div>
+      <div class="dosTitle">DOKUMEN WILAYAH ALASKA</div>
+      <div class="dosRow">SEKTOR 01 · <span class="redact">INSTALASI RADAR PERANG DINGIN<span class="redactCover" id="rc1"></span></span></div>
+      <div class="dosRow">SEKTOR 02 · <span class="redact">ZONA TERPENCIL TANPA AKSES JALAN<span class="redactCover" id="rc2"></span></span></div>
+      <div class="dosRow">SEKTOR 03 · <span class="redact">16.000+ LAPORAN ORANG HILANG<span class="redactCover" id="rc3"></span></span></div>
+    </div>
+
+    <!-- SHOT 5 (p1_c): Dark History Stamp -->
+    <div class="stamp" id="stDark" style="left:165px;top:545px">SEJARAH KELAM</div>
+
+    <!-- SHOTS 6-8 (p1_d..f): 3-Card Investigative Evidence Board -->
+    <div class="evCard red" id="ev1" style="left:66px;top:245px;width:470px;height:360px;transform:rotate(-3deg)">
+      <div class="evPin"></div>
+      <img src="assets/pd_usaf_clear_station.jpg" alt="">
+      <div class="evFoot"><span style="color:var(--vox)">01 · MILITER</span><span>CLEAR AFB · USAF</span></div>
+    </div>
+    <div class="evCard vox" id="ev2" style="right:62px;top:415px;width:460px;height:350px;transform:rotate(2.8deg)">
+      <div class="evPin"></div>
+      <img src="assets/alaska_isolated_cabin.jpg" alt="">
+      <div class="evFoot"><span style="color:var(--cyanHi)">02 · TERPENCIL</span><span>NO ROAD ACCESS</span></div>
+    </div>
+    <div class="evCard red" id="ev3" style="left:190px;top:735px;width:580px;height:370px;transform:rotate(-1.6deg)">
+      <div class="evPin"></div>
+      <img src="assets/alaska_lost_trail.jpg" alt="">
+      <div class="evFoot"><span style="color:var(--redHi)">03 · ORANG HILANG</span><span>SEGITIGA ALASKA</span></div>
+    </div>
+
+    <!-- SHOTS 9-11 (Berkas 02): 3D Scale Stats + Isolated Cabin Inset -->
+    <div class="dataPanel vox" id="dpScale" style="left:72px;top:220px;width:540px">
+      <div class="dpHead">LUAS WILAYAH · #1 TERBESAR DI AS</div>
+      <div class="dpBig" id="scaleNum" style="color:var(--vox)">0</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:21px;font-weight:700;color:var(--ink);margin-top:6px">KM² · 2,5× LUAS TEXAS</div>
+    </div>
+    <div class="dataPanel" id="dpRoadless" style="left:72px;top:940px;width:936px">
+      <div class="dpHead">ISOLASI INFRASTRUKTUR · PEDALAMAN ALASKA</div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
+        <span style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:58px;color:var(--cyanHi)">82% TANPA AKSES JALAN RAYA</span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:20px;color:var(--vox);font-weight:700">NO SIGNAL</span>
+      </div>
+      <div style="height:18px;background:rgba(255,255,255,.10);border-radius:3px;overflow:hidden">
+        <div id="roadBar" style="height:100%;width:0%;background:linear-gradient(90deg,var(--cyan),var(--vox))"></div>
+      </div>
+    </div>
+    <div class="evCard vox" id="evCabinInset" style="right:62px;top:225px;width:360px;height:340px;transform:rotate(2deg)">
+      <img src="assets/alaska_isolated_cabin.jpg" alt="">
+      <div class="evFoot"><span style="color:var(--vox)">ZONA ISOLASI</span><span>500+ KM</span></div>
+    </div>
+
+    <!-- SHOT 12 (p3_a): Cold War Year Banner -->
+    <div id="eraBanner">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:24px;font-weight:700;letter-spacing:.18em;color:var(--redHi)">ARSIP GEOPOLITIK · PERANG DINGIN</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:132px;line-height:.92;color:var(--ink);margin:8px 0">1947 — 1991</div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:21px;color:var(--vox);letter-spacing:.10em">GARIS DEPAN PERTAHANAN AMERIKA SERIKAT</div>
+    </div>
+
+    <!-- SHOT 15 (p3_d): Cold War Evidence Board (Real USAF BMEWS Photo + DEW Line Dossier) -->
+    <div class="evCard bw red" id="evBmews" style="left:64px;top:225px;width:620px;height:445px;transform:rotate(-2deg)">
+      <div class="evPin"></div>
+      <img src="assets/pd_usaf_bmews_radar.jpg" alt="">
+      <div class="evFoot"><span style="color:var(--vox)">RADAR BMEWS DR-1</span><span>CLEAR AFB · USAF ARCHIVE</span></div>
+    </div>
+    <div class="dossier" id="dosColdWar" style="right:64px;top:620px;width:820px;transform:rotate(1.4deg)">
+      <div class="dosTop"><span>DEW LINE &amp; NORAD · ARKTIK</span><span style="color:#B91C1C">OPERASI PENGAWASAN</span></div>
+      <div class="dosTitle">DETEKSI DINI PERBATASAN SOVIET</div>
+      <div class="dosRow">JARAK SELAT BERING · <span class="redact">88 KILOMETER DARI RUSIA</span></div>
+      <div class="dosRow">FUNGSI · RADAR PENCEGATAN &amp; PERINGATAN RUDAL NUKLIR</div>
+    </div>
+    <div class="stamp paper" id="stDew" style="right:110px;top:790px">PENGAWASAN ARKTIK</div>
+
+    <!-- SHOT 19 (p4_d): Live Arctic Temperature Drop Chart (+4°C -> -45°C!) -->
+    <div class="dataPanel" id="dpTempChart" style="left:72px;top:225px;width:936px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px">
+        <div>
+          <div class="dpHead" style="margin-bottom:4px">TELEMETRI CUACA EKSTREM · PEDALAMAN ALASKA</div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:20px;color:var(--redHi);font-weight:700">PERUBAHAN MENDADAK · BADAI SALJU ARKTIK</div>
+        </div>
+        <div class="dpBig" id="tempVal" style="color:var(--cyanHi);font-size:108px">+4°C</div>
+      </div>
+      <svg viewBox="0 0 880 230" style="width:100%;height:230px;display:block">
+        <g stroke="rgba(186,230,253,.14)" stroke-width="1.5">
+          <line x1="0" y1="35" x2="880" y2="35"/><line x1="0" y1="95" x2="880" y2="95"/>
+          <line x1="0" y1="155" x2="880" y2="155"/><line x1="0" y1="210" x2="880" y2="210"/>
+        </g>
+        <text x="8" y="28" font-family="IBM Plex Mono,monospace" font-size="16" fill="#9DB0C4">+5°C</text>
+        <text x="8" y="88" font-family="IBM Plex Mono,monospace" font-size="16" fill="#9DB0C4">-15°C</text>
+        <text x="8" y="148" font-family="IBM Plex Mono,monospace" font-size="16" fill="#9DB0C4">-30°C</text>
+        <text x="8" y="204" font-family="IBM Plex Mono,monospace" font-size="16" fill="#FCA5A5">-45°C · EKSTREM</text>
+        <path id="tempLine" d="M 80,38 C 210,42 290,55 410,98 C 520,136 620,185 845,204"
+              fill="none" stroke="#38BDF8" stroke-width="6" stroke-linecap="round"/>
+        <circle id="tempDot" cx="845" cy="204" r="10" fill="#EF4444" stroke="#FFF" stroke-width="3" opacity="0"/>
+      </svg>
+    </div>
+
+    <!-- SHOT 20 (p4_e): Whiteout Visibility Hazard Stamp -->
+    <div class="stamp" id="stHazard" style="left:135px;top:635px">VISIBILITAS 0M · BERBAHAYA</div>
+
+    <!-- SHOT 21 (p4_f): Sequential 3-Risk Investigative Checklist -->
+    <div class="riskRow" id="rk1" style="top:340px">
+      <div class="riskNum">01</div>
+      <div class="riskTxt"><b>RISIKO TERSESAT DI ALAM LIAR</b><span>TANPA SINYAL SELULER · HUTAN &amp; SALJU IDENTIK</span></div>
+    </div>
+    <div class="riskRow" id="rk2" style="top:520px">
+      <div class="riskNum">02</div>
+      <div class="riskTxt"><b>KECELAKAAN MEDAN EKSTREM</b><span>CREVASSE GLETSER · TEBING ES &amp; BADAI MENDADAK</span></div>
+    </div>
+    <div class="riskRow" id="rk3" style="top:700px">
+      <div class="riskNum">03</div>
+      <div class="riskTxt"><b>GAGAL BERTAHAN · HIPOTERMIA</b><span>SUHU DINGIN MEMATIKAN DALAM HITUNGAN JAM</span></div>
+    </div>
+
+    <!-- SHOT 22 (p5_a): Live Per-Capita Missing Persons Data Panel (Pinned Cleanly Below 3D Triangle) -->
+    <div class="dataPanel red" id="dpMissing" style="left:72px;top:885px;width:936px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <div>
+          <div class="dpHead" style="margin-bottom:4px">SEGITIGA ALASKA · LAPORAN ORANG HILANG</div>
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:19px;color:var(--ink)">PERINGKAT #1 TERTINGGI PER KAPITA DI AS</div>
+        </div>
+        <div class="dpBig" id="missNum" style="color:var(--red);font-size:88px">0</div>
+      </div>
+      <div style="margin-top:16px">
+        <div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:18px;margin-bottom:5px">
+          <span style="color:var(--vox);font-weight:700">ALASKA (4× RATA-RATA NASIONAL)</span><span style="color:var(--redHi);font-weight:700">TERTINGGI</span>
+        </div>
+        <div style="height:20px;background:rgba(255,255,255,.09);border-radius:3px;overflow:hidden;margin-bottom:12px">
+          <div id="barAK" style="height:100%;width:0%;background:linear-gradient(90deg,#DC2626,#FACC15)"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:17px;margin-bottom:5px;color:var(--mute)">
+          <span>RATA-RATA NEGARA BAGIAN AS</span><span>BASELINE</span>
+        </div>
+        <div style="height:16px;background:rgba(255,255,255,.09);border-radius:3px;overflow:hidden">
+          <div id="barUS" style="height:100%;width:0%;background:#64748B"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SHOT 23 (p5_b): Unsolved Missing Person Case Dossier -->
+    <div class="dossier" id="dosMissing" style="left:92px;top:325px;width:896px;transform:rotate(-1.5deg)">
+      <div class="dosTop"><span>BERKAS KASUS · SEGITIGA ALASKA</span><span style="color:#B91C1C">STATUS: BELUM TERPECAHKAN</span></div>
+      <div class="dosTitle">HILANG TANPA JEJAK DI ALAM LIAR</div>
+      <div class="dosRow">AREA · UTQIAĠVIK — ANCHORAGE — JUNEAU</div>
+      <div class="dosRow">KONDISI · <span class="redact">SINYAL PUTUS · OPERASI SAR NIHIL</span></div>
+    </div>
+    <div class="stamp paper" id="stUnsolved" style="right:115px;top:525px">UNSOLVED</div>
+
+    <!-- SHOT 25 (p5_d): Signal Lost Stamp -->
+    <div class="stamp" id="stNoTrace" style="left:175px;top:565px">SIGNAL LOST · 0 JEJAK</div>
+  </div>
+
+  <!-- Atmosphere, Snowstorm Particles & Vignette -->
+  <div id="dimTop"></div>
+  <div id="textPocket"></div>
+  <canvas id="snowCanvas" width="1080" height="1920"></canvas>
+  <div id="redPulse"></div>
+  <div id="shutterFlash"></div>
+
+  <!-- ======================================================================= -->
+  <!-- LAYER 4: 1:1 PHRASE-SYNCED EDITORIAL TYPOGRAPHY (29 VERBATIM PHRASES)   -->
+  <!-- ======================================================================= -->
+  <div id="ui">
+    <div id="kickerPill">ARSIP INVESTIGASI · ALASKA</div>
+
+    <!-- ACT 0 (0.00..4.23s) -->
+    <div class="serif" id="s0" style="top:1295px">Di balik hamparan es tak berujung</div>
+    <div class="line xl t" id="l0a" style="top:1365px"><span class="hl"><i></i>Rahasia kelam</span> Alaska</div>
+    <div class="line t" id="l0b" style="top:1485px;font-size:74px">yang jarang diketahui dunia</div>
+
+    <!-- ACT 1 (4.23..21.48s) -->
+    <div class="serif" id="s1a" style="top:1310px">Sekilas dari udara, Alaska tampak seperti</div>
+    <div class="line t" id="l1a" style="top:1382px"><span class="hl cyan"><i></i>surga es</span> yang tenang</div>
+
+    <div class="serif" id="s1b" style="top:1310px">Di balik pegunungan, hutan luas, &amp; salju</div>
+    <div class="line t" id="l1b" style="top:1382px">tersimpan <span class="hl red"><i></i>sejarah kelam</span><br>yang jarang dibicarakan</div>
+
+    <div class="serif" id="s1c" style="top:1310px">Tiga sisi tersembunyi di balik es:</div>
+    <div class="line t" id="l1c" style="top:1382px">militer, <span class="br"><i></i>terpencil,</span> &amp;<br><span class="hl red"><i></i>ribuan orang</span> hilang</div>
+
+    <!-- ACT 2 (21.48..32.02s) -->
+    <div class="serif" id="s2a" style="top:1310px">Secara geografis, Alaska adalah negara bagian</div>
+    <div class="line t" id="l2a" style="top:1382px"><span class="hl"><i></i>terbesar</span> di Amerika Serikat</div>
+
+    <div class="serif" id="s2b" style="top:1310px">Namun sebagian wilayahnya begitu terpencil</div>
+    <div class="line t" id="l2b" style="top:1382px"><span class="br cyan"><i></i>ratusan kilometer</span><br>dari pemukiman terdekat</div>
+
+    <!-- ACT 3 (32.02..48.41s) -->
+    <div class="serif" id="s3a" style="top:1310px">Selama Perang Dingin, kedekatan dengan</div>
+    <div class="line t" id="l3a" style="top:1382px"><span class="hl red"><i></i>Rusia</span> menjadikannya<br>benteng pertahanan AS</div>
+
+    <div class="serif" id="s3b" style="top:1310px">Di balik keindahan alamnya tersimpan</div>
+    <div class="line t" id="l3b" style="top:1382px">operasi <span class="hl"><i></i>militer &amp;</span><br>pengawasan radar Arktik</div>
+
+    <!-- ACT 4 (48.41..73.88s) -->
+    <div class="serif" id="s4a" style="top:1310px">Sisi paling misteriusnya bukan hanya militer</div>
+    <div class="line t" id="l4a" style="top:1382px">melainkan <span class="hl"><i></i>alam liarnya</span><br>yang ekstrem</div>
+
+    <div class="serif" id="s4b" style="top:1310px">Hutan lebat, gunung terpencil, suhu anjlok</div>
+    <div class="line t" id="l4b" style="top:1382px">cuaca berubah tiba-tiba &amp;<br><span class="hl red"><i></i>sangat berbahaya</span></div>
+
+    <div class="serif" id="s4c" style="top:1310px">Ancaman nyata bagi setiap penjelajah:</div>
+    <div class="line t" id="l4c" style="top:1382px">tersesat, kecelakaan, atau<br><span class="br cyan"><i></i>tak mampu bertahan</span></div>
+
+    <!-- ACT 5 (73.88..90.17s) -->
+    <div class="serif" id="s5a" style="top:1310px">Data menunjukkan tingkat laporan</div>
+    <div class="line t" id="l5a" style="top:1382px"><span class="hl red"><i></i>orang hilang</span> tertinggi<br>di Amerika Serikat</div>
+
+    <div class="serif" id="s5b" style="top:1310px">Menarik, sekaligus mengerikan</div>
+    <div class="line t" id="l5b" style="top:1382px">di tempat seindah ini manusia<br><span class="hl red"><i></i>menghilang</span> tanpa petunjuk</div>
+
+    <!-- ACT 6 (90.17..109.39s) -->
+    <div class="serif" id="s6a" style="top:1310px">Bukan sekadar tanah es di ujung Amerika</div>
+    <div class="line t" id="l6a" style="top:1382px">keindahan, <span class="hl"><i></i>geopolitik,</span><br>&amp; bahaya berdampingan</div>
+
+    <div class="serif" id="s6b" style="top:1310px">Rahasia terbesarnya mungkin sesuatu yang</div>
+    <div class="line t" id="l6b" style="top:1382px">belum <span class="hl aur"><i></i>berhasil ditemukan</span><br>manusia hingga kini</div>
+  </div>
+
+  <div id="vig"></div>
+  <canvas id="grainLive" width="256" height="256"></canvas>
+
+  <!-- Broadcast Top HUD & Authentic Archival Source Footer -->
+  <div id="hudTop">
+    <div><span class="recDot" id="recDot"></span>INVESTIGASI · <span class="hudVox" id="hudTag">BERKAS 00</span></div>
+    <div><span class="hudCoord" id="hudCoord">64.20°N 149.49°W</span> · REC <span id="hudRec">00:00:00:00</span></div>
+  </div>
+  <div id="srcCredit">
+    <span id="srcLeft">VISUAL: ILUSTRASI EDITORIAL · ARSIP ALASKA</span>
+    <span>DOKUMENTER VISUAL · 9:16</span>
+  </div>
+
+  <div id="dbg"><button id="dPlay">Pause</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1080,H=1920,DUR=109.39;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),smooth=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+const mod=(a,n)=>((a%n)+n)%n;
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+
+/* ========================================================================= */
+/* 1. EXACT WAVEFORM-VERIFIED GACRUX TIMESTAMPS (109.39s, 29 PHRASES)        */
+/* ========================================================================= */
+const T={
+  p0_a:0.35, p0_b:2.12,
+  s1:4.23, p1_b:7.17, p1_c:11.94, p1_d:14.66, p1_e:16.77, p1_f:18.69,
+  s2:21.48, p2_a:21.48, p2_b:25.03, p2_c:27.80,
+  s3:32.02, p3_b:33.54, p3_c:39.63, p3_d:41.50,
+  s4:48.41, p4_b:53.47, p4_c:56.13, p4_d:58.81, p4_e:63.12, p4_f:66.50,
+  s5:73.88, p5_b:80.68, p5_c:84.70, p5_d:86.77,
+  s6:90.17, p6_b:93.13, p6_c:99.22, p6_d:103.97,
+};
+
+/* ========================================================================= */
+/* 2. THREE.JS TRUE 3D TOPOGRAPHIC SATELLITE MAP ENGINE                      */
+/*    Real Extruded Relief + Glowing Isoline Contours + 3D Radar & Arcs      */
+/* ========================================================================= */
+const glCanvas=$('#glStage');
+const renderer=new THREE.WebGLRenderer({canvas:glCanvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.setSize(W,H,false);
+renderer.setPixelRatio(1);
+
+const scene3D=new THREE.Scene();
+const cam3D=new THREE.PerspectiveCamera(40,W/H,0.1,100);
+
+// 140x140 Displaced Topographic Mesh covering Chukotka (Russia) + Bering Strait + Full Alaska
+const terrainGeo=new THREE.PlaneGeometry(14,14,140,140);
+terrainGeo.rotateX(-Math.PI/2);
+
+const terrainMat=new THREE.ShaderMaterial({
+  transparent:true,
+  uniforms:{
+    uMask:{value:null},
+    uTime:{value:0},
+    uMode:{value:0},       // 0 = Scale/Isolation, 1 = Cold War Bering, 2 = Alaska Triangle Crimson
+    uRussiaGlow:{value:0}, // 0..1 Cold War crimson pulse on Chukotka
+    uTriGlow:{value:0},    // 0..1 Crimson shift on Alaska terrain
+  },
+  vertexShader:`
+    uniform sampler2D uMask;
+    varying vec2 vUv;
+    varying float vElev;
+    varying float vReg;
+    varying float vCoast;
+    void main(){
+      vUv = uv;
+      vec3 m = texture2D(uMask, vec2(uv.x, 1.0 - uv.y)).rgb;
+      vReg = m.r;
+      vElev = m.g;
+      vCoast = m.b;
+      vec3 pos = position;
+      // Extrude real Alaskan & Chukotka mountain ranges dramatically in 3D!
+      pos.y += vElev * 1.45;
+      gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+    }
+  `,
+  fragmentShader:`
+    uniform sampler2D uMask;
+    uniform float uTime;
+    uniform float uMode;
+    uniform float uRussiaGlow;
+    uniform float uTriGlow;
+    varying vec2 vUv;
+    varying float vElev;
+    varying float vReg;
+    varying float vCoast;
+
+    void main(){
+      vec2 suv = vec2(vUv.x, 1.0 - vUv.y);
+      // Finite-difference hillshading normal for crisp 3D mountain light!
+      float eL = texture2D(uMask, suv + vec2(-0.004, 0.0)).g;
+      float eR = texture2D(uMask, suv + vec2( 0.004, 0.0)).g;
+      float eU = texture2D(uMask, suv + vec2( 0.0, -0.004)).g;
+      float eD = texture2D(uMask, suv + vec2( 0.0,  0.004)).g;
+      vec3 norm = normalize(vec3((eL - eR) * 5.2, 1.0, (eU - eD) * 5.2));
+      vec3 lightDir = normalize(vec3(-0.55, 0.72, -0.42));
+      float shade = clamp(dot(norm, lightDir) * 0.65 + 0.50, 0.25, 1.25);
+
+      // Base ocean with subtle tactical lat/lon bathymetric grid
+      vec3 oceanCol = vec3(0.020, 0.045, 0.082);
+      vec2 g = abs(fract(vUv * 24.0 - 0.5) - 0.5) / 0.045;
+      float gridLine = 1.0 - clamp(min(g.x, g.y), 0.0, 1.0);
+      oceanCol += vec3(0.05, 0.14, 0.22) * gridLine * 0.42;
+
+      // Region masks: Alaska > 0.80, Russia ~ 0.50..0.75, Canada ~ 0.15..0.42
+      float isAlaska = smoothstep(0.78, 0.90, vReg);
+      float isRussia = smoothstep(0.45, 0.56, vReg) * (1.0 - isAlaska);
+      float isCanada = smoothstep(0.15, 0.28, vReg) * (1.0 - smoothstep(0.42, 0.50, vReg));
+      float isLand = clamp(isAlaska + isRussia + isCanada, 0.0, 1.0);
+
+      // Alaska terrain palette: Arctic Tactical Slate -> Snow Peaks (shifts to Crimson in Mode 2)
+      vec3 akLow  = mix(vec3(0.06, 0.16, 0.25), vec3(0.16, 0.05, 0.08), uTriGlow);
+      vec3 akPeak = mix(vec3(0.42, 0.74, 0.92), vec3(0.75, 0.22, 0.30), uTriGlow);
+      vec3 akCol  = mix(akLow, akPeak, smoothstep(0.08, 0.88, vElev)) * shade;
+
+      // Russia (Chukotka) palette: Muted slate -> Cold War Crimson glow
+      vec3 ruBase = mix(vec3(0.07, 0.10, 0.15), vec3(0.42, 0.08, 0.12), uRussiaGlow);
+      vec3 ruPeak = mix(vec3(0.18, 0.24, 0.32), vec3(0.88, 0.22, 0.28), uRussiaGlow);
+      vec3 ruCol  = mix(ruBase, ruPeak, smoothstep(0.10, 0.82, vElev)) * shade;
+
+      // Canada/Yukon dark muted graphite
+      vec3 caCol  = mix(vec3(0.045, 0.070, 0.100), vec3(0.14, 0.19, 0.24), vElev) * shade;
+
+      vec3 landCol = akCol * isAlaska + ruCol * isRussia + caCol * isCanada;
+
+      // Crisp Glowing Topographic Contour Isolines (Johnny Harris / QGIS signature!)
+      float isoBand = abs(fract(vElev * 15.0) - 0.5);
+      float isoLine = (1.0 - smoothstep(0.0, 0.065, isoBand)) * smoothstep(0.06, 0.16, vElev) * isLand;
+      vec3 isoTint = isRussia > 0.5 ? vec3(0.95, 0.30, 0.35) : mix(vec3(0.32, 0.78, 0.98), vec3(0.98, 0.36, 0.42), uTriGlow);
+      landCol += isoTint * isoLine * 0.42;
+
+      // Animated subtle tactical scan wave sweeping across Alaska
+      float scan = exp(-pow(fract(vUv.y * 1.15 - uTime * 0.16) - 0.5, 2.0) * 140.0) * isAlaska;
+      landCol += mix(vec3(0.22, 0.75, 0.98), vec3(0.95, 0.28, 0.34), uTriGlow) * scan * 0.22;
+
+      vec3 col = mix(oceanCol, landCol, isLand);
+
+      // Luminous Coastline Rim Light
+      vec3 coastCol = isRussia > 0.4 ? mix(vec3(0.35,0.45,0.58), vec3(0.98,0.28,0.34), uRussiaGlow)
+                                     : mix(vec3(0.28,0.82,0.99), vec3(0.98,0.32,0.38), uTriGlow);
+      col += coastCol * vCoast * 0.78;
+
+      // Smooth outer radial fade so terrain floats cleanly in obsidian space
+      float edgeFade = 1.0 - smoothstep(0.42, 0.52, max(abs(vUv.x - 0.5), abs(vUv.y - 0.5)));
+      gl_FragColor = vec4(col, edgeFade);
+    }
+  `
+});
+
+const terrainMesh=new THREE.Mesh(terrainGeo,terrainMat);
+scene3D.add(terrainMesh);
+
+// Exact 3D World Coordinates matching alaska_topo_mask.png projection!
+const P3={
+  utqiagvik: new THREE.Vector3( 1.091, 0.36, -5.567),
+  anchorage: new THREE.Vector3( 2.491, 0.44,  1.009),
+  juneau:    new THREE.Vector3( 5.682, 0.38,  2.898),
+  denali:    new THREE.Vector3( 2.265, 1.32, -0.208),
+  clear_afs: new THREE.Vector3( 2.637, 0.55, -1.003),
+  bering_us: new THREE.Vector3(-1.256, 0.36, -1.856),
+  bering_ru: new THREE.Vector3(-1.606, 0.36, -2.181),
+  chukotka:  new THREE.Vector3(-2.676, 0.54, -2.247),
+  anadyr:    new THREE.Vector3(-4.221, 0.44, -1.289),
+  remote:    new THREE.Vector3( 1.276, 0.50, -2.442),
+  triCenter: new THREE.Vector3( 2.950, 0.75, -0.580),
+};
+
+// Helper: 3D Elevated Parabolic Arc Tube/Line
+function makeArc3D(pA, pB, peakY, colorHex){
+  const pts=[];
+  for(let i=0;i<=48;i++){
+    const u=i/48;
+    const x=pA.x+(pB.x-pA.x)*u;
+    const z=pA.z+(pB.z-pA.z)*u;
+    const y=pA.y+(pB.y-pA.y)*u + Math.sin(u*Math.PI)*peakY;
+    pts.push(new THREE.Vector3(x,y,z));
+  }
+  const geo=new THREE.BufferGeometry().setFromPoints(pts);
+  const mat=new THREE.LineBasicMaterial({color:colorHex,transparent:true,opacity:0.95});
+  const line=new THREE.Line(geo,mat);
+  line.visible=false;
+  scene3D.add(line);
+  return {line,geo,mat};
+}
+
+// Mode 0 (Scale & Isolation): Yellow 500+ KM distance arc Anchorage -> Remote Interior
+const arcDist=makeArc3D(P3.anchorage, P3.remote, 1.4, 0xFACC15);
+
+// Mode 1 (Cold War Bering Strait): Trajectory arcs Russia <-> Alaska + DEW Line chain + Pulsing Radar Rings
+const arcRU1=makeArc3D(P3.anadyr, P3.bering_us, 1.3, 0xEF4444);
+const arcRU2=makeArc3D(P3.chukotka, P3.clear_afs, 1.7, 0xEF4444);
+const arcUS1=makeArc3D(P3.clear_afs, P3.bering_ru, 1.5, 0x38BDF8);
+const dewPts=[P3.bering_us, new THREE.Vector3(-0.35,0.45,-3.6), P3.utqiagvik, new THREE.Vector3(3.1,0.42,-4.7)];
+const dewLine3D=new THREE.Line(
+  new THREE.BufferGeometry().setFromPoints(dewPts),
+  new THREE.LineBasicMaterial({color:0xFACC15,transparent:true,opacity:0.95})
+);
+dewLine3D.visible=false;
+scene3D.add(dewLine3D);
+
+function makePulseRing(pos, colorHex){
+  const rg=new THREE.RingGeometry(0.18,0.25,40);
+  rg.rotateX(-Math.PI/2);
+  const rm=new THREE.MeshBasicMaterial({color:colorHex,transparent:true,opacity:0.85,side:THREE.DoubleSide});
+  const m=new THREE.Mesh(rg,rm);
+  m.position.copy(pos);m.position.y+=0.15;
+  m.visible=false;
+  scene3D.add(m);
+  return m;
+}
+const dewRings=[
+  makePulseRing(P3.utqiagvik,0x38BDF8),
+  makePulseRing(P3.bering_us,0xFACC15),
+  makePulseRing(P3.clear_afs,0x38BDF8),
+  makePulseRing(P3.chukotka,0xEF4444),
+];
+
+// Mode 2 (Alaska Triangle): Raised 3D Glowing Crimson Perimeter + Translucent Fill + Distress Rings
+const triVerts=[P3.utqiagvik, P3.anchorage, P3.juneau, P3.utqiagvik].map(v=>new THREE.Vector3(v.x, v.y+0.35, v.z));
+const triOutline=new THREE.Line(
+  new THREE.BufferGeometry().setFromPoints(triVerts),
+  new THREE.LineBasicMaterial({color:0xEF4444,transparent:true,opacity:0.98})
+);
+triOutline.visible=false;scene3D.add(triOutline);
+
+const triFillGeo=new THREE.BufferGeometry().setFromPoints([triVerts[0],triVerts[1],triVerts[2]]);
+const triFillMesh=new THREE.Mesh(
+  triFillGeo,
+  new THREE.MeshBasicMaterial({color:0xEF4444,transparent:true,opacity:0.20,side:THREE.DoubleSide})
+);
+triFillMesh.visible=false;scene3D.add(triFillMesh);
+
+const triRings=[
+  makePulseRing(P3.triCenter,0xEF4444),
+  makePulseRing(P3.triCenter,0xFACC15),
+];
+
+// Vertical 3D Glowing Beacon Pillars for key coordinates
+function makeBeacon(pos, colorHex, h=0.85){
+  const g=new THREE.CylinderGeometry(0.03,0.03,h,8);
+  const m=new THREE.MeshBasicMaterial({color:colorHex,transparent:true,opacity:0.9});
+  const mesh=new THREE.Mesh(g,m);
+  mesh.position.set(pos.x, pos.y+h*0.5, pos.z);
+  mesh.visible=false;scene3D.add(mesh);
+  return mesh;
+}
+const bAnc=makeBeacon(P3.anchorage,0x38BDF8,0.8);
+const bRem=makeBeacon(P3.remote,0xFACC15,1.0);
+const bUtq=makeBeacon(P3.utqiagvik,0xEF4444,1.1);
+const bJun=makeBeacon(P3.juneau,0xEF4444,1.0);
+const bRus=makeBeacon(P3.chukotka,0xEF4444,1.0);
+const bDew=makeBeacon(P3.clear_afs,0x38BDF8,0.9);
+
+// Load Accurate Topographic Mask Texture deterministically
+const texLoader=new THREE.TextureLoader();
+const topoReady=new Promise(res=>{
+  texLoader.load('assets/alaska_topo_mask.png',tex=>{
+    tex.minFilter=THREE.LinearFilter;tex.magFilter=THREE.LinearFilter;
+    tex.wrapS=THREE.ClampToEdgeWrapping;tex.wrapT=THREE.ClampToEdgeWrapping;
+    terrainMat.uniforms.uMask.value=tex;
+    res(tex);
+  },undefined,()=>res(null));
+});
+
+const _p3=new THREE.Vector3();
+function to2D(v3){
+  _p3.copy(v3).project(cam3D);
+  return {x:(_p3.x*0.5+0.5)*W, y:(-_p3.y*0.5+0.5)*H};
+}
+function pinLabel(idG,idC,idL,idB,idT,pos3,dx,dy,bw,bh,show){
+  const g=$(idG);
+  if(!show){g.setAttribute('opacity','0');return;}
+  const s=to2D(pos3);
+  const px=clamp(s.x,85,W-85), py=clamp(s.y,210,1150);
+  const bx=clamp(px+dx-bw*0.5, 48, W-48-bw);
+  const by=clamp(py+dy-bh*0.5, 200, 1140-bh);
+  g.setAttribute('opacity','1');
+  if(idC){$(idC).setAttribute('cx',px.toFixed(1));$(idC).setAttribute('cy',py.toFixed(1));}
+  if(idL){
+    $(idL).setAttribute('x1',px.toFixed(1));$(idL).setAttribute('y1',py.toFixed(1));
+    $(idL).setAttribute('x2',(bx+bw*0.5).toFixed(1));$(idL).setAttribute('y2',(by+bh*0.5).toFixed(1));
+  }
+  $(idB).setAttribute('x',bx.toFixed(1));$(idB).setAttribute('y',by.toFixed(1));
+  $(idT).setAttribute('x',(bx+bw*0.5).toFixed(1));$(idT).setAttribute('y',(by+bh*0.66).toFixed(1));
+}
+
+function render3D(t){
+  let glAlpha=0;
+  // Reset all 3D props cleanly (100% seek-deterministic!)
+  [arcDist.line,arcRU1.line,arcRU2.line,arcUS1.line,dewLine3D,triOutline,triFillMesh,
+   bAnc,bRem,bUtq,bJun,bRus,bDew,...dewRings,...triRings].forEach(o=>o.visible=false);
+  ['#lblAnc','#lblInt','#lblRus','#lblBering','#lblDew','#lblUtq','#lblJun','#lblTriCenter']
+    .forEach(id=>$(id).setAttribute('opacity','0'));
+
+  terrainMat.uniforms.uTime.value=t;
+
+  if(t>=T.s2-0.15 && t<T.s3+0.15){
+    // =========================================================================
+    // 3D MAP #1 (Berkas 02: 21.48..32.02s) — ALASKA SCALE & REMOTE ISOLATION
+    // =========================================================================
+    const lt=t-T.s2, dur2=T.s3-T.s2;
+    glAlpha=lt<0.35?clamp((lt+0.15)/0.50,0,1):(t>T.s3-0.30?clamp((T.s3+0.15-t)/0.45,0,1):1);
+    const u=clamp(lt/dur2,0,1);
+    terrainMat.uniforms.uMode.value=0;
+    terrainMat.uniforms.uRussiaGlow.value=0.0;
+    terrainMat.uniforms.uTriGlow.value=0.0;
+
+    // Dramatic orbital pitch-down into Alaska's vast interior!
+    const dive=smooth((t-T.p2_b)/2.6);
+    const cx=2.8 - dive*1.2 + Math.sin(u*1.8)*0.6;
+    const cy=10.8 - dive*3.4;
+    const cz=8.6 - dive*2.8;
+    cam3D.position.set(cx,cy,cz);
+    cam3D.lookAt(1.8 - dive*0.3, -1.6, -1.0 - dive*0.7);
+    cam3D.updateMatrixWorld();
+
+    bAnc.visible=true;
+    const showDist=t>=T.p2_c-0.15;
+    if(showDist){
+      bRem.visible=true;
+      arcDist.line.visible=true;
+      const drawP=clamp((t-(T.p2_c-0.1))/1.4,0,1);
+      arcDist.geo.setDrawRange(0,Math.floor(drawP*49));
+    }
+    renderer.render(scene3D,cam3D);
+
+    pinLabel('#lblAnc','#cAnc','#lAnc','#bAnc','#tAnc',P3.anchorage, 120, 68, 210, 40, lt>0.4);
+    pinLabel('#lblInt','#cInt','#lInt','#bInt','#tInt',P3.remote, -60, -88, 320, 44, t>=T.p2_c+0.25);
+
+  }else if(t>=T.s3+1.0 && t<T.p3_c+0.45){
+    // =========================================================================
+    // 3D MAP #2 (Berkas 03B: 33.0..40.0s) — COLD WAR BERING STRAIT 88 KM THEATER
+    // =========================================================================
+    const lt=t-(T.s3+1.0);
+    glAlpha=lt<0.40?clamp(lt/0.40,0,1):(t>T.p3_c-0.10?clamp((T.p3_c+0.45-t)/0.55,0,1):1);
+    const u=clamp(lt/6.8,0,1);
+    terrainMat.uniforms.uMode.value=1;
+    terrainMat.uniforms.uRussiaGlow.value=0.92;
+    terrainMat.uniforms.uTriGlow.value=0.0;
+
+    // Sweeping tactical camera locking directly over the 88 KM Bering Strait!
+    const ang=u*0.34;
+    cam3D.position.set(-1.1 + Math.sin(ang)*1.8, 9.4 - u*1.5, 6.2 - u*1.1);
+    cam3D.lookAt(-0.4, -1.6, -2.0);
+    cam3D.updateMatrixWorld();
+
+    bRus.visible=true;bDew.visible=true;
+    dewLine3D.visible=true;
+    arcRU1.line.visible=true;arcRU2.line.visible=true;arcUS1.line.visible=true;
+    const pArc=clamp((t-T.p3_b)/1.8,0,1);
+    arcRU1.geo.setDrawRange(0,Math.floor(pArc*49));
+    arcRU2.geo.setDrawRange(0,Math.floor(clamp((t-T.p3_b-0.4)/1.6,0,1)*49));
+    arcUS1.geo.setDrawRange(0,Math.floor(clamp((t-T.p3_b-0.6)/1.6,0,1)*49));
+
+    dewRings.forEach((rm,i)=>{
+      rm.visible=true;
+      const q=(t*0.65+i*0.25)%1;
+      rm.scale.setScalar(0.8+q*5.8);
+      rm.material.opacity=(1-q)*0.85;
+    });
+    renderer.render(scene3D,cam3D);
+
+    pinLabel('#lblRus','#cRus',null,'#bRus','#tRus',P3.chukotka, -30, -86, 230, 44, t>=T.p3_b+0.1);
+    pinLabel('#lblDew','#cDew',null,'#bDew','#tDew',P3.clear_afs, 75, 76, 268, 42, t>=T.p3_b+0.3);
+    const midBer=P3.bering_us.clone().lerp(P3.bering_ru,0.5);
+    pinLabel('#lblBering',null,null,'#bBer','#tBer',midBer, 0, -135, 290, 50, t>=T.p3_b+0.4);
+
+  }else if(t>=T.s5-0.15 && t<T.p5_c+0.25){
+    // =========================================================================
+    // 3D MAP #3 (Berkas 05A-B: 73.88..84.9s) — ALASKA TRIANGLE CRIMSON RELIEF
+    // =========================================================================
+    const lt=t-T.s5;
+    glAlpha=lt<0.35?clamp((lt+0.15)/0.50,0,1):(t>T.p5_c-0.25?clamp((T.p5_c+0.25-t)/0.50,0,1):1);
+    const u=clamp(lt/10.8,0,1);
+    terrainMat.uniforms.uMode.value=2;
+    terrainMat.uniforms.uRussiaGlow.value=0.0;
+    terrainMat.uniforms.uTriGlow.value=0.92;
+
+    // Dramatic angled orbit framing Utqiaġvik -> Anchorage -> Juneau in the upper half!
+    const ang=u*0.26;
+    cam3D.position.set(2.5 + Math.sin(ang)*1.8, 10.6 - u*1.0, 8.8 - u*0.8);
+    cam3D.lookAt(2.4, -2.5, -0.4);
+    cam3D.updateMatrixWorld();
+
+    bUtq.visible=true;bAnc.visible=true;bJun.visible=true;
+    triOutline.visible=true;triFillMesh.visible=true;
+    const drawTri=clamp(lt/1.4,0,1);
+    triOutline.geometry.setDrawRange(0,Math.max(2,Math.ceil(drawTri*4)));
+    triFillMesh.material.opacity=0.22*drawTri;
+
+    triRings.forEach((rm,i)=>{
+      rm.visible=true;
+      const q=(t*0.72+i*0.5)%1;
+      rm.scale.setScalar(0.9+q*5.2);
+      rm.material.opacity=(1-q)*0.88;
+    });
+    renderer.render(scene3D,cam3D);
+
+    const showPins=lt>0.35 && t<T.p5_b-0.1; // Hide map pins cleanly when Unsolved Dossier slides in at p5_b!
+    pinLabel('#lblUtq','#cUtq',null,'#bUtq','#tUtq',P3.utqiagvik, 0, -56, 232, 38, showPins);
+    pinLabel('#lblAnc','#cAnc',null,'#bAnc','#tAnc',P3.anchorage, -110, 48, 210, 40, showPins);
+    pinLabel('#lblJun','#cJun',null,'#bJun','#tJun',P3.juneau, 40, 52, 160, 38, showPins);
+    if(showPins){
+      const sc=to2D(P3.triCenter);
+      $('#lblTriCenter').setAttribute('opacity','1');
+      $('#cTriX').setAttribute('cx',sc.x.toFixed(1));$('#cTriX').setAttribute('cy',sc.y.toFixed(1));
+      $('#tTriX').setAttribute('x',sc.x.toFixed(1));$('#tTriX').setAttribute('y',(sc.y+7).toFixed(1));
+    }
+  }
+
+  glCanvas.style.opacity=glAlpha.toFixed(3);
+  $('#mapOverlaySvg').style.opacity=(glAlpha>0.02 || (t>=T.p1_d && t<T.s2))?'1':'0';
+}
+
+/* ========================================================================= */
+/* 3. DETERMINISTIC BLIZZARD SNOW & 35MM ARCHIVAL FILM GRAIN                 */
+/* ========================================================================= */
+const sc=$('#snowCanvas'),sctx=sc.getContext('2d');
+const flakes=[];let fseed=2026049;
+const rnd=()=>{fseed=(fseed*1664525+1013904223)>>>0;return fseed/4294967296;};
+for(let i=0;i<105;i++) flakes.push({x0:rnd()*W,y0:rnd()*H,r:1.4+rnd()*3.6,sx:110+rnd()*290,sy:45+rnd()*130});
+
+function snowAt(t){
+  sctx.clearRect(0,0,W,H);
+  const inStorm=(t>=T.p4_d-0.2 && t<T.s5);
+  const inSoft=(t<T.s2 || t>=T.s6 || (t>=T.p5_c && t<T.s6));
+  const count=inStorm?100:(inSoft?28:0);
+  if(!count) return;
+  const ramp=inStorm?smooth((t-T.p4_d)/0.8):0;
+  const mul=1+ramp*3.6;
+  for(let i=0;i<count;i++){
+    const f=flakes[i];
+    const x=mod(f.x0 - t*f.sx*mul, W);
+    const y=mod(f.y0 + t*f.sy*(inStorm?1.5:0.7), H);
+    const pocketFade=y>1280?Math.max(0.10,1-(y-1280)/300):1;
+    const alpha=(inStorm?0.64:0.22)*pocketFade;
+    if(inStorm && i%2===0){
+      sctx.beginPath();
+      sctx.strokeStyle=`rgba(226,242,255,${alpha.toFixed(3)})`;
+      sctx.lineWidth=f.r*0.95;
+      sctx.moveTo(x,y);sctx.lineTo(x+28*ramp,y-8*ramp);sctx.stroke();
+    }else{
+      sctx.fillStyle=`rgba(226,242,255,${alpha.toFixed(3)})`;
+      sctx.beginPath();sctx.arc(x,y,f.r,0,Math.PI*2);sctx.fill();
+    }
+  }
+}
+
+const gc=$('#grainLive'),gctx=gc.getContext('2d'),gimg=gctx.createImageData(256,256);
+let gseed=19590103;
+for(let i=0;i<gimg.data.length;i+=4){
+  gseed=(gseed*1664525+1013904223)>>>0;const v=gseed>>>24;
+  gimg.data[i]=v;gimg.data[i+1]=v;gimg.data[i+2]=v;gimg.data[i+3]=68;
+}
+gctx.putImageData(gimg,0,0);
+gc.style.backgroundImage=`url(${gc.toDataURL()})`;gc.style.backgroundSize='256px 256px';
+gctx.clearRect(0,0,256,256);
+
+/* ========================================================================= */
+/* 4. STATELESS HUD + ARCHIVAL SOURCE CREDIT UPDATER                         */
+/* ========================================================================= */
+const ZONES=[
+  [0,       'BERKAS 00 · ALASKA',      '64.20°N 149.49°W', '',     'ARSIP INVESTIGASI · ALASKA',         'VISUAL: ILUSTRASI EDITORIAL · ARSIP ALASKA'],
+  [T.s1,    'BERKAS 01 · PEDALAMAN',   '63.07°N 151.00°W', 'cyan', 'PEDALAMAN ES · SURGA YANG MENIPU',   'VISUAL: ILUSTRASI EDITORIAL · NPS DENALI'],
+  [T.p1_c,  'BERKAS 01 · KELAM',       '64.29°N 149.19°W', 'red',  'ARSIP KELAM · 3 FAKTA TERSEMBUNYI',  'ARSIP: USAF CLEAR AFB · ILUSTRASI EDITORIAL'],
+  [T.s2,    'BERKAS 02 · TOPOGRAFI',   '1.717.856 KM²',    '',     'SKALA 3D · #1 TERBESAR DI AS',       'DATA: USGS TOPOGRAFI · NASA MODIS'],
+  [T.s3,    'BERKAS 03 · PERANG DINGIN','65.60°N 168.10°W','red',  'PERANG DINGIN · SELAT BERING 88 KM', 'ARSIP: USAF BMEWS (HAER AK-30-A-11) · NASA'],
+  [T.s4,    'BERKAS 04 · ALAM LIAR',   '63.10°N 150.45°W', '',     'ALAM LIAR EKSTREM · MEDAN MEMATIKAN','VISUAL: ILUSTRASI EDITORIAL · DATA NOAA'],
+  [T.p4_d,  'BERKAS 04 · BADAI ARKTIK','SUHU -45°C',       'cyan', 'CUACA EKSTREM · SUHU ANJLOK -45°C',  'TELEMETRI: NOAA ALASKA · ILUSTRASI EDITORIAL'],
+  [T.s5,    'BERKAS 05 · SEGITIGA',    '16.000+ HILANG',   'red',  'SEGITIGA ALASKA · KASUS ORANG HILANG','DATA: ALASKA STATE TROOPERS · TOPOGRAFI 3D'],
+  [T.s6,    'BERKAS 06 · HORIZON',     '68.12°N 151.72°W', 'aur',  'HORIZON ARKTIK · RAHASIA TAK TERUNGKAP','SUMBER: NASA · USAF · USGS · NPS ARCHIVE'],
+];
+
+function fmtTC(t){
+  const tot=Math.max(0,t), mm=Math.floor(tot/60), ss=Math.floor(tot%60), ff=Math.floor((tot-Math.floor(tot))*30);
+  return `00:${String(mm).padStart(2,'0')}:${String(ss).padStart(2,'0')}:${String(ff).padStart(2,'0')}`;
+}
+
+function renderFrame(){
+  const t=tl.time();
+  render3D(t);
+  snowAt(t);
+
+  // Film grain 12fps deterministic shift
+  const f=Math.floor(t*12);
+  gc.style.transform=`translate(${((f*53)%64)-32}px,${((f*89)%64)-32}px)`;
+
+  // HUD & Archival Source Credits (100% seek-deterministic)
+  let z=ZONES[0];
+  for(const row of ZONES) if(t>=row[0]) z=row;
+  $('#hudTag').textContent=z[1];
+  $('#hudCoord').textContent=z[2];
+  $('#kickerPill').className=z[3];
+  $('#kickerPill').textContent=z[4];
+  $('#srcLeft').textContent=z[5];
+  $('#hudRec').textContent=fmtTC(t);
+  $('#recDot').style.opacity=(0.40+0.60*Math.abs(Math.sin(t*3.14))).toFixed(2);
+}
+
+/* ========================================================================= */
+/* 5. CHOREOGRAPHY ENGINE (VOX / JOHNNY HARRIS 3-4 SECOND VISUAL CADENCE!)   */
+/* ========================================================================= */
+$$('.line').forEach(el=>{
+  const out=[];
+  el.childNodes.forEach(n=>{
+    if(n.nodeType===3){
+      n.textContent.split(/\s+/).filter(Boolean).forEach(w=>{
+        const s=document.createElement('span');s.className='w';s.textContent=w;out.push(s);
+      });
+    }else if(n.nodeName==='BR'){
+      out.push(document.createElement('br'));
+    }else{
+      const s=document.createElement('span');s.className='w';s.appendChild(n.cloneNode(true));out.push(s);
+    }
+  });
+  el.textContent='';out.forEach(s=>el.appendChild(s));
+});
+
+const tl=gsap.timeline({paused:true});
+const words=el=>$$('.w',el);
+
+// Word-by-word editorial reveal + automatic Vox Yellow Highlighter sweep & Corner Brackets!
+const say=(sel,at,{dur=.34,st=.046,hlDelay=.16}={})=>{
+  const el=$(sel),ws=words(el);
+  tl.set(el,{opacity:1},at);
+  tl.fromTo(ws,{opacity:0,yPercent:50,scaleY:1.14},{opacity:1,yPercent:0,scaleY:1,duration:dur,ease:'power4.out',stagger:st,immediateRender:false},at);
+  $$('.hl i',el).forEach((hi,i)=>tl.fromTo(hi,{scaleX:0},{scaleX:1,duration:.34,ease:'power3.out',immediateRender:false},at+hlDelay+i*.14));
+  $$('.br i',el).forEach((br,i)=>tl.fromTo(br,{opacity:0,scale:1.24},{opacity:1,scale:1,duration:.28,ease:'back.out(1.8)',immediateRender:false},at+st*ws.length+.04+i*.10));
+};
+const unsay=(sel,at,{dur=.15}={})=>{
+  const el=$(sel),ws=words(el);
+  tl.to(ws,{opacity:0,yPercent:-36,duration:dur,ease:'power2.in',stagger:.010},at);
+  tl.set(el,{opacity:0},at+dur+.05);
+};
+const label=(sel,at)=>tl.fromTo($(sel),{opacity:0,y:12},{opacity:1,y:0,duration:.26,ease:'power3.out',immediateRender:false},at);
+
+// Full-Bleed Cinema Photo Plate with continuous Ken Burns motion (zero static frames!)
+const photo=(sel,at,end,{s0=1.02,s1=1.14,x0=0,x1=0,y0=0,y1=0,fade=.34}={})=>{
+  const el=$(sel),img=$('img',el);
+  tl.fromTo(el,{opacity:0},{opacity:1,duration:fade,ease:'power2.out',immediateRender:false},at);
+  tl.fromTo(img,{scale:s0,x:x0,y:y0},{scale:s1,x:x1,y:y1,duration:Math.max(0.8,end-at+0.4),ease:'none',immediateRender:false},at);
+  if(end<DUR-0.2) tl.to(el,{opacity:0,duration:fade,ease:'power2.in'},end-fade*0.5);
+};
+
+// Heavy Classified Rubber Stamp Slam
+const slam=(sel,at,rot=-8)=>{
+  tl.fromTo($(sel),{opacity:0,scale:2.1,rotation:rot-14},{opacity:1,scale:1,rotation:rot,duration:.26,ease:'back.out(1.9)',immediateRender:false},at);
+};
+const shutter=(at)=>{
+  tl.fromTo('#shutterFlash',{opacity:0},{opacity:.26,duration:.05,ease:'power1.out',immediateRender:false},at);
+  tl.to('#shutterFlash',{opacity:0,duration:.14,ease:'power2.in'},at+0.05);
+};
+const pulseRed=(at)=>{
+  tl.fromTo('#redPulse',{opacity:0},{opacity:.78,duration:.16,ease:'power2.out',immediateRender:false},at);
+  tl.to('#redPulse',{opacity:0,duration:.60,ease:'power2.in'},at+0.18);
+};
+const drawPath=(sel,at,dur=1.2)=>{
+  const p=$(sel),L=p.getTotalLength();
+  tl.set(p,{opacity:0,strokeDasharray:L,strokeDashoffset:L},0);
+  tl.set(p,{opacity:1},at);
+  tl.to(p,{strokeDashoffset:0,duration:dur,ease:'power2.inOut'},at);
+};
+
+/* ========================================================================= */
+/* 6. COMPLETE 29-SHOT STORYBOARD (VISUAL CHANGE EVERY 3–4 SECONDS!)         */
+/* ========================================================================= */
+
+/* --- ACT 0 (0.00..4.23s): HOOK — GLACIER MASSIF -> CLASSIFIED DOSSIER --- */
+// SHOT 1 (0.00..2.12s): Full-bleed midnight Alaska glacier push-in + Vox Hook Title
+photo('#plHook',0,T.s1,{s0:1.03,s1:1.15,y0:15,y1:-20,fade:0.25});
+label('#kickerPill',0.12);
+label('#s0',T.p0_a);
+say('#l0a',T.p0_a+0.05,{hlDelay:0.12});
+
+// SHOT 2 (2.12..4.23s): Classified Arctic Dossier slides up + Black Redaction Bars sweep open!
+shutter(T.p0_b);
+tl.fromTo('#dosHook',{opacity:0,y:95,scale:.92},{opacity:1,y:0,scale:1,duration:.42,ease:'power3.out',immediateRender:false},T.p0_b);
+tl.to('#rc1',{scaleX:0,duration:.36,ease:'power2.inOut'},T.p0_b+0.30);
+tl.to('#rc2',{scaleX:0,duration:.36,ease:'power2.inOut'},T.p0_b+0.62);
+tl.to('#rc3',{scaleX:0,duration:.36,ease:'power2.inOut'},T.p0_b+0.95);
+say('#l0b',T.p0_b+0.04);
+
+tl.to('#dosHook,#s0',{opacity:0,y:-40,duration:.24},T.s1-0.26);
+unsay('#l0a',T.s1-0.26);unsay('#l0b',T.s1-0.24);
+
+/* --- ACT 1 (4.23..21.48s): CALM PARADISE -> TRIPTYCH -> 3-CARD EVIDENCE BOARD --- */
+// SHOT 3 (4.23..7.17s): Bright serene turquoise glacier fjord ("surga es yang tenang")
+photo('#plCalm',T.s1-0.12,T.p1_b+0.25,{s0:1.02,s1:1.12,x0:-12,x1:14,fade:0.32});
+label('#s1a',T.s1);
+say('#l1a',T.s1+0.55,{hlDelay:0.18});
+
+// SHOT 4 (7.17..11.94s): Rapid 3-Photo Editorial Triptych (Pegunungan -> Hutan Luas -> Hamparan Es)
+tl.set('#triptychWrap',{opacity:1},T.p1_b);
+shutter(T.p1_b+0.2);
+tl.fromTo('#tr1',{opacity:0,y:140},{opacity:1,y:0,duration:.42,ease:'power3.out',immediateRender:false},T.p1_b+0.2);
+shutter(T.p1_b+1.5);
+tl.fromTo('#tr2',{opacity:0,y:-140},{opacity:1,y:0,duration:.42,ease:'power3.out',immediateRender:false},T.p1_b+1.5);
+shutter(T.p1_b+2.8);
+tl.fromTo('#tr3',{opacity:0,y:140},{opacity:1,y:0,duration:.42,ease:'power3.out',immediateRender:false},T.p1_b+2.8);
+unsay('#l1a',T.p1_c-0.24);tl.to('#s1a',{opacity:0,duration:.16},T.p1_c-0.24);
+
+// SHOT 5 (11.94..14.66s): Mood Inversion — Triptych darkens & desaturates + SEJARAH KELAM stamp!
+pulseRed(T.p1_c);
+tl.to('#triptychWrap .tripPane img',{filter:'grayscale(0.85) contrast(1.25) brightness(0.38)',duration:.45},T.p1_c);
+slam('#stDark',T.p1_c+0.22,-7);
+label('#s1b',T.p1_c-0.06);
+say('#l1b',T.p1_c+0.12,{hlDelay:0.18});
+
+// SHOTS 6-8 (14.66..21.48s): 3-Card Investigative Evidence Board connected by red string!
+tl.to('#stDark,#triptychWrap',{opacity:0,duration:.28},T.p1_d-0.15);
+photo('#plNasaSat',T.p1_d-0.15,T.s2,{s0:1.08,s1:1.16,x0:15,x1:-15,fade:0.35});
+tl.to('#plNasaSat img',{filter:'grayscale(0.75) contrast(1.25) brightness(0.32)',duration:.2},T.p1_d-0.15);
+unsay('#l1b',T.p1_d-0.18);tl.to('#s1b',{opacity:0,duration:.16},T.p1_d-0.18);
+
+label('#s1c',T.p1_d);
+shutter(T.p1_d);
+tl.fromTo('#ev1',{opacity:0,y:-90,scale:.88},{opacity:1,y:0,scale:1,duration:.38,ease:'back.out(1.4)',immediateRender:false},T.p1_d);
+
+shutter(T.p1_e);
+tl.set('#evStringGrp',{opacity:1},T.p1_e);
+drawPath('#evStr1',T.p1_e,0.45);
+tl.fromTo('#ev2',{opacity:0,x:110,scale:.88},{opacity:1,x:0,scale:1,duration:.38,ease:'back.out(1.4)',immediateRender:false},T.p1_e);
+
+shutter(T.p1_f);
+drawPath('#evStr2',T.p1_f,0.45);
+tl.fromTo('#ev3',{opacity:0,y:110,scale:.88},{opacity:1,y:0,scale:1,duration:.38,ease:'back.out(1.4)',immediateRender:false},T.p1_f);
+say('#l1c',T.p1_d+0.25,{hlDelay:0.4});
+
+tl.to('#ev1,#ev2,#ev3,#evStringGrp,#s1c',{opacity:0,duration:.24},T.s2-0.28);
+unsay('#l1c',T.s2-0.28);
+
+/* --- ACT 2 (21.48..32.02s): 3D TOPOGRAPHIC ALASKA SCALE & ISOLATION --- */
+// SHOT 9 (21.48..25.03s): Three.js 3D Topographic Alaska + Live Area Counter (1.717.856 KM²)
+tl.fromTo('#dpScale',{opacity:0,x:-70},{opacity:1,x:0,duration:.40,ease:'power3.out',immediateRender:false},T.s2+0.15);
+const areaO={v:0};
+tl.to(areaO,{v:1717856,duration:1.7,ease:'power2.out',onUpdate(){
+  $('#scaleNum').textContent=Math.round(areaO.v).toLocaleString('id-ID');
+}},T.s2+0.25);
+label('#s2a',T.s2);
+say('#l2a',T.s2+0.45,{hlDelay:0.15});
+
+// SHOT 10 (25.03..27.80s): 3D Camera dives into interior + 82% Roadless bar fills!
+tl.to('#dpScale',{opacity:0,y:-30,duration:.24},T.p2_b-0.15);
+unsay('#l2a',T.p2_b-0.22);tl.to('#s2a',{opacity:0,duration:.16},T.p2_b-0.22);
+tl.fromTo('#dpRoadless',{opacity:0,y:50},{opacity:1,y:0,duration:.36,ease:'power3.out',immediateRender:false},T.p2_b+0.05);
+tl.to('#roadBar',{width:'82%',duration:1.4,ease:'power3.out'},T.p2_b+0.25);
+label('#s2b',T.p2_b);
+
+// SHOT 11 (27.80..32.02s): 500+ KM 3D Distance Arc + Remote Isolated Cabin Inset Photo!
+shutter(T.p2_c);
+tl.fromTo('#evCabinInset',{opacity:0,x:80,scale:.88},{opacity:1,x:0,scale:1,duration:.38,ease:'back.out(1.4)',immediateRender:false},T.p2_c);
+say('#l2b',T.p2_c-0.05,{hlDelay:0.14});
+
+tl.to('#dpRoadless,#evCabinInset,#s2b',{opacity:0,duration:.24},T.s3-0.26);
+unsay('#l2b',T.s3-0.26);
+
+/* --- ACT 3 (32.02..48.41s): COLD WAR BERING STRAIT 3D THEATER + USAF ARCHIVE --- */
+// SHOT 12 (32.02..33.54s): Real NASA Bering Strait Satellite + 1947-1991 Era Banner!
+photo('#plBeringSat',T.s3-0.12,T.p3_b+0.25,{s0:1.04,s1:1.12,fade:0.25});
+tl.to('#plBeringSat img',{filter:'contrast(1.20) saturate(0.55) brightness(0.42)',duration:.15},T.s3-0.12);
+pulseRed(T.s3);
+tl.fromTo('#eraBanner',{opacity:0,scale:1.12},{opacity:1,scale:1,duration:.34,ease:'power3.out',immediateRender:false},T.s3+0.05);
+tl.to('#eraBanner',{opacity:0,scale:.94,duration:.24},T.p3_b-0.18);
+
+// SHOT 13 (33.54..39.63s): Three.js 3D Cold War Bering Strait (88 KM Russia vs Alaska + DEW Line Arcs)
+label('#s3a',T.p3_b-0.15);
+say('#l3a',T.p3_b+0.35,{hlDelay:0.18});
+unsay('#l3a',T.p3_c-0.22);tl.to('#s3a',{opacity:0,duration:.16},T.p3_c-0.22);
+
+// SHOT 14 (39.63..41.50s): Dramatic Twilight Cold War Radome Peak Full-Bleed!
+photo('#plRadarPeak',T.p3_c-0.10,T.s4,{s0:1.03,s1:1.15,y0:18,y1:-22,fade:0.32});
+label('#s3b',T.p3_c);
+
+// SHOT 15 (41.50..48.41s): Real B&W USAF BMEWS Radar Archive Photo + Declassified DEW Line Dossier + Stamp!
+shutter(T.p3_d);
+tl.fromTo('#evBmews',{opacity:0,x:-90,scale:.90},{opacity:1,x:0,scale:1,duration:.42,ease:'power3.out',immediateRender:false},T.p3_d);
+say('#l3b',T.p3_d+0.20,{hlDelay:0.18});
+
+tl.fromTo('#dosColdWar',{opacity:0,y:95,scale:.92},{opacity:1,y:0,scale:1,duration:.42,ease:'power3.out',immediateRender:false},T.p3_d+1.65);
+slam('#stDew',T.p3_d+2.20,-8);
+
+tl.to('#evBmews,#dosColdWar,#stDew,#s3b',{opacity:0,duration:.24},T.s4-0.28);
+unsay('#l3b',T.s4-0.28);
+
+/* --- ACT 4 (48.41..73.88s): EXTREME WILDERNESS -> DUAL SPLIT -> -45°C BLIZZARD -> 3 RISKS --- */
+// SHOT 16 (48.41..53.47s): Dark misty spruce taiga wilderness full-bleed
+photo('#plTaiga',T.s4-0.12,T.p4_b+0.35,{s0:1.02,s1:1.13,x0:-10,x1:16,fade:0.34});
+label('#s4a',T.s4+0.05);
+
+// SHOT 17 (53.47..56.13s): Dramatic Blizzard Chasm reveal ("alam liarnya yang ekstrem")
+photo('#plBlizz',T.p4_b-0.15,T.p4_f+0.25,{s0:1.02,s1:1.16,y0:20,y1:-24,fade:0.34});
+say('#l4a',T.p4_b-0.06,{hlDelay:0.14});
+unsay('#l4a',T.p4_c-0.20);tl.to('#s4a',{opacity:0,duration:.16},T.p4_c-0.20);
+
+// SHOT 18 (56.13..58.81s): Rapid Dual Split-Screen (Hutan Lebat + Pegunungan Terpencil)
+tl.set('#splitWildWrap',{opacity:1},T.p4_c);
+shutter(T.p4_c);
+tl.fromTo('#spLeft',{opacity:0,x:-90},{opacity:1,x:0,duration:.36,ease:'power3.out',immediateRender:false},T.p4_c);
+shutter(T.p4_c+1.05);
+tl.fromTo('#spRight',{opacity:0,x:90},{opacity:1,x:0,duration:.36,ease:'power3.out',immediateRender:false},T.p4_c+1.05);
+label('#s4b',T.p4_c);
+tl.to('#splitWildWrap',{opacity:0,duration:.26},T.p4_d-0.15);
+
+// SHOT 19 (58.81..63.12s): Live Arctic Climate Drop Chart (+4°C -> -45°C) + Blizzard Surge!
+pulseRed(T.p4_d);
+tl.fromTo('#dpTempChart',{opacity:0,y:-60},{opacity:1,y:0,duration:.38,ease:'power3.out',immediateRender:false},T.p4_d);
+drawPath('#tempLine',T.p4_d+0.20,2.2);
+const tmpO={v:4};
+tl.to(tmpO,{v:-45,duration:2.2,ease:'power2.inOut',onUpdate(){
+  const d=Math.round(tmpO.v);
+  $('#tempVal').textContent=(d>0?'+':'')+d+'°C';
+  $('#tempVal').style.color=d<-20?'#EF4444':(d<0?'#38BDF8':'#FACC15');
+}},T.p4_d+0.20);
+tl.to('#tempDot',{opacity:1,duration:.20},T.p4_d+2.35);
+
+// SHOT 20 (63.12..66.50s): Visibility Hazard Stamp + "sangat berbahaya"
+slam('#stHazard',T.p4_e+0.10,-6);
+say('#l4b',T.p4_e-0.10,{hlDelay:0.16});
+
+tl.to('#dpTempChart,#stHazard,#s4b',{opacity:0,duration:.24},T.p4_f-0.22);
+unsay('#l4b',T.p4_f-0.22);
+
+// SHOT 21 (66.50..73.88s): Haunting Lost Footprints + Sequential 3-Risk Incident Breakdown!
+photo('#plLost',T.p4_f-0.15,T.s5,{s0:1.02,s1:1.14,y0:12,y1:-18,fade:0.34});
+label('#s4c',T.p4_f);
+tl.fromTo('#rk1',{opacity:0,x:-80},{opacity:1,x:0,duration:.36,ease:'power3.out',immediateRender:false},T.p4_f+0.30);
+tl.fromTo('#rk2',{opacity:0,x:-80},{opacity:1,x:0,duration:.36,ease:'power3.out',immediateRender:false},T.p4_f+2.10);
+tl.fromTo('#rk3',{opacity:0,x:-80},{opacity:1,x:0,duration:.36,ease:'power3.out',immediateRender:false},T.p4_f+3.80);
+say('#l4c',T.p4_f+0.90,{hlDelay:0.20});
+
+tl.to('#rk1,#rk2,#rk3,#s4c',{opacity:0,duration:.24},T.s5-0.28);
+unsay('#l4c',T.s5-0.28);
+
+/* --- ACT 5 (73.88..90.17s): 3D ALASKA TRIANGLE + 16.000+ CHART -> UNSOLVED DOSSIER -> SIGNAL LOST --- */
+// SHOT 22 (73.88..80.68s): Three.js 3D Crimson Alaska Triangle + Live Per-Capita Missing Comparison!
+pulseRed(T.s5);
+tl.fromTo('#dpMissing',{opacity:0,y:65},{opacity:1,y:0,duration:.40,ease:'power3.out',immediateRender:false},T.s5+0.45);
+const missO={v:0};
+tl.to(missO,{v:16000,duration:1.9,ease:'power2.out',onUpdate(){
+  const v=Math.round(missO.v);
+  $('#missNum').textContent=v>=16000?'16.000+':v.toLocaleString('id-ID');
+}},T.s5+0.55);
+tl.to('#barAK',{width:'92%',duration:1.5,ease:'power3.out'},T.s5+0.70);
+tl.to('#barUS',{width:'24%',duration:1.2,ease:'power3.out'},T.s5+0.95);
+label('#s5a',T.s5+0.10);
+say('#l5a',T.s5+1.15,{hlDelay:0.16});
+
+// SHOT 23 (80.68..84.70s): Authentic Unsolved Missing Person Dossier slides onto 3D map!
+tl.fromTo('#dosMissing',{opacity:0,y:-80,scale:.92},{opacity:1,y:0,scale:1,duration:.40,ease:'power3.out',immediateRender:false},T.p5_b);
+slam('#stUnsolved',T.p5_b+0.42,-9);
+unsay('#l5a',T.p5_c-0.24);tl.to('#s5a,#dpMissing,#dosMissing,#stUnsolved',{opacity:0,duration:.24},T.p5_c-0.24);
+
+// SHOT 24 (84.70..86.77s): Deceptive Beauty Contrast — Luminous Glacier Fjord
+photo('#plBeauty2',T.p5_c-0.10,T.p5_d+0.35,{s0:1.03,s1:1.10,fade:0.26});
+label('#s5b',T.p5_c);
+
+// SHOT 25 (86.77..90.17s): Signal Lost — Fades into cold vanishing footprints + SIGNAL LOST stamp!
+photo('#plLost2',T.p5_d-0.12,T.s6,{s0:1.08,s1:1.18,fade:0.32});
+pulseRed(T.p5_d);
+slam('#stNoTrace',T.p5_d+0.30,-6);
+say('#l5b',T.p5_d-0.06,{hlDelay:0.16});
+
+tl.to('#stNoTrace,#s5b',{opacity:0,duration:.24},T.s6-0.28);
+unsay('#l5b',T.s6-0.28);
+
+/* --- ACT 6 (90.17..109.39s): GRAND PULL-BACK -> 3-PILLAR COLLAGE -> AURORA FINALE --- */
+// SHOT 26 (90.17..93.13s): Real NPS Muldrow Glacier Denali Aerial Wide Pull-Out!
+photo('#plMuldrow',T.s6-0.12,T.p6_b+0.35,{s0:1.14,s1:1.02,fade:0.34});
+label('#s6a',T.s6+0.05);
+
+// SHOT 27 (93.13..99.22s): 3-Pillar Synthesis Collage (Keindahan · Geopolitik · Bahaya Alam)!
+tl.set('#pillarWrap',{opacity:1},T.p6_b);
+shutter(T.p6_b+0.5);
+tl.fromTo('#pi1',{opacity:0,y:130},{opacity:1,y:0,duration:.42,ease:'power3.out',immediateRender:false},T.p6_b+0.5);
+shutter(T.p6_b+2.1);
+tl.fromTo('#pi2',{opacity:0,y:-130},{opacity:1,y:0,duration:.42,ease:'power3.out',immediateRender:false},T.p6_b+2.1);
+shutter(T.p6_b+3.7);
+tl.fromTo('#pi3',{opacity:0,y:130},{opacity:1,y:0,duration:.42,ease:'power3.out',immediateRender:false},T.p6_b+3.7);
+say('#l6a',T.p6_b+1.35,{hlDelay:0.20});
+
+tl.to('#pillarWrap,#s6a',{opacity:0,duration:.34},T.p6_c-0.22);
+unsay('#l6a',T.p6_c-0.22);
+
+// SHOTS 28-29 (99.22..109.39s): Breathtaking Emerald Aurora Borealis Midnight Finale!
+photo('#plAurora',T.p6_c-0.18,DUR+0.5,{s0:1.02,s1:1.14,y0:14,y1:-20,fade:0.48});
+label('#s6b',T.p6_c);
+say('#l6b',T.p6_d+0.15,{hlDelay:0.18});
+tl.to({},{duration:.01},DUR);
+
+/* ========================================================================= */
+/* 7. DETERMINISTIC OPENER API — WAITS FOR FONTS + ALL 13 IMAGES + 3D MASK   */
+/* ========================================================================= */
+gsap.ticker.add(renderFrame);
+
+const imgsReady=Promise.all($$('img').map(img=>{
+  if(img.complete && img.naturalWidth>0) return Promise.resolve();
+  return new Promise(res=>{img.onload=res;img.onerror=res;});
+}));
+
+const q=new URLSearchParams(location.search);
+function start(){tl.play(0);}
+tl.eventCallback('onComplete',()=>start());
+window.OPENER={
+  W,H,DURATION:DUR,tl,ready:false,
+  seek(t){tl.pause(t,false);renderFrame();if(gsap.ticker.tick)gsap.ticker.tick();},
+  play:start,
+};
+addEventListener('keydown',e=>{
+  if(/^[rR]$/.test(e.key))start();
+  if(e.code==='Space'){e.preventDefault();tl.paused()?tl.play():tl.pause();}
+});
+if(q.has('debug')){
+  const dbg=$('#dbg');dbg.style.display='flex';const sc=$('#dScrub'),ck=$('#dClock');let drag=false;
+  gsap.ticker.add(()=>{if(!drag)sc.value=String(tl.time()/DUR*1000);ck.textContent=tl.time().toFixed(2)+'s';$('#dPlay').textContent=tl.paused()?'Play':'Pause';});
+  sc.addEventListener('pointerdown',()=>{drag=true;tl.pause();});addEventListener('pointerup',()=>drag=false);
+  sc.addEventListener('input',()=>{tl.pause();tl.time(sc.value/1000*DUR);});
+  $('#dPlay').onclick=()=>tl.paused()?tl.play():tl.pause();
+}
+Promise.all([document.fonts.ready, imgsReady, topoReady]).then(()=>{
+  renderFrame();
+  window.OPENER.ready=true;
+  if(!q.has('clean'))start();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+{
+  "beats": [
+    {
+      "id": "b0_hook",
+      "berkas": 0,
+      "tag": "ZONA UDARA · ALASKA",
+      "pause_after": 0.30,
+      "text": "Rahasia kelam Alaska yang tidak banyak diketahui dunia.",
+      "clauses": [
+        {"id": "p0_a", "text": "Rahasia kelam Alaska"},
+        {"id": "p0_b", "text": "yang tidak banyak diketahui dunia."}
+      ]
+    },
+    {
+      "id": "b1_intro",
+      "berkas": 1,
+      "tag": "PEDALAMAN ES",
+      "pause_after": 0.32,
+      "text": "Alaska terlihat seperti surga es yang tenang, tetapi di balik pegunungan, hutan luas, dan hamparan salju yang tidak berujung, tersimpan sejarah kelam yang jarang dibicarakan. Ada instalasi militer strategis, wilayah yang sangat sulit dijangkau, dan ribuan orang yang menghilang di alam liarnya.",
+      "clauses": [
+        {"id": "p1_a", "text": "Alaska terlihat seperti surga es yang tenang,"},
+        {"id": "p1_b", "text": "tetapi di balik pegunungan, hutan luas, dan hamparan salju yang tidak berujung,"},
+        {"id": "p1_c", "text": "tersimpan sejarah kelam yang jarang dibicarakan."},
+        {"id": "p1_d", "text": "Ada instalasi militer strategis,"},
+        {"id": "p1_e", "text": "wilayah yang sangat sulit dijangkau,"},
+        {"id": "p1_f", "text": "dan ribuan orang yang menghilang di alam liarnya."}
+      ]
+    },
+    {
+      "id": "b2_scale",
+      "berkas": 2,
+      "tag": "SKALA WILAYAH",
+      "pause_after": 0.32,
+      "text": "Alaska adalah negara bagian terbesar di Amerika Serikat. Namun sebagian wilayahnya begitu terpencil hingga manusia bisa berada ratusan kilometer dari pemukiman terdekat.",
+      "clauses": [
+        {"id": "p2_a", "text": "Alaska adalah negara bagian terbesar di Amerika Serikat."},
+        {"id": "p2_b", "text": "Namun sebagian wilayahnya begitu terpencil"},
+        {"id": "p2_c", "text": "hingga manusia bisa berada ratusan kilometer dari pemukiman terdekat."}
+      ]
+    },
+    {
+      "id": "b3_coldwar",
+      "berkas": 3,
+      "tag": "PERANG DINGIN · BERING",
+      "pause_after": 0.34,
+      "text": "Selama Perang Dingin, kedekatan Alaska dengan Rusia menjadikannya wilayah penting dalam strategi pertahanan Amerika Serikat. Di balik keindahan alamnya, Alaska menyimpan sejarah operasi militer dan pengawasan yang berkaitan dengan ketegangan antara dua kekuatan dunia.",
+      "clauses": [
+        {"id": "p3_a", "text": "Selama Perang Dingin,"},
+        {"id": "p3_b", "text": "kedekatan Alaska dengan Rusia menjadikannya wilayah penting dalam strategi pertahanan Amerika Serikat."},
+        {"id": "p3_c", "text": "Di balik keindahan alamnya,"},
+        {"id": "p3_d", "text": "Alaska menyimpan sejarah operasi militer dan pengawasan yang berkaitan dengan ketegangan antara dua kekuatan dunia."}
+      ]
+    },
+    {
+      "id": "b4_wild",
+      "berkas": 4,
+      "tag": "CUACA EKSTREM",
+      "pause_after": 0.34,
+      "text": "Namun sisi paling misterius Alaska bukan hanya sejarah militernya, melainkan alam liarnya yang ekstrem. Hutan lebat, pegunungan terpencil, suhu yang bisa turun drastis, dan cuaca yang berubah tiba-tiba menjadikan perjalanan di wilayah ini sangat berbahaya. Banyak orang menghadapi risiko tersesat, mengalami kecelakaan, atau tidak mampu bertahan menghadapi kondisi alam.",
+      "clauses": [
+        {"id": "p4_a", "text": "Namun sisi paling misterius Alaska bukan hanya sejarah militernya,"},
+        {"id": "p4_b", "text": "melainkan alam liarnya yang ekstrem."},
+        {"id": "p4_c", "text": "Hutan lebat, pegunungan terpencil,"},
+        {"id": "p4_d", "text": "suhu yang bisa turun drastis, dan cuaca yang berubah tiba-tiba"},
+        {"id": "p4_e", "text": "menjadikan perjalanan di wilayah ini sangat berbahaya."},
+        {"id": "p4_f", "text": "Banyak orang menghadapi risiko tersesat, mengalami kecelakaan, atau tidak mampu bertahan menghadapi kondisi alam."}
+      ]
+    },
+    {
+      "id": "b5_missing",
+      "berkas": 5,
+      "tag": "SEGITIGA ALASKA",
+      "pause_after": 0.34,
+      "text": "Alaska juga dikenal memiliki tingkat laporan orang hilang yang tinggi dibandingkan banyak wilayah lain di Amerika Serikat. Dan inilah yang membuat Alaska begitu menarik sekaligus mengerikan. Di tempat yang terlihat begitu indah, manusia bisa menghilang tanpa meninggalkan banyak petunjuk.",
+      "clauses": [
+        {"id": "p5_a", "text": "Alaska juga dikenal memiliki tingkat laporan orang hilang yang tinggi dibandingkan banyak wilayah lain di Amerika Serikat."},
+        {"id": "p5_b", "text": "Dan inilah yang membuat Alaska begitu menarik sekaligus mengerikan."},
+        {"id": "p5_c", "text": "Di tempat yang terlihat begitu indah,"},
+        {"id": "p5_d", "text": "manusia bisa menghilang tanpa meninggalkan banyak petunjuk."}
+      ]
+    },
+    {
+      "id": "b6_ending",
+      "berkas": 6,
+      "tag": "HORIZON ARKTIK",
+      "pause_after": 1.25,
+      "text": "Alaska bukan sekadar tanah es di ujung Amerika. Ia adalah wilayah tempat keindahan, sejarah geopolitik, dan bahaya alam hidup berdampingan. Dan mungkin, rahasia terbesarnya bukanlah sesuatu yang sengaja disembunyikan manusia, melainkan sesuatu yang sampai sekarang belum berhasil ditemukan manusia.",
+      "clauses": [
+        {"id": "p6_a", "text": "Alaska bukan sekadar tanah es di ujung Amerika."},
+        {"id": "p6_b", "text": "Ia adalah wilayah tempat keindahan, sejarah geopolitik, dan bahaya alam hidup berdampingan."},
+        {"id": "p6_c", "text": "Dan mungkin, rahasia terbesarnya bukanlah sesuatu yang sengaja disembunyikan manusia,"},
+        {"id": "p6_d", "text": "melainkan sesuatu yang sampai sekarang belum berhasil ditemukan manusia."}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,733 @@
+{
+  "provider": "Google AI Studio (Gemini TTS)",
+  "model": "gemini-2.5-flash-preview-tts",
+  "voice": "Gacrux",
+  "style_file": "scripts/gacrux-default-style.txt",
+  "style": "Berperanlah sebagai narator dokumenter wanita dewasa yang tenang, cerdas, dan berwibawa untuk video dokumenter\n\nKarakter Vokal:\n- Gunakan suara close-mic bergaya siaran dokumenter sinematik: hangat, jernih, intim, serius, dan terkendali.\n- Jaga level energi, warna suara, dan stabilitas emosi tetap konsisten dari awal hingga akhir (tidak tiba-tiba meninggi atau terdengar seperti pembawa berita cepat).\n\nTempo & Ritme:\n- Gunakan tempo sedang-tenang yang terukur dan mengalir — tidak terburu-buru, namun hindari menyeret suku kata atau berbicara terlalu lambat hingga terasa monoton.\n- Berikan jeda napas alami yang halus pada tanda koma, titik, dan pergantian paragraf; tahan jeda sedikit lebih lama pada tanda elipsis (…) dan pertanyaan retoris untuk membangun rasa ingin tahu dan ketegangan.\n\nIntonasi & Pelafalan:\n- Gunakan pelafalan bahasa Indonesia baku yang bersih, tegas, dan alami.\n- Lafalkan singkatan, istilah teknis, serta nama tokoh atau lokasi asing secara natural dan jelas sesuai konteks bahasanya.\n- Tutup kalimat pernyataan dengan intonasi turun yang mantap dan berbobot; berikan penekanan halus (bukan teriak) pada fakta kunci atau kalimat pengungkapan penting.\n\nHindari:\n- Emosi yang berlebihan, nada melodramatis atau horor murahan, gaya penyampaian seperti iklan/promosi, suara napas keras yang mengganggu, serta ritme kaku atau datar seperti robot.",
+  "shorts_pacing": {
+    "tempo": 1.12,
+    "max_internal_pause_s": 0.34,
+    "target_internal_pause_s": 0.22,
+    "aligned": true
+  },
+  "total_duration": 109.39,
+  "sections": [
+    {
+      "berkas": 0,
+      "tag": "ZONA UDARA · ALASKA",
+      "start": 0.0,
+      "end": 4.232
+    },
+    {
+      "berkas": 1,
+      "tag": "PEDALAMAN ES",
+      "start": 4.232,
+      "end": 21.481
+    },
+    {
+      "berkas": 2,
+      "tag": "SKALA WILAYAH",
+      "start": 21.481,
+      "end": 32.021
+    },
+    {
+      "berkas": 3,
+      "tag": "PERANG DINGIN · BERING",
+      "start": 32.021,
+      "end": 48.413
+    },
+    {
+      "berkas": 4,
+      "tag": "CUACA EKSTREM",
+      "start": 48.413,
+      "end": 73.883
+    },
+    {
+      "berkas": 5,
+      "tag": "SEGITIGA ALASKA",
+      "start": 73.883,
+      "end": 90.17
+    },
+    {
+      "berkas": 6,
+      "tag": "HORIZON ARKTIK",
+      "start": 90.17,
+      "end": 109.39
+    }
+  ],
+  "cues": [
+    {
+      "id": "b0_hook",
+      "berkas": 0,
+      "tag": "ZONA UDARA · ALASKA",
+      "file": "vo_gacrux/b0_hook.mp3",
+      "text": "Rahasia kelam Alaska yang tidak banyak diketahui dunia.",
+      "start": 0.35,
+      "speech_dur": 3.582,
+      "end": 3.932,
+      "pause_after": 0.3,
+      "phrases": [
+        {
+          "id": "p0_a",
+          "beat": "b0_hook",
+          "berkas": 0,
+          "text": "Rahasia kelam Alaska",
+          "rel_start": 0.0,
+          "rel_end": 1.64,
+          "start": 0.35,
+          "end": 1.99
+        },
+        {
+          "id": "p0_b",
+          "beat": "b0_hook",
+          "berkas": 0,
+          "text": "yang tidak banyak diketahui dunia.",
+          "rel_start": 1.77,
+          "rel_end": 3.58,
+          "start": 2.12,
+          "end": 3.93
+        }
+      ]
+    },
+    {
+      "id": "b1_intro",
+      "berkas": 1,
+      "tag": "PEDALAMAN ES",
+      "file": "vo_gacrux/b1_intro.mp3",
+      "text": "Alaska terlihat seperti surga es yang tenang, tetapi di balik pegunungan, hutan luas, dan hamparan salju yang tidak berujung, tersimpan sejarah kelam yang jarang dibicarakan. Ada instalasi militer strategis, wilayah yang sangat sulit dijangkau, dan ribuan orang yang menghilang di alam liarnya.",
+      "start": 4.232,
+      "speech_dur": 16.929,
+      "end": 21.161,
+      "pause_after": 0.32,
+      "phrases": [
+        {
+          "id": "p1_a",
+          "beat": "b1_intro",
+          "berkas": 1,
+          "text": "Alaska terlihat seperti surga es yang tenang,",
+          "rel_start": 0.0,
+          "rel_end": 2.75,
+          "start": 4.232,
+          "end": 6.982
+        },
+        {
+          "id": "p1_b",
+          "beat": "b1_intro",
+          "berkas": 1,
+          "text": "tetapi di balik pegunungan, hutan luas, dan hamparan salju yang tidak berujung,",
+          "rel_start": 2.94,
+          "rel_end": 7.53,
+          "start": 7.172,
+          "end": 11.762
+        },
+        {
+          "id": "p1_c",
+          "beat": "b1_intro",
+          "berkas": 1,
+          "text": "tersimpan sejarah kelam yang jarang dibicarakan.",
+          "rel_start": 7.71,
+          "rel_end": 10.25,
+          "start": 11.942,
+          "end": 14.482
+        },
+        {
+          "id": "p1_d",
+          "beat": "b1_intro",
+          "berkas": 1,
+          "text": "Ada instalasi militer strategis,",
+          "rel_start": 10.43,
+          "rel_end": 12.35,
+          "start": 14.662,
+          "end": 16.582
+        },
+        {
+          "id": "p1_e",
+          "beat": "b1_intro",
+          "berkas": 1,
+          "text": "wilayah yang sangat sulit dijangkau,",
+          "rel_start": 12.54,
+          "rel_end": 14.26,
+          "start": 16.772,
+          "end": 18.492
+        },
+        {
+          "id": "p1_f",
+          "beat": "b1_intro",
+          "berkas": 1,
+          "text": "dan ribuan orang yang menghilang di alam liarnya.",
+          "rel_start": 14.46,
+          "rel_end": 16.85,
+          "start": 18.692,
+          "end": 21.082
+        }
+      ]
+    },
+    {
+      "id": "b2_scale",
+      "berkas": 2,
+      "tag": "SKALA WILAYAH",
+      "file": "vo_gacrux/b2_scale.mp3",
+      "text": "Alaska adalah negara bagian terbesar di Amerika Serikat. Namun sebagian wilayahnya begitu terpencil hingga manusia bisa berada ratusan kilometer dari pemukiman terdekat.",
+      "start": 21.481,
+      "speech_dur": 10.22,
+      "end": 31.701,
+      "pause_after": 0.32,
+      "phrases": [
+        {
+          "id": "p2_a",
+          "beat": "b2_scale",
+          "berkas": 2,
+          "text": "Alaska adalah negara bagian terbesar di Amerika Serikat.",
+          "rel_start": 0.0,
+          "rel_end": 3.37,
+          "start": 21.481,
+          "end": 24.851
+        },
+        {
+          "id": "p2_b",
+          "beat": "b2_scale",
+          "berkas": 2,
+          "text": "Namun sebagian wilayahnya begitu terpencil",
+          "rel_start": 3.55,
+          "rel_end": 6.13,
+          "start": 25.031,
+          "end": 27.611
+        },
+        {
+          "id": "p2_c",
+          "beat": "b2_scale",
+          "berkas": 2,
+          "text": "hingga manusia bisa berada ratusan kilometer dari pemukiman terdekat.",
+          "rel_start": 6.32,
+          "rel_end": 10.15,
+          "start": 27.801,
+          "end": 31.631
+        }
+      ]
+    },
+    {
+      "id": "b3_coldwar",
+      "berkas": 3,
+      "tag": "PERANG DINGIN · BERING",
+      "file": "vo_gacrux/b3_coldwar.mp3",
+      "text": "Selama Perang Dingin, kedekatan Alaska dengan Rusia menjadikannya wilayah penting dalam strategi pertahanan Amerika Serikat. Di balik keindahan alamnya, Alaska menyimpan sejarah operasi militer dan pengawasan yang berkaitan dengan ketegangan antara dua kekuatan dunia.",
+      "start": 32.021,
+      "speech_dur": 16.052,
+      "end": 48.073,
+      "pause_after": 0.34,
+      "phrases": [
+        {
+          "id": "p3_a",
+          "beat": "b3_coldwar",
+          "berkas": 3,
+          "text": "Selama Perang Dingin,",
+          "rel_start": 0.0,
+          "rel_end": 1.33,
+          "start": 32.021,
+          "end": 33.351
+        },
+        {
+          "id": "p3_b",
+          "beat": "b3_coldwar",
+          "berkas": 3,
+          "text": "kedekatan Alaska dengan Rusia menjadikannya wilayah penting dalam strategi pertahanan Amerika Serikat.",
+          "rel_start": 1.52,
+          "rel_end": 7.44,
+          "start": 33.541,
+          "end": 39.461
+        },
+        {
+          "id": "p3_c",
+          "beat": "b3_coldwar",
+          "berkas": 3,
+          "text": "Di balik keindahan alamnya,",
+          "rel_start": 7.61,
+          "rel_end": 9.3,
+          "start": 39.631,
+          "end": 41.321
+        },
+        {
+          "id": "p3_d",
+          "beat": "b3_coldwar",
+          "berkas": 3,
+          "text": "Alaska menyimpan sejarah operasi militer dan pengawasan yang berkaitan dengan ketegangan antara dua kekuatan dunia.",
+          "rel_start": 9.48,
+          "rel_end": 16.0,
+          "start": 41.501,
+          "end": 48.021
+        }
+      ]
+    },
+    {
+      "id": "b4_wild",
+      "berkas": 4,
+      "tag": "CUACA EKSTREM",
+      "file": "vo_gacrux/b4_wild.mp3",
+      "text": "Namun sisi paling misterius Alaska bukan hanya sejarah militernya, melainkan alam liarnya yang ekstrem. Hutan lebat, pegunungan terpencil, suhu yang bisa turun drastis, dan cuaca yang berubah tiba-tiba menjadikan perjalanan di wilayah ini sangat berbahaya. Banyak orang menghadapi risiko tersesat, mengalami kecelakaan, atau tidak mampu bertahan menghadapi kondisi alam.",
+      "start": 48.413,
+      "speech_dur": 25.13,
+      "end": 73.543,
+      "pause_after": 0.34,
+      "phrases": [
+        {
+          "id": "p4_a",
+          "beat": "b4_wild",
+          "berkas": 4,
+          "text": "Namun sisi paling misterius Alaska bukan hanya sejarah militernya,",
+          "rel_start": 0.0,
+          "rel_end": 4.86,
+          "start": 48.413,
+          "end": 53.273
+        },
+        {
+          "id": "p4_b",
+          "beat": "b4_wild",
+          "berkas": 4,
+          "text": "melainkan alam liarnya yang ekstrem.",
+          "rel_start": 5.06,
+          "rel_end": 7.54,
+          "start": 53.473,
+          "end": 55.953
+        },
+        {
+          "id": "p4_c",
+          "beat": "b4_wild",
+          "berkas": 4,
+          "text": "Hutan lebat, pegunungan terpencil,",
+          "rel_start": 7.72,
+          "rel_end": 10.08,
+          "start": 56.133,
+          "end": 58.493
+        },
+        {
+          "id": "p4_d",
+          "beat": "b4_wild",
+          "berkas": 4,
+          "text": "suhu yang bisa turun drastis, dan cuaca yang berubah tiba-tiba",
+          "rel_start": 10.4,
+          "rel_end": 14.43,
+          "start": 58.813,
+          "end": 62.843
+        },
+        {
+          "id": "p4_e",
+          "beat": "b4_wild",
+          "berkas": 4,
+          "text": "menjadikan perjalanan di wilayah ini sangat berbahaya.",
+          "rel_start": 14.71,
+          "rel_end": 17.92,
+          "start": 63.123,
+          "end": 66.333
+        },
+        {
+          "id": "p4_f",
+          "beat": "b4_wild",
+          "berkas": 4,
+          "text": "Banyak orang menghadapi risiko tersesat, mengalami kecelakaan, atau tidak mampu bertahan menghadapi kondisi alam.",
+          "rel_start": 18.09,
+          "rel_end": 24.85,
+          "start": 66.503,
+          "end": 73.263
+        }
+      ]
+    },
+    {
+      "id": "b5_missing",
+      "berkas": 5,
+      "tag": "SEGITIGA ALASKA",
+      "file": "vo_gacrux/b5_missing.mp3",
+      "text": "Alaska juga dikenal memiliki tingkat laporan orang hilang yang tinggi dibandingkan banyak wilayah lain di Amerika Serikat. Dan inilah yang membuat Alaska begitu menarik sekaligus mengerikan. Di tempat yang terlihat begitu indah, manusia bisa menghilang tanpa meninggalkan banyak petunjuk.",
+      "start": 73.883,
+      "speech_dur": 15.947,
+      "end": 89.83,
+      "pause_after": 0.34,
+      "phrases": [
+        {
+          "id": "p5_a",
+          "beat": "b5_missing",
+          "berkas": 5,
+          "text": "Alaska juga dikenal memiliki tingkat laporan orang hilang yang tinggi dibandingkan banyak wilayah lain di Amerika Serikat.",
+          "rel_start": 0.0,
+          "rel_end": 6.61,
+          "start": 73.883,
+          "end": 80.493
+        },
+        {
+          "id": "p5_b",
+          "beat": "b5_missing",
+          "berkas": 5,
+          "text": "Dan inilah yang membuat Alaska begitu menarik sekaligus mengerikan.",
+          "rel_start": 6.8,
+          "rel_end": 10.64,
+          "start": 80.683,
+          "end": 84.523
+        },
+        {
+          "id": "p5_c",
+          "beat": "b5_missing",
+          "berkas": 5,
+          "text": "Di tempat yang terlihat begitu indah,",
+          "rel_start": 10.82,
+          "rel_end": 12.69,
+          "start": 84.703,
+          "end": 86.573
+        },
+        {
+          "id": "p5_d",
+          "beat": "b5_missing",
+          "berkas": 5,
+          "text": "manusia bisa menghilang tanpa meninggalkan banyak petunjuk.",
+          "rel_start": 12.89,
+          "rel_end": 15.947,
+          "start": 86.773,
+          "end": 89.83
+        }
+      ]
+    },
+    {
+      "id": "b6_ending",
+      "berkas": 6,
+      "tag": "HORIZON ARKTIK",
+      "file": "vo_gacrux/b6_ending.mp3",
+      "text": "Alaska bukan sekadar tanah es di ujung Amerika. Ia adalah wilayah tempat keindahan, sejarah geopolitik, dan bahaya alam hidup berdampingan. Dan mungkin, rahasia terbesarnya bukanlah sesuatu yang sengaja disembunyikan manusia, melainkan sesuatu yang sampai sekarang belum berhasil ditemukan manusia.",
+      "start": 90.17,
+      "speech_dur": 17.97,
+      "end": 108.14,
+      "pause_after": 1.25,
+      "phrases": [
+        {
+          "id": "p6_a",
+          "beat": "b6_ending",
+          "berkas": 6,
+          "text": "Alaska bukan sekadar tanah es di ujung Amerika.",
+          "rel_start": 0.0,
+          "rel_end": 2.79,
+          "start": 90.17,
+          "end": 92.96
+        },
+        {
+          "id": "p6_b",
+          "beat": "b6_ending",
+          "berkas": 6,
+          "text": "Ia adalah wilayah tempat keindahan, sejarah geopolitik, dan bahaya alam hidup berdampingan.",
+          "rel_start": 2.96,
+          "rel_end": 8.87,
+          "start": 93.13,
+          "end": 99.04
+        },
+        {
+          "id": "p6_c",
+          "beat": "b6_ending",
+          "berkas": 6,
+          "text": "Dan mungkin, rahasia terbesarnya bukanlah sesuatu yang sengaja disembunyikan manusia,",
+          "rel_start": 9.05,
+          "rel_end": 13.62,
+          "start": 99.22,
+          "end": 103.79
+        },
+        {
+          "id": "p6_d",
+          "beat": "b6_ending",
+          "berkas": 6,
+          "text": "melainkan sesuatu yang sampai sekarang belum berhasil ditemukan manusia.",
+          "rel_start": 13.8,
+          "rel_end": 17.97,
+          "start": 103.97,
+          "end": 108.14
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p0_a",
+      "beat": "b0_hook",
+      "berkas": 0,
+      "text": "Rahasia kelam Alaska",
+      "rel_start": 0.0,
+      "rel_end": 1.64,
+      "start": 0.35,
+      "end": 1.99
+    },
+    {
+      "id": "p0_b",
+      "beat": "b0_hook",
+      "berkas": 0,
+      "text": "yang tidak banyak diketahui dunia.",
+      "rel_start": 1.77,
+      "rel_end": 3.58,
+      "start": 2.12,
+      "end": 3.93
+    },
+    {
+      "id": "p1_a",
+      "beat": "b1_intro",
+      "berkas": 1,
+      "text": "Alaska terlihat seperti surga es yang tenang,",
+      "rel_start": 0.0,
+      "rel_end": 2.75,
+      "start": 4.232,
+      "end": 6.982
+    },
+    {
+      "id": "p1_b",
+      "beat": "b1_intro",
+      "berkas": 1,
+      "text": "tetapi di balik pegunungan, hutan luas, dan hamparan salju yang tidak berujung,",
+      "rel_start": 2.94,
+      "rel_end": 7.53,
+      "start": 7.172,
+      "end": 11.762
+    },
+    {
+      "id": "p1_c",
+      "beat": "b1_intro",
+      "berkas": 1,
+      "text": "tersimpan sejarah kelam yang jarang dibicarakan.",
+      "rel_start": 7.71,
+      "rel_end": 10.25,
+      "start": 11.942,
+      "end": 14.482
+    },
+    {
+      "id": "p1_d",
+      "beat": "b1_intro",
+      "berkas": 1,
+      "text": "Ada instalasi militer strategis,",
+      "rel_start": 10.43,
+      "rel_end": 12.35,
+      "start": 14.662,
+      "end": 16.582
+    },
+    {
+      "id": "p1_e",
+      "beat": "b1_intro",
+      "berkas": 1,
+      "text": "wilayah yang sangat sulit dijangkau,",
+      "rel_start": 12.54,
+      "rel_end": 14.26,
+      "start": 16.772,
+      "end": 18.492
+    },
+    {
+      "id": "p1_f",
+      "beat": "b1_intro",
+      "berkas": 1,
+      "text": "dan ribuan orang yang menghilang di alam liarnya.",
+      "rel_start": 14.46,
+      "rel_end": 16.85,
+      "start": 18.692,
+      "end": 21.082
+    },
+    {
+      "id": "p2_a",
+      "beat": "b2_scale",
+      "berkas": 2,
+      "text": "Alaska adalah negara bagian terbesar di Amerika Serikat.",
+      "rel_start": 0.0,
+      "rel_end": 3.37,
+      "start": 21.481,
+      "end": 24.851
+    },
+    {
+      "id": "p2_b",
+      "beat": "b2_scale",
+      "berkas": 2,
+      "text": "Namun sebagian wilayahnya begitu terpencil",
+      "rel_start": 3.55,
+      "rel_end": 6.13,
+      "start": 25.031,
+      "end": 27.611
+    },
+    {
+      "id": "p2_c",
+      "beat": "b2_scale",
+      "berkas": 2,
+      "text": "hingga manusia bisa berada ratusan kilometer dari pemukiman terdekat.",
+      "rel_start": 6.32,
+      "rel_end": 10.15,
+      "start": 27.801,
+      "end": 31.631
+    },
+    {
+      "id": "p3_a",
+      "beat": "b3_coldwar",
+      "berkas": 3,
+      "text": "Selama Perang Dingin,",
+      "rel_start": 0.0,
+      "rel_end": 1.33,
+      "start": 32.021,
+      "end": 33.351
+    },
+    {
+      "id": "p3_b",
+      "beat": "b3_coldwar",
+      "berkas": 3,
+      "text": "kedekatan Alaska dengan Rusia menjadikannya wilayah penting dalam strategi pertahanan Amerika Serikat.",
+      "rel_start": 1.52,
+      "rel_end": 7.44,
+      "start": 33.541,
+      "end": 39.461
+    },
+    {
+      "id": "p3_c",
+      "beat": "b3_coldwar",
+      "berkas": 3,
+      "text": "Di balik keindahan alamnya,",
+      "rel_start": 7.61,
+      "rel_end": 9.3,
+      "start": 39.631,
+      "end": 41.321
+    },
+    {
+      "id": "p3_d",
+      "beat": "b3_coldwar",
+      "berkas": 3,
+      "text": "Alaska menyimpan sejarah operasi militer dan pengawasan yang berkaitan dengan ketegangan antara dua kekuatan dunia.",
+      "rel_start": 9.48,
+      "rel_end": 16.0,
+      "start": 41.501,
+      "end": 48.021
+    },
+    {
+      "id": "p4_a",
+      "beat": "b4_wild",
+      "berkas": 4,
+      "text": "Namun sisi paling misterius Alaska bukan hanya sejarah militernya,",
+      "rel_start": 0.0,
+      "rel_end": 4.86,
+      "start": 48.413,
+      "end": 53.273
+    },
+    {
+      "id": "p4_b",
+      "beat": "b4_wild",
+      "berkas": 4,
+      "text": "melainkan alam liarnya yang ekstrem.",
+      "rel_start": 5.06,
+      "rel_end": 7.54,
+      "start": 53.473,
+      "end": 55.953
+    },
+    {
+      "id": "p4_c",
+      "beat": "b4_wild",
+      "berkas": 4,
+      "text": "Hutan lebat, pegunungan terpencil,",
+      "rel_start": 7.72,
+      "rel_end": 10.08,
+      "start": 56.133,
+      "end": 58.493
+    },
+    {
+      "id": "p4_d",
+      "beat": "b4_wild",
+      "berkas": 4,
+      "text": "suhu yang bisa turun drastis, dan cuaca yang berubah tiba-tiba",
+      "rel_start": 10.4,
+      "rel_end": 14.43,
+      "start": 58.813,
+      "end": 62.843
+    },
+    {
+      "id": "p4_e",
+      "beat": "b4_wild",
+      "berkas": 4,
+      "text": "menjadikan perjalanan di wilayah ini sangat berbahaya.",
+      "rel_start": 14.71,
+      "rel_end": 17.92,
+      "start": 63.123,
+      "end": 66.333
+    },
+    {
+      "id": "p4_f",
+      "beat": "b4_wild",
+      "berkas": 4,
+      "text": "Banyak orang menghadapi risiko tersesat, mengalami kecelakaan, atau tidak mampu bertahan menghadapi kondisi alam.",
+      "rel_start": 18.09,
+      "rel_end": 24.85,
+      "start": 66.503,
+      "end": 73.263
+    },
+    {
+      "id": "p5_a",
+      "beat": "b5_missing",
+      "berkas": 5,
+      "text": "Alaska juga dikenal memiliki tingkat laporan orang hilang yang tinggi dibandingkan banyak wilayah lain di Amerika Serikat.",
+      "rel_start": 0.0,
+      "rel_end": 6.61,
+      "start": 73.883,
+      "end": 80.493
+    },
+    {
+      "id": "p5_b",
+      "beat": "b5_missing",
+      "berkas": 5,
+      "text": "Dan inilah yang membuat Alaska begitu menarik sekaligus mengerikan.",
+      "rel_start": 6.8,
+      "rel_end": 10.64,
+      "start": 80.683,
+      "end": 84.523
+    },
+    {
+      "id": "p5_c",
+      "beat": "b5_missing",
+      "berkas": 5,
+      "text": "Di tempat yang terlihat begitu indah,",
+      "rel_start": 10.82,
+      "rel_end": 12.69,
+      "start": 84.703,
+      "end": 86.573
+    },
+    {
+      "id": "p5_d",
+      "beat": "b5_missing",
+      "berkas": 5,
+      "text": "manusia bisa menghilang tanpa meninggalkan banyak petunjuk.",
+      "rel_start": 12.89,
+      "rel_end": 15.947,
+      "start": 86.773,
+      "end": 89.83
+    },
+    {
+      "id": "p6_a",
+      "beat": "b6_ending",
+      "berkas": 6,
+      "text": "Alaska bukan sekadar tanah es di ujung Amerika.",
+      "rel_start": 0.0,
+      "rel_end": 2.79,
+      "start": 90.17,
+      "end": 92.96
+    },
+    {
+      "id": "p6_b",
+      "beat": "b6_ending",
+      "berkas": 6,
+      "text": "Ia adalah wilayah tempat keindahan, sejarah geopolitik, dan bahaya alam hidup berdampingan.",
+      "rel_start": 2.96,
+      "rel_end": 8.87,
+      "start": 93.13,
+      "end": 99.04
+    },
+    {
+      "id": "p6_c",
+      "beat": "b6_ending",
+      "berkas": 6,
+      "text": "Dan mungkin, rahasia terbesarnya bukanlah sesuatu yang sengaja disembunyikan manusia,",
+      "rel_start": 9.05,
+      "rel_end": 13.62,
+      "start": 99.22,
+      "end": 103.79
+    },
+    {
+      "id": "p6_d",
+      "beat": "b6_ending",
+      "berkas": 6,
+      "text": "melainkan sesuatu yang sampai sekarang belum berhasil ditemukan manusia.",
+      "rel_start": 13.8,
+      "rel_end": 17.97,
+      "start": 103.97,
+      "end": 108.14
+    }
+  ]
+}
