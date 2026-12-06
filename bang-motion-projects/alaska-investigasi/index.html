@@ -460,18 +460,18 @@ html,body{margin:0;height:100%;background:#020408;overflow:hidden}
     </div>
 
     <!-- SHOT 15 (p3_d): Cold War Evidence Board (Real USAF BMEWS Photo + DEW Line Dossier) -->
-    <div class="evCard bw red" id="evBmews" style="left:64px;top:225px;width:620px;height:445px;transform:rotate(-2deg)">
+    <div class="evCard bw red" id="evBmews" style="left:64px;top:212px;width:620px;height:422px;transform:rotate(-1.8deg)">
       <div class="evPin"></div>
       <img src="assets/pd_usaf_bmews_radar.jpg" alt="">
       <div class="evFoot"><span style="color:var(--vox)">RADAR BMEWS DR-1</span><span>CLEAR AFB · USAF ARCHIVE</span></div>
     </div>
-    <div class="dossier" id="dosColdWar" style="right:64px;top:620px;width:820px;transform:rotate(1.4deg)">
+    <div class="dossier" id="dosColdWar" style="right:64px;top:672px;width:840px;transform:rotate(1.2deg)">
       <div class="dosTop"><span>DEW LINE &amp; NORAD · ARKTIK</span><span style="color:#B91C1C">OPERASI PENGAWASAN</span></div>
       <div class="dosTitle">DETEKSI DINI PERBATASAN SOVIET</div>
       <div class="dosRow">JARAK SELAT BERING · <span class="redact">88 KILOMETER DARI RUSIA</span></div>
       <div class="dosRow">FUNGSI · RADAR PENCEGATAN &amp; PERINGATAN RUDAL NUKLIR</div>
     </div>
-    <div class="stamp paper" id="stDew" style="right:110px;top:790px">PENGAWASAN ARKTIK</div>
+    <div class="stamp paper" id="stDew" style="right:96px;top:918px">PENGAWASAN ARKTIK</div>
 
     <!-- SHOT 19 (p4_d): Live Arctic Temperature Drop Chart (+4°C -> -45°C!) -->
     <div class="dataPanel" id="dpTempChart" style="left:72px;top:225px;width:936px">
@@ -670,8 +670,8 @@ renderer.setPixelRatio(1);
 const scene3D=new THREE.Scene();
 const cam3D=new THREE.PerspectiveCamera(40,W/H,0.1,100);
 
-// 140x140 Displaced Topographic Mesh covering Chukotka (Russia) + Bering Strait + Full Alaska
-const terrainGeo=new THREE.PlaneGeometry(14,14,140,140);
+// 96x96 Displaced Topographic Mesh covering Chukotka (Russia) + Bering Strait + Full Alaska (crisp & fast!)
+const terrainGeo=new THREE.PlaneGeometry(14,14,96,96);
 terrainGeo.rotateX(-Math.PI/2);
 
 const terrainMat=new THREE.ShaderMaterial({
@@ -729,10 +729,12 @@ const terrainMat=new THREE.ShaderMaterial({
       float gridLine = 1.0 - clamp(min(g.x, g.y), 0.0, 1.0);
       oceanCol += vec3(0.05, 0.14, 0.22) * gridLine * 0.42;
 
-      // Region masks: Alaska > 0.80, Russia ~ 0.50..0.75, Canada ~ 0.15..0.42
-      float isAlaska = smoothstep(0.78, 0.90, vReg);
-      float isRussia = smoothstep(0.45, 0.56, vReg) * (1.0 - isAlaska);
-      float isCanada = smoothstep(0.15, 0.28, vReg) * (1.0 - smoothstep(0.42, 0.50, vReg));
+      // Clean region separation split strictly at Bering Strait Date Line (suv.x = 0.402) — zero red edge bleed!
+      float westSide = 1.0 - smoothstep(0.396, 0.408, suv.x);
+      float eastSide = 1.0 - westSide;
+      float isAlaska = smoothstep(0.55, 0.78, vReg) * eastSide;
+      float isRussia = smoothstep(0.35, 0.52, vReg) * westSide;
+      float isCanada = smoothstep(0.14, 0.28, vReg) * (1.0 - smoothstep(0.45, 0.60, vReg)) * eastSide;
       float isLand = clamp(isAlaska + isRussia + isCanada, 0.0, 1.0);
 
       // Alaska terrain palette: Arctic Tactical Slate -> Snow Peaks (shifts to Crimson in Mode 2)
@@ -762,9 +764,12 @@ const terrainMat=new THREE.ShaderMaterial({
 
       vec3 col = mix(oceanCol, landCol, isLand);
 
-      // Luminous Coastline Rim Light
-      vec3 coastCol = isRussia > 0.4 ? mix(vec3(0.35,0.45,0.58), vec3(0.98,0.28,0.34), uRussiaGlow)
-                                     : mix(vec3(0.28,0.82,0.99), vec3(0.98,0.32,0.38), uTriGlow);
+      // Luminous Coastline Rim Light (strictly split by Bering Strait — crisp cyan on Alaska, crimson on Russia!)
+      vec3 coastCol = mix(
+        mix(vec3(0.28,0.82,0.99), vec3(0.98,0.32,0.38), uTriGlow),
+        mix(vec3(0.35,0.45,0.58), vec3(0.98,0.28,0.34), uRussiaGlow),
+        westSide
+      );
       col += coastCol * vCoast * 0.78;
 
       // Smooth outer radial fade so terrain floats cleanly in obsidian space
@@ -826,11 +831,11 @@ dewLine3D.visible=false;
 scene3D.add(dewLine3D);
 
 function makePulseRing(pos, colorHex){
-  const rg=new THREE.RingGeometry(0.18,0.25,40);
+  const rg=new THREE.RingGeometry(0.228,0.244,48);
   rg.rotateX(-Math.PI/2);
-  const rm=new THREE.MeshBasicMaterial({color:colorHex,transparent:true,opacity:0.85,side:THREE.DoubleSide});
+  const rm=new THREE.MeshBasicMaterial({color:colorHex,transparent:true,opacity:0.72,side:THREE.DoubleSide});
   const m=new THREE.Mesh(rg,rm);
-  m.position.copy(pos);m.position.y+=0.15;
+  m.position.copy(pos);m.position.y+=0.16;
   m.visible=false;
   scene3D.add(m);
   return m;
@@ -951,7 +956,7 @@ function render3D(t){
     }
     renderer.render(scene3D,cam3D);
 
-    pinLabel('#lblAnc','#cAnc','#lAnc','#bAnc','#tAnc',P3.anchorage, 120, 68, 210, 40, lt>0.4);
+    pinLabel('#lblAnc','#cAnc','#lAnc','#bAnc','#tAnc',P3.anchorage, 125, -72, 210, 40, lt>0.4 && t<T.p2_b);
     pinLabel('#lblInt','#cInt','#lInt','#bInt','#tInt',P3.remote, -60, -88, 320, 44, t>=T.p2_c+0.25);
 
   }else if(t>=T.s3+1.0 && t<T.p3_c+0.45){
@@ -965,10 +970,10 @@ function render3D(t){
     terrainMat.uniforms.uRussiaGlow.value=0.92;
     terrainMat.uniforms.uTriGlow.value=0.0;
 
-    // Sweeping tactical camera locking directly over the 88 KM Bering Strait!
-    const ang=u*0.34;
-    cam3D.position.set(-1.1 + Math.sin(ang)*1.8, 9.4 - u*1.5, 6.2 - u*1.1);
-    cam3D.lookAt(-0.4, -1.6, -2.0);
+    // Sweeping tactical camera framing BOTH Russia (Chukotka) & Alaska across the 88 KM Bering Strait!
+    const ang=u*0.28;
+    cam3D.position.set(-1.3 + Math.sin(ang)*1.4, 11.4 - u*1.3, 7.6 - u*0.9);
+    cam3D.lookAt(-0.7, -1.6, -2.0);
     cam3D.updateMatrixWorld();
 
     bRus.visible=true;bDew.visible=true;
@@ -982,15 +987,15 @@ function render3D(t){
     dewRings.forEach((rm,i)=>{
       rm.visible=true;
       const q=(t*0.65+i*0.25)%1;
-      rm.scale.setScalar(0.8+q*5.8);
-      rm.material.opacity=(1-q)*0.85;
+      rm.scale.setScalar(0.8+q*5.2);
+      rm.material.opacity=(1-q)*0.72;
     });
     renderer.render(scene3D,cam3D);
 
-    pinLabel('#lblRus','#cRus',null,'#bRus','#tRus',P3.chukotka, -30, -86, 230, 44, t>=T.p3_b+0.1);
-    pinLabel('#lblDew','#cDew',null,'#bDew','#tDew',P3.clear_afs, 75, 76, 268, 42, t>=T.p3_b+0.3);
+    pinLabel('#lblRus','#cRus',null,'#bRus','#tRus',P3.chukotka, -50, 96, 230, 44, t>=T.p3_b+0.1);
+    pinLabel('#lblDew','#cDew',null,'#bDew','#tDew',P3.clear_afs, 65, 86, 268, 42, t>=T.p3_b+0.3);
     const midBer=P3.bering_us.clone().lerp(P3.bering_ru,0.5);
-    pinLabel('#lblBering',null,null,'#bBer','#tBer',midBer, 0, -135, 290, 50, t>=T.p3_b+0.4);
+    pinLabel('#lblBering',null,null,'#bBer','#tBer',midBer, 65, -175, 290, 50, t>=T.p3_b+0.4);
 
   }else if(t>=T.s5-0.15 && t<T.p5_c+0.25){
     // =========================================================================
@@ -1003,10 +1008,10 @@ function render3D(t){
     terrainMat.uniforms.uRussiaGlow.value=0.0;
     terrainMat.uniforms.uTriGlow.value=0.92;
 
-    // Dramatic angled orbit framing Utqiaġvik -> Anchorage -> Juneau in the upper half!
-    const ang=u*0.26;
-    cam3D.position.set(2.5 + Math.sin(ang)*1.8, 10.6 - u*1.0, 8.8 - u*0.8);
-    cam3D.lookAt(2.4, -2.5, -0.4);
+    // Dramatic angled orbit framing Utqiaġvik -> Anchorage -> Juneau cleanly ABOVE the 16.000+ card!
+    const ang=u*0.24;
+    cam3D.position.set(2.5 + Math.sin(ang)*1.6, 11.4 - u*0.9, 9.2 - u*0.7);
+    cam3D.lookAt(2.4, -2.9, -0.4);
     cam3D.updateMatrixWorld();
 
     bUtq.visible=true;bAnc.visible=true;bJun.visible=true;
@@ -1018,15 +1023,15 @@ function render3D(t){
     triRings.forEach((rm,i)=>{
       rm.visible=true;
       const q=(t*0.72+i*0.5)%1;
-      rm.scale.setScalar(0.9+q*5.2);
-      rm.material.opacity=(1-q)*0.88;
+      rm.scale.setScalar(0.9+q*4.8);
+      rm.material.opacity=(1-q)*0.72;
     });
     renderer.render(scene3D,cam3D);
 
     const showPins=lt>0.35 && t<T.p5_b-0.1; // Hide map pins cleanly when Unsolved Dossier slides in at p5_b!
     pinLabel('#lblUtq','#cUtq',null,'#bUtq','#tUtq',P3.utqiagvik, 0, -56, 232, 38, showPins);
-    pinLabel('#lblAnc','#cAnc',null,'#bAnc','#tAnc',P3.anchorage, -110, 48, 210, 40, showPins);
-    pinLabel('#lblJun','#cJun',null,'#bJun','#tJun',P3.juneau, 40, 52, 160, 38, showPins);
+    pinLabel('#lblAnc','#cAnc',null,'#bAnc','#tAnc',P3.anchorage, -135, -56, 210, 40, showPins);
+    pinLabel('#lblJun','#cJun',null,'#bJun','#tJun',P3.juneau, -10, -58, 160, 38, showPins);
     if(showPins){
       const sc=to2D(P3.triCenter);
       $('#lblTriCenter').setAttribute('opacity','1');
