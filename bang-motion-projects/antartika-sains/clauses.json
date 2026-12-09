@@ -1,0 +1,80 @@
+{
+  "beats": [
+    {
+      "id": "b0_hook",
+      "berkas": 0,
+      "tag": "ANTARTIKA · 90 JUTA TAHUN LALU",
+      "pause_after": 0.30,
+      "text": "Bagaimana benua paling dingin di Bumi dulunya bisa sejuk seperti Selandia Baru dan dipenuhi pepohonan?",
+      "clauses": [
+        {"id": "p0_a", "text": "Bagaimana benua paling dingin di Bumi"},
+        {"id": "p0_b", "text": "dulunya bisa sejuk seperti Selandia Baru"},
+        {"id": "p0_c", "text": "dan dipenuhi pepohonan?"}
+      ]
+    },
+    {
+      "id": "b1_drill",
+      "berkas": 1,
+      "tag": "EKSPEDISI PINE ISLAND · 2017",
+      "pause_after": 0.32,
+      "text": "Jawabannya ditemukan pada 2017. Tim peneliti internasional mengebor sedimen laut di dekat Gletser Pine Island, sekitar 900 kilometer dari Kutub Selatan, dan menemukan jaringan akar, serbuk sari, serta spora berumur 90 juta tahun yang terawetkan sempurna.",
+      "clauses": [
+        {"id": "p1_a", "text": "Jawabannya ditemukan pada 2017."},
+        {"id": "p1_b", "text": "Tim peneliti internasional mengebor sedimen laut di dekat Gletser Pine Island,"},
+        {"id": "p1_c", "text": "sekitar 900 kilometer dari Kutub Selatan,"},
+        {"id": "p1_d", "text": "dan menemukan jaringan akar, serbuk sari, serta spora"},
+        {"id": "p1_e", "text": "berumur 90 juta tahun yang terawetkan sempurna."}
+      ]
+    },
+    {
+      "id": "b2_forest",
+      "berkas": 2,
+      "tag": "HUTAN ZAMAN KAPUR",
+      "pause_after": 0.34,
+      "text": "Temuan itu membuktikan bahwa pada zaman Kapur, Antartika Barat tidak tertutup es—melainkan hutan hujan berawa dengan suhu rata-rata sekitar 12 derajat Celsius, meski tetap mengalami empat bulan malam kutub tanpa matahari.",
+      "clauses": [
+        {"id": "p2_a", "text": "Temuan itu membuktikan bahwa pada zaman Kapur,"},
+        {"id": "p2_b", "text": "Antartika Barat tidak tertutup es—"},
+        {"id": "p2_c", "text": "melainkan hutan hujan berawa"},
+        {"id": "p2_d", "text": "dengan suhu rata-rata sekitar 12 derajat Celsius,"},
+        {"id": "p2_e", "text": "meski tetap mengalami empat bulan malam kutub tanpa matahari."}
+      ]
+    },
+    {
+      "id": "b3_why",
+      "berkas": 3,
+      "tag": "PERUBAHAN IKLIM EKSTREM",
+      "pause_after": 0.28,
+      "text": "Lalu, kenapa benua hijau ini berubah jadi gurun es?",
+      "clauses": [
+        {"id": "p3_q1", "text": "Lalu, kenapa benua hijau ini"},
+        {"id": "p3_q2", "text": "berubah jadi gurun es?"}
+      ]
+    },
+    {
+      "id": "b3_drake",
+      "berkas": 3,
+      "tag": "SELAT DRAKE · 34 JUTA TAHUN LALU",
+      "pause_after": 0.32,
+      "text": "Sekitar 34 juta tahun lalu, kadar karbon dioksida Bumi turun drastis. Di saat bersamaan, pergeseran lempeng memisahkan Amerika Selatan dari Antartika—membuka Selat Drake dan memicu arus laut dingin yang mengelilingi kutub.",
+      "clauses": [
+        {"id": "p3_co2_a", "text": "Sekitar 34 juta tahun lalu,"},
+        {"id": "p3_co2_b", "text": "kadar karbon dioksida Bumi turun drastis."},
+        {"id": "p3_plate", "text": "Di saat bersamaan, pergeseran lempeng memisahkan Amerika Selatan dari Antartika—"},
+        {"id": "p3_drake", "text": "membuka Selat Drake"},
+        {"id": "p3_acc", "text": "dan memicu arus laut dingin yang mengelilingi kutub."}
+      ]
+    },
+    {
+      "id": "b4_freeze",
+      "berkas": 4,
+      "tag": "ISOLASI TERMAL · HINGGA KINI",
+      "pause_after": 1.30,
+      "text": "Terisolasi dari arus laut hangat tropis, Antartika pun membeku hingga hari ini.",
+      "clauses": [
+        {"id": "p4_a", "text": "Terisolasi dari arus laut hangat tropis,"},
+        {"id": "p4_b", "text": "Antartika pun membeku hingga hari ini."}
+      ]
+    }
+  ]
+}

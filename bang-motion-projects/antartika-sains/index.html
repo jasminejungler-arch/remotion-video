@@ -1,0 +1,1161 @@
+<!doctype html>
+<html lang="id">
+<!-- Made with the Bang Motion skill — Antartika, Benua Hijau yang Membeku: National Geographic / Nature Science Atlas Edition (9:16 YouTube) -->
+<head>
+<meta charset="utf-8">
+<title>Antartika, Benua Hijau yang Membeku — Science Atlas Edition (9:16)</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500;1,9..144,700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06131A;
+  --ink:#F4F8F9;
+  --mute:#9DB8C4;
+  --ice:#22D3EE;
+  --iceHi:#CFFAFE;
+  --em:#10B981;
+  --emHi:#A7F3D0;
+  --amber:#F59E0B;
+  --coral:#FB7185;
+  --ivory:#F6F3EB;
+  --ivoryInk:#10222A;
+}
+html,body{margin:0;height:100%;background:#02070B;overflow:hidden}
+#stage{
+  position:absolute;left:50%;top:50%;width:1080px;height:1920px;overflow:hidden;
+  background:var(--bg);font-family:"Space Grotesk",system-ui,sans-serif;color:var(--ink);
+}
+
+/* ========================================================================= */
+/* LAYER 1: FULL-BLEED NATGEO PHOTOGRAPHY & BEFORE/AFTER TIME-CURTAIN WIPE   */
+/* ========================================================================= */
+#photoStage{position:absolute;inset:0;z-index:2;overflow:hidden;background:#051017}
+.plate{
+  position:absolute;inset:-46px;width:1172px;height:2012px;opacity:0;
+  will-change:transform,opacity,filter;overflow:hidden;
+}
+.plate img{width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
+
+/* Signature Beat 1-3: Pixel-Aligned Frozen Cliff <-> Misty NZ Rainforest Curtain Wipe! */
+#wipeStage{position:absolute;inset:0;z-index:3;overflow:hidden;opacity:0;pointer-events:none}
+#wipeIce,#wipeForest{position:absolute;inset:-36px;width:1152px;height:1992px;overflow:hidden}
+#wipeIce img,#wipeForest img{width:100%;height:100%;object-fit:cover;display:block}
+#wipeForest{clip-path:inset(0 100% 0 0);will-change:clip-path}
+#wipeDivider{
+  position:absolute;top:0;bottom:0;left:0;width:6px;
+  background:linear-gradient(180deg,var(--iceHi),var(--em),var(--iceHi));
+  box-shadow:0 0 28px rgba(16,185,129,.95),0 0 60px rgba(34,211,238,.65);
+  transform:translateX(-10px);opacity:0;
+}
+#wipeHandle{
+  position:absolute;top:690px;left:-27px;width:60px;height:60px;border-radius:50%;
+  background:rgba(6,22,28,.92);border:3px solid var(--emHi);
+  display:flex;align-items:center;justify-content:center;
+  font-family:"JetBrains Mono",monospace;font-size:22px;font-weight:700;color:var(--emHi);
+  box-shadow:0 10px 28px rgba(0,0,0,.68);
+}
+.eraChip{
+  position:absolute;top:174px;padding:12px 22px;border-radius:999px;
+  font-family:"JetBrains Mono",monospace;font-size:20px;font-weight:700;letter-spacing:.07em;
+  backdrop-filter:blur(10px);box-shadow:0 14px 32px rgba(0,0,0,.48);white-space:nowrap;opacity:0;
+}
+#chipIce{left:64px;background:rgba(7,26,38,.86);border:2px solid rgba(34,211,238,.72);color:var(--iceHi)}
+#chipGreen{right:64px;background:rgba(6,34,26,.88);border:2px solid rgba(16,185,129,.78);color:var(--emHi)}
+
+/* ========================================================================= */
+/* LAYER 2: THREE.JS 3D SOUTH POLAR TECTONIC GLOBE & CIRCUMPOLAR VORTEX      */
+/* ========================================================================= */
+#glStage{
+  position:absolute;inset:0;width:1080px;height:1920px;z-index:4;
+  pointer-events:none;opacity:0;will-change:opacity;
+}
+#mapSvg{
+  position:absolute;inset:0;width:1080px;height:1920px;z-index:6;
+  pointer-events:none;opacity:0;overflow:visible;
+}
+
+/* ========================================================================= */
+/* LAYER 3: BESPOKE SCIENCE LAB & NATURAL HISTORY VISUAL MODULES             */
+/* (100% Distinct from Alaska — Zero Dossiers, Zero Stamps, Zero Pins!)      */
+/* ========================================================================= */
+#labLayer{position:absolute;inset:0;z-index:8;pointer-events:none}
+
+/* Beat 4: Clean Ivory Modern Scientific Journal Card (Nature 2020 Discovery!) */
+#journalCard{
+  position:absolute;left:76px;top:245px;width:928px;border-radius:18px;
+  background:var(--ivory);color:var(--ivoryInk);padding:34px 38px;box-sizing:border-box;
+  box-shadow:0 36px 76px rgba(0,0,0,.62),0 0 0 1px rgba(255,255,255,.5);
+  opacity:0;will-change:transform,opacity;
+}
+.jMast{
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:2px solid #D3CEC2;padding-bottom:14px;margin-bottom:20px;
+}
+.jLogo{
+  font-family:"Fraunces",Georgia,serif;font-weight:800;font-size:44px;
+  letter-spacing:-.02em;color:#0A2A2F;
+}
+.jMeta{
+  font-family:"JetBrains Mono",monospace;font-size:18px;font-weight:700;
+  color:#0F766E;letter-spacing:.08em;text-transform:uppercase;
+}
+.jHeadline{
+  font-family:"Fraunces",Georgia,serif;font-weight:800;font-size:52px;
+  line-height:1.06;color:#091B22;margin:0 0 18px;
+}
+.jGrid{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;padding-top:16px;
+  border-top:1px solid #DCD7CA;
+}
+.jStat b{
+  display:block;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:38px;color:#047857;
+}
+.jStat span{
+  display:block;font-family:"JetBrains Mono",monospace;font-size:16px;color:#475569;margin-top:2px;
+}
+
+/* Beat 5: Live Subsea Core Drilling Cross-Section (RV Polarstern + Stratigraphy SVG) */
+#drillModule{
+  position:absolute;left:64px;top:172px;width:952px;height:1010px;border-radius:20px;
+  overflow:hidden;border:2px solid rgba(34,211,238,.44);background:#05141E;
+  box-shadow:0 32px 68px rgba(0,0,0,.76);opacity:0;will-change:transform,opacity;
+}
+#drillTopPhoto{position:relative;width:100%;height:390px;overflow:hidden;border-bottom:3px solid var(--ice)}
+#drillTopPhoto img{width:100%;height:100%;object-fit:cover;display:block;filter:contrast(1.06) brightness(0.94)}
+.shipTag{
+  position:absolute;left:20px;top:20px;padding:8px 16px;border-radius:999px;
+  background:rgba(5,19,28,.88);border:1.5px solid var(--ice);
+  font-family:"JetBrains Mono",monospace;font-size:18px;font-weight:700;color:var(--iceHi);
+}
+#drillDepthReadout{
+  position:absolute;right:20px;bottom:18px;padding:8px 18px;border-radius:10px;
+  background:rgba(5,19,28,.90);border:1.5px solid rgba(250,204,21,.65);
+  font-family:"JetBrains Mono",monospace;font-size:22px;font-weight:700;color:#FDE68A;
+  font-variant-numeric:tabular-nums;
+}
+
+/* Beat 6: Polar Distance Compass Overlay (900 KM from South Pole!) */
+#poleArcCard{
+  position:absolute;left:64px;top:185px;width:952px;padding:24px 30px;box-sizing:border-box;
+  border-radius:18px;background:rgba(6,20,29,.86);backdrop-filter:blur(10px);
+  border:1.5px solid rgba(34,211,238,.50);box-shadow:0 24px 54px rgba(0,0,0,.68);
+  opacity:0;will-change:transform,opacity;
+}
+
+/* Beat 7: 3 Circular Optical Microscope Loupes over Macro Pollen & Roots! */
+.loupe{
+  position:absolute;width:278px;height:278px;border-radius:50%;
+  border:4px solid var(--emHi);box-shadow:0 0 0 8px rgba(16,185,129,.18),0 24px 50px rgba(0,0,0,.78);
+  background:radial-gradient(circle,rgba(16,185,129,.04) 55%,rgba(4,20,18,.58) 100%);
+  opacity:0;will-change:transform,opacity;
+}
+.loupe::before{
+  content:"";position:absolute;inset:14px;border-radius:50%;
+  border:1.5px dashed rgba(167,243,208,.65);
+}
+.loupeCross{
+  position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%);
+  border:1.5px solid rgba(253,230,138,.78);border-radius:50%;
+}
+.loupeLbl{
+  position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);
+  padding:8px 18px;border-radius:999px;background:rgba(5,24,20,.94);
+  border:2px solid var(--em);font-family:"JetBrains Mono",monospace;font-size:19px;
+  font-weight:700;color:var(--emHi);white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.72);
+}
+
+/* Beat 8: Specimen Dating Scale Capsule (90.000.000 TAHUN) */
+#ageCapsule{
+  position:absolute;left:76px;top:210px;width:928px;padding:24px 32px;box-sizing:border-box;
+  border-radius:18px;background:rgba(7,22,26,.88);backdrop-filter:blur(10px);
+  border:2px solid rgba(245,158,11,.62);box-shadow:0 24px 56px rgba(0,0,0,.74);
+  display:flex;justify-content:space-between;align-items:center;opacity:0;
+}
+
+/* Beat 10-12: Cretaceous Rainforest Glassmorphic Climate Cards (+12°C Circular Gauge!) */
+#iceFreePill{
+  position:absolute;left:76px;top:205px;padding:14px 26px;border-radius:999px;
+  background:rgba(6,28,22,.90);border:2px solid var(--em);
+  font-family:"JetBrains Mono",monospace;font-size:23px;font-weight:700;color:var(--emHi);
+  box-shadow:0 18px 40px rgba(0,0,0,.64);opacity:0;white-space:nowrap;
+}
+#climateDialCard{
+  position:absolute;right:68px;top:215px;width:360px;padding:24px;box-sizing:border-box;
+  border-radius:24px;background:rgba(6,24,22,.88);backdrop-filter:blur(12px);
+  border:2px solid rgba(16,185,129,.62);box-shadow:0 28px 60px rgba(0,0,0,.72);
+  text-align:center;opacity:0;will-change:transform,opacity;
+}
+
+/* Beat 13: 360° Polar Night 12-Month Solar Orbital Dial! */
+#polarNightDial{
+  position:absolute;left:50%;top:230px;width:540px;transform:translateX(-50%);
+  padding:26px 30px;box-sizing:border-box;border-radius:28px;
+  background:rgba(5,16,28,.86);backdrop-filter:blur(12px);
+  border:2px solid rgba(34,211,238,.52);box-shadow:0 32px 68px rgba(0,0,0,.78);
+  text-align:center;opacity:0;will-change:transform,opacity;
+}
+
+/* Beat 14: Centered Rhetorical Question Split Curtain (Breaks Visual Rhythm!) */
+#centerQuestionWrap{
+  position:absolute;inset:0;z-index:15;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;padding:0 88px;box-sizing:border-box;
+  text-align:center;opacity:0;pointer-events:none;
+}
+#qBackdrop{
+  position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(85% 65% at 50% 48%,rgba(6,24,32,.78) 0%,rgba(4,12,18,.94) 100%);
+}
+.qKicker{
+  font-family:"JetBrains Mono",monospace;font-size:22px;font-weight:700;letter-spacing:.16em;
+  color:var(--iceHi);padding:8px 22px;border-radius:999px;border:1.5px solid rgba(34,211,238,.60);
+  background:rgba(6,24,34,.82);margin-bottom:34px;text-transform:uppercase;
+}
+.qTitle{
+  font-family:"Fraunces",Georgia,serif;font-weight:800;font-style:italic;
+  font-size:94px;line-height:1.04;color:var(--ink);text-shadow:0 16px 40px rgba(0,0,0,.85);
+}
+
+/* Beat 15: Atmospheric CO2 Molecular Concentration Drop Chamber! */
+#co2Chamber{
+  position:absolute;left:72px;top:210px;width:936px;padding:28px 34px;box-sizing:border-box;
+  border-radius:22px;background:rgba(6,19,28,.90);backdrop-filter:blur(12px);
+  border:2px solid rgba(34,211,238,.55);box-shadow:0 32px 68px rgba(0,0,0,.78);
+  opacity:0;will-change:transform,opacity;
+}
+
+/* ========================================================================= */
+/* LAYER 4: ATMOSPHERE, POLLEN/FROST PARTICLES, TOP DEEP-TIME RAIL & TYPE    */
+/* ========================================================================= */
+#dimTop{
+  position:absolute;left:0;right:0;top:0;height:260px;pointer-events:none;z-index:10;
+  background:linear-gradient(180deg,rgba(4,12,18,.88) 0%,rgba(4,12,18,.42) 55%,transparent 100%);
+}
+#dimBot{
+  position:absolute;left:0;right:0;bottom:0;height:690px;pointer-events:none;z-index:10;
+  background:linear-gradient(0deg,rgba(4,12,18,.97) 0%,rgba(5,15,22,.84) 55%,transparent 100%);
+}
+#frostEdge{
+  position:absolute;inset:0;pointer-events:none;z-index:11;opacity:0;
+  box-shadow:inset 0 0 150px rgba(103,232,249,.55),inset 0 0 60px rgba(255,255,255,.35);
+}
+#fxCanvas{position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;z-index:12}
+
+/* TOP GEOLOGICAL DEEP-TIME SCRUBBER BAR (Unique to Science Atlas — Zero REC HUD!) */
+#timeRail{
+  position:absolute;left:54px;right:54px;top:40px;height:76px;pointer-events:none;z-index:22;
+  display:flex;flex-direction:column;justify-content:center;gap:10px;
+}
+#timeMeta{
+  display:flex;justify-content:space-between;align-items:center;
+  font-family:"JetBrains Mono",monospace;font-size:19px;font-weight:700;letter-spacing:.06em;
+  white-space:nowrap;
+}
+#eraLabel{color:var(--iceHi)}
+#eraTempPill{
+  padding:4px 14px;border-radius:999px;background:rgba(6,24,32,.90);
+  border:1.5px solid rgba(34,211,238,.65);color:var(--iceHi);font-variant-numeric:tabular-nums;
+}
+#railTrack{
+  position:relative;height:6px;border-radius:999px;background:rgba(255,255,255,.16);overflow:visible;
+}
+#railFill{
+  position:absolute;left:0;top:0;bottom:0;width:0%;border-radius:999px;
+  background:linear-gradient(90deg,var(--ice),var(--em),var(--amber),var(--ice));
+}
+#railDot{
+  position:absolute;top:50%;left:0%;width:16px;height:16px;border-radius:50%;
+  background:#FFF;border:3px solid var(--em);transform:translate(-50%,-50%);
+  box-shadow:0 0 16px rgba(16,185,129,.95);
+}
+
+/* EDITORIAL TYPOGRAPHY LAYER (Fraunces + Space Grotesk — Zero Vox Yellow Highlighters!) */
+#ui{position:absolute;inset:0;pointer-events:none;z-index:16}
+
+.lead{
+  position:absolute;left:80px;width:920px;font-family:"Space Grotesk",sans-serif;
+  font-weight:600;font-size:34px;line-height:1.24;letter-spacing:.01em;color:#C8E1EB;
+  opacity:0;text-shadow:0 6px 20px rgba(0,0,0,.88);
+}
+.head{
+  position:absolute;left:80px;width:920px;font-family:"Fraunces",Georgia,serif;
+  font-weight:800;font-size:74px;line-height:1.04;letter-spacing:-.015em;color:var(--ink);
+  opacity:0;text-shadow:0 12px 32px rgba(0,0,0,.92);
+}
+.head.sans{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:72px;letter-spacing:-.02em}
+.w{display:inline-block;white-space:nowrap;margin:0 .09em;opacity:0;will-change:transform,opacity}
+
+/* Botanical Emerald / Glacial Cyan Underline Sweep (Unique Science Signature!) */
+.ul{position:relative;display:inline-block;color:var(--emHi);padding-bottom:6px}
+.ul.ice{color:var(--iceHi)}
+.ul.amb{color:#FDE68A}
+.ul i{
+  position:absolute;left:0;right:0;bottom:2px;height:7px;border-radius:4px;
+  background:var(--em);transform:scaleX(0);transform-origin:0 50%;
+}
+.ul.ice i{background:var(--ice)}
+.ul.amb i{background:var(--amber)}
+
+/* Clean Scientific Source Footer */
+#srcBar{
+  position:absolute;left:80px;right:80px;bottom:44px;display:flex;justify-content:space-between;
+  font-family:"JetBrains Mono",monospace;font-size:17px;font-weight:600;letter-spacing:.07em;
+  color:rgba(200,225,235,.68);pointer-events:none;z-index:22;white-space:nowrap;
+}
+
+#vig{
+  position:absolute;inset:0;pointer-events:none;z-index:18;
+  background:radial-gradient(90% 82% at 50% 45%,transparent 54%,rgba(3,10,16,.58) 100%);
+}
+#dbg{
+  position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:none;gap:12px;
+  align-items:center;padding:10px 16px;border-radius:14px;background:rgba(14,16,22,.92);
+  color:#cfd5e3;font:14px system-ui;z-index:50;
+}
+#dbg input{width:340px}#dbg span{font-variant-numeric:tabular-nums;min-width:7ch}
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- ======================================================================= -->
+  <!-- LAYER 1: FULL-BLEED PHOTOGRAPHY PLATES + ALIGNED BEFORE/AFTER WIPE      -->
+  <!-- ======================================================================= -->
+  <div id="photoStage">
+    <div class="plate" id="plPine"><img src="assets/pine_island_glacier.jpg" alt="" style="filter:contrast(1.06) brightness(0.84)"></div>
+    <div class="plate" id="plMicro"><img src="assets/ant_micro_pollen.jpg" alt="" style="filter:contrast(1.10) brightness(0.88)"></div>
+    <div class="plate" id="plCore"><img src="assets/fossil_core_roots.jpg" alt="" style="filter:contrast(1.08) brightness(0.90)"></div>
+    <div class="plate" id="plForest"><img src="assets/cretaceous_antarctica.jpg" alt="" style="filter:contrast(1.06) saturate(1.08) brightness(0.88)"></div>
+    <div class="plate" id="plNight"><img src="assets/polar_night_forest.jpg" alt="" style="filter:contrast(1.08) brightness(0.88)"></div>
+    <div class="plate" id="plSplitBg"><img src="assets/ant_ice_desert_end.jpg" alt="" style="filter:contrast(1.10) brightness(0.54)"></div>
+    <div class="plate" id="plIceEnd"><img src="assets/ant_ice_desert_end.jpg" alt="" style="filter:contrast(1.08) brightness(0.86)"></div>
+  </div>
+
+  <!-- BEATS 1-3 (0.00..7.39s): PIXEL-ALIGNED FROZEN CLIFF <-> NZ RAINFOREST TIME-CURTAIN WIPE! -->
+  <div id="wipeStage">
+    <div id="wipeIce"><img src="assets/ant_frozen_cliff.jpg" alt=""></div>
+    <div id="wipeForest"><img src="assets/ant_nz_temperate.jpg" alt=""></div>
+    <div id="wipeDivider"><div id="wipeHandle">↔</div></div>
+    <div class="eraChip" id="chipIce">ANTARTIKA KINI · -49°C</div>
+    <div class="eraChip" id="chipGreen">90 JUTA THN LALU · +12°C</div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- LAYER 2: THREE.JS 3D SOUTH POLAR TECTONIC GLOBE & CIRCUMPOLAR VORTEX    -->
+  <!-- ======================================================================= -->
+  <canvas id="glStage" width="1080" height="1920"></canvas>
+  <svg id="mapSvg" viewBox="0 0 1080 1920">
+    <!-- Projected 3D Labels (South America, Antarctica, Drake Passage, ACC Vortex, Warm Currents) -->
+    <g id="mSA" opacity="0">
+      <circle id="mSAC" cx="0" cy="0" r="8" fill="#F59E0B" stroke="#FFF" stroke-width="2.5"/>
+      <rect id="mSAB" x="0" y="0" width="260" height="42" rx="21" fill="rgba(26,18,6,.92)" stroke="#F59E0B" stroke-width="2"/>
+      <text id="mSAT" x="0" y="0" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="18" fill="#FDE68A">AMERIKA SELATAN</text>
+    </g>
+    <g id="mDrake" opacity="0">
+      <circle id="mDrC" cx="0" cy="0" r="10" fill="#FB7185" stroke="#FFF" stroke-width="2.5"/>
+      <rect id="mDrB" x="0" y="0" width="290" height="46" rx="23" fill="rgba(30,10,16,.94)" stroke="#FB7185" stroke-width="2.2"/>
+      <text id="mDrT" x="0" y="0" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="19" fill="#FECDD3">SELAT DRAKE TERBUKA</text>
+    </g>
+    <g id="mAnt" opacity="0">
+      <rect id="mAnB" x="0" y="0" width="330" height="44" rx="22" fill="rgba(6,26,24,.92)" stroke="#10B981" stroke-width="2"/>
+      <text id="mAnT" x="0" y="0" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="18" fill="#A7F3D0">ANTARTIKA · 34 JUTA THN</text>
+    </g>
+    <g id="mACC" opacity="0">
+      <rect id="mACB" x="0" y="0" width="370" height="44" rx="22" fill="rgba(6,24,34,.94)" stroke="#22D3EE" stroke-width="2.2"/>
+      <text id="mACT" x="0" y="0" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="18" fill="#CFFAFE">ARUS DINGIN SIRKUMPOLAR</text>
+    </g>
+    <g id="mWarm" opacity="0">
+      <rect id="mWmB" x="0" y="0" width="360" height="44" rx="22" fill="rgba(28,17,5,.94)" stroke="#F59E0B" stroke-width="2.2"/>
+      <text id="mWmT" x="0" y="0" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="18" fill="#FDE68A">ARUS HANGAT TROPIS TERBLOKIR</text>
+    </g>
+  </svg>
+
+  <!-- ======================================================================= -->
+  <!-- LAYER 3: BESPOKE NATURAL HISTORY & PALEOCLIMATE LAB MODULES             -->
+  <!-- ======================================================================= -->
+  <div id="labLayer">
+    <!-- BEAT 4 (7.39..10.73s): Clean Light-Ivory Modern Science Journal Card -->
+    <div id="journalCard">
+      <div class="jMast">
+        <div class="jLogo">Nature</div>
+        <div class="jMeta">PENEMUAN EKSPEDISI · 2017</div>
+      </div>
+      <div class="jHeadline">Hutan Hujan Purba Ditemukan di Bawah Es Antartika Barat</div>
+      <div class="jGrid">
+        <div class="jStat"><b>2017</b><span>TAHUN BOR LAUT</span></div>
+        <div class="jStat"><b>900 KM</b><span>DARI KUTUB SELATAN</span></div>
+        <div class="jStat"><b>90 JT</b><span>TAHUN USIA FOSIL</span></div>
+      </div>
+    </div>
+
+    <!-- BEAT 5 (10.73..15.65s): RV Polarstern + Live Subsea Drilling Stratigraphy! -->
+    <div id="drillModule">
+      <div id="drillTopPhoto">
+        <img src="assets/polarstern_drill.jpg" alt="">
+        <div class="shipTag">KAPAL RISET RV POLARSTERN · AWI</div>
+        <div id="drillDepthReadout">KEDALAMAN: 0 M</div>
+      </div>
+      <svg viewBox="0 0 952 620" style="width:100%;height:620px;display:block">
+        <defs>
+          <linearGradient id="oceanGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0B3347"/>
+            <stop offset="58%" stop-color="#051B29"/>
+            <stop offset="100%" stop-color="#04111A"/>
+          </linearGradient>
+        </defs>
+        <!-- Ocean Water Column -->
+        <rect x="0" y="0" width="952" height="360" fill="url(#oceanGrad)"/>
+        <!-- Seafloor & Sedimentary Strata Layers -->
+        <path d="M 0,360 Q 240,342 476,356 T 952,350 L 952,445 L 0,445 Z" fill="#1E293B"/>
+        <rect x="0" y="445" width="952" height="75" fill="#17222D"/>
+        <!-- Target 90 Ma Cretaceous Forest Peat/Clay Stratum! -->
+        <rect x="0" y="520" width="952" height="100" fill="#163026"/>
+        <line x1="0" y1="520" x2="952" y2="520" stroke="#10B981" stroke-width="3" stroke-dasharray="10 6"/>
+
+        <!-- Depth Labels -->
+        <text x="28" y="44" font-family="JetBrains Mono,monospace" font-size="18" fill="#7DD3FC">PERMUKAAN LAUT AMUNDSEN · 0 M</text>
+        <text x="28" y="336" font-family="JetBrains Mono,monospace" font-size="18" fill="#94A3B8">DASAR LAUT · -900 M</text>
+        <text x="28" y="492" font-family="JetBrains Mono,monospace" font-size="18" fill="#CBD5E1">SEDIMEN GLASIAL MODERN</text>
+        <text x="28" y="574" font-family="JetBrains Mono,monospace" font-size="20" font-weight="700" fill="#A7F3D0">LAPISAN SEDIMEN ZAMAN KAPUR · 90 JUTA TAHUN</text>
+
+        <!-- Animated Deep-Sea MARUM-MeBo70 Drill Pipe Descending Live! -->
+        <line id="drillPipe" x1="476" y1="0" x2="476" y2="30" stroke="#FDE68A" stroke-width="7"/>
+        <g id="drillBit" transform="translate(476 30)">
+          <polygon points="-14,-10 14,-10 0,18" fill="#F59E0B" stroke="#FFF" stroke-width="2"/>
+          <circle id="drillPing" cx="0" cy="12" r="24" fill="none" stroke="#22D3EE" stroke-width="2.5" opacity="0.7"/>
+        </g>
+      </svg>
+    </div>
+
+    <!-- BEAT 6 (15.65..18.77s): Polar Latitude 900 KM Compass Arc over Pine Island Glacier -->
+    <div id="poleArcCard">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:19px;font-weight:700;color:var(--iceHi)">POSISI PENGEBORAN · GLETSER PINE ISLAND</span>
+        <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:44px;color:#FDE68A">900 KM</span>
+      </div>
+      <svg viewBox="0 0 890 120" style="width:100%;height:120px;display:block">
+        <line x1="70" y1="62" x2="820" y2="62" stroke="rgba(255,255,255,.18)" stroke-width="3" stroke-dasharray="8 8"/>
+        <path id="poleDistArc" d="M 70,62 Q 445,-8 820,62" fill="none" stroke="#22D3EE" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="70" cy="62" r="11" fill="#F59E0B" stroke="#FFF" stroke-width="3"/>
+        <circle cx="820" cy="62" r="11" fill="#10B981" stroke="#FFF" stroke-width="3"/>
+        <text x="70" y="104" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#FDE68A">PINE ISLAND (75°S)</text>
+        <text x="445" y="96" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="20" font-weight="700" fill="#CFFAFE">← JARAK 900 KM →</text>
+        <text x="820" y="104" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#A7F3D0">KUTUB SELATAN (90°S)</text>
+      </svg>
+    </div>
+
+    <!-- BEAT 7 (18.77..22.54s): 3 Glowing Circular Optical Microscope Loupes! -->
+    <div class="loupe" id="lp1" style="left:92px;top:245px"><div class="loupeCross"></div><div class="loupeLbl">01 · JARINGAN AKAR</div></div>
+    <div class="loupe" id="lp2" style="right:88px;top:455px"><div class="loupeCross"></div><div class="loupeLbl" style="border-color:var(--amber);color:#FDE68A">02 · SERBUK SARI</div></div>
+    <div class="loupe" id="lp3" style="left:168px;top:765px"><div class="loupeCross"></div><div class="loupeLbl" style="border-color:var(--ice);color:var(--iceHi)">03 · SPORA PAKIS</div></div>
+
+    <!-- BEAT 8 (22.54..26.20s): Fossil Sediment Specimen Dating Capsule -->
+    <div id="ageCapsule">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:#FDE68A;letter-spacing:.10em">PENANGGALAN SEDIMEN FOSIL</div>
+        <div style="font-family:'Fraunces',serif;font-weight:800;font-size:74px;line-height:1.0;color:#FFF;margin-top:4px"><span id="ageNum">0</span> <span style="font-size:38px;color:var(--emHi)">JUTA THN</span></div>
+      </div>
+      <div style="text-align:right;font-family:'JetBrains Mono',monospace">
+        <div style="padding:8px 16px;border-radius:999px;background:rgba(16,185,129,.20);border:1.5px solid var(--em);color:var(--emHi);font-size:18px;font-weight:700">TERAWETKAN SEMPURNA</div>
+        <div style="font-size:17px;color:var(--mute);margin-top:8px">PERIODE KAPUR TENGAH</div>
+      </div>
+    </div>
+
+    <!-- BEATS 10-12 (29.43..36.60s): Cretaceous Rainforest + 12°C Circular Thermal Dial -->
+    <div id="iceFreePill">TUTUPAN ES ANTARTIKA BARAT · 0%</div>
+    <div id="climateDialCard">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:700;color:var(--emHi);letter-spacing:.10em;margin-bottom:10px">SUHU RATA-RATA TAHUNAN</div>
+      <svg viewBox="0 0 240 240" style="width:230px;height:230px;display:block;margin:0 auto">
+        <circle cx="120" cy="120" r="96" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="18"/>
+        <circle id="tempArc" cx="120" cy="120" r="96" fill="none" stroke="#10B981" stroke-width="18"
+                stroke-linecap="round" transform="rotate(-90 120 120)" stroke-dasharray="603" stroke-dashoffset="603"/>
+        <text id="tempBig" x="120" y="132" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="68" fill="#FFF">+0°C</text>
+        <text x="120" y="168" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="16" font-weight="700" fill="#A7F3D0">≈ SELANDIA BARU</text>
+      </svg>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:16px;color:var(--mute);margin-top:8px">+61°C LEBIH HANGAT DARI KINI</div>
+    </div>
+
+    <!-- BEAT 13 (36.60..40.24s): 360° Polar Night 12-Month Solar Orbital Wheel! -->
+    <div id="polarNightDial">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:19px;font-weight:700;color:var(--iceHi);letter-spacing:.10em;margin-bottom:12px">SIKLUS MATAHARI KUTUB · 12 BULAN</div>
+      <svg viewBox="0 0 360 360" style="width:330px;height:330px;display:block;margin:0 auto">
+        <!-- Daylight arc (8 months warm emerald/gold) -->
+        <circle cx="180" cy="180" r="132" fill="none" stroke="rgba(16,185,129,.28)" stroke-width="26"/>
+        <!-- 4 Months Polar Night (120 degrees = 1/3 circumference = 276px of 829px!) -->
+        <circle id="nightArc" cx="180" cy="180" r="132" fill="none" stroke="#38BDF8" stroke-width="28"
+                stroke-linecap="round" transform="rotate(-150 180 180)" stroke-dasharray="276 829" stroke-dashoffset="276"/>
+        <circle cx="180" cy="180" r="88" fill="rgba(4,14,26,.85)" stroke="rgba(167,243,208,.25)" stroke-width="1.5"/>
+        <text x="180" y="164" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="56" fill="#CFFAFE">4 BULAN</text>
+        <text x="180" y="202" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#7DD3FC">MALAM KUTUB</text>
+        <text x="180" y="230" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" fill="#9DB8C4">0 JAM MATAHARI</text>
+      </svg>
+    </div>
+
+    <!-- BEAT 15 (44.10..49.72s): Atmospheric CO2 Molecular Concentration Drop Chamber! -->
+    <div id="co2Chamber">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px">
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:var(--iceHi);letter-spacing:.10em">KONSENTRASI KARBON DIOKSIDA ATMOSFER</div>
+          <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:32px;color:#FDE68A;margin-top:4px">34 JUTA TAHUN LALU · PENURUNAN DRASTIS</div>
+        </div>
+        <div style="text-align:right">
+          <div id="co2Num" style="font-family:'Fraunces',serif;font-weight:800;font-size:84px;line-height:.9;color:#F59E0B;font-variant-numeric:tabular-nums">1.120</div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:var(--mute)">PPM CO₂</div>
+        </div>
+      </div>
+      <!-- Animated CO2 Molecular Field + Threshold Bar -->
+      <svg id="co2Svg" viewBox="0 0 868 240" style="width:100%;height:240px;display:block;background:rgba(4,12,20,.65);border-radius:14px;border:1px solid rgba(34,211,238,.24)">
+        <g id="co2Mols"></g>
+        <line x1="0" y1="184" x2="868" y2="184" stroke="#22D3EE" stroke-width="2" stroke-dasharray="8 6"/>
+        <text x="18" y="218" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#CFFAFE">AMBANG PEMBEKUAN KUTUB (~600 PPM) → LAPISAN ES MULAI TERBENTUK</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- BEAT 14 (40.24..44.10s): CENTERED EDITORIAL QUESTION PIVOT (Breaks Visual Rhythm!) -->
+  <div id="centerQuestionWrap">
+    <div id="qBackdrop"></div>
+    <div class="qKicker">TITIK BALIK IKLIM · 34 JUTA TAHUN LALU</div>
+    <div class="qTitle" id="qTitleEl">Lalu, kenapa benua hijau ini<br><span style="color:var(--iceHi)">berubah jadi gurun es?</span></div>
+  </div>
+
+  <!-- Atmosphere, Dynamic Pollen/Frost Particle Canvas & Vignette -->
+  <div id="dimTop"></div>
+  <div id="dimBot"></div>
+  <div id="frostEdge"></div>
+  <canvas id="fxCanvas" width="1080" height="1920"></canvas>
+
+  <!-- ======================================================================= -->
+  <!-- LAYER 4: 1:1 PHRASE-SYNCED EDITORIAL TYPOGRAPHY (Fraunces+SpaceGrotesk) -->
+  <!-- ======================================================================= -->
+  <div id="ui">
+    <!-- ACT 0 (0.00..7.39s) -->
+    <div class="lead" id="ld0" style="top:1310px">Misteri terbesar kutub selatan:</div>
+    <div class="head" id="hd0a" style="top:1368px">Benua paling dingin di Bumi<br>dulunya sejuk bak <span class="ul"><i></i>Selandia Baru</span></div>
+    <div class="head sans" id="hd0b" style="top:1554px;font-size:62px;color:var(--emHi)">dan dipenuhi pepohonan?</div>
+
+    <!-- ACT 1 (7.39..26.20s) -->
+    <div class="lead" id="ld1a" style="top:1310px">Ekspedisi pengeboran laut dalam · 2017</div>
+    <div class="head" id="hd1a" style="top:1368px">Mengebor sedimen di dekat<br><span class="ul ice"><i></i>Gletser Pine Island</span></div>
+
+    <div class="lead" id="ld1b" style="top:1310px">Hanya 900 kilometer dari Kutub Selatan</div>
+    <div class="head" id="hd1b" style="top:1368px">Ditemukan <span class="ul"><i></i>akar, serbuk sari,</span><br>&amp; spora berumur <span class="ul amb"><i></i>90 juta tahun</span></div>
+
+    <!-- ACT 2 (26.20..40.24s) -->
+    <div class="lead" id="ld2a" style="top:1310px">Pada zaman Kapur, Antartika Barat bebas es—</div>
+    <div class="head" id="hd2a" style="top:1368px">melainkan <span class="ul"><i></i>hutan hujan berawa</span><br>bersuhu sekitar <span class="ul amb"><i></i>12° Celsius</span></div>
+
+    <div class="lead" id="ld2b" style="top:1310px">Meski tetap hidup dalam kegelapan:</div>
+    <div class="head" id="hd2b" style="top:1368px"><span class="ul ice"><i></i>empat bulan malam kutub</span><br>tanpa sinar matahari</div>
+
+    <!-- ACT 3 (44.10..59.15s) -->
+    <div class="lead" id="ld3a" style="top:1310px">Sekitar 34 juta tahun lalu:</div>
+    <div class="head" id="hd3a" style="top:1368px">Kadar <span class="ul ice"><i></i>karbon dioksida</span> Bumi<br>turun drastis</div>
+
+    <div class="lead" id="ld3b" style="top:1310px">Pergeseran lempeng tektonik memisahkan</div>
+    <div class="head" id="hd3b" style="top:1368px">Amerika Selatan &amp; membuka<br><span class="ul ice"><i></i>Selat Drake</span> + arus dingin kutub</div>
+
+    <!-- ACT 4 (59.15..65.78s) -->
+    <div class="lead" id="ld4" style="top:1310px">Terisolasi dari arus laut hangat tropis,</div>
+    <div class="head" id="hd4" style="top:1368px">Antartika pun <span class="ul ice"><i></i>membeku</span><br>hingga hari ini.</div>
+  </div>
+
+  <div id="vig"></div>
+
+  <!-- TOP GEOLOGICAL DEEP-TIME SCRUBBER BAR -->
+  <div id="timeRail">
+    <div id="timeMeta">
+      <span id="eraLabel">ANTARTIKA · HARI INI</span>
+      <span id="eraTempPill">-49°C</span>
+    </div>
+    <div id="railTrack">
+      <div id="railFill"></div>
+      <div id="railDot"></div>
+    </div>
+  </div>
+
+  <!-- CLEAN SCIENTIFIC SOURCE FOOTER -->
+  <div id="srcBar">
+    <span id="srcLeft">ILUSTRASI PALEOKLIMAT · ATLAS SAINS</span>
+    <span>PALEOKLIMATOLOGI · 9:16</span>
+  </div>
+
+  <div id="dbg"><button id="dPlay">Pause</button><input id="dScrub" type="range" min="0" max="1000" value="0"><span id="dClock">0.00s</span></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const W=1080,H=1920,DUR=65.78;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),smooth=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+const mod=(a,n)=>((a%n)+n)%n;
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();
+
+/* ========================================================================= */
+/* 1. EXACT WAVEFORM-VERIFIED GACRUX TIMESTAMPS (65.78s, 18 PHRASES)         */
+/* ========================================================================= */
+const T={
+  p0_a:0.35, p0_b:3.03, p0_c:5.68,
+  s1:7.39, p1_a:7.39, p1_b:10.73, p1_c:15.65, p1_d:18.77, p1_e:22.54,
+  s2:26.21, p2_a:26.21, p2_b:29.44, p2_c:31.77, p2_d:33.02, p2_e:36.61,
+  s3:40.24, p3_q1:40.24, p3_q2:42.26,
+  p3_co2_a:44.11, p3_co2_b:46.63, p3_plate:49.72, p3_drake:54.69, p3_acc:56.13,
+  s4:59.15, p4_a:59.15, p4_b:61.91,
+};
+
+/* ========================================================================= */
+/* 2. POPULATE CO2 MOLECULAR CHAMBER (36 DETERMINISTIC ORBS IN SVG!)         */
+/* ========================================================================= */
+const co2Mols=[];
+{
+  const NS='http://www.w3.org/2000/svg', parent=$('#co2Mols');
+  let sd=90342017;
+  const rn=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296;};
+  for(let i=0;i<36;i++){
+    const g=document.createElementNS(NS,'g');
+    const c=document.createElementNS(NS,'circle');
+    const r=8+rn()*9;
+    c.setAttribute('r',r.toFixed(1));
+    c.setAttribute('fill','#F59E0B');
+    c.setAttribute('stroke','#FDE68A');
+    c.setAttribute('stroke-width','1.8');
+    const tx=document.createElementNS(NS,'text');
+    tx.setAttribute('text-anchor','middle');tx.setAttribute('y','4');
+    tx.setAttribute('font-family','JetBrains Mono,monospace');
+    tx.setAttribute('font-size','9');tx.setAttribute('font-weight','700');
+    tx.setAttribute('fill','#101820');tx.textContent='CO₂';
+    g.appendChild(c);if(r>12)g.appendChild(tx);parent.appendChild(g);
+    co2Mols.push({el:g,c,x0:40+rn()*788,y0:26+rn()*142,vx:(rn()-0.5)*32,vy:(rn()-0.5)*16,dropAt:i/36});
+  }
+}
+
+/* ========================================================================= */
+/* 3. SELECTIVE THREE.JS 3D SOUTH POLAR TECTONIC GLOBE (49.5s..63.6s)        */
+/*    Real NASA Polar Relief + Separating South America + Circumpolar Vortex */
+/* ========================================================================= */
+const glCanvas=$('#glStage');
+const renderer=new THREE.WebGLRenderer({canvas:glCanvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.setSize(W,H,false);
+renderer.setPixelRatio(1);
+
+const scene3D=new THREE.Scene();
+const cam3D=new THREE.PerspectiveCamera(40,W/H,0.1,100);
+
+// Soft glow sprite for swirling 3D ocean currents
+function makeGlowTex(r,g,b){
+  const cv=document.createElement('canvas');cv.width=64;cv.height=64;
+  const cx=cv.getContext('2d'),gr=cx.createRadialGradient(32,32,2,32,32,30);
+  gr.addColorStop(0,`rgba(${r},${g},${b},1)`);gr.addColorStop(0.45,`rgba(${r},${g},${b},0.48)`);gr.addColorStop(1,`rgba(${r},${g},${b},0)`);
+  cx.fillStyle=gr;cx.fillRect(0,0,64,64);
+  return new THREE.CanvasTexture(cv);
+}
+const cyanGlow=makeGlowTex(103,232,249), warmGlow=makeGlowTex(251,191,36);
+
+// Deep Polar Ocean Disc with crisp concentric latitude circles
+const oceanMat=new THREE.ShaderMaterial({
+  transparent:true,
+  uniforms:{uCold:{value:0}},
+  vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
+  fragmentShader:`
+    uniform float uCold;varying vec2 vUv;
+    void main(){
+      vec2 p=(vUv-0.5)*2.0;float r=length(p);
+      vec3 warmSea=vec3(0.03,0.14,0.20);
+      vec3 coldSea=vec3(0.02,0.08,0.16);
+      vec3 col=mix(warmSea,coldSea,uCold);
+      float ring=1.0-smoothstep(0.0,0.012,abs(fract(r*6.0)-0.5));
+      col+=vec3(0.14,0.52,0.68)*ring*0.26;
+      float alpha=(1.0-smoothstep(0.74,0.98,r))*0.95;
+      gl_FragColor=vec4(col,alpha);
+    }`
+});
+const oceanMesh=new THREE.Mesh(new THREE.PlaneGeometry(18,18,1,1),oceanMat);
+oceanMesh.rotation.x=-Math.PI/2;oceanMesh.position.y=-0.04;
+scene3D.add(oceanMesh);
+
+// Real NASA South Polar Plate Displacement Shader (Fast 96x96 mesh!)
+function makePolarShader(plateId){
+  return new THREE.ShaderMaterial({
+    transparent:true,
+    uniforms:{
+      uData:{value:null},uCol:{value:null},
+      uPlate:{value:plateId},uIce:{value:0},uDisp:{value:0.86},
+      uOrigin:{value:new THREE.Vector2(0.5,0.5)},
+    },
+    vertexShader:`
+      uniform sampler2D uData;uniform float uPlate;uniform float uDisp;
+      varying vec2 vUv;varying float vElev;varying float vMask;
+      void main(){
+        vUv=uv;vec4 d=texture2D(uData,uv);
+        vMask=uPlate<0.5?d.g:d.b;vElev=d.r;
+        vec3 p=position;
+        p.y+=vMask*(0.16+vElev*uDisp);
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);
+      }`,
+    fragmentShader:`
+      uniform sampler2D uData;uniform sampler2D uCol;
+      uniform float uPlate;uniform float uIce;uniform float uDisp;uniform vec2 uOrigin;
+      varying vec2 vUv;varying float vElev;varying float vMask;
+      void main(){
+        float m=vMask;if(m<0.06)discard;
+        float e=0.005;
+        vec4 dL=texture2D(uData,vUv-vec2(e,0.0)),dR=texture2D(uData,vUv+vec2(e,0.0));
+        vec4 dD=texture2D(uData,vUv-vec2(0.0,e)),dU=texture2D(uData,vUv+vec2(0.0,e));
+        float hL=(uPlate<0.5?dL.g:dL.b)*(0.2+dL.r*uDisp);
+        float hR=(uPlate<0.5?dR.g:dR.b)*(0.2+dR.r*uDisp);
+        float hD=(uPlate<0.5?dD.g:dD.b)*(0.2+dD.r*uDisp);
+        float hU=(uPlate<0.5?dU.g:dU.b)*(0.2+dU.r*uDisp);
+        vec3 N=normalize(vec3((hL-hR)*8.5,1.0,(hD-hU)*8.5));
+        vec3 L=normalize(vec3(-0.48,0.82,0.42));
+        float shade=0.56+0.64*max(dot(N,L),0.0);
+
+        float dist=length(vUv-uOrigin)*1.82;
+        float noise=sin(vUv.x*38.0)*cos(vUv.y*34.0)*0.045;
+        float iceBlend=smoothstep(dist-0.14,dist+0.14,uIce*1.48-0.18+noise);
+
+        vec3 forestCol=mix(vec3(0.06,0.32,0.22),vec3(0.26,0.62,0.36),smoothstep(0.06,0.55,vElev))*shade;
+        if(uPlate>0.5) forestCol=mix(vec3(0.32,0.30,0.16),vec3(0.66,0.48,0.22),smoothstep(0.05,0.65,vElev))*shade;
+
+        vec3 satIce=texture2D(uCol,vUv).rgb;
+        vec3 iceCol=mix(vec3(0.58,0.86,0.96),vec3(0.94,0.98,1.0),clamp(vElev*1.15+satIce.b*0.35,0.0,1.0))*shade;
+        vec3 col=mix(forestCol,iceCol,uPlate>0.5?0.0:iceBlend);
+
+        float iso=1.0-smoothstep(0.0,0.07,abs(fract(vElev*12.0)-0.5));
+        col+=mix(vec3(0.28,0.92,0.66),vec3(0.45,0.92,1.0),iceBlend)*iso*0.20;
+
+        float front=smoothstep(0.04,0.48,iceBlend)*(1.0-smoothstep(0.52,0.96,iceBlend));
+        col+=vec3(0.55,0.98,1.0)*front*0.72*(1.0-uPlate);
+
+        float coast=smoothstep(0.06,0.32,m)*(1.0-smoothstep(0.52,0.88,m));
+        vec3 rimCol=uPlate>0.5?vec3(0.96,0.68,0.18):mix(vec3(0.18,0.88,0.62),vec3(0.42,0.92,1.0),iceBlend);
+        col+=rimCol*coast*0.90;
+        gl_FragColor=vec4(col,smoothstep(0.06,0.28,m));
+      }`
+  });
+}
+
+const antGeo=new THREE.PlaneGeometry(14,14,96,96);antGeo.rotateX(-Math.PI/2);
+const antMat=makePolarShader(0.0);
+const antMesh=new THREE.Mesh(antGeo,antMat);scene3D.add(antMesh);
+
+const saGeo=new THREE.PlaneGeometry(14,14,84,84);saGeo.rotateX(-Math.PI/2);
+const saMat=makePolarShader(1.0);
+const saMesh=new THREE.Mesh(saGeo,saMat);saMesh.visible=false;scene3D.add(saMesh);
+
+const polPos=(nx,ny,y=0.24)=>new THREE.Vector3(nx*7.0,y,ny*7.0);
+const vDrake=polPos(-0.31,-0.49,0.26), vSA=polPos(-0.46,-0.62,0.32), vAnt=polPos(0.05,0.08,0.38);
+
+// Glowing Coral Rift Fault Line in Drake Passage
+const riftCurve=new THREE.QuadraticBezierCurve3(polPos(-0.42,-0.34,0.20),polPos(-0.31,-0.49,0.28),polPos(-0.18,-0.58,0.20));
+const riftMat=new THREE.MeshBasicMaterial({color:0xFB7185,transparent:true,opacity:0});
+const riftMesh=new THREE.Mesh(new THREE.TubeGeometry(riftCurve,36,0.052,8,false),riftMat);
+scene3D.add(riftMesh);
+
+// 3D Antarctic Circumpolar Current (ACC) Vortex Rings + 80 Swirling Cold Particles
+const accGroup=new THREE.Group(), accCurves=[], accTubes=[];
+[3.45,4.12].forEach((rad,ri)=>{
+  const pts=[];
+  for(let i=0;i<=64;i++){
+    const th=(i/64)*Math.PI*2;
+    pts.push(new THREE.Vector3(Math.cos(th)*rad*(1+0.06*Math.sin(th*2)), 0.25+ri*0.05, Math.sin(th)*rad*(1+0.05*Math.cos(th*3))));
+  }
+  const curve=new THREE.CatmullRomCurve3(pts,true);
+  const geo=new THREE.TubeGeometry(curve,88,ri===0?0.056:0.036,8,true);
+  const mat=new THREE.MeshBasicMaterial({color:ri===0?0x22D3EE:0x38BDF8,transparent:true,opacity:0.88});
+  accGroup.add(new THREE.Mesh(geo,mat));
+  accCurves.push(curve);accTubes.push({geo,mat,totalIdx:geo.index.count});
+});
+const accCount=80, accPGeo=new THREE.BufferGeometry(), accPPos=new Float32Array(accCount*3);
+accPGeo.setAttribute('position',new THREE.BufferAttribute(accPPos,3));
+accGroup.add(new THREE.Points(accPGeo,new THREE.PointsMaterial({map:cyanGlow,color:0xA5F3FC,size:0.54,transparent:true,opacity:0.94,blending:THREE.AdditiveBlending,depthWrite:false})));
+accGroup.visible=false;scene3D.add(accGroup);
+
+// 3D Deflecting Warm Tropical Currents (Golden Amber!)
+const warmGroup=new THREE.Group(), warmArcs=[];
+[
+  [new THREE.Vector3(3.4,0.34,-5.4),new THREE.Vector3(2.8,0.46,-3.8),new THREE.Vector3(4.8,0.34,-3.3)],
+  [new THREE.Vector3(-4.2,0.34,-2.6),new THREE.Vector3(-3.9,0.46,-0.8),new THREE.Vector3(-5.2,0.34,0.9)],
+  [new THREE.Vector3(-3.1,0.34,5.4),new THREE.Vector3(-1.3,0.46,4.2),new THREE.Vector3(1.1,0.34,5.3)],
+].forEach(([a,b,c])=>{
+  const curve=new THREE.QuadraticBezierCurve3(a,b,c);
+  const geo=new THREE.TubeGeometry(curve,42,0.080,8,false);
+  const mat=new THREE.MeshBasicMaterial({color:0xF59E0B,transparent:true,opacity:0.96});
+  warmGroup.add(new THREE.Mesh(geo,mat));
+  warmArcs.push({curve,geo,mat,totalIdx:geo.index.count});
+});
+const warmPGeo=new THREE.BufferGeometry(), warmPPos=new Float32Array(27*3);
+warmPGeo.setAttribute('position',new THREE.BufferAttribute(warmPPos,3));
+warmGroup.add(new THREE.Points(warmPGeo,new THREE.PointsMaterial({map:warmGlow,color:0xFDE68A,size:0.74,transparent:true,opacity:0.96,blending:THREE.AdditiveBlending,depthWrite:false})));
+warmGroup.visible=false;scene3D.add(warmGroup);
+
+const texLoader=new THREE.TextureLoader();
+const loadTex=u=>new Promise(res=>texLoader.load(u,tx=>{tx.minFilter=THREE.LinearFilter;tx.magFilter=THREE.LinearFilter;res(tx);},undefined,()=>res(null)));
+const polarTexReady=Promise.all([loadTex('assets/polar_plates_data.png'),loadTex('assets/polar_full_col.jpg')]).then(([d,c])=>{
+  antMat.uniforms.uData.value=d;antMat.uniforms.uCol.value=c;
+  saMat.uniforms.uData.value=d;saMat.uniforms.uCol.value=c;
+});
+
+const _v3=new THREE.Vector3();
+const to2D=v=>{_v3.copy(v).project(cam3D);return{x:(_v3.x*0.5+0.5)*W,y:(-_v3.y*0.5+0.5)*H};};
+function pinPill(gId,cId,bId,tId,pos3,dx,dy,bw,bh,show){
+  const g=$(gId);if(!show){g.setAttribute('opacity','0');return;}
+  const s=to2D(pos3);
+  const px=clamp(s.x,85,W-85), py=clamp(s.y,215,1120);
+  const bx=clamp(px+dx-bw*0.5,52,W-52-bw), by=clamp(py+dy-bh*0.5,195,1120-bh);
+  g.setAttribute('opacity','1');
+  if(cId){$(cId).setAttribute('cx',px.toFixed(1));$(cId).setAttribute('cy',py.toFixed(1));}
+  $(bId).setAttribute('x',bx.toFixed(1));$(bId).setAttribute('y',by.toFixed(1));
+  $(tId).setAttribute('x',(bx+bw*0.5).toFixed(1));$(tId).setAttribute('y',(by+bh*0.65).toFixed(1));
+}
+
+function render3D(t){
+  let glA=0;
+  ['#mSA','#mDrake','#mAnt','#mACC','#mWarm'].forEach(id=>$(id).setAttribute('opacity','0'));
+  if(t>=T.p3_plate-0.25 && t<=T.p4_b+2.5){
+    const lt=t-(T.p3_plate-0.25);
+    glA=lt<0.38?clamp(lt/0.38,0,1):(t>T.p4_b+1.0?clamp((T.p4_b+2.5-t)/1.5,0,1):1);
+
+    // 1. South America drifts away from Antarctica to open Drake Passage!
+    const sep=smooth((t-T.p3_plate)/4.8);
+    saMesh.visible=true;
+    saMesh.position.set(-1.35*sep, 0, -1.65*sep);
+
+    // 2. Glowing Drake Passage tectonic rift line
+    const drakeOn=smooth((t-(T.p3_drake-0.4))/0.9);
+    riftMat.opacity=drakeOn*(t>=T.p4_b?Math.max(0,1-(t-T.p4_b)/1.2):0.92);
+
+    // 3. Antarctic Circumpolar Current (ACC) vortex draws & swirls!
+    const accP=smooth((t-(T.p3_acc-0.2))/1.6);
+    accGroup.visible=accP>0.01;
+    if(accGroup.visible){
+      accTubes.forEach(tb=>{
+        tb.geo.setDrawRange(0,Math.floor(tb.totalIdx*accP));
+        tb.mat.opacity=0.86*accP;
+      });
+      const pos=accPGeo.attributes.position.array;
+      for(let i=0;i<accCount;i++){
+        const c=accCurves[i%2], u=mod(i/accCount + t*0.14*(i%2===0?1:0.78), 1);
+        const pt=c.getPointAt(u);
+        pos[i*3]=pt.x;pos[i*3+1]=pt.y+0.08;pos[i*3+2]=pt.z;
+      }
+      accPGeo.attributes.position.needsUpdate=true;
+    }
+
+    // 4. Warm tropical ocean currents deflect off the icy Circumpolar barrier!
+    const warmP=smooth((t-(T.s4-0.1))/1.4);
+    warmGroup.visible=warmP>0.01;
+    if(warmGroup.visible){
+      warmArcs.forEach(wa=>{wa.geo.setDrawRange(0,Math.floor(wa.totalIdx*warmP));wa.mat.opacity=0.95*warmP;});
+      const wpos=warmPGeo.attributes.position.array;
+      for(let i=0;i<27;i++){
+        const wa=warmArcs[i%3], u=mod((i/9)+t*0.36, 1);
+        const pt=wa.curve.getPointAt(u*warmP);
+        wpos[i*3]=pt.x;wpos[i*3+1]=pt.y+0.08;wpos[i*3+2]=pt.z;
+      }
+      warmPGeo.attributes.position.needsUpdate=true;
+    }
+
+    // 5. Lush Emerald Antarctica freezes radially into gleaming white ice at p4_b!
+    const frz=clamp((t-(T.p4_b-0.45))/2.4,0,1);
+    antMat.uniforms.uIce.value=frz;
+    oceanMat.uniforms.uCold.value=clamp(accP*0.6+frz*0.4,0,1);
+
+    // Smooth camera orbit framing Antarctica + South America + Drake Passage above text!
+    const u=clamp(lt/14.0,0,1);
+    const ang=u*0.28;
+    cam3D.position.set(-1.4+Math.sin(ang)*2.6, 12.2-u*1.2, 8.8-u*0.6);
+    cam3D.lookAt(-0.3,-2.2,-0.5);
+    cam3D.updateMatrixWorld();
+    renderer.render(scene3D,cam3D);
+
+    const pSA=vSA.clone().add(saMesh.position);
+    pinPill('#mSA','#mSAC','#mSAB','#mSAT',pSA, 20,-70,260,42, t>=T.p3_plate+0.5 && t<T.p4_b);
+    pinPill('#mDrake','#mDrC','#mDrB','#mDrT',vDrake, 50,-55,290,46, t>=T.p3_drake-0.1 && t<T.s4);
+    pinPill('#mAnt',null,'#mAnB','#mAnT',vAnt, 10,85,330,44, t>=T.p3_plate+0.4 && t<T.p3_acc);
+    $('#mAnT').textContent=frz>0.4?'ANTARTIKA · MEMBEKU TOTAL':'ANTARTIKA · 34 JUTA THN';
+    pinPill('#mACC',null,'#mACB','#mACT',new THREE.Vector3(0.4,0.3,3.7), 0,32,370,44, t>=T.p3_acc+0.1 && t<T.p4_b+0.3);
+    pinPill('#mWarm',null,'#mWmB','#mWmT',new THREE.Vector3(3.1,0.4,-4.2), -20,-42,360,44, t>=T.s4+0.15 && t<T.p4_b+0.3);
+  }
+  glCanvas.style.opacity=glA.toFixed(3);
+  $('#mapSvg').style.opacity=glA>0.02?'1':'0';
+}
+
+/* ========================================================================= */
+/* 4. DYNAMIC POLLEN MOTES (GREEN ERA) & BLOWING ICE SPINDRIFT (FROST ERA)   */
+/* ========================================================================= */
+const fc=$('#fxCanvas'),fctx=fc.getContext('2d');
+const motes=[];let msd=20179034;
+const mrnd=()=>{msd=(msd*1664525+1013904223)>>>0;return msd/4294967296;};
+for(let i=0;i<72;i++) motes.push({x0:mrnd()*W,y0:mrnd()*H,r:1.5+mrnd()*3.6,sx:35+mrnd()*120,sy:25+mrnd()*70});
+
+function renderFX(t){
+  fctx.clearRect(0,0,W,H);
+  const isGreen=(t>=T.p0_b+1.0 && t<T.s1)||(t>=T.s2 && t<T.s3);
+  const isIce=(t<T.p0_b+0.8)||(t>=T.p3_co2_b && t<T.p3_plate)||(t>=T.p4_b-0.3);
+  if(!isGreen && !isIce) return;
+  const cnt=isGreen?42:58;
+  for(let i=0;i<cnt;i++){
+    const m=motes[i];
+    const x=mod(isGreen?(m.x0+t*m.sx*0.35):(m.x0-t*m.sx*1.9), W);
+    const y=mod(isGreen?(m.y0-t*m.sy*0.45):(m.y0+t*m.sy*0.85), H);
+    const fade=y>1260?Math.max(0.12,1-(y-1260)/300):1;
+    fctx.fillStyle=isGreen?`rgba(253,230,138,${(0.38*fade).toFixed(3)})`:`rgba(207,250,254,${(0.32*fade).toFixed(3)})`;
+    fctx.beginPath();fctx.arc(x,y,m.r,0,Math.PI*2);fctx.fill();
+  }
+}
+
+/* ========================================================================= */
+/* 5. DEEP-TIME SCRUBBER BAR, CO2 MOLECULES & SOURCE CREDITS (STATELESS!)    */
+/* ========================================================================= */
+const ERAS=[
+  [0,         'ANTARTIKA · HARI INI',             '-49°C · ES',    '#22D3EE', 'ILUSTRASI PALEOKLIMAT · ATLAS SAINS'],
+  [T.p0_b,    'ANTARTIKA PURBA · 90 JUTA THN',    '+12°C · HIJAU', '#10B981', 'REKONSTRUKSI PALEOKLIMAT · ZAMAN KAPUR'],
+  [T.s1,      'EKSPEDISI PINE ISLAND · 2017',     'NATURE 2020',   '#38BDF8', 'SUMBER: KLAGES ET AL. (NATURE 2020) · NASA'],
+  [T.p1_b,    'PENGEBORAN LAUT · RV POLARSTERN',  '-900 M LAUT',   '#22D3EE', 'FOTO: AWI RV POLARSTERN (CC BY-SA) · MARUM'],
+  [T.p1_c,    'GLETSER PINE ISLAND · 75°S',       '900 KM KUTUB',  '#38BDF8', 'FOTO ARSIP: NASA OPERATION ICEBRIDGE · PD'],
+  [T.p1_d,    'ANALISIS MIKROSKOP · SEDIMEN',     '90 JUTA THN',   '#F59E0B', 'ILUSTRASI MIKROSKOPIS · INTI SEDIMEN KAPUR'],
+  [T.s2,      'ANTARTIKA BARAT · ZAMAN KAPUR',    '+12°C · RAWA',  '#10B981', 'REKONSTRUKSI EKOSISTEM · HUTAN HUJAN PURBA'],
+  [T.p2_e,    'MALAM KUTUB · 4 BULAN GELAP',      '0 JAM SURYA',   '#38BDF8', 'REKONSTRUKSI PALEOBOTANI · MALAM KUTUB'],
+  [T.s3,      'TITIK BALIK IKLIM · 34 JUTA THN',  'TRANSISI ES',   '#22D3EE', 'DATA PALEOKLIMAT · PERALIHAN EOSEN-OLIGOSEN'],
+  [T.p3_plate,'TEKTONIK 3D · SELAT DRAKE',        '34 JUTA THN',   '#FB7185', 'MODEL 3D: DATA ELEVASI NASA · TEKTONIK KUTUB'],
+  [T.s4,      'ISOLASI TERMAL · HINGGA KINI',     '-49°C · BEKU',  '#22D3EE', 'SUMBER: NATURE (2020) · AWI · NASA ICEBRIDGE'],
+];
+
+function renderFrame(){
+  const t=tl.time();
+  render3D(t);
+  renderFX(t);
+
+  // Update Geological Deep-Time Scrubber Bar
+  const pct=clamp((t/DUR)*100,0,100);
+  $('#railFill').style.width=pct.toFixed(2)+'%';
+  $('#railDot').style.left=pct.toFixed(2)+'%';
+  let er=ERAS[0];
+  for(const row of ERAS) if(t>=row[0]) er=row;
+  $('#eraLabel').textContent=er[1];
+  $('#eraTempPill').textContent=er[2];
+  $('#eraTempPill').style.borderColor=er[3];
+  $('#eraTempPill').style.color=er[3];
+  $('#srcLeft').textContent=er[4];
+
+  // Update Live CO2 Molecular Chamber during Beat 15 (44.1..49.7s)
+  if(t>=T.p3_co2_a-0.2 && t<=T.p3_plate+0.2){
+    const drop=smooth((t-T.p3_co2_b)/2.6);
+    const ppm=Math.round(1120 - drop*720);
+    $('#co2Num').textContent=ppm.toLocaleString('id-ID');
+    $('#co2Num').style.color=drop>0.55?'#22D3EE':'#F59E0B';
+    for(const m of co2Mols){
+      const alive=m.dropAt > drop*0.72;
+      const x=mod(m.x0+t*m.vx, 820)+24;
+      const y=mod(m.y0+t*m.vy, 150)+18;
+      m.el.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+      m.el.setAttribute('opacity',alive?'0.92':'0.10');
+      m.c.setAttribute('fill',drop>0.55?'#38BDF8':'#F59E0B');
+      m.c.setAttribute('stroke',drop>0.55?'#CFFAFE':'#FDE68A');
+    }
+  }
+}
+
+/* ========================================================================= */
+/* 6. EDITORIAL CHOREOGRAPHY — 100% 1:1 LOCKED TO 18 VERBATIM PHRASES        */
+/* ========================================================================= */
+$$('.head').forEach(el=>{
+  const out=[];
+  el.childNodes.forEach(n=>{
+    if(n.nodeType===3){
+      n.textContent.split(/\s+/).filter(Boolean).forEach(w=>{
+        const s=document.createElement('span');s.className='w';s.textContent=w;out.push(s);
+      });
+    }else if(n.nodeName==='BR'){
+      out.push(document.createElement('br'));
+    }else{
+      const s=document.createElement('span');s.className='w';s.appendChild(n.cloneNode(true));out.push(s);
+    }
+  });
+  el.textContent='';out.forEach(s=>el.appendChild(s));
+});
+
+const tl=gsap.timeline({paused:true});
+const words=el=>$$('.w',el);
+
+const say=(sel,at,{dur=.36,st=.045,ulDelay=.18}={})=>{
+  const el=$(sel),ws=words(el);
+  tl.set(el,{opacity:1},at);
+  tl.fromTo(ws,{opacity:0,yPercent:44},{opacity:1,yPercent:0,duration:dur,ease:'power3.out',stagger:st,immediateRender:false},at);
+  $$('.ul i',el).forEach((u,i)=>tl.fromTo(u,{scaleX:0},{scaleX:1,duration:.36,ease:'power3.out',immediateRender:false},at+ulDelay+i*.16));
+};
+const unsay=(sel,at,{dur=.15}={})=>{
+  const el=$(sel),ws=words(el);
+  tl.to(ws,{opacity:0,yPercent:-32,duration:dur,ease:'power2.in',stagger:.010},at);
+  tl.set(el,{opacity:0},at+dur+.05);
+};
+const show=(sel,at)=>tl.fromTo($(sel),{opacity:0,y:14},{opacity:1,y:0,duration:.28,ease:'power3.out',immediateRender:false},at);
+const photo=(sel,at,end,{s0=1.02,s1=1.13,x0=0,x1=0,y0=0,y1=0,fade=.35}={})=>{
+  const el=$(sel),img=$('img',el);
+  tl.fromTo(el,{opacity:0},{opacity:1,duration:fade,ease:'power2.out',immediateRender:false},at);
+  tl.fromTo(img,{scale:s0,x:x0,y:y0},{scale:s1,x:x1,y:y1,duration:Math.max(0.8,end-at+0.4),ease:'none',immediateRender:false},at);
+  if(end<DUR-0.2) tl.to(el,{opacity:0,duration:fade,ease:'power2.in'},end-fade*0.5);
+};
+const drawPath=(sel,at,dur=1.2)=>{
+  const p=$(sel),L=p.getTotalLength();
+  tl.set(p,{opacity:0,strokeDasharray:L,strokeDashoffset:L},0);
+  tl.set(p,{opacity:1},at);
+  tl.to(p,{strokeDashoffset:0,duration:dur,ease:'power2.inOut'},at);
+};
+
+/* --- ACT 0 (0.00..7.39s): ALIGNED ICE-TO-RAINFOREST BEFORE/AFTER CURTAIN WIPE! --- */
+// BEAT 1 (0.00..3.03s): Frozen Antarctic Cliff + -49°C Ice Chip
+tl.set('#wipeStage',{opacity:1},0);
+tl.fromTo('#wipeIce img',{scale:1.02},{scale:1.10,duration:7.4,ease:'none'},0);
+tl.fromTo('#wipeForest img',{scale:1.02},{scale:1.10,duration:7.4,ease:'none'},0);
+show('#chipIce',0.20);
+show('#ld0',T.p0_a);
+say('#hd0a',T.p0_a+0.10,{ulDelay:2.55});
+
+// BEAT 2-3 (3.03..7.39s): Glowing Emerald Time-Curtain Wipes Left -> Right revealing NZ Rainforest!
+tl.set('#wipeDivider',{opacity:1},T.p0_b-0.08);
+const wipeO={p:0};
+tl.to(wipeO,{p:100,duration:2.55,ease:'power2.inOut',onUpdate(){
+  const rightInset=(100-wipeO.p).toFixed(2);
+  $('#wipeForest').style.clipPath=`inset(0 ${rightInset}% 0 0)`;
+  $('#wipeDivider').style.transform=`translateX(${(wipeO.p/100*W).toFixed(1)}px)`;
+}},T.p0_b);
+show('#chipGreen',T.p0_b+0.35);
+say('#hd0b',T.p0_c-0.06);
+tl.to('#wipeDivider',{opacity:0,duration:.25},T.p0_c+0.3);
+
+tl.to('#wipeStage,#chipIce,#chipGreen,#ld0',{opacity:0,duration:.28},T.s1-0.28);
+unsay('#hd0a',T.s1-0.28);unsay('#hd0b',T.s1-0.26);
+
+/* --- ACT 1 (7.39..26.20s): NATURE JOURNAL -> SUBSEA DRILLING -> 900KM -> MICROSCOPE LOUPES --- */
+// BEAT 4 (7.39..10.73s): Clean Light-Ivory Nature Journal Discovery Card over Pine Island Aerial!
+photo('#plPine',T.s1-0.12,T.p1_d,{s0:1.02,s1:1.14,x0:-12,x1:18,fade:0.32});
+tl.fromTo('#journalCard',{opacity:0,y:65,scale:.94},{opacity:1,y:0,scale:1,duration:.45,ease:'power3.out',immediateRender:false},T.p1_a+0.05);
+show('#ld1a',T.p1_a);
+tl.to('#journalCard',{opacity:0,y:-45,duration:.26},T.p1_b-0.22);
+
+// BEAT 5 (10.73..15.65s): RV Polarstern + Live Subsea Drilling Cross-Section (0m -> -900m -> 90 Ma Stratum!)
+tl.fromTo('#drillModule',{opacity:0,y:50,scale:.96},{opacity:1,y:0,scale:1,duration:.42,ease:'power3.out',immediateRender:false},T.p1_b);
+say('#hd1a',T.p1_b+0.65,{ulDelay:0.25});
+const drillO={y:30,d:0};
+tl.to(drillO,{y:558,d:930,duration:3.8,ease:'power2.inOut',onUpdate(){
+  $('#drillPipe').setAttribute('y2',drillO.y.toFixed(1));
+  $('#drillBit').setAttribute('transform',`translate(476 ${drillO.y.toFixed(1)})`);
+  $('#drillDepthReadout').textContent=`KEDALAMAN: -${Math.round(drillO.d)} M`;
+}},T.p1_b+0.30);
+tl.to('#drillModule',{opacity:0,scale:.95,duration:.26},T.p1_c-0.20);
+unsay('#hd1a',T.p1_c-0.20);tl.to('#ld1a',{opacity:0,duration:.16},T.p1_c-0.20);
+
+// BEAT 6 (15.65..18.77s): Polar Latitude 900 KM Compass Arc over NASA IceBridge Pine Island Glacier!
+tl.fromTo('#poleArcCard',{opacity:0,y:-45},{opacity:1,y:0,duration:.36,ease:'power3.out',immediateRender:false},T.p1_c);
+drawPath('#poleDistArc',T.p1_c+0.15,1.4);
+show('#ld1b',T.p1_c);
+tl.to('#poleArcCard',{opacity:0,y:-30,duration:.24},T.p1_d-0.18);
+
+// BEAT 7 (18.77..22.54s): Macro Fossil Pollen Plate + 3 Glowing Circular Optical Microscope Loupes!
+photo('#plMicro',T.p1_d-0.12,T.p1_e+0.25,{s0:1.03,s1:1.12,fade:0.32});
+tl.fromTo('#lp1',{opacity:0,scale:.65},{opacity:1,scale:1,duration:.38,ease:'back.out(1.5)',immediateRender:false},T.p1_d+0.20);
+tl.fromTo('#lp2',{opacity:0,scale:.65},{opacity:1,scale:1,duration:.38,ease:'back.out(1.5)',immediateRender:false},T.p1_d+1.40);
+tl.fromTo('#lp3',{opacity:0,scale:.65},{opacity:1,scale:1,duration:.38,ease:'back.out(1.5)',immediateRender:false},T.p1_d+2.45);
+say('#hd1b',T.p1_d+0.15,{ulDelay:0.30});
+tl.to('#lp1,#lp2,#lp3',{opacity:0,scale:.88,duration:.24},T.p1_e-0.15);
+
+// BEAT 8 (22.54..26.20s): Macro Preserved Root Sediment Core + 90 Million Years Dating Capsule!
+photo('#plCore',T.p1_e-0.12,T.s2,{s0:1.02,s1:1.13,x0:-12,x1:16,fade:0.32});
+tl.fromTo('#ageCapsule',{opacity:0,y:-40},{opacity:1,y:0,duration:.38,ease:'power3.out',immediateRender:false},T.p1_e+0.05);
+const ageO={v:0};
+tl.to(ageO,{v:90,duration:1.4,ease:'power2.out',onUpdate(){$('#ageNum').textContent=Math.round(ageO.v);}},T.p1_e+0.15);
+
+tl.to('#ageCapsule,#ld1b',{opacity:0,duration:.24},T.s2-0.26);
+unsay('#hd1b',T.s2-0.26);
+
+/* --- ACT 2 (26.20..40.24s): CRETACEOUS SWAMP -> +12°C THERMAL RING -> 4-MONTH POLAR NIGHT WHEEL --- */
+// BEATS 9-12 (26.20..36.60s): Lush Cretaceous Temperate Rainforest + 0% Ice Pill + +12°C Thermal Dial!
+photo('#plForest',T.s2-0.12,T.p2_e+0.25,{s0:1.02,s1:1.14,x0:14,x1:-18,fade:0.36});
+show('#ld2a',T.p2_a);
+tl.fromTo('#iceFreePill',{opacity:0,x:-50},{opacity:1,x:0,duration:.36,ease:'power3.out',immediateRender:false},T.p2_b);
+say('#hd2a',T.p2_c-0.06,{ulDelay:0.20});
+
+tl.fromTo('#climateDialCard',{opacity:0,scale:.85,y:-30},{opacity:1,scale:1,y:0,duration:.42,ease:'back.out(1.4)',immediateRender:false},T.p2_d);
+const clO={v:0};
+tl.to(clO,{v:12,duration:1.6,ease:'power2.out',onUpdate(){
+  $('#tempBig').textContent=`+${Math.round(clO.v)}°C`;
+  const off=603*(1 - (clO.v/18)*0.78);
+  $('#tempArc').setAttribute('stroke-dashoffset',off.toFixed(1));
+}},T.p2_d+0.10);
+
+tl.to('#iceFreePill,#climateDialCard,#ld2a',{opacity:0,duration:.24},T.p2_e-0.20);
+unsay('#hd2a',T.p2_e-0.20);
+
+// BEAT 13 (36.60..40.24s): Haunting Polar Night Forest + 360° 12-Month Solar Orbital Wheel!
+photo('#plNight',T.p2_e-0.15,T.s3,{s0:1.03,s1:1.12,y0:14,y1:-14,fade:0.36});
+tl.fromTo('#polarNightDial',{opacity:0,scale:.84},{opacity:1,scale:1,duration:.42,ease:'back.out(1.4)',immediateRender:false},T.p2_e+0.08);
+tl.to('#nightArc',{attr:{'stroke-dashoffset':0},duration:1.5,ease:'power2.inOut'},T.p2_e+0.25);
+show('#ld2b',T.p2_e);
+say('#hd2b',T.p2_e+0.20,{ulDelay:0.22});
+
+tl.to('#polarNightDial,#ld2b',{opacity:0,duration:.24},T.s3-0.24);
+unsay('#hd2b',T.s3-0.24);
+
+/* --- ACT 3A (40.24..44.10s): CENTERED EDITORIAL QUESTION PIVOT (ZERO CLUTTER!) --- */
+photo('#plSplitBg',T.s3-0.15,T.p3_plate+0.2,{s0:1.02,s1:1.12,fade:0.32});
+tl.fromTo('#centerQuestionWrap',{opacity:0,scale:.92},{opacity:1,scale:1,duration:.42,ease:'power3.out',immediateRender:false},T.p3_q1);
+tl.to('#centerQuestionWrap',{opacity:0,scale:1.06,duration:.28,ease:'power2.in'},T.p3_co2_a-0.22);
+
+/* --- ACT 3B (44.10..49.72s): ATMOSPHERIC CO2 MOLECULAR CHAMBER + FROST CRYSTALLIZATION --- */
+tl.fromTo('#co2Chamber',{opacity:0,y:-45,scale:.95},{opacity:1,y:0,scale:1,duration:.42,ease:'power3.out',immediateRender:false},T.p3_co2_a);
+tl.fromTo('#frostEdge',{opacity:0},{opacity:.85,duration:2.2,ease:'power2.inOut',immediateRender:false},T.p3_co2_b);
+show('#ld3a',T.p3_co2_a);
+say('#hd3a',T.p3_co2_b-0.06,{ulDelay:0.18});
+
+tl.to('#co2Chamber,#frostEdge,#ld3a',{opacity:0,duration:.26},T.p3_plate-0.24);
+unsay('#hd3a',T.p3_plate-0.24);
+
+/* --- ACT 3C (49.72..59.15s): TRUE 3D SOUTH POLAR TECTONIC RIFT -> DRAKE PASSAGE -> ACC VORTEX --- */
+show('#ld3b',T.p3_plate+0.15);
+say('#hd3b',T.p3_drake-0.25,{ulDelay:0.22});
+tl.to('#ld3b',{opacity:0,duration:.20},T.s4-0.24);
+unsay('#hd3b',T.s4-0.24);
+
+/* --- ACT 4 (59.15..65.78s): 3D TROPICAL DEFLECTION -> RADIAL FREEZE -> ENDLESS ICE DESERT FINALE --- */
+show('#ld4',T.p4_a);
+say('#hd4',T.p4_b-0.06,{ulDelay:0.20});
+photo('#plIceEnd',T.p4_b+1.0,DUR+0.5,{s0:1.02,s1:1.11,y0:10,y1:-16,fade:1.2});
+tl.to({},{duration:.01},DUR);
+
+/* ========================================================================= */
+/* 7. DETERMINISTIC OPENER API — WAITS FOR FONTS + ALL PLATES + NASA 3D DATA */
+/* ========================================================================= */
+gsap.ticker.add(renderFrame);
+
+const imgsReady=Promise.all($$('img').map(img=>{
+  if(img.complete && img.naturalWidth>0) return Promise.resolve();
+  return new Promise(res=>{img.onload=res;img.onerror=res;});
+}));
+
+const q=new URLSearchParams(location.search);
+function start(){tl.play(0);}
+tl.eventCallback('onComplete',()=>start());
+window.OPENER={
+  W,H,DURATION:DUR,tl,ready:false,
+  seek(t){tl.pause(t,false);renderFrame();if(gsap.ticker.tick)gsap.ticker.tick();},
+  play:start,
+};
+addEventListener('keydown',e=>{
+  if(/^[rR]$/.test(e.key))start();
+  if(e.code==='Space'){e.preventDefault();tl.paused()?tl.play():tl.pause();}
+});
+if(q.has('debug')){
+  const dbg=$('#dbg');dbg.style.display='flex';const sc=$('#dScrub'),ck=$('#dClock');let drag=false;
+  gsap.ticker.add(()=>{if(!drag)sc.value=String(tl.time()/DUR*1000);ck.textContent=tl.time().toFixed(2)+'s';$('#dPlay').textContent=tl.paused()?'Play':'Pause';});
+  sc.addEventListener('pointerdown',()=>{drag=true;tl.pause();});addEventListener('pointerup',()=>drag=false);
+  sc.addEventListener('input',()=>{tl.pause();tl.time(sc.value/1000*DUR);});
+  $('#dPlay').onclick=()=>tl.paused()?tl.play():tl.pause();
+}
+Promise.all([document.fonts.ready, imgsReady, polarTexReady]).then(()=>{
+  renderFrame();
+  window.OPENER.ready=true;
+  if(!q.has('clean'))start();
+});
+</script>
+</body>
+</html>
