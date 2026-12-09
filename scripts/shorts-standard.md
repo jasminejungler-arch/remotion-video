@@ -2,9 +2,9 @@
 
 Standar default yang berlaku untuk seluruh produksi video vertikal 9:16 berikutnya:
 
-1. **Voice Over Default (`Gacrux`)**:
-   - Model: Google AI Studio Gemini TTS (`gemini-2.5-flash-preview-tts`), suara `Gacrux`.
-   - Gaya vokal default: [scripts/gacrux-default-style.txt](gacrux-default-style.txt) (narator wanita dewasa *close-mic*, hangat, jernih, berwibawa).
+1. **Voice Over Default (`Charon`)**:
+   - Model: Google AI Studio Gemini TTS (`gemini-2.5-flash-preview-tts`), suara `Charon`.
+   - Gaya vokal default: [scripts/charon-default-style.txt](charon-default-style.txt) (`commanding`, `rich vocal modulation`, `dramatic pause`).
 
 2. **Pacing Shorts & Penyelarasan Real-Time (`scripts/shorts_vo_tighten_align.py`)**:
    - Kompresi jeda napas internal berlebih (`> 0.34s` → `0.24s` dengan *crossfade* 15ms agar ekor suku kata tetap alami).

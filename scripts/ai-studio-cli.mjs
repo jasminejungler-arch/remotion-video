@@ -92,7 +92,7 @@ async function main() {
 Usage:
   node scripts/ai-studio-cli.mjs check
   node scripts/ai-studio-cli.mjs text "<prompt>" [--model gemini-2.5-flash] [--system "<instruction>"]
-  node scripts/ai-studio-cli.mjs tts "<text>" [--out public/vo.wav] [--voice Gacrux] [--model gemini-2.5-flash-preview-tts] [--style "<gaya/aksen>"]
+  node scripts/ai-studio-cli.mjs tts "<text>" [--out public/vo.wav] [--voice Charon] [--model gemini-2.5-flash-preview-tts] [--style "<gaya/aksen>"]
 `);
     process.exit(0);
   }
@@ -156,7 +156,7 @@ Usage:
     const voice = getArgValue(
       rest,
       "--voice",
-      process.env.GEMINI_TTS_VOICE || "Gacrux",
+      process.env.GEMINI_TTS_VOICE || "Charon",
     );
     const lang = getArgValue(
       rest,
@@ -165,7 +165,7 @@ Usage:
     );
     const styleFile = path.resolve(
       process.cwd(),
-      process.env.GEMINI_TTS_STYLE_FILE || "scripts/gacrux-default-style.txt",
+      process.env.GEMINI_TTS_STYLE_FILE || "scripts/charon-default-style.txt",
     );
     const defaultStyle = fs.existsSync(styleFile)
       ? fs.readFileSync(styleFile, "utf8").trim()
