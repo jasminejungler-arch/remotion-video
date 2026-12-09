@@ -58,8 +58,8 @@ html,body{margin:0;height:100%;background:#02070B;overflow:hidden}
   font-family:"JetBrains Mono",monospace;font-size:20px;font-weight:700;letter-spacing:.07em;
   backdrop-filter:blur(10px);box-shadow:0 14px 32px rgba(0,0,0,.48);white-space:nowrap;opacity:0;
 }
-#chipIce{left:64px;background:rgba(7,26,38,.86);border:2px solid rgba(34,211,238,.72);color:var(--iceHi)}
-#chipGreen{right:64px;background:rgba(6,34,26,.88);border:2px solid rgba(16,185,129,.78);color:var(--emHi)}
+#chipIce{right:64px;background:rgba(7,26,38,.86);border:2px solid rgba(34,211,238,.72);color:var(--iceHi)}
+#chipGreen{left:64px;background:rgba(6,34,26,.88);border:2px solid rgba(16,185,129,.78);color:var(--emHi)}
 
 /* ========================================================================= */
 /* LAYER 2: THREE.JS 3D SOUTH POLAR TECTONIC GLOBE & CIRCUMPOLAR VORTEX      */
@@ -431,13 +431,13 @@ html,body{margin:0;height:100%;background:#02070B;overflow:hidden}
         <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:44px;color:#FDE68A">900 KM</span>
       </div>
       <svg viewBox="0 0 890 120" style="width:100%;height:120px;display:block">
-        <line x1="70" y1="62" x2="820" y2="62" stroke="rgba(255,255,255,.18)" stroke-width="3" stroke-dasharray="8 8"/>
-        <path id="poleDistArc" d="M 70,62 Q 445,-8 820,62" fill="none" stroke="#22D3EE" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="70" cy="62" r="11" fill="#F59E0B" stroke="#FFF" stroke-width="3"/>
-        <circle cx="820" cy="62" r="11" fill="#10B981" stroke="#FFF" stroke-width="3"/>
-        <text x="70" y="104" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#FDE68A">PINE ISLAND (75°S)</text>
+        <line x1="115" y1="56" x2="775" y2="56" stroke="rgba(255,255,255,.18)" stroke-width="3" stroke-dasharray="8 8"/>
+        <path id="poleDistArc" d="M 115,56 Q 445,-8 775,56" fill="none" stroke="#22D3EE" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="115" cy="56" r="11" fill="#F59E0B" stroke="#FFF" stroke-width="3"/>
+        <circle cx="775" cy="56" r="11" fill="#10B981" stroke="#FFF" stroke-width="3"/>
+        <text x="16" y="102" text-anchor="start" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#FDE68A">PINE ISLAND (75°S)</text>
         <text x="445" y="96" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="20" font-weight="700" fill="#CFFAFE">← JARAK 900 KM →</text>
-        <text x="820" y="104" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#A7F3D0">KUTUB SELATAN (90°S)</text>
+        <text x="874" y="102" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#A7F3D0">KUTUB SELATAN (90°S)</text>
       </svg>
     </div>
 
@@ -481,10 +481,10 @@ html,body{margin:0;height:100%;background:#02070B;overflow:hidden}
         <!-- 4 Months Polar Night (120 degrees = 1/3 circumference = 276px of 829px!) -->
         <circle id="nightArc" cx="180" cy="180" r="132" fill="none" stroke="#38BDF8" stroke-width="28"
                 stroke-linecap="round" transform="rotate(-150 180 180)" stroke-dasharray="276 829" stroke-dashoffset="276"/>
-        <circle cx="180" cy="180" r="88" fill="rgba(4,14,26,.85)" stroke="rgba(167,243,208,.25)" stroke-width="1.5"/>
-        <text x="180" y="164" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="56" fill="#CFFAFE">4 BULAN</text>
-        <text x="180" y="202" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="18" font-weight="700" fill="#7DD3FC">MALAM KUTUB</text>
-        <text x="180" y="230" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="15" fill="#9DB8C4">0 JAM MATAHARI</text>
+        <circle cx="180" cy="180" r="102" fill="rgba(4,14,26,.88)" stroke="rgba(167,243,208,.28)" stroke-width="1.5"/>
+        <text x="180" y="164" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="42" fill="#CFFAFE">4 BULAN</text>
+        <text x="180" y="198" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="16" font-weight="700" fill="#7DD3FC">MALAM KUTUB</text>
+        <text x="180" y="224" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="14" fill="#9DB8C4">0 JAM MATAHARI</text>
       </svg>
     </div>
 
@@ -634,7 +634,8 @@ const co2Mols=[];
 /* ========================================================================= */
 const glCanvas=$('#glStage');
 const renderer=new THREE.WebGLRenderer({canvas:glCanvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
-renderer.setSize(W,H,false);
+// Render 3D WebGL terrain smoothly at 720x1280 scaled to 1080x1920 CSS (2.25x faster software WebGL, crisp 1080p SVG/HTML overlay!)
+renderer.setSize(720,1280,false);
 renderer.setPixelRatio(1);
 
 const scene3D=new THREE.Scene();
@@ -688,7 +689,7 @@ function makePolarShader(plateId){
         vUv=uv;vec4 d=texture2D(uData,uv);
         vMask=uPlate<0.5?d.g:d.b;vElev=d.r;
         vec3 p=position;
-        p.y+=vMask*(0.16+vElev*uDisp);
+        p.y+=smoothstep(0.08,0.68,vMask)*(0.16+vElev*uDisp);
         gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);
       }`,
     fragmentShader:`
@@ -696,14 +697,17 @@ function makePolarShader(plateId){
       uniform float uPlate;uniform float uIce;uniform float uDisp;uniform vec2 uOrigin;
       varying vec2 vUv;varying float vElev;varying float vMask;
       void main(){
-        float m=vMask;if(m<0.06)discard;
-        float e=0.005;
+        float e=0.007;
         vec4 dL=texture2D(uData,vUv-vec2(e,0.0)),dR=texture2D(uData,vUv+vec2(e,0.0));
         vec4 dD=texture2D(uData,vUv-vec2(0.0,e)),dU=texture2D(uData,vUv+vec2(0.0,e));
-        float hL=(uPlate<0.5?dL.g:dL.b)*(0.2+dL.r*uDisp);
-        float hR=(uPlate<0.5?dR.g:dR.b)*(0.2+dR.r*uDisp);
-        float hD=(uPlate<0.5?dD.g:dD.b)*(0.2+dD.r*uDisp);
-        float hU=(uPlate<0.5?dU.g:dU.b)*(0.2+dU.r*uDisp);
+        float mL=(uPlate<0.5?dL.g:dL.b), mR=(uPlate<0.5?dR.g:dR.b);
+        float mD=(uPlate<0.5?dD.g:dD.b), mU=(uPlate<0.5?dU.g:dU.b);
+        float m=(vMask*2.0+mL+mR+mD+mU)/6.0;
+        if(m<0.12)discard;
+        float hL=mL*(0.2+dL.r*uDisp);
+        float hR=mR*(0.2+dR.r*uDisp);
+        float hD=mD*(0.2+dD.r*uDisp);
+        float hU=mU*(0.2+dU.r*uDisp);
         vec3 N=normalize(vec3((hL-hR)*8.5,1.0,(hD-hU)*8.5));
         vec3 L=normalize(vec3(-0.48,0.82,0.42));
         float shade=0.56+0.64*max(dot(N,L),0.0);
@@ -725,19 +729,19 @@ function makePolarShader(plateId){
         float front=smoothstep(0.04,0.48,iceBlend)*(1.0-smoothstep(0.52,0.96,iceBlend));
         col+=vec3(0.55,0.98,1.0)*front*0.72*(1.0-uPlate);
 
-        float coast=smoothstep(0.06,0.32,m)*(1.0-smoothstep(0.52,0.88,m));
+        float coast=smoothstep(0.14,0.38,m)*(1.0-smoothstep(0.55,0.88,m));
         vec3 rimCol=uPlate>0.5?vec3(0.96,0.68,0.18):mix(vec3(0.18,0.88,0.62),vec3(0.42,0.92,1.0),iceBlend);
-        col+=rimCol*coast*0.90;
-        gl_FragColor=vec4(col,smoothstep(0.06,0.28,m));
+        col+=rimCol*coast*0.85;
+        gl_FragColor=vec4(col,smoothstep(0.12,0.34,m));
       }`
   });
 }
 
-const antGeo=new THREE.PlaneGeometry(14,14,96,96);antGeo.rotateX(-Math.PI/2);
+const antGeo=new THREE.PlaneGeometry(14,14,72,72);antGeo.rotateX(-Math.PI/2);
 const antMat=makePolarShader(0.0);
 const antMesh=new THREE.Mesh(antGeo,antMat);scene3D.add(antMesh);
 
-const saGeo=new THREE.PlaneGeometry(14,14,84,84);saGeo.rotateX(-Math.PI/2);
+const saGeo=new THREE.PlaneGeometry(14,14,64,64);saGeo.rotateX(-Math.PI/2);
 const saMat=makePolarShader(1.0);
 const saMesh=new THREE.Mesh(saGeo,saMat);saMesh.visible=false;scene3D.add(saMesh);
 
@@ -859,11 +863,11 @@ function render3D(t){
     antMat.uniforms.uIce.value=frz;
     oceanMat.uniforms.uCold.value=clamp(accP*0.6+frz*0.4,0,1);
 
-    // Smooth camera orbit framing Antarctica + South America + Drake Passage above text!
+    // Smooth wider camera orbit framing South America, Drake Passage, Circumpolar Vortex & Tropical Deflection cleanly!
     const u=clamp(lt/14.0,0,1);
-    const ang=u*0.28;
-    cam3D.position.set(-1.4+Math.sin(ang)*2.6, 12.2-u*1.2, 8.8-u*0.6);
-    cam3D.lookAt(-0.3,-2.2,-0.5);
+    const ang=u*0.26;
+    cam3D.position.set(-1.0+Math.sin(ang)*2.4, 14.4-u*1.2, 10.6-u*0.6);
+    cam3D.lookAt(0.0,-2.6,-0.3);
     cam3D.updateMatrixWorld();
     renderer.render(scene3D,cam3D);
 
