@@ -10,37 +10,37 @@
     "target_internal_pause_s": 0.28,
     "aligned": true
   },
-  "total_duration": 80.7,
+  "total_duration": 79.52,
   "sections": [
     {
       "berkas": 0,
       "tag": "ARSIP 1850 · SINGAPURA",
       "start": 0.0,
-      "end": 13.925
+      "end": 12.745
     },
     {
       "berkas": 1,
       "tag": "KEPULAUAN HINDIA · 1850",
-      "start": 13.925,
-      "end": 31.369
+      "start": 12.745,
+      "end": 30.189
     },
     {
       "berkas": 2,
       "tag": "USULAN YANG DITOLAK",
-      "start": 31.369,
-      "end": 40.343
+      "start": 30.189,
+      "end": 39.163
     },
     {
       "berkas": 3,
       "tag": "KOREKSI TINTA · U → O",
-      "start": 40.343,
-      "end": 59.823
+      "start": 39.163,
+      "end": 58.643
     },
     {
       "berkas": 4,
       "tag": "BERLIN 1884 → SUMPAH PEMUDA 1928",
-      "start": 59.823,
-      "end": 80.7
+      "start": 58.643,
+      "end": 79.52
     }
   ],
   "cues": [
@@ -51,8 +51,8 @@
       "file": "vo_gacrux/b0_hook.mp3",
       "text": "Nama \"Indonesia\" ternyata tidak lahir di Jakarta atau Jawa, melainkan di sebuah jurnal ilmiah terbitan Singapura pada tahun 1850.",
       "start": 0.35,
-      "speech_dur": 13.275,
-      "end": 13.625,
+      "speech_dur": 12.095,
+      "end": 12.445,
       "pause_after": 0.3,
       "phrases": [
         {
@@ -61,19 +61,19 @@
           "berkas": 0,
           "text": "Nama \"Indonesia\" ternyata tidak lahir di Jakarta atau Jawa,",
           "rel_start": 0.0,
-          "rel_end": 5.76,
+          "rel_end": 5.3,
           "start": 0.35,
-          "end": 6.11
+          "end": 5.65
         },
         {
           "id": "p0_b",
           "beat": "b0_hook",
           "berkas": 0,
           "text": "melainkan di sebuah jurnal ilmiah terbitan Singapura pada tahun 1850.",
-          "rel_start": 5.99,
-          "rel_end": 13.04,
-          "start": 6.34,
-          "end": 13.39
+          "rel_start": 5.69,
+          "rel_end": 12.095,
+          "start": 6.04,
+          "end": 12.445
         }
       ]
     },
@@ -83,9 +83,9 @@
       "tag": "KEPULAUAN HINDIA · 1850",
       "file": "vo_gacrux/b1_earl.mp3",
       "text": "Saat itu, wilayah kita masih disebut \"Kepulauan Hindia\" yang sering membingungkan orang Eropa. Dalam The Journal of the Indian Archipelago and Eastern Asia, ahli etnologi Inggris George Windsor Earl mengusulkan dua nama: \"Indunesia\" atau \"Malayunesia\".",
-      "start": 13.925,
+      "start": 12.745,
       "speech_dur": 17.124,
-      "end": 31.049,
+      "end": 29.869,
       "pause_after": 0.32,
       "phrases": [
         {
@@ -95,8 +95,8 @@
           "text": "Saat itu, wilayah kita masih disebut \"Kepulauan Hindia\" yang sering membingungkan orang Eropa.",
           "rel_start": 0.0,
           "rel_end": 6.56,
-          "start": 13.925,
-          "end": 20.485
+          "start": 12.745,
+          "end": 19.305
         },
         {
           "id": "p1_b",
@@ -105,8 +105,8 @@
           "text": "Dalam The Journal of the Indian Archipelago and Eastern Asia,",
           "rel_start": 6.79,
           "rel_end": 10.28,
-          "start": 20.715,
-          "end": 24.205
+          "start": 19.535,
+          "end": 23.025
         },
         {
           "id": "p1_c",
@@ -115,8 +115,8 @@
           "text": "ahli etnologi Inggris George Windsor Earl mengusulkan dua nama:",
           "rel_start": 10.52,
           "rel_end": 14.5,
-          "start": 24.445,
-          "end": 28.425
+          "start": 23.265,
+          "end": 27.245
         },
         {
           "id": "p1_d",
@@ -125,8 +125,8 @@
           "text": "\"Indunesia\" atau \"Malayunesia\".",
           "rel_start": 14.73,
           "rel_end": 17.12,
-          "start": 28.655,
-          "end": 31.045
+          "start": 27.475,
+          "end": 29.865
         }
       ]
     },
@@ -136,9 +136,9 @@
       "tag": "USULAN YANG DITOLAK",
       "file": "vo_gacrux/b2_irony.mp3",
       "text": "Ironisnya, Earl sendiri menolak \"Indunesia\" karena dianggap terlalu luas, dan lebih memilih \"Malayunesia\".",
-      "start": 31.369,
+      "start": 30.189,
       "speech_dur": 8.655,
-      "end": 40.023,
+      "end": 38.843,
       "pause_after": 0.32,
       "phrases": [
         {
@@ -148,8 +148,8 @@
           "text": "Ironisnya, Earl sendiri menolak \"Indunesia\"",
           "rel_start": 0.0,
           "rel_end": 4.06,
-          "start": 31.369,
-          "end": 35.429
+          "start": 30.189,
+          "end": 34.249
         },
         {
           "id": "p2_b",
@@ -158,8 +158,8 @@
           "text": "karena dianggap terlalu luas,",
           "rel_start": 4.28,
           "rel_end": 6.01,
-          "start": 35.649,
-          "end": 37.379
+          "start": 34.469,
+          "end": 36.199
         },
         {
           "id": "p2_c",
@@ -168,8 +168,8 @@
           "text": "dan lebih memilih \"Malayunesia\".",
           "rel_start": 6.22,
           "rel_end": 8.52,
-          "start": 37.589,
-          "end": 39.889
+          "start": 36.409,
+          "end": 38.709
         }
       ]
     },
@@ -179,9 +179,9 @@
       "tag": "KOREKSI TINTA · U → O",
       "file": "vo_gacrux/b3_logan.mp3",
       "text": "Namun editor jurnal itu, James Richardson Logan, justru menyukai nama yang ditolak tadi. Di volume tahun yang sama, ia mengganti huruf \"u\" menjadi \"o\" agar lebih mudah diucapkan—dan lahirlah kata \"Indonesia\".",
-      "start": 40.343,
+      "start": 39.163,
       "speech_dur": 19.14,
-      "end": 59.483,
+      "end": 58.303,
       "pause_after": 0.34,
       "phrases": [
         {
@@ -191,8 +191,8 @@
           "text": "Namun editor jurnal itu, James Richardson Logan, justru menyukai nama yang ditolak tadi.",
           "rel_start": 0.0,
           "rel_end": 7.85,
-          "start": 40.343,
-          "end": 48.193
+          "start": 39.163,
+          "end": 47.013
         },
         {
           "id": "p3_b",
@@ -201,8 +201,8 @@
           "text": "Di volume tahun yang sama,",
           "rel_start": 8.01,
           "rel_end": 9.87,
-          "start": 48.353,
-          "end": 50.213
+          "start": 47.173,
+          "end": 49.033
         },
         {
           "id": "p3_c",
@@ -211,8 +211,8 @@
           "text": "ia mengganti huruf \"u\" menjadi \"o\" agar lebih mudah diucapkan—",
           "rel_start": 10.15,
           "rel_end": 15.66,
-          "start": 50.493,
-          "end": 56.003
+          "start": 49.313,
+          "end": 54.823
         },
         {
           "id": "p3_d",
@@ -221,8 +221,8 @@
           "text": "dan lahirlah kata \"Indonesia\".",
           "rel_start": 15.96,
           "rel_end": 18.99,
-          "start": 56.303,
-          "end": 59.333
+          "start": 55.123,
+          "end": 58.153
         }
       ]
     },
@@ -232,9 +232,9 @@
       "tag": "BERLIN 1884 → SUMPAH PEMUDA 1928",
       "file": "vo_gacrux/b4_1928.mp3",
       "text": "Setelah dipopulerkan secara akademis oleh etnolog Jerman Adolf Bastian pada 1884, istilah ini diadopsi kaum pergerakan seperti Suwardi Suryaningrat dan Perhimpunan Indonesia, hingga dikukuhkan dalam Sumpah Pemuda 1928.",
-      "start": 59.823,
+      "start": 58.643,
       "speech_dur": 19.627,
-      "end": 79.45,
+      "end": 78.27,
       "pause_after": 1.25,
       "phrases": [
         {
@@ -244,8 +244,8 @@
           "text": "Setelah dipopulerkan secara akademis oleh etnolog Jerman Adolf Bastian pada 1884,",
           "rel_start": 0.0,
           "rel_end": 7.75,
-          "start": 59.823,
-          "end": 67.573
+          "start": 58.643,
+          "end": 66.393
         },
         {
           "id": "p4_b",
@@ -254,8 +254,8 @@
           "text": "istilah ini diadopsi kaum pergerakan seperti Suwardi Suryaningrat",
           "rel_start": 7.98,
           "rel_end": 10.86,
-          "start": 67.803,
-          "end": 70.683
+          "start": 66.623,
+          "end": 69.503
         },
         {
           "id": "p4_c",
@@ -264,8 +264,8 @@
           "text": "dan Perhimpunan Indonesia,",
           "rel_start": 11.07,
           "rel_end": 12.85,
-          "start": 70.893,
-          "end": 72.673
+          "start": 69.713,
+          "end": 71.493
         },
         {
           "id": "p4_d",
@@ -274,8 +274,8 @@
           "text": "hingga dikukuhkan dalam Sumpah Pemuda 1928.",
           "rel_start": 13.12,
           "rel_end": 19.627,
-          "start": 72.943,
-          "end": 79.45
+          "start": 71.763,
+          "end": 78.27
         }
       ]
     }
@@ -287,19 +287,19 @@
       "berkas": 0,
       "text": "Nama \"Indonesia\" ternyata tidak lahir di Jakarta atau Jawa,",
       "rel_start": 0.0,
-      "rel_end": 5.76,
+      "rel_end": 5.3,
       "start": 0.35,
-      "end": 6.11
+      "end": 5.65
     },
     {
       "id": "p0_b",
       "beat": "b0_hook",
       "berkas": 0,
       "text": "melainkan di sebuah jurnal ilmiah terbitan Singapura pada tahun 1850.",
-      "rel_start": 5.99,
-      "rel_end": 13.04,
-      "start": 6.34,
-      "end": 13.39
+      "rel_start": 5.69,
+      "rel_end": 12.095,
+      "start": 6.04,
+      "end": 12.445
     },
     {
       "id": "p1_a",
@@ -308,8 +308,8 @@
       "text": "Saat itu, wilayah kita masih disebut \"Kepulauan Hindia\" yang sering membingungkan orang Eropa.",
       "rel_start": 0.0,
       "rel_end": 6.56,
-      "start": 13.925,
-      "end": 20.485
+      "start": 12.745,
+      "end": 19.305
     },
     {
       "id": "p1_b",
@@ -318,8 +318,8 @@
       "text": "Dalam The Journal of the Indian Archipelago and Eastern Asia,",
       "rel_start": 6.79,
       "rel_end": 10.28,
-      "start": 20.715,
-      "end": 24.205
+      "start": 19.535,
+      "end": 23.025
     },
     {
       "id": "p1_c",
@@ -328,8 +328,8 @@
       "text": "ahli etnologi Inggris George Windsor Earl mengusulkan dua nama:",
       "rel_start": 10.52,
       "rel_end": 14.5,
-      "start": 24.445,
-      "end": 28.425
+      "start": 23.265,
+      "end": 27.245
     },
     {
       "id": "p1_d",
@@ -338,8 +338,8 @@
       "text": "\"Indunesia\" atau \"Malayunesia\".",
       "rel_start": 14.73,
       "rel_end": 17.12,
-      "start": 28.655,
-      "end": 31.045
+      "start": 27.475,
+      "end": 29.865
     },
     {
       "id": "p2_a",
@@ -348,8 +348,8 @@
       "text": "Ironisnya, Earl sendiri menolak \"Indunesia\"",
       "rel_start": 0.0,
       "rel_end": 4.06,
-      "start": 31.369,
-      "end": 35.429
+      "start": 30.189,
+      "end": 34.249
     },
     {
       "id": "p2_b",
@@ -358,8 +358,8 @@
       "text": "karena dianggap terlalu luas,",
       "rel_start": 4.28,
       "rel_end": 6.01,
-      "start": 35.649,
-      "end": 37.379
+      "start": 34.469,
+      "end": 36.199
     },
     {
       "id": "p2_c",
@@ -368,8 +368,8 @@
       "text": "dan lebih memilih \"Malayunesia\".",
       "rel_start": 6.22,
       "rel_end": 8.52,
-      "start": 37.589,
-      "end": 39.889
+      "start": 36.409,
+      "end": 38.709
     },
     {
       "id": "p3_a",
@@ -378,8 +378,8 @@
       "text": "Namun editor jurnal itu, James Richardson Logan, justru menyukai nama yang ditolak tadi.",
       "rel_start": 0.0,
       "rel_end": 7.85,
-      "start": 40.343,
-      "end": 48.193
+      "start": 39.163,
+      "end": 47.013
     },
     {
       "id": "p3_b",
@@ -388,8 +388,8 @@
       "text": "Di volume tahun yang sama,",
       "rel_start": 8.01,
       "rel_end": 9.87,
-      "start": 48.353,
-      "end": 50.213
+      "start": 47.173,
+      "end": 49.033
     },
     {
       "id": "p3_c",
@@ -398,8 +398,8 @@
       "text": "ia mengganti huruf \"u\" menjadi \"o\" agar lebih mudah diucapkan—",
       "rel_start": 10.15,
       "rel_end": 15.66,
-      "start": 50.493,
-      "end": 56.003
+      "start": 49.313,
+      "end": 54.823
     },
     {
       "id": "p3_d",
@@ -408,8 +408,8 @@
       "text": "dan lahirlah kata \"Indonesia\".",
       "rel_start": 15.96,
       "rel_end": 18.99,
-      "start": 56.303,
-      "end": 59.333
+      "start": 55.123,
+      "end": 58.153
     },
     {
       "id": "p4_a",
@@ -418,8 +418,8 @@
       "text": "Setelah dipopulerkan secara akademis oleh etnolog Jerman Adolf Bastian pada 1884,",
       "rel_start": 0.0,
       "rel_end": 7.75,
-      "start": 59.823,
-      "end": 67.573
+      "start": 58.643,
+      "end": 66.393
     },
     {
       "id": "p4_b",
@@ -428,8 +428,8 @@
       "text": "istilah ini diadopsi kaum pergerakan seperti Suwardi Suryaningrat",
       "rel_start": 7.98,
       "rel_end": 10.86,
-      "start": 67.803,
-      "end": 70.683
+      "start": 66.623,
+      "end": 69.503
     },
     {
       "id": "p4_c",
@@ -438,8 +438,8 @@
       "text": "dan Perhimpunan Indonesia,",
       "rel_start": 11.07,
       "rel_end": 12.85,
-      "start": 70.893,
-      "end": 72.673
+      "start": 69.713,
+      "end": 71.493
     },
     {
       "id": "p4_d",
@@ -448,8 +448,8 @@
       "text": "hingga dikukuhkan dalam Sumpah Pemuda 1928.",
       "rel_start": 13.12,
       "rel_end": 19.627,
-      "start": 72.943,
-      "end": 79.45
+      "start": 71.763,
+      "end": 78.27
     }
   ]
 }

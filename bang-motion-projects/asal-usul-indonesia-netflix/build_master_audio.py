@@ -430,7 +430,7 @@ def generate_netflix_sfx(a: dict, rng: np.random.Generator) -> tuple[np.ndarray,
 
     # Chapter spotlight sweeps & deep documentary booms
     add_sub_boom(0.32, f0=62.0, gain=0.34)
-    add_sub_boom(float(p["p0_b"]["start"]) + 4.4, f0=58.0, gain=0.34)  # 1850 stamp
+    add_sub_boom(float(p["p0_b"]["start"]) + 3.85, f0=58.0, gain=0.34)  # 1850 stamp
     for idx, b in enumerate([1, 2, 3, 4]):
         add_cinema_whoosh(sec[b][0] - 0.34, dur=0.72, gain=0.26, pan_dir=1.0 if idx % 2 == 0 else -1.0)
         add_sub_boom(sec[b][0], f0=60.0 if b != 2 else 55.0, gain=0.32)
@@ -446,16 +446,16 @@ def generate_netflix_sfx(a: dict, rng: np.random.Generator) -> tuple[np.ndarray,
     ]:
         add_iron_stamp(ts, gain=0.30, pan=pn)
 
-    # Ruby slashes: Earl rejects Indunesia (33.25s) & Logan slashes U (51.85s)
-    add_ruby_slash(33.25, dur=0.44, gain=0.30, pan=-0.10)
-    add_ruby_slash(51.85, dur=0.42, gain=0.32, pan=0.0)
+    # Ruby slashes: Earl rejects Indunesia & Logan slashes U
+    add_ruby_slash(float(p["p2_a"]["start"]) + 1.88, dur=0.44, gain=0.30, pan=-0.10)
+    add_ruby_slash(float(p["p3_c"]["start"]) + 1.36, dur=0.42, gain=0.32, pan=0.0)
 
-    # Molten Gold Ignition on "O" (52.55s), "lahirlah kata Indonesia" (56.30s) & "Sumpah Pemuda 1928" (74.35s)
-    add_golden_ignition(52.55, f0=587.33, gain=0.28)  # D5
-    add_sub_boom(56.30, f0=55.0, gain=0.38)
-    add_golden_ignition(56.35, f0=880.00, gain=0.26)  # A5
-    add_sub_boom(74.35, f0=52.0, gain=0.40)
-    add_golden_ignition(74.40, f0=1174.66, gain=0.26) # D6
+    # Molten Gold Ignition on "O", "lahirlah kata Indonesia" & "Sumpah Pemuda 1928"
+    add_golden_ignition(float(p["p3_c"]["start"]) + 2.06, f0=587.33, gain=0.28)  # D5
+    add_sub_boom(float(p["p3_d"]["start"]), f0=55.0, gain=0.38)
+    add_golden_ignition(float(p["p3_d"]["start"]) + 0.05, f0=880.00, gain=0.26)  # A5
+    add_sub_boom(float(p["p4_d"]["start"]) + 1.40, f0=52.0, gain=0.40)
+    add_golden_ignition(float(p["p4_d"]["start"]) + 1.45, f0=1174.66, gain=0.26) # D6
 
     L, R = convolution_hall_reverb(L, R, rng, rt60=2.4, wet=0.26)
     return L, R

@@ -1265,30 +1265,30 @@
 
 <script>
 (function() {
-  const DUR = 80.70;
-  // 1:1 Aligned Timestamps from cues.json (Charon commanding VO)
+  const DUR = 79.52;
+  // 1:1 Aligned Timestamps from cues.json (Charon commanding VO, regenerated hook)
   const T = {
-    p0_a: 0.35,  p0_a_end: 6.11,
-    p0_b: 6.34,  p0_b_end: 13.39,
-    sec1: 13.925,
-    p1_a: 13.925, p1_a_end: 20.485,
-    p1_b: 20.715, p1_b_end: 24.205,
-    p1_c: 24.445, p1_c_end: 28.425,
-    p1_d: 28.655, p1_d_end: 31.045,
-    sec2: 31.369,
-    p2_a: 31.369, p2_a_end: 35.429,
-    p2_b: 35.649, p2_b_end: 37.379,
-    p2_c: 37.589, p2_c_end: 39.889,
-    sec3: 40.343,
-    p3_a: 40.343, p3_a_end: 48.193,
-    p3_b: 48.353, p3_b_end: 50.213,
-    p3_c: 50.493, p3_c_end: 56.003,
-    p3_d: 56.303, p3_d_end: 59.333,
-    sec4: 59.823,
-    p4_a: 59.823, p4_a_end: 67.573,
-    p4_b: 67.803, p4_b_end: 70.683,
-    p4_c: 70.893, p4_c_end: 72.673,
-    p4_d: 72.943, p4_d_end: 79.450,
+    p0_a: 0.35,   p0_a_end: 5.65,
+    p0_b: 6.04,   p0_b_end: 12.445,
+    sec1: 12.745,
+    p1_a: 12.745, p1_a_end: 19.305,
+    p1_b: 19.535, p1_b_end: 23.025,
+    p1_c: 23.265, p1_c_end: 27.245,
+    p1_d: 27.475, p1_d_end: 29.865,
+    sec2: 30.189,
+    p2_a: 30.189, p2_a_end: 34.249,
+    p2_b: 34.469, p2_b_end: 36.199,
+    p2_c: 36.409, p2_c_end: 38.709,
+    sec3: 39.163,
+    p3_a: 39.163, p3_a_end: 47.013,
+    p3_b: 47.173, p3_b_end: 49.033,
+    p3_c: 49.313, p3_c_end: 54.823,
+    p3_d: 55.123, p3_d_end: 58.153,
+    sec4: 58.643,
+    p4_a: 58.643, p4_a_end: 66.393,
+    p4_b: 66.623, p4_b_end: 69.503,
+    p4_c: 69.713, p4_c_end: 71.493,
+    p4_d: 71.763, p4_d_end: 78.270,
   };
 
   // ── DETERMINISTIC GOLDEN ARCHIVE DUST MOTES (Canvas 2D) ──
@@ -1401,18 +1401,18 @@
   tl.to('#hookRule', { opacity: 1, scaleX: 1, duration: 0.75, ease: 'power2.out' }, T.p0_a + 0.55);
 
   tl.fromTo('#javaRejectBox', { opacity: 0, y: 34, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.65, ease: 'power3.out' }, 2.35);
-  tl.to('#javaSlashPath', { attr: { 'stroke-dashoffset': 0 }, duration: 0.52, ease: 'power2.inOut' }, 3.15);
+  tl.to('#javaSlashPath', { attr: { 'stroke-dashoffset': 0 }, duration: 0.52, ease: 'power2.inOut' }, 3.05);
 
-  // p0_b (6.34..13.39): "melainkan di sebuah jurnal ilmiah terbitan Singapura pada tahun 1850."
+  // p0_b (6.04..12.445): "melainkan di sebuah jurnal ilmiah terbitan Singapura pada tahun 1850."
   tl.to(['#hookTitleWrap', '#javaRejectBox'], { opacity: 0, y: -24, duration: 0.55, ease: 'power2.in' }, T.p0_b - 0.15);
   tl.to('#plateMapIntro', { opacity: 0, duration: 0.8, ease: 'power2.inOut' }, T.p0_b - 0.15);
   tl.to('#plateSingapore', { opacity: 1, duration: 0.9, ease: 'power2.out' }, T.p0_b - 0.15);
-  tl.fromTo('#plateSingapore img', { scale: 1.04, y: 12 }, { scale: 1.13, y: -14, duration: 8.2, ease: 'none' }, T.p0_b - 0.15);
+  tl.fromTo('#plateSingapore img', { scale: 1.04, y: 12 }, { scale: 1.13, y: -14, duration: 7.4, ease: 'none' }, T.p0_b - 0.15);
 
-  tl.fromTo('#sgPlacard', { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.75, ease: 'power3.out' }, T.p0_b + 0.35);
-  tl.fromTo('#sgEyebrow', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, T.p0_b + 0.55);
-  tl.fromTo('#sgCity', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out' }, 9.25);
-  tl.fromTo('#sgYear', { opacity: 0, scale: 0.88, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.72, ease: 'back.out(1.25)' }, 10.80);
+  tl.fromTo('#sgPlacard', { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.75, ease: 'power3.out' }, T.p0_b + 0.30);
+  tl.fromTo('#sgEyebrow', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, T.p0_b + 0.45);
+  tl.fromTo('#sgCity', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out' }, T.p0_b + 2.35);
+  tl.fromTo('#sgYear', { opacity: 0, scale: 0.88, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.72, ease: 'back.out(1.25)' }, T.p0_b + 3.80);
 
   // Exit Act 0
   tl.to(['#act0', '#plateSingapore'], { opacity: 0, duration: 0.65, ease: 'power2.inOut' }, T.sec1 - 0.25);
@@ -1424,7 +1424,7 @@
   tl.fromTo('#plateMapHindia img', { x: -75, y: 22, scale: 1.04 }, { x: 75, y: -22, scale: 1.12, duration: 7.4, ease: 'none' }, T.sec1 - 0.15);
 
   tl.fromTo('#hindiaOverlay', { opacity: 0, y: 28, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.72, ease: 'power3.out' }, T.p1_a + 1.15);
-  tl.fromTo('#hindiaNote', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.62, ease: 'power3.out' }, 17.55);
+  tl.fromTo('#hindiaNote', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.62, ease: 'power3.out' }, T.p1_a + 3.62);
 
   // p1_b (20.715..24.205): "Dalam The Journal of the Indian Archipelago and Eastern Asia,"
   tl.to(['#hindiaOverlay', '#plateMapHindia'], { opacity: 0, duration: 0.55, ease: 'power2.inOut' }, T.p1_b - 0.18);
@@ -1446,11 +1446,11 @@
   tl.fromTo('#orDivider', { opacity: 0 }, { opacity: 1, duration: 0.32 }, T.p1_d + 0.85);
   tl.fromTo('#blockMalay', { opacity: 0, y: 44, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.56, ease: 'power3.out' }, T.p1_d + 1.10);
 
-  // p2_a (31.369..35.429): "Ironisnya, Earl sendiri menolak Indunesia"
+  // p2_a: "Ironisnya, Earl sendiri menolak Indunesia"
   tl.fromTo('#ironyBanner', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, T.p2_a + 0.05);
-  tl.to('#induSlashPath', { attr: { 'stroke-dashoffset': 0 }, duration: 0.50, ease: 'power2.inOut' }, 33.25);
-  tl.to('#blockIndu', { borderColor: 'rgba(201,38,43,0.72)', opacity: 0.72, duration: 0.45 }, 33.40);
-  tl.fromTo('#statusDitolak', { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.38, ease: 'back.out(1.6)' }, 33.55);
+  tl.to('#induSlashPath', { attr: { 'stroke-dashoffset': 0 }, duration: 0.50, ease: 'power2.inOut' }, T.p2_a + 1.88);
+  tl.to('#blockIndu', { borderColor: 'rgba(201,38,43,0.72)', opacity: 0.72, duration: 0.45 }, T.p2_a + 2.03);
+  tl.fromTo('#statusDitolak', { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.38, ease: 'back.out(1.6)' }, T.p2_a + 2.18);
 
   // p2_b (35.649..37.379): "karena dianggap terlalu luas,"
   tl.fromTo('#reasonCard', { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.52, ease: 'power3.out' }, T.p2_b + 0.05);
@@ -1473,26 +1473,26 @@
   tl.to('#plateInk', { opacity: 1, duration: 0.9, ease: 'power2.out' }, T.sec3 - 0.15);
   tl.fromTo('#plateInk img', { scale: 1.03, y: 14 }, { scale: 1.15, y: -18, duration: 19.8, ease: 'none' }, T.sec3 - 0.15);
 
-  // p3_a (40.343..48.193): "Namun editor jurnal itu, James Richardson Logan, justru menyukai nama yang ditolak tadi."
+  // p3_a: "Namun editor jurnal itu, James Richardson Logan, justru menyukai nama yang ditolak tadi."
   tl.fromTo('#loganCard', { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.72, ease: 'power3.out' }, T.p3_a + 0.25);
-  tl.fromTo('#loganQuote', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: 'power2.out' }, 44.85);
+  tl.fromTo('#loganQuote', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: 'power2.out' }, T.p3_a + 4.50);
 
-  // p3_b (48.353..50.213): "Di volume tahun yang sama,"
+  // p3_b: "Di volume tahun yang sama,"
   tl.to('#loganCard', { opacity: 0, y: -32, duration: 0.52, ease: 'power2.in' }, T.p3_b - 0.12);
   tl.to('#plateInk img', { filter: 'contrast(1.16) brightness(0.28) saturate(0.95)', duration: 0.8 }, T.p3_b);
   tl.fromTo('#morphStage', { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.68, ease: 'power3.out' }, T.p3_b + 0.08);
 
-  // p3_c (50.493..56.003): "ia mengganti huruf u menjadi o agar lebih mudah diucapkan—"
-  tl.to('#slotPulseBox', { opacity: 1, duration: 0.35, ease: 'power2.out' }, 50.85);
-  tl.to('#charSlashPath', { attr: { 'stroke-dashoffset': 0 }, duration: 0.42, ease: 'power2.inOut' }, 51.85);
-  tl.to(['#charU', '#charSlashSvg', '#slotPulseBox'], { opacity: 0, y: 18, duration: 0.35, ease: 'power2.in' }, 52.38);
+  // p3_c: "ia mengganti huruf u menjadi o agar lebih mudah diucapkan—"
+  tl.to('#slotPulseBox', { opacity: 1, duration: 0.35, ease: 'power2.out' }, T.p3_c + 0.36);
+  tl.to('#charSlashPath', { attr: { 'stroke-dashoffset': 0 }, duration: 0.42, ease: 'power2.inOut' }, T.p3_c + 1.36);
+  tl.to(['#charU', '#charSlashSvg', '#slotPulseBox'], { opacity: 0, y: 18, duration: 0.35, ease: 'power2.in' }, T.p3_c + 1.89);
 
   // Molten Ruby-Gold "O" IGNITION!
-  tl.fromTo('#charO', { opacity: 0, scale: 1.65, y: -24 }, { opacity: 1, scale: 1, y: 0, duration: 0.52, ease: 'back.out(1.6)' }, 52.55);
-  tl.to('#morphGlow', { opacity: 1, scale: 1.05, duration: 0.75, ease: 'power2.out' }, 52.55);
-  tl.fromTo('#morphRing', { opacity: 0.9, scale: 0.35 }, { opacity: 0, scale: 2.15, duration: 1.15, ease: 'power2.out' }, 52.55);
+  tl.fromTo('#charO', { opacity: 0, scale: 1.65, y: -24 }, { opacity: 1, scale: 1, y: 0, duration: 0.52, ease: 'back.out(1.6)' }, T.p3_c + 2.06);
+  tl.to('#morphGlow', { opacity: 1, scale: 1.05, duration: 0.75, ease: 'power2.out' }, T.p3_c + 2.06);
+  tl.fromTo('#morphRing', { opacity: 0.9, scale: 0.35 }, { opacity: 0, scale: 2.15, duration: 1.15, ease: 'power2.out' }, T.p3_c + 2.06);
 
-  tl.fromTo('#morphSub', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.60, ease: 'power3.out' }, 54.00);
+  tl.fromTo('#morphSub', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.60, ease: 'power3.out' }, T.p3_c + 3.50);
 
   // p3_d (56.303..59.333): "dan lahirlah kata Indonesia."
   tl.to('#heroWordRow', { scale: 1.07, duration: 0.75, ease: 'power2.out' }, T.p3_d);
