@@ -1543,13 +1543,19 @@
   // Elegant final cinema fade-out
   tl.to('#endCurtain', { opacity: 1, duration: 0.65, ease: 'power2.inOut' }, DUR - 0.65);
 
-  // Deterministic Cloud Render Hook
+  // Deterministic Cloud Render Hook (bang-motion workflow contract: window.OPENER)
   window.DUR = DUR;
   window.seekTo = function(tSec) {
     const t = Math.max(0, Math.min(DUR, Number(tSec) || 0));
     tl.seek(t, false);
     updateChromeAt(t);
     renderDust(t);
+  };
+  window.OPENER = {
+    ready: true,
+    tl,
+    duration: DUR,
+    seek: window.seekTo,
   };
   window.seekTo(0);
   window.__GSAP_READY__ = true;
