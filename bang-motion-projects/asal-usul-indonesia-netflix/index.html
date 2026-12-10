@@ -1,0 +1,1559 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>Asal-Usul Nama Indonesia (1850–1928) — Netflix Historical Documentary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+  :root {
+    --obsidian: #070504;
+    --mahogany: #130D09;
+    --velvet: #1B120C;
+    --gold-bright: #F8E3B0;
+    --gold-mid: #D8AD5C;
+    --gold-deep: #8C6429;
+    --ivory: #F4EDE0;
+    --ivory-dim: #C7BCA8;
+    --crimson: #C9262B;
+    --crimson-glow: #FF3B3F;
+    --f-display: 'Cinzel', Georgia, serif;
+    --f-serif: 'Cormorant Garamond', Georgia, serif;
+    --f-mono: 'IBM Plex Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: var(--obsidian);
+    color: var(--ivory);
+    font-family: var(--f-serif);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 38%, #1C130C 0%, #0B0806 58%, #040302 100%);
+  }
+
+  /* ── FULL-BLEED CINEMA PLATES ── */
+  .plate {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .plate img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform-origin: center center;
+    will-change: transform, opacity;
+  }
+
+  /* Custom chiaroscuro color grading per plate */
+  #plateMapIntro img {
+    filter: sepia(0.45) contrast(1.22) brightness(0.36) saturate(0.75);
+  }
+  #plateSingapore img {
+    filter: contrast(1.12) brightness(0.76) saturate(0.92);
+  }
+  #plateMapHindia img {
+    filter: sepia(0.38) contrast(1.18) brightness(0.52) saturate(0.85);
+    width: 132%;
+    height: 132%;
+    left: -16%;
+    top: -16%;
+  }
+  #platePress img {
+    filter: contrast(1.15) brightness(0.48) saturate(0.88);
+  }
+  #plateInk img {
+    filter: contrast(1.14) brightness(0.68) saturate(1.06);
+  }
+  #plateHall img {
+    filter: contrast(1.10) brightness(0.56) saturate(0.96);
+  }
+
+  /* Chiaroscuro radial velvet vignette & upper/lower cinema gradients */
+  #vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(5,4,3,0.88) 0%, rgba(5,4,3,0.18) 20%, rgba(5,4,3,0.10) 55%, rgba(5,4,3,0.78) 84%, rgba(4,3,2,0.96) 100%),
+      radial-gradient(ellipse 84% 72% at 50% 48%, rgba(0,0,0,0) 42%, rgba(4,3,2,0.82) 100%);
+  }
+
+  /* Sweeping Rembrandt volumetric museum spotlight cones */
+  #spotlightA, #spotlightB {
+    position: absolute;
+    pointer-events: none;
+    z-index: 7;
+    mix-blend-mode: screen;
+  }
+  #spotlightA {
+    width: 980px;
+    height: 1600px;
+    left: -180px;
+    top: -220px;
+    background: radial-gradient(ellipse 52% 68% at 45% 40%, rgba(232,184,96,0.22) 0%, rgba(196,138,54,0.08) 45%, rgba(0,0,0,0) 76%);
+    transform: rotate(-16deg);
+    opacity: 0.75;
+  }
+  #spotlightB {
+    width: 880px;
+    height: 1350px;
+    right: -220px;
+    top: 120px;
+    background: radial-gradient(ellipse 50% 60% at 55% 45%, rgba(201,38,43,0.14) 0%, rgba(216,173,92,0.06) 45%, rgba(0,0,0,0) 75%);
+    transform: rotate(18deg);
+    opacity: 0.55;
+  }
+
+  /* Deterministic golden dust motes canvas */
+  #dustCanvas {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+    z-index: 8;
+    pointer-events: none;
+    opacity: 0.85;
+  }
+
+  /* Subtle 35mm cinema grain */
+  #filmGrain {
+    position: absolute;
+    inset: 0;
+    z-index: 45;
+    pointer-events: none;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  }
+
+  /* Metallic gold text utility */
+  .gold-text {
+    background: linear-gradient(180deg, #FFF5D8 0%, #E7BE72 48%, #9D7130 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 8px 26px rgba(0, 0, 0, 0.88));
+  }
+  .gold-rule {
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent 0%, rgba(216,173,92,0.85) 50%, transparent 100%);
+  }
+
+  /* ── TOP NETFLIX PRESTIGE CHAPTER SLATE ── */
+  #topSlate {
+    position: absolute;
+    top: 62px;
+    left: 68px;
+    right: 68px;
+    z-index: 40;
+    opacity: 0;
+  }
+  .slate-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 16px;
+  }
+  .slate-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .slate-bar {
+    width: 4px;
+    height: 26px;
+    background: linear-gradient(180deg, #FF3B3F 0%, #A91B20 100%);
+    box-shadow: 0 0 14px rgba(201,38,43,0.75);
+  }
+  #chapterText {
+    font-family: var(--f-mono);
+    font-size: 20px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    color: var(--gold-bright);
+    text-transform: uppercase;
+  }
+  .slate-right {
+    font-family: var(--f-mono);
+    font-size: 18px;
+    letter-spacing: 0.18em;
+    color: rgba(216,173,92,0.76);
+  }
+  .slate-track {
+    width: 100%;
+    height: 2px;
+    background: rgba(216,173,92,0.18);
+    position: relative;
+    overflow: hidden;
+  }
+  #slateFill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0%;
+    background: linear-gradient(90deg, #C9262B 0%, #E7BE72 100%);
+    box-shadow: 0 0 12px rgba(231,190,114,0.7);
+  }
+
+  /* ── LOWER ARCHIVAL CREDIT BAR ── */
+  #bottomBar {
+    position: absolute;
+    bottom: 52px;
+    left: 68px;
+    right: 68px;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    opacity: 0;
+  }
+  #sourceTag {
+    font-family: var(--f-mono);
+    font-size: 16px;
+    letter-spacing: 0.16em;
+    color: rgba(216,173,92,0.68);
+    text-transform: uppercase;
+  }
+  .archive-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--crimson);
+    margin-right: 12px;
+    box-shadow: 0 0 10px rgba(201,38,43,0.9);
+  }
+
+  /* ── ACT CONTAINERS ── */
+  .act {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* ═══════════════════════════════════════════════
+     ACT 0 · HOOK — BUKAN JAKARTA/JAWA, SINGAPURA 1850
+     ═══════════════════════════════════════════════ */
+  #hookTitleWrap {
+    position: absolute;
+    top: 310px;
+    left: 64px;
+    right: 64px;
+    text-align: center;
+  }
+  #hookEyebrow {
+    font-family: var(--f-mono);
+    font-size: 22px;
+    letter-spacing: 0.34em;
+    color: var(--gold-mid);
+    margin-bottom: 20px;
+    opacity: 0;
+  }
+  #hookWord {
+    font-family: var(--f-display);
+    font-size: 118px;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    line-height: 1.05;
+    opacity: 0;
+  }
+  #hookRule {
+    width: 420px;
+    margin: 28px auto 0;
+    transform: scaleX(0);
+    opacity: 0;
+  }
+
+  /* Java Reticle Card */
+  #javaRejectBox {
+    position: absolute;
+    top: 760px;
+    left: 110px;
+    right: 110px;
+    padding: 40px 44px;
+    background: linear-gradient(180deg, rgba(16,11,8,0.88) 0%, rgba(9,6,5,0.94) 100%);
+    border: 1px solid rgba(216,173,92,0.34);
+    box-shadow: 0 32px 80px rgba(0,0,0,0.82), inset 0 0 40px rgba(201,38,43,0.08);
+    text-align: center;
+    opacity: 0;
+  }
+  .reject-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 24px;
+    border: 1px solid rgba(201,38,43,0.75);
+    background: rgba(145,20,24,0.28);
+    font-family: var(--f-mono);
+    font-size: 20px;
+    letter-spacing: 0.24em;
+    color: #FFB4B6;
+    margin-bottom: 22px;
+  }
+  .reject-city {
+    position: relative;
+    display: inline-block;
+    font-family: var(--f-display);
+    font-size: 56px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ivory);
+  }
+  #javaSlashSvg {
+    position: absolute;
+    inset: -12px -18px;
+    width: calc(100% + 36px);
+    height: calc(100% + 24px);
+    overflow: visible;
+    pointer-events: none;
+  }
+  .reject-sub {
+    margin-top: 18px;
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-size: 36px;
+    color: var(--ivory-dim);
+  }
+
+  /* Singapore 1850 Placard (p0_b) */
+  #sgPlacard {
+    position: absolute;
+    top: 1040px;
+    left: 78px;
+    right: 78px;
+    padding: 46px 48px 50px;
+    background: linear-gradient(180deg, rgba(11,8,6,0.82) 0%, rgba(7,5,4,0.95) 100%);
+    border-top: 2px solid var(--gold-mid);
+    border-bottom: 1px solid rgba(216,173,92,0.32);
+    box-shadow: 0 36px 90px rgba(0,0,0,0.9);
+    text-align: center;
+    opacity: 0;
+  }
+  #sgEyebrow {
+    font-family: var(--f-mono);
+    font-size: 21px;
+    letter-spacing: 0.28em;
+    color: var(--gold-mid);
+    margin-bottom: 16px;
+    opacity: 0;
+  }
+  #sgCity {
+    font-family: var(--f-display);
+    font-size: 76px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    color: var(--ivory);
+    text-shadow: 0 8px 30px rgba(0,0,0,0.9);
+    opacity: 0;
+  }
+  #sgYear {
+    font-family: var(--f-display);
+    font-size: 164px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    line-height: 1.02;
+    margin-top: 8px;
+    opacity: 0;
+  }
+
+  /* ═══════════════════════════════════════════════
+     ACT 1 · KEPULAUAN HINDIA & EARL'S TWO NAMES
+     ═══════════════════════════════════════════════ */
+  #hindiaOverlay {
+    position: absolute;
+    top: 380px;
+    left: 72px;
+    right: 72px;
+    text-align: center;
+    opacity: 0;
+  }
+  .carto-frame {
+    position: relative;
+    display: inline-block;
+    padding: 36px 56px;
+    background: rgba(9,7,5,0.78);
+    border: 1.5px solid rgba(216,173,92,0.52);
+    box-shadow: 0 28px 75px rgba(0,0,0,0.86);
+  }
+  .carto-corner {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-color: var(--crimson-glow);
+    border-style: solid;
+  }
+  .c-tl { top: -4px; left: -4px; border-width: 3px 0 0 3px; }
+  .c-tr { top: -4px; right: -4px; border-width: 3px 3px 0 0; }
+  .c-bl { bottom: -4px; left: -4px; border-width: 0 0 3px 3px; }
+  .c-br { bottom: -4px; right: -4px; border-width: 0 3px 3px 0; }
+  .hindia-label {
+    font-family: var(--f-mono);
+    font-size: 20px;
+    letter-spacing: 0.28em;
+    color: var(--gold-mid);
+    margin-bottom: 16px;
+  }
+  .hindia-title {
+    font-family: var(--f-display);
+    font-size: 70px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1.15;
+  }
+  #hindiaNote {
+    margin-top: 38px;
+    padding: 24px 36px;
+    background: rgba(12,8,6,0.88);
+    border-left: 4px solid var(--crimson);
+    display: inline-block;
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-size: 40px;
+    color: var(--ivory);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+    opacity: 0;
+  }
+
+  /* Illuminated Dark-Gilt Facsimile of the 1850 Journal */
+  #journalFolio {
+    position: absolute;
+    top: 290px;
+    left: 112px;
+    right: 112px;
+    padding: 54px 52px 58px;
+    background: linear-gradient(160deg, #1A130D 0%, #0D0906 58%, #150F0A 100%);
+    border: 2px solid rgba(216,173,92,0.58);
+    box-shadow:
+      0 42px 110px rgba(0,0,0,0.92),
+      inset 0 0 0 10px rgba(10,7,5,0.9),
+      inset 0 0 0 11.5px rgba(216,173,92,0.34);
+    text-align: center;
+    opacity: 0;
+  }
+  .jf-vol {
+    font-family: var(--f-mono);
+    font-size: 19px;
+    letter-spacing: 0.28em;
+    color: var(--gold-mid);
+    margin-bottom: 24px;
+  }
+  .jf-title {
+    font-family: var(--f-display);
+    font-size: 46px;
+    font-weight: 700;
+    line-height: 1.28;
+    letter-spacing: 0.06em;
+    color: var(--ivory);
+  }
+  .jf-sub {
+    margin-top: 18px;
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-size: 36px;
+    color: var(--gold-bright);
+  }
+  .jf-foot {
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(216,173,92,0.30);
+    font-family: var(--f-mono);
+    font-size: 18px;
+    letter-spacing: 0.22em;
+    color: var(--ivory-dim);
+  }
+
+  /* George Windsor Earl Museum Nameplate */
+  #earlPlate {
+    position: absolute;
+    top: 900px;
+    left: 96px;
+    right: 96px;
+    padding: 38px 44px;
+    background: linear-gradient(180deg, rgba(16,11,8,0.92) 0%, rgba(8,6,4,0.96) 100%);
+    border-top: 2px solid var(--gold-mid);
+    border-bottom: 1px solid rgba(216,173,92,0.28);
+    text-align: center;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.88);
+    opacity: 0;
+  }
+  .plate-kicker {
+    font-family: var(--f-mono);
+    font-size: 19px;
+    letter-spacing: 0.28em;
+    color: var(--gold-mid);
+    margin-bottom: 14px;
+  }
+  .plate-name {
+    font-family: var(--f-display);
+    font-size: 56px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1.16;
+  }
+  .plate-caption {
+    margin-top: 14px;
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-size: 36px;
+    color: var(--ivory-dim);
+  }
+
+  /* ═══════════════════════════════════════════════
+     ACT 1d + ACT 2 · METAL LETTERPRESS TYPE BLOCKS & IRONY
+     ═══════════════════════════════════════════════ */
+  #ironyBanner {
+    position: absolute;
+    top: 310px;
+    left: 90px;
+    right: 90px;
+    text-align: center;
+    opacity: 0;
+  }
+  .irony-pill {
+    display: inline-block;
+    padding: 12px 32px;
+    border: 1.5px solid var(--crimson);
+    background: rgba(145,18,22,0.34);
+    font-family: var(--f-mono);
+    font-size: 22px;
+    letter-spacing: 0.34em;
+    color: #FFC6C8;
+    box-shadow: 0 0 28px rgba(201,38,43,0.45);
+  }
+  #ironySubhead {
+    margin-top: 22px;
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-size: 44px;
+    color: var(--ivory);
+    text-shadow: 0 6px 24px rgba(0,0,0,0.9);
+  }
+
+  #typeStage {
+    position: absolute;
+    top: 560px;
+    left: 84px;
+    right: 84px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 44px;
+  }
+  .type-block {
+    position: relative;
+    width: 100%;
+    padding: 50px 44px;
+    background: linear-gradient(155deg, #251E19 0%, #14100D 52%, #0B0907 100%);
+    border: 2px solid rgba(216,173,92,0.46);
+    box-shadow:
+      0 34px 82px rgba(0,0,0,0.92),
+      inset 0 2px 0 rgba(255,235,190,0.22),
+      inset 0 -4px 12px rgba(0,0,0,0.85);
+    text-align: center;
+    opacity: 0;
+  }
+  .type-block-word {
+    position: relative;
+    display: inline-block;
+    font-family: var(--f-display);
+    font-size: 82px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: var(--gold-bright);
+    text-shadow: 0 6px 20px rgba(0,0,0,0.92);
+  }
+  #induSlashSvg {
+    position: absolute;
+    inset: -14px -22px;
+    width: calc(100% + 44px);
+    height: calc(100% + 28px);
+    overflow: visible;
+    pointer-events: none;
+  }
+  .block-status {
+    position: absolute;
+    top: -18px;
+    right: 34px;
+    padding: 7px 22px;
+    font-family: var(--f-mono);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    opacity: 0;
+  }
+  #statusDitolak {
+    background: #9B161B;
+    border: 1px solid #FF6B6F;
+    color: #FFF2F2;
+    box-shadow: 0 8px 24px rgba(201,38,43,0.65);
+  }
+  #statusDipilih {
+    background: linear-gradient(90deg, #8F6422 0%, #D9AC5B 100%);
+    border: 1px solid #FFF2C9;
+    color: #120B05;
+    box-shadow: 0 8px 26px rgba(216,173,92,0.55);
+  }
+  #orDivider {
+    font-family: var(--f-mono);
+    font-size: 22px;
+    letter-spacing: 0.34em;
+    color: var(--gold-mid);
+    opacity: 0;
+  }
+  #reasonCard {
+    position: absolute;
+    top: 1320px;
+    left: 110px;
+    right: 110px;
+    padding: 28px 40px;
+    background: rgba(14,9,7,0.92);
+    border-left: 4px solid var(--crimson);
+    border-right: 1px solid rgba(216,173,92,0.24);
+    text-align: center;
+    opacity: 0;
+  }
+  .reason-kicker {
+    font-family: var(--f-mono);
+    font-size: 18px;
+    letter-spacing: 0.26em;
+    color: #FF8E91;
+    margin-bottom: 10px;
+  }
+  .reason-body {
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-size: 44px;
+    color: var(--ivory);
+  }
+
+  /* ═══════════════════════════════════════════════
+     ACT 3 · LOGAN & MONUMENTAL U -> O IGNITION
+     ═══════════════════════════════════════════════ */
+  #loganCard {
+    position: absolute;
+    top: 300px;
+    left: 84px;
+    right: 84px;
+    padding: 46px 48px;
+    background: linear-gradient(180deg, rgba(13,9,6,0.88) 0%, rgba(7,5,4,0.94) 100%);
+    border-top: 2px solid var(--gold-mid);
+    border-bottom: 1px solid rgba(216,173,92,0.34);
+    box-shadow: 0 36px 96px rgba(0,0,0,0.92);
+    text-align: center;
+    opacity: 0;
+  }
+  #loganRole {
+    font-family: var(--f-mono);
+    font-size: 20px;
+    letter-spacing: 0.28em;
+    color: var(--gold-mid);
+    margin-bottom: 18px;
+  }
+  #loganName {
+    font-family: var(--f-display);
+    font-size: 62px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    line-height: 1.15;
+  }
+  #loganQuote {
+    margin-top: 26px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(216,173,92,0.28);
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-size: 42px;
+    line-height: 1.3;
+    color: var(--ivory);
+    opacity: 0;
+  }
+
+  /* Monumental U -> O Ignition Stage */
+  #morphStage {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 48px;
+    opacity: 0;
+  }
+  #morphGlow {
+    position: absolute;
+    width: 900px;
+    height: 900px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(235,178,76,0.34) 0%, rgba(201,38,43,0.18) 38%, rgba(0,0,0,0) 70%);
+    opacity: 0;
+    transform: scale(0.5);
+    pointer-events: none;
+  }
+  #morphRing {
+    position: absolute;
+    width: 440px;
+    height: 440px;
+    border-radius: 50%;
+    border: 2px solid rgba(231,190,114,0.75);
+    box-shadow: 0 0 40px rgba(231,190,114,0.45);
+    opacity: 0;
+    transform: scale(0.4);
+    pointer-events: none;
+  }
+  #morphKicker {
+    font-family: var(--f-mono);
+    font-size: 21px;
+    letter-spacing: 0.30em;
+    color: var(--gold-mid);
+    margin-bottom: 42px;
+    z-index: 2;
+  }
+  #heroWordRow {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+    font-family: var(--f-display);
+    font-size: 112px;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    line-height: 1;
+    z-index: 3;
+    filter: drop-shadow(0 12px 34px rgba(0,0,0,0.95));
+  }
+  .hero-seg {
+    background: linear-gradient(180deg, #FFF7DF 0%, #E7BE72 52%, #A67932 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  #heroCharSlot {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.06em;
+    height: 1.08em;
+    margin: 0 2px;
+    vertical-align: baseline;
+  }
+  #slotPulseBox {
+    position: absolute;
+    inset: -14px -8px;
+    border: 2px solid rgba(201,38,43,0.85);
+    background: rgba(201,38,43,0.12);
+    box-shadow: 0 0 28px rgba(201,38,43,0.55);
+    opacity: 0;
+  }
+  #charU, #charO {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #charU {
+    background: linear-gradient(180deg, #FFF4D8 0%, #DFB365 55%, #946A2C 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  #charO {
+    background: linear-gradient(180deg, #FFE8A3 0%, #FF585C 48%, #C9262B 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    opacity: 0;
+    filter: drop-shadow(0 0 28px rgba(255,88,92,0.92));
+  }
+  #charSlashSvg {
+    position: absolute;
+    inset: -18px -14px;
+    width: calc(100% + 28px);
+    height: calc(100% + 36px);
+    overflow: visible;
+    pointer-events: none;
+    z-index: 4;
+  }
+  #lightFlare {
+    position: absolute;
+    width: 960px;
+    height: 6px;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,240,196,0.95) 50%, transparent 100%);
+    box-shadow: 0 0 32px rgba(248,227,176,0.9);
+    opacity: 0;
+    transform: scaleX(0);
+    z-index: 5;
+  }
+  #morphSub {
+    margin-top: 52px;
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-size: 46px;
+    color: var(--ivory);
+    text-align: center;
+    z-index: 3;
+    opacity: 0;
+  }
+  #birthPlaque {
+    margin-top: 40px;
+    padding: 20px 44px;
+    border-top: 1.5px solid var(--gold-mid);
+    border-bottom: 1.5px solid var(--gold-mid);
+    background: rgba(14,10,7,0.82);
+    font-family: var(--f-mono);
+    font-size: 22px;
+    letter-spacing: 0.28em;
+    color: var(--gold-bright);
+    z-index: 3;
+    opacity: 0;
+  }
+
+  /* ═══════════════════════════════════════════════
+     ACT 4 · DARK GALLERY PORTRAITS & SUMPAH PEMUDA 1928
+     ═══════════════════════════════════════════════ */
+  .gallery-card {
+    position: absolute;
+    top: 250px;
+    left: 118px;
+    right: 118px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+  }
+  .museum-frame {
+    position: relative;
+    padding: 18px;
+    background: linear-gradient(145deg, #2B2014 0%, #100B08 100%);
+    border: 2px solid rgba(216,173,92,0.68);
+    box-shadow:
+      0 42px 100px rgba(0,0,0,0.94),
+      0 0 60px rgba(216,173,92,0.14);
+  }
+  .museum-img-clip {
+    overflow: hidden;
+  }
+  .museum-frame img {
+    display: block;
+    width: 600px;
+    height: 760px;
+    object-fit: cover;
+    object-position: center top;
+    filter: sepia(0.28) contrast(1.12) brightness(0.90);
+  }
+  #cardPerhimpunan {
+    top: 390px;
+  }
+  #flagFrame img {
+    width: 640px;
+    height: 440px;
+    object-fit: contain;
+    background: radial-gradient(circle, #1D150E 0%, #0A0705 100%);
+    padding: 28px;
+    filter: contrast(1.06) brightness(0.95);
+  }
+  .museum-plaque {
+    margin-top: 38px;
+    width: 100%;
+    padding: 32px 38px;
+    background: linear-gradient(180deg, rgba(16,11,8,0.92) 0%, rgba(8,6,4,0.96) 100%);
+    border-top: 2px solid var(--gold-mid);
+    border-bottom: 1px solid rgba(216,173,92,0.28);
+    text-align: center;
+    box-shadow: 0 28px 70px rgba(0,0,0,0.86);
+  }
+  .mp-year {
+    font-family: var(--f-mono);
+    font-size: 20px;
+    letter-spacing: 0.28em;
+    color: var(--gold-mid);
+    margin-bottom: 12px;
+  }
+  .mp-title {
+    font-family: var(--f-display);
+    font-size: 52px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 1.15;
+  }
+  .mp-desc {
+    margin-top: 12px;
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-size: 36px;
+    color: var(--ivory-dim);
+  }
+
+  /* Grand Finale 1928 Diptych + Sovereign Banner */
+  #finaleWrap {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+  #diptychRow {
+    position: absolute;
+    top: 250px;
+    left: 62px;
+    right: 62px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 28px;
+  }
+  .dip-card {
+    flex: 1;
+    padding: 14px 14px 18px;
+    background: linear-gradient(160deg, #1E150E 0%, #0D0906 100%);
+    border: 1.5px solid rgba(216,173,92,0.58);
+    box-shadow: 0 32px 84px rgba(0,0,0,0.92);
+    opacity: 0;
+  }
+  .dip-card img {
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+    display: block;
+    filter: sepia(0.24) contrast(1.12) brightness(0.92);
+  }
+  .dip-cap {
+    margin-top: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--f-mono);
+    font-size: 15px;
+    letter-spacing: 0.12em;
+    color: var(--gold-bright);
+  }
+
+  #sovereignBanner {
+    position: absolute;
+    top: 890px;
+    left: 72px;
+    right: 72px;
+    padding: 46px 46px 52px;
+    background: linear-gradient(180deg, rgba(14,9,7,0.88) 0%, rgba(7,5,4,0.96) 100%);
+    border-top: 3px solid var(--crimson);
+    border-bottom: 2px solid var(--gold-mid);
+    box-shadow: 0 40px 110px rgba(0,0,0,0.94), 0 0 60px rgba(201,38,43,0.18);
+    text-align: center;
+    opacity: 0;
+  }
+  .sov-eyebrow {
+    font-family: var(--f-mono);
+    font-size: 19px;
+    letter-spacing: 0.28em;
+    color: var(--gold-mid);
+    margin-bottom: 18px;
+  }
+  .sov-title {
+    font-family: var(--f-display);
+    font-size: 84px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    line-height: 1.08;
+  }
+  .sov-ribbon {
+    display: inline-block;
+    margin-top: 26px;
+    padding: 13px 40px;
+    background: linear-gradient(90deg, #8E1318 0%, #C9262B 50%, #8E1318 100%);
+    border: 1px solid rgba(255,216,158,0.65);
+    font-family: var(--f-mono);
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.26em;
+    color: #FFF7E8;
+    box-shadow: 0 12px 34px rgba(201,38,43,0.58);
+  }
+  .sov-footer {
+    margin-top: 28px;
+    font-family: var(--f-serif);
+    font-style: italic;
+    font-size: 36px;
+    color: var(--ivory-dim);
+  }
+
+  /* ── ACT 4 PERSISTENT MUSEUM TIMELINE RAIL (ZERO CLIPPING!) ── */
+  #timelineRail {
+    position: absolute;
+    bottom: 138px;
+    left: 56px;
+    right: 56px;
+    height: 120px;
+    z-index: 35;
+    opacity: 0;
+  }
+  #timelineRail svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  /* Final cinematic fade-to-black curtain */
+  #endCurtain {
+    position: absolute;
+    inset: 0;
+    background: #040302;
+    z-index: 60;
+    opacity: 0;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- FULL-BLEED CHIAROSCURO PLATES -->
+  <div id="plateMapIntro" class="plate"><img src="assets/pd_map_east_indies.jpg" alt="" /></div>
+  <div id="plateSingapore" class="plate"><img src="assets/nf_singapore_night.jpg" alt="" /></div>
+  <div id="plateMapHindia" class="plate"><img src="assets/pd_map_east_indies.jpg" alt="" /></div>
+  <div id="platePress" class="plate"><img src="assets/nf_antique_press.jpg" alt="" /></div>
+  <div id="plateInk" class="plate"><img src="assets/nf_crimson_ink.jpg" alt="" /></div>
+  <div id="plateHall" class="plate"><img src="assets/nf_1928_hall.jpg" alt="" /></div>
+
+  <!-- ATMOSPHERE: VIGNETTE + REMBRANDT SPOTLIGHTS + GOLDEN DUST MOTES -->
+  <div id="vignette"></div>
+  <div id="spotlightA"></div>
+  <div id="spotlightB"></div>
+  <canvas id="dustCanvas" width="1080" height="1920"></canvas>
+
+  <!-- TOP NETFLIX PRESTIGE CHAPTER SLATE -->
+  <div id="topSlate">
+    <div class="slate-row">
+      <div class="slate-left">
+        <div class="slate-bar"></div>
+        <div id="chapterText">BABAK I · SINGAPURA 1850</div>
+      </div>
+      <div class="slate-right">ARSIP 1850–1928</div>
+    </div>
+    <div class="slate-track"><div id="slateFill"></div></div>
+  </div>
+
+  <!-- ACT 0: HOOK (JAKARTA/JAWA REJECTED -> SINGAPURA 1850) -->
+  <div id="act0" class="act">
+    <div id="hookTitleWrap">
+      <div id="hookEyebrow">ASAL-USUL SEBUAH NAMA</div>
+      <div id="hookWord" class="gold-text">INDONESIA</div>
+      <div id="hookRule" class="gold-rule"></div>
+    </div>
+
+    <div id="javaRejectBox">
+      <div class="reject-badge">✕ BUKAN LAHIR DI SINI</div><br />
+      <div class="reject-city">
+        JAKARTA · JAWA
+        <svg id="javaSlashSvg" viewBox="0 0 460 90" preserveAspectRatio="none">
+          <path id="javaSlashPath" d="M 10 74 L 450 16" fill="none" stroke="#E03136" stroke-width="8" stroke-linecap="round"
+                stroke-dasharray="480" stroke-dashoffset="480" style="filter: drop-shadow(0 0 12px rgba(255,59,63,0.9));" />
+        </svg>
+      </div>
+      <div class="reject-sub">Tidak lahir di tanah Jawa…</div>
+    </div>
+
+    <div id="sgPlacard">
+      <div id="sgEyebrow">JURNAL ILMIAH TERBITAN</div>
+      <div id="sgCity">SINGAPURA</div>
+      <div id="sgYear" class="gold-text">1850</div>
+    </div>
+  </div>
+
+  <!-- ACT 1: KEPULAUAN HINDIA + JOURNAL FACSIMILE + EARL -->
+  <div id="act1" class="act">
+    <div id="hindiaOverlay">
+      <div class="carto-frame">
+        <span class="carto-corner c-tl"></span>
+        <span class="carto-corner c-tr"></span>
+        <span class="carto-corner c-bl"></span>
+        <span class="carto-corner c-br"></span>
+        <div class="hindia-label">SEBUTAN KOLONIAL ABAD KE-19</div>
+        <div class="hindia-title gold-text">“KEPULAUAN<br />HINDIA”</div>
+      </div><br />
+      <div id="hindiaNote">Sering membingungkan orang Eropa</div>
+    </div>
+
+    <div id="journalFolio">
+      <div class="jf-vol">VOLUME IV · SINGAPORE · 1850</div>
+      <div class="jf-title">THE JOURNAL OF THE<br />INDIAN ARCHIPELAGO</div>
+      <div class="jf-sub">and Eastern Asia</div>
+      <div class="jf-foot">ARSIP ILMIAH · EDISI 1850</div>
+    </div>
+
+    <div id="earlPlate">
+      <div class="plate-kicker">AHLI ETNOLOGI INGGRIS · 1850</div>
+      <div class="plate-name gold-text">GEORGE WINDSOR EARL</div>
+      <div class="plate-caption">Mengusulkan dua nama baru bagi Nusantara</div>
+    </div>
+  </div>
+
+  <!-- ACT 2: TWO LETTERPRESS BLOCKS & EARL'S IRONY -->
+  <div id="act2" class="act">
+    <div id="ironyBanner">
+      <div class="irony-pill">IRONISNYA</div>
+      <div id="ironySubhead">Sang pengusul justru menolaknya sendiri</div>
+    </div>
+
+    <div id="typeStage">
+      <div id="blockIndu" class="type-block">
+        <div id="statusDitolak" class="block-status">DITOLAK EARL</div>
+        <div class="type-block-word">
+          INDUNESIA
+          <svg id="induSlashSvg" viewBox="0 0 560 110" preserveAspectRatio="none">
+            <path id="induSlashPath" d="M 10 92 L 550 18" fill="none" stroke="#FF3B3F" stroke-width="11" stroke-linecap="round"
+                  stroke-dasharray="580" stroke-dashoffset="580" style="filter: drop-shadow(0 0 16px rgba(255,59,63,0.95));" />
+          </svg>
+        </div>
+      </div>
+
+      <div id="orDivider">— ATAU —</div>
+
+      <div id="blockMalay" class="type-block">
+        <div id="statusDipilih" class="block-status">PILIHAN EARL</div>
+        <div class="type-block-word">MALAYUNESIA</div>
+      </div>
+    </div>
+
+    <div id="reasonCard">
+      <div class="reason-kicker">ALASAN PENOLAKAN</div>
+      <div class="reason-body">“Dianggap terlalu luas”</div>
+    </div>
+  </div>
+
+  <!-- ACT 3: JAMES RICHARDSON LOGAN & MONUMENTAL U -> O IGNITION -->
+  <div id="act3" class="act">
+    <div id="loganCard">
+      <div id="loganRole">EDITOR JURNAL SINGAPURA · 1850</div>
+      <div id="loganName" class="gold-text">JAMES RICHARDSON<br />LOGAN</div>
+      <div id="loganQuote">“Justru menyukai nama yang ditolak tadi.”</div>
+    </div>
+
+    <div id="morphStage">
+      <div id="morphGlow"></div>
+      <div id="morphRing"></div>
+      <div id="morphKicker">VOLUME IV · TAHUN YANG SAMA · 1850</div>
+      <div id="heroWordRow">
+        <span class="hero-seg">IND</span>
+        <span id="heroCharSlot">
+          <span id="slotPulseBox"></span>
+          <span id="charU">U</span>
+          <span id="charO">O</span>
+          <svg id="charSlashSvg" viewBox="0 0 120 140" preserveAspectRatio="none">
+            <path id="charSlashPath" d="M 14 122 L 106 18" fill="none" stroke="#FF3B3F" stroke-width="12" stroke-linecap="round"
+                  stroke-dasharray="160" stroke-dashoffset="160" style="filter: drop-shadow(0 0 18px rgba(255,59,63,1));" />
+          </svg>
+        </span>
+        <span class="hero-seg">NESIA</span>
+      </div>
+      <div id="lightFlare"></div>
+      <div id="morphSub">…agar lebih mudah diucapkan</div>
+      <div id="birthPlaque">LAHIRLAH KATA “INDONESIA” · 1850</div>
+    </div>
+  </div>
+
+  <!-- ACT 4: GALLERY PORTRAITS (BASTIAN, SUWARDI, PERHIMPUNAN) + SUMPAH PEMUDA 1928 -->
+  <div id="act4" class="act">
+    <div id="cardBastian" class="gallery-card">
+      <div class="museum-frame">
+        <div class="museum-img-clip"><img src="assets/pd_adolf_bastian.jpg" alt="Adolf Bastian 1892" /></div>
+      </div>
+      <div class="museum-plaque">
+        <div class="mp-year">BERLIN · 1884</div>
+        <div class="mp-title gold-text">ADOLF BASTIAN</div>
+        <div class="mp-desc">Etnolog Jerman — memopulerkan istilah ini secara akademis</div>
+      </div>
+    </div>
+
+    <div id="cardSuwardi" class="gallery-card">
+      <div class="museum-frame">
+        <img src="assets/pd_suwardi_1919.jpg" alt="Suwardi Suryaningrat 1919" />
+      </div>
+      <div class="museum-plaque">
+        <div class="mp-year">KAUM PERGERAKAN · 1913</div>
+        <div class="mp-title gold-text">SUWARDI SURYANINGRAT</div>
+        <div class="mp-desc">Mengadopsi “Indonesia” sebagai identitas perjuangan</div>
+      </div>
+    </div>
+
+    <div id="cardPerhimpunan" class="gallery-card">
+      <div id="flagFrame" class="museum-frame">
+        <img src="assets/pd_perhimpunan_flag.png" alt="Perhimpunan Indonesia" />
+      </div>
+      <div class="museum-plaque">
+        <div class="mp-year">ORGANISASI MAHASISWA · 1925</div>
+        <div class="mp-title gold-text">PERHIMPUNAN INDONESIA</div>
+        <div class="mp-desc">Meneguhkan nama bangsa di panggung politik internasional</div>
+      </div>
+    </div>
+
+    <div id="finaleWrap">
+      <div id="diptychRow">
+        <div id="dipLeft" class="dip-card">
+          <img src="assets/pd_pemuda_1928_clean.jpg" alt="Pemuda Indonesia 1928" />
+          <div class="dip-cap"><span>KONGRES PEMUDA II</span><span>1928</span></div>
+        </div>
+        <div id="dipRight" class="dip-card">
+          <img src="assets/pd_sumpah_pemuda_1928.jpg" alt="Poetoesan Congres Pemoeda 1928" />
+          <div class="dip-cap"><span>POETOESAN CONGRES</span><span>BATAVIA</span></div>
+        </div>
+      </div>
+
+      <div id="sovereignBanner">
+        <div class="sov-eyebrow">DIKUKUHKAN SEBAGAI IDENTITAS BANGSA</div>
+        <div class="sov-title gold-text">SUMPAH PEMUDA</div>
+        <div class="sov-ribbon">28 OKTOBER 1928</div>
+        <div class="sov-footer">Dari satu huruf di Singapura, menjadi nama sebuah bangsa.</div>
+      </div>
+    </div>
+
+    <!-- Clean Golden Museum Timeline Rail (generous margins, ZERO edge clipping!) -->
+    <div id="timelineRail">
+      <svg viewBox="0 0 968 120" preserveAspectRatio="xMidYMid meet">
+        <line x1="28" y1="42" x2="940" y2="42" stroke="rgba(216,173,92,0.24)" stroke-width="2" />
+        <line id="tlProgress" x1="28" y1="42" x2="940" y2="42" stroke="#E7BE72" stroke-width="3"
+              stroke-dasharray="912" stroke-dashoffset="912" />
+
+        <g id="node1850">
+          <circle cx="28" cy="42" r="8" fill="#E7BE72" />
+          <text x="28" y="84" text-anchor="start" fill="#F8E3B0" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="600" letter-spacing="2">1850 SINGAPURA</text>
+        </g>
+        <g id="node1884" opacity="0.35">
+          <circle id="dot1884" cx="350" cy="42" r="8" fill="#D8AD5C" />
+          <text x="350" y="84" text-anchor="middle" fill="#F8E3B0" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="600" letter-spacing="2">1884 BERLIN</text>
+        </g>
+        <g id="node1913" opacity="0.35">
+          <circle id="dot1913" cx="655" cy="42" r="8" fill="#D8AD5C" />
+          <text x="655" y="84" text-anchor="middle" fill="#F8E3B0" font-family="IBM Plex Mono, monospace" font-size="18" font-weight="600" letter-spacing="2">PERGERAKAN</text>
+        </g>
+        <g id="node1928" opacity="0.35">
+          <circle id="dot1928" cx="940" cy="42" r="10" fill="#FF3B3F" />
+          <text x="940" y="84" text-anchor="end" fill="#FFF0C8" font-family="IBM Plex Mono, monospace" font-size="19" font-weight="600" letter-spacing="2">1928 BATAVIA</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- BOTTOM ARCHIVAL CREDIT BAR -->
+  <div id="bottomBar">
+    <div id="sourceTag"><span class="archive-dot"></span><span id="sourceCopy">GENERALE KAART VAN DEN OOSTINDISCHEN ARCHIPEL</span></div>
+    <div style="font-family: var(--f-mono); font-size: 15px; letter-spacing: 0.18em; color: rgba(216,173,92,0.55);">DOKUMENTER SEJARAH</div>
+  </div>
+
+  <div id="filmGrain"></div>
+  <div id="endCurtain"></div>
+</div>
+
+<script>
+(function() {
+  const DUR = 80.70;
+  // 1:1 Aligned Timestamps from cues.json (Charon commanding VO)
+  const T = {
+    p0_a: 0.35,  p0_a_end: 6.11,
+    p0_b: 6.34,  p0_b_end: 13.39,
+    sec1: 13.925,
+    p1_a: 13.925, p1_a_end: 20.485,
+    p1_b: 20.715, p1_b_end: 24.205,
+    p1_c: 24.445, p1_c_end: 28.425,
+    p1_d: 28.655, p1_d_end: 31.045,
+    sec2: 31.369,
+    p2_a: 31.369, p2_a_end: 35.429,
+    p2_b: 35.649, p2_b_end: 37.379,
+    p2_c: 37.589, p2_c_end: 39.889,
+    sec3: 40.343,
+    p3_a: 40.343, p3_a_end: 48.193,
+    p3_b: 48.353, p3_b_end: 50.213,
+    p3_c: 50.493, p3_c_end: 56.003,
+    p3_d: 56.303, p3_d_end: 59.333,
+    sec4: 59.823,
+    p4_a: 59.823, p4_a_end: 67.573,
+    p4_b: 67.803, p4_b_end: 70.683,
+    p4_c: 70.893, p4_c_end: 72.673,
+    p4_d: 72.943, p4_d_end: 79.450,
+  };
+
+  // ── DETERMINISTIC GOLDEN ARCHIVE DUST MOTES (Canvas 2D) ──
+  const canvas = document.getElementById('dustCanvas');
+  const ctx = canvas.getContext('2d');
+  function mulberry32(seed) {
+    return function() {
+      let t = (seed += 0x6D2B79F5);
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const rng = mulberry32(18501928);
+  const motes = [];
+  for (let i = 0; i < 74; i++) {
+    motes.push({
+      x0: rng() * 1080,
+      y0: rng() * 1920,
+      vx: (rng() - 0.35) * 14,
+      vy: -(6 + rng() * 16),
+      r: 1.0 + rng() * 2.6,
+      phase: rng() * Math.PI * 2,
+      freq: 0.4 + rng() * 1.1,
+      alpha: 0.16 + rng() * 0.44,
+      warm: rng() > 0.25,
+    });
+  }
+  function renderDust(tSec) {
+    if (!ctx) return;
+    ctx.clearRect(0, 0, 1080, 1920);
+    for (let i = 0; i < motes.length; i++) {
+      const m = motes[i];
+      const x = ((m.x0 + m.vx * tSec + Math.sin(tSec * 0.6 + m.phase) * 18) % 1080 + 1080) % 1080;
+      const y = ((m.y0 + m.vy * tSec) % 1920 + 1920) % 1920;
+      const twinkle = 0.55 + 0.45 * Math.sin(tSec * m.freq * 2.2 + m.phase);
+      const a = m.alpha * twinkle;
+      ctx.beginPath();
+      ctx.arc(x, y, m.r, 0, Math.PI * 2);
+      ctx.fillStyle = m.warm
+        ? `rgba(248, 222, 160, ${a.toFixed(3)})`
+        : `rgba(235, 118, 96, ${(a * 0.7).toFixed(3)})`;
+      ctx.fill();
+    }
+  }
+
+  // Deterministic dynamic text labels for Chapter Slate & Archival Source
+  const chapterEl = document.getElementById('chapterText');
+  const sourceEl = document.getElementById('sourceCopy');
+  const slateFillEl = document.getElementById('slateFill');
+
+  function updateChromeAt(tSec) {
+    const pct = Math.max(0, Math.min(100, (tSec / DUR) * 100));
+    slateFillEl.style.width = pct.toFixed(2) + '%';
+
+    let chap = 'BABAK I · SINGAPURA 1850';
+    let src = 'GENERALE KAART VAN DEN OOSTINDISCHEN ARCHIPEL';
+
+    if (tSec >= T.p0_b && tSec < T.sec1) {
+      chap = 'BABAK I · SINGAPURA 1850';
+      src = 'REKONSTRUKSI PERCETAKAN KOLONIAL · SINGAPURA 1850';
+    } else if (tSec >= T.sec1 && tSec < T.p1_b) {
+      chap = 'BABAK II · KEPULAUAN HINDIA';
+      src = 'PETA ABAD KE-19 · OOSTINDISCHEN ARCHIPEL (PUBLIC DOMAIN)';
+    } else if (tSec >= T.p1_b && tSec < T.sec2) {
+      chap = 'BABAK II · DUA NAMA USULAN';
+      src = 'THE JOURNAL OF THE INDIAN ARCHIPELAGO · VOL. IV (1850)';
+    } else if (tSec >= T.sec2 && tSec < T.sec3) {
+      chap = 'BABAK III · IRONI SANG PENGUSUL';
+      src = 'GEORGE WINDSOR EARL · SINGAPURA 1850';
+    } else if (tSec >= T.sec3 && tSec < T.p3_b) {
+      chap = 'BABAK IV · EDITOR SINGAPURA';
+      src = 'JAMES RICHARDSON LOGAN · VOLUME IV (1850)';
+    } else if (tSec >= T.p3_b && tSec < T.sec4) {
+      chap = 'BABAK IV · KOREKSI SATU HURUF';
+      src = 'PERUBAHAN HURUF U → O · SINGAPURA 1850';
+    } else if (tSec >= T.sec4 && tSec < T.p4_b) {
+      chap = 'BABAK V · JEJAK SEJARAH';
+      src = 'POTRET ADOLF BASTIAN · BNF PARIS 1892 (PUBLIC DOMAIN)';
+    } else if (tSec >= T.p4_b && tSec < T.p4_c) {
+      chap = 'BABAK V · KAUM PERGERAKAN';
+      src = 'POTRET SUWARDI SURYANINGRAT · CHRIS LEBEAU 1919 (PD)';
+    } else if (tSec >= T.p4_c && tSec < T.p4_d) {
+      chap = 'BABAK V · PERHIMPUNAN INDONESIA';
+      src = 'LAMBANG PERHIMPUNAN INDONESIA (PUBLIC DOMAIN)';
+    } else if (tSec >= T.p4_d) {
+      chap = 'BABAK V · SUMPAH PEMUDA 1928';
+      src = 'ARSIP KONGRES PEMUDA II · BATAVIA 28 OKTOBER 1928 (PD)';
+    }
+    if (chapterEl.textContent !== chap) chapterEl.textContent = chap;
+    if (sourceEl.textContent !== src) sourceEl.textContent = src;
+  }
+
+  // ── MASTER GSAP TIMELINE (80.70s, 1:1 LOCKED TO CHARON VO) ──
+  const tl = gsap.timeline({ paused: true });
+
+  // Chrome & Ambient Spotlights
+  tl.to(['#topSlate', '#bottomBar'], { opacity: 1, duration: 0.7, ease: 'power2.out' }, 0.15);
+  tl.to('#spotlightA', { x: 160, y: 90, rotation: -8, duration: DUR, ease: 'none' }, 0);
+  tl.to('#spotlightB', { x: -140, y: -60, rotation: 10, duration: DUR, ease: 'none' }, 0);
+
+  // ═══ BABAK I · HOOK (0.00 – 13.925s) ═══
+  tl.set('#act0', { opacity: 1 }, 0);
+  tl.to('#plateMapIntro', { opacity: 1, duration: 0.9, ease: 'power2.out' }, 0);
+  tl.fromTo('#plateMapIntro img', { scale: 1.14, y: -20 }, { scale: 1.04, y: 20, duration: 7.2, ease: 'none' }, 0);
+
+  // p0_a (0.35..6.11): "Nama Indonesia ternyata tidak lahir di Jakarta atau Jawa,"
+  tl.fromTo('#hookEyebrow', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out' }, T.p0_a);
+  tl.fromTo('#hookWord', { opacity: 0, y: 30, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.85, ease: 'power3.out' }, T.p0_a + 0.12);
+  tl.to('#hookRule', { opacity: 1, scaleX: 1, duration: 0.75, ease: 'power2.out' }, T.p0_a + 0.55);
+
+  tl.fromTo('#javaRejectBox', { opacity: 0, y: 34, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.65, ease: 'power3.out' }, 2.35);
+  tl.to('#javaSlashPath', { attr: { 'stroke-dashoffset': 0 }, duration: 0.52, ease: 'power2.inOut' }, 3.15);
+
+  // p0_b (6.34..13.39): "melainkan di sebuah jurnal ilmiah terbitan Singapura pada tahun 1850."
+  tl.to(['#hookTitleWrap', '#javaRejectBox'], { opacity: 0, y: -24, duration: 0.55, ease: 'power2.in' }, T.p0_b - 0.15);
+  tl.to('#plateMapIntro', { opacity: 0, duration: 0.8, ease: 'power2.inOut' }, T.p0_b - 0.15);
+  tl.to('#plateSingapore', { opacity: 1, duration: 0.9, ease: 'power2.out' }, T.p0_b - 0.15);
+  tl.fromTo('#plateSingapore img', { scale: 1.04, y: 12 }, { scale: 1.13, y: -14, duration: 8.2, ease: 'none' }, T.p0_b - 0.15);
+
+  tl.fromTo('#sgPlacard', { opacity: 0, y: 44 }, { opacity: 1, y: 0, duration: 0.75, ease: 'power3.out' }, T.p0_b + 0.35);
+  tl.fromTo('#sgEyebrow', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, T.p0_b + 0.55);
+  tl.fromTo('#sgCity', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out' }, 9.25);
+  tl.fromTo('#sgYear', { opacity: 0, scale: 0.88, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.72, ease: 'back.out(1.25)' }, 10.80);
+
+  // Exit Act 0
+  tl.to(['#act0', '#plateSingapore'], { opacity: 0, duration: 0.65, ease: 'power2.inOut' }, T.sec1 - 0.25);
+
+  // ═══ BABAK II · KEPULAUAN HINDIA & EARL (13.925 – 31.369s) ═══
+  tl.set('#act1', { opacity: 1 }, T.sec1 - 0.15);
+  // p1_a (13.925..20.485): "Saat itu, wilayah kita masih disebut Kepulauan Hindia yang sering membingungkan orang Eropa."
+  tl.to('#plateMapHindia', { opacity: 1, duration: 0.85, ease: 'power2.out' }, T.sec1 - 0.15);
+  tl.fromTo('#plateMapHindia img', { x: -75, y: 22, scale: 1.04 }, { x: 75, y: -22, scale: 1.12, duration: 7.4, ease: 'none' }, T.sec1 - 0.15);
+
+  tl.fromTo('#hindiaOverlay', { opacity: 0, y: 28, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.72, ease: 'power3.out' }, T.p1_a + 1.15);
+  tl.fromTo('#hindiaNote', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.62, ease: 'power3.out' }, 17.55);
+
+  // p1_b (20.715..24.205): "Dalam The Journal of the Indian Archipelago and Eastern Asia,"
+  tl.to(['#hindiaOverlay', '#plateMapHindia'], { opacity: 0, duration: 0.55, ease: 'power2.inOut' }, T.p1_b - 0.18);
+  tl.to('#platePress', { opacity: 1, duration: 0.85, ease: 'power2.out' }, T.p1_b - 0.18);
+  tl.fromTo('#platePress img', { scale: 1.04, y: 10 }, { scale: 1.16, y: -24, duration: 20.5, ease: 'none' }, T.p1_b - 0.18);
+  tl.fromTo('#journalFolio', { opacity: 0, y: 42, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.75, ease: 'power3.out' }, T.p1_b + 0.05);
+
+  // p1_c (24.445..28.425): "ahli etnologi Inggris George Windsor Earl mengusulkan dua nama:"
+  tl.to('#journalFolio', { y: -46, scale: 0.90, opacity: 0.82, duration: 0.65, ease: 'power2.inOut' }, T.p1_c);
+  tl.fromTo('#earlPlate', { opacity: 0, y: 38 }, { opacity: 1, y: 0, duration: 0.70, ease: 'power3.out' }, T.p1_c + 0.15);
+
+  // p1_d (28.655..31.045): "Indunesia atau Malayunesia."
+  tl.to(['#journalFolio', '#earlPlate'], { opacity: 0, y: -30, duration: 0.48, ease: 'power2.in' }, T.p1_d - 0.16);
+  tl.set('#act1', { opacity: 0 }, T.p1_d + 0.35);
+
+  // ═══ BABAK III · TWO LETTERPRESS BLOCKS & IRONY (28.655 – 40.343s) ═══
+  tl.set('#act2', { opacity: 1 }, T.p1_d - 0.10);
+  tl.fromTo('#blockIndu', { opacity: 0, y: 44, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.56, ease: 'power3.out' }, T.p1_d + 0.05);
+  tl.fromTo('#orDivider', { opacity: 0 }, { opacity: 1, duration: 0.32 }, T.p1_d + 0.85);
+  tl.fromTo('#blockMalay', { opacity: 0, y: 44, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.56, ease: 'power3.out' }, T.p1_d + 1.10);
+
+  // p2_a (31.369..35.429): "Ironisnya, Earl sendiri menolak Indunesia"
+  tl.fromTo('#ironyBanner', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, T.p2_a + 0.05);
+  tl.to('#induSlashPath', { attr: { 'stroke-dashoffset': 0 }, duration: 0.50, ease: 'power2.inOut' }, 33.25);
+  tl.to('#blockIndu', { borderColor: 'rgba(201,38,43,0.72)', opacity: 0.72, duration: 0.45 }, 33.40);
+  tl.fromTo('#statusDitolak', { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.38, ease: 'back.out(1.6)' }, 33.55);
+
+  // p2_b (35.649..37.379): "karena dianggap terlalu luas,"
+  tl.fromTo('#reasonCard', { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.52, ease: 'power3.out' }, T.p2_b + 0.05);
+
+  // p2_c (37.589..39.889): "dan lebih memilih Malayunesia."
+  tl.to('#blockMalay', {
+    scale: 1.045,
+    borderColor: '#F8E3B0',
+    boxShadow: '0 36px 95px rgba(0,0,0,0.95), 0 0 46px rgba(231,190,114,0.36)',
+    duration: 0.55,
+    ease: 'power2.out',
+  }, T.p2_c + 0.10);
+  tl.fromTo('#statusDipilih', { opacity: 0, scale: 1.2 }, { opacity: 1, scale: 1, duration: 0.40, ease: 'back.out(1.5)' }, T.p2_c + 0.25);
+
+  // Exit Act 2
+  tl.to(['#act2', '#platePress'], { opacity: 0, duration: 0.65, ease: 'power2.inOut' }, T.sec3 - 0.25);
+
+  // ═══ BABAK IV · LOGAN & MONUMENTAL U -> O IGNITION (40.343 – 59.823s) ═══
+  tl.set('#act3', { opacity: 1 }, T.sec3 - 0.15);
+  tl.to('#plateInk', { opacity: 1, duration: 0.9, ease: 'power2.out' }, T.sec3 - 0.15);
+  tl.fromTo('#plateInk img', { scale: 1.03, y: 14 }, { scale: 1.15, y: -18, duration: 19.8, ease: 'none' }, T.sec3 - 0.15);
+
+  // p3_a (40.343..48.193): "Namun editor jurnal itu, James Richardson Logan, justru menyukai nama yang ditolak tadi."
+  tl.fromTo('#loganCard', { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.72, ease: 'power3.out' }, T.p3_a + 0.25);
+  tl.fromTo('#loganQuote', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.65, ease: 'power2.out' }, 44.85);
+
+  // p3_b (48.353..50.213): "Di volume tahun yang sama,"
+  tl.to('#loganCard', { opacity: 0, y: -32, duration: 0.52, ease: 'power2.in' }, T.p3_b - 0.12);
+  tl.to('#plateInk img', { filter: 'contrast(1.16) brightness(0.28) saturate(0.95)', duration: 0.8 }, T.p3_b);
+  tl.fromTo('#morphStage', { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.68, ease: 'power3.out' }, T.p3_b + 0.08);
+
+  // p3_c (50.493..56.003): "ia mengganti huruf u menjadi o agar lebih mudah diucapkan—"
+  tl.to('#slotPulseBox', { opacity: 1, duration: 0.35, ease: 'power2.out' }, 50.85);
+  tl.to('#charSlashPath', { attr: { 'stroke-dashoffset': 0 }, duration: 0.42, ease: 'power2.inOut' }, 51.85);
+  tl.to(['#charU', '#charSlashSvg', '#slotPulseBox'], { opacity: 0, y: 18, duration: 0.35, ease: 'power2.in' }, 52.38);
+
+  // Molten Ruby-Gold "O" IGNITION!
+  tl.fromTo('#charO', { opacity: 0, scale: 1.65, y: -24 }, { opacity: 1, scale: 1, y: 0, duration: 0.52, ease: 'back.out(1.6)' }, 52.55);
+  tl.to('#morphGlow', { opacity: 1, scale: 1.05, duration: 0.75, ease: 'power2.out' }, 52.55);
+  tl.fromTo('#morphRing', { opacity: 0.9, scale: 0.35 }, { opacity: 0, scale: 2.15, duration: 1.15, ease: 'power2.out' }, 52.55);
+
+  tl.fromTo('#morphSub', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.60, ease: 'power3.out' }, 54.00);
+
+  // p3_d (56.303..59.333): "dan lahirlah kata Indonesia."
+  tl.to('#heroWordRow', { scale: 1.07, duration: 0.75, ease: 'power2.out' }, T.p3_d);
+  tl.to('#charO', {
+    filter: 'drop-shadow(0 0 36px rgba(248,227,176,0.95))',
+    duration: 0.6,
+  }, T.p3_d);
+  tl.fromTo('#lightFlare', { opacity: 0, scaleX: 0 }, { opacity: 0.95, scaleX: 1, duration: 0.45, ease: 'power2.out' }, T.p3_d);
+  tl.to('#lightFlare', { opacity: 0, duration: 0.95, ease: 'power2.in' }, T.p3_d + 0.55);
+  tl.fromTo('#birthPlaque', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.62, ease: 'power3.out' }, T.p3_d + 0.28);
+
+  // Exit Act 3
+  tl.to(['#act3', '#plateInk'], { opacity: 0, duration: 0.65, ease: 'power2.inOut' }, T.sec4 - 0.25);
+
+  // ═══ BABAK V · BERLIN 1884 → SUMPAH PEMUDA 1928 (59.823 – 80.70s) ═══
+  tl.set('#act4', { opacity: 1 }, T.sec4 - 0.15);
+  tl.to('#timelineRail', { opacity: 1, duration: 0.65, ease: 'power2.out' }, T.sec4 + 0.05);
+
+  // p4_a (59.823..67.573): "Setelah dipopulerkan secara akademis oleh etnolog Jerman Adolf Bastian pada 1884,"
+  tl.to('#tlProgress', { attr: { 'stroke-dashoffset': 590 }, duration: 0.9, ease: 'power2.out' }, T.p4_a + 0.2);
+  tl.to('#node1884', { opacity: 1, duration: 0.45 }, T.p4_a + 0.6);
+  tl.fromTo('#cardBastian', { opacity: 0, y: 38, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.78, ease: 'power3.out' }, T.p4_a + 0.10);
+  tl.to('#cardBastian .museum-frame img', { scale: 1.06, duration: 7.4, ease: 'none' }, T.p4_a + 0.10);
+
+  // p4_b (67.803..70.683): "istilah ini diadopsi kaum pergerakan seperti Suwardi Suryaningrat"
+  tl.to('#cardBastian', { opacity: 0, x: -50, duration: 0.48, ease: 'power2.in' }, T.p4_b - 0.18);
+  tl.to('#tlProgress', { attr: { 'stroke-dashoffset': 285 }, duration: 0.7, ease: 'power2.out' }, T.p4_b);
+  tl.to('#node1913', { opacity: 1, duration: 0.4 }, T.p4_b + 0.3);
+  tl.fromTo('#cardSuwardi', { opacity: 0, x: 50, scale: 0.96 }, { opacity: 1, x: 0, scale: 1, duration: 0.62, ease: 'power3.out' }, T.p4_b + 0.04);
+
+  // p4_c (70.893..72.673): "dan Perhimpunan Indonesia,"
+  tl.to('#cardSuwardi', { opacity: 0, x: -50, duration: 0.40, ease: 'power2.in' }, T.p4_c - 0.14);
+  tl.fromTo('#cardPerhimpunan', { opacity: 0, x: 50, scale: 0.96 }, { opacity: 1, x: 0, scale: 1, duration: 0.54, ease: 'power3.out' }, T.p4_c + 0.02);
+
+  // p4_d (72.943..80.70): "hingga dikukuhkan dalam Sumpah Pemuda 1928."
+  tl.to('#cardPerhimpunan', { opacity: 0, scale: 0.94, duration: 0.46, ease: 'power2.in' }, T.p4_d - 0.16);
+  tl.to('#tlProgress', { attr: { 'stroke-dashoffset': 0 }, duration: 0.85, ease: 'power2.out' }, T.p4_d);
+  tl.to('#node1928', { opacity: 1, duration: 0.45 }, T.p4_d + 0.35);
+
+  tl.to('#plateHall', { opacity: 1, duration: 0.95, ease: 'power2.out' }, T.p4_d - 0.12);
+  tl.fromTo('#plateHall img', { scale: 1.03, y: 14 }, { scale: 1.13, y: -12, duration: 8.2, ease: 'none' }, T.p4_d - 0.12);
+
+  tl.set('#finaleWrap', { opacity: 1 }, T.p4_d);
+  tl.fromTo('#dipLeft', { opacity: 0, y: 36, rotation: -3 }, { opacity: 1, y: 0, rotation: -1.6, duration: 0.72, ease: 'power3.out' }, T.p4_d + 0.15);
+  tl.fromTo('#dipRight', { opacity: 0, y: 36, rotation: 3 }, { opacity: 1, y: 0, rotation: 1.6, duration: 0.72, ease: 'power3.out' }, T.p4_d + 0.32);
+  tl.fromTo('#sovereignBanner', { opacity: 0, y: 42, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.82, ease: 'power3.out' }, T.p4_d + 1.15);
+
+  // Elegant final cinema fade-out
+  tl.to('#endCurtain', { opacity: 1, duration: 0.65, ease: 'power2.inOut' }, DUR - 0.65);
+
+  // Deterministic Cloud Render Hook
+  window.DUR = DUR;
+  window.seekTo = function(tSec) {
+    const t = Math.max(0, Math.min(DUR, Number(tSec) || 0));
+    tl.seek(t, false);
+    updateChromeAt(t);
+    renderDust(t);
+  };
+  window.seekTo(0);
+  window.__GSAP_READY__ = true;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "beats": [
+    {
+      "id": "b0_hook",
+      "berkas": 0,
+      "tag": "ARSIP 1850 · SINGAPURA",
+      "pause_after": 0.30,
+      "text": "Nama \"Indonesia\" ternyata tidak lahir di Jakarta atau Jawa, melainkan di sebuah jurnal ilmiah terbitan Singapura pada tahun 1850.",
+      "clauses": [
+        {"id": "p0_a", "text": "Nama \"Indonesia\" ternyata tidak lahir di Jakarta atau Jawa,"},
+        {"id": "p0_b", "text": "melainkan di sebuah jurnal ilmiah terbitan Singapura pada tahun 1850."}
+      ]
+    },
+    {
+      "id": "b1_earl",
+      "berkas": 1,
+      "tag": "KEPULAUAN HINDIA · 1850",
+      "pause_after": 0.32,
+      "text": "Saat itu, wilayah kita masih disebut \"Kepulauan Hindia\" yang sering membingungkan orang Eropa. Dalam The Journal of the Indian Archipelago and Eastern Asia, ahli etnologi Inggris George Windsor Earl mengusulkan dua nama: \"Indunesia\" atau \"Malayunesia\".",
+      "clauses": [
+        {"id": "p1_a", "text": "Saat itu, wilayah kita masih disebut \"Kepulauan Hindia\" yang sering membingungkan orang Eropa."},
+        {"id": "p1_b", "text": "Dalam The Journal of the Indian Archipelago and Eastern Asia,"},
+        {"id": "p1_c", "text": "ahli etnologi Inggris George Windsor Earl mengusulkan dua nama:"},
+        {"id": "p1_d", "text": "\"Indunesia\" atau \"Malayunesia\"."}
+      ]
+    },
+    {
+      "id": "b2_irony",
+      "berkas": 2,
+      "tag": "USULAN YANG DITOLAK",
+      "pause_after": 0.32,
+      "text": "Ironisnya, Earl sendiri menolak \"Indunesia\" karena dianggap terlalu luas, dan lebih memilih \"Malayunesia\".",
+      "clauses": [
+        {"id": "p2_a", "text": "Ironisnya, Earl sendiri menolak \"Indunesia\""},
+        {"id": "p2_b", "text": "karena dianggap terlalu luas,"},
+        {"id": "p2_c", "text": "dan lebih memilih \"Malayunesia\"."}
+      ]
+    },
+    {
+      "id": "b3_logan",
+      "berkas": 3,
+      "tag": "KOREKSI TINTA · U → O",
+      "pause_after": 0.34,
+      "text": "Namun editor jurnal itu, James Richardson Logan, justru menyukai nama yang ditolak tadi. Di volume tahun yang sama, ia mengganti huruf \"u\" menjadi \"o\" agar lebih mudah diucapkan—dan lahirlah kata \"Indonesia\".",
+      "clauses": [
+        {"id": "p3_a", "text": "Namun editor jurnal itu, James Richardson Logan, justru menyukai nama yang ditolak tadi."},
+        {"id": "p3_b", "text": "Di volume tahun yang sama,"},
+        {"id": "p3_c", "text": "ia mengganti huruf \"u\" menjadi \"o\" agar lebih mudah diucapkan—"},
+        {"id": "p3_d", "text": "dan lahirlah kata \"Indonesia\"."}
+      ]
+    },
+    {
+      "id": "b4_1928",
+      "berkas": 4,
+      "tag": "BERLIN 1884 → SUMPAH PEMUDA 1928",
+      "pause_after": 1.25,
+      "text": "Setelah dipopulerkan secara akademis oleh etnolog Jerman Adolf Bastian pada 1884, istilah ini diadopsi kaum pergerakan seperti Suwardi Suryaningrat dan Perhimpunan Indonesia, hingga dikukuhkan dalam Sumpah Pemuda 1928.",
+      "clauses": [
+        {"id": "p4_a", "text": "Setelah dipopulerkan secara akademis oleh etnolog Jerman Adolf Bastian pada 1884,"},
+        {"id": "p4_b", "text": "istilah ini diadopsi kaum pergerakan seperti Suwardi Suryaningrat"},
+        {"id": "p4_c", "text": "dan Perhimpunan Indonesia,"},
+        {"id": "p4_d", "text": "hingga dikukuhkan dalam Sumpah Pemuda 1928."}
+      ]
+    }
+  ]
+}
