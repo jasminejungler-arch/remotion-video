@@ -1,0 +1,354 @@
+{
+  "provider": "Google AI Studio (Gemini TTS)",
+  "model": "gemini-2.5-flash-preview-tts",
+  "voice": "Charon",
+  "style_name": "Crisp Shorts Storyteller (Opsi B)",
+  "style": "Bacakan dengan natural, tegas, cepat-terukur, dan penuh rasa ingin tahu seperti pencerita fakta sejarah menarik untuk video pendek (YouTube Shorts)—tanpa nada teatrikal berlebihan, tanpa mendayu-dayu, dan dengan jeda singkat yang tajam hanya saat fakta mengejutkan muncul. Lafalkan angka dan istilah secara natural dalam bahasa Indonesia baku (1.200 = seribu dua ratus, 1998 = seribu sembilan ratus sembilan puluh delapan, 60.000 = enam puluh ribu, 826 = delapan ratus dua puluh enam, Changsha = Cang-sya).",
+  "shorts_pacing": {
+    "tempo": 1.12,
+    "aligned": true
+  },
+  "total_duration": 49.22,
+  "sections": [
+    {
+      "berkas": 0,
+      "tag": "SITUS BATU HITAM · BELITUNG · -17M",
+      "start": 0.0,
+      "end": 10.21
+    },
+    {
+      "berkas": 1,
+      "tag": "PENEMUAN 1998 · 60.000 ARTEFAK TANG",
+      "start": 10.21,
+      "end": 24.374
+    },
+    {
+      "berkas": 2,
+      "tag": "ANALISIS MUATAN · JALUR SUTRA MARITIM",
+      "start": 24.374,
+      "end": 35.451
+    },
+    {
+      "berkas": 3,
+      "tag": "UJI RADIOKARBON · 826 MASEHI",
+      "start": 35.451,
+      "end": 49.218
+    }
+  ],
+  "cues": [
+    {
+      "id": "b0_hook",
+      "berkas": 0,
+      "tag": "SITUS BATU HITAM · BELITUNG · -17M",
+      "file": "vo_charon/b0_hook.mp3",
+      "text": "Sebuah kapal yang karam 1.200 tahun lalu di perairan Belitung membawa puluhan ribu keramik Tiongkok—tapi sebagian justru dihiasi motif dan aksara Arab.",
+      "start": 0.3,
+      "speech_dur": 9.67,
+      "end": 9.97,
+      "pause_after": 0.24,
+      "phrases": [
+        {
+          "id": "p0_a",
+          "beat": "b0_hook",
+          "berkas": 0,
+          "text": "Sebuah kapal yang karam 1.200 tahun lalu di perairan Belitung",
+          "rel_start": 0.0,
+          "rel_end": 3.49,
+          "start": 0.3,
+          "end": 3.79
+        },
+        {
+          "id": "p0_b",
+          "beat": "b0_hook",
+          "berkas": 0,
+          "text": "membawa puluhan ribu keramik Tiongkok—",
+          "rel_start": 3.699,
+          "rel_end": 5.54,
+          "start": 3.999,
+          "end": 5.84
+        },
+        {
+          "id": "p0_c",
+          "beat": "b0_hook",
+          "berkas": 0,
+          "text": "tapi sebagian justru dihiasi motif dan aksara Arab.",
+          "rel_start": 6.19,
+          "rel_end": 9.67,
+          "start": 6.49,
+          "end": 9.97
+        }
+      ]
+    },
+    {
+      "id": "b1_discovery",
+      "berkas": 1,
+      "tag": "PENEMUAN 1998 · 60.000 ARTEFAK TANG",
+      "file": "vo_charon/b1_discovery.mp3",
+      "text": "Ditemukan pada 1998, kapal abad ke-9 ini menyimpan lebih dari 60.000 artefak Dinasti Tang. Mayoritas berupa mangkuk keramik Changsha yang disusun rapat di dalam tempayan raksasa, sehingga selamat hampir utuh selama berabad-abad di dasar laut.",
+      "start": 10.21,
+      "speech_dur": 13.924,
+      "end": 24.134,
+      "pause_after": 0.24,
+      "phrases": [
+        {
+          "id": "p1_a",
+          "beat": "b1_discovery",
+          "berkas": 1,
+          "text": "Ditemukan pada 1998, kapal abad ke-9 ini menyimpan lebih dari 60.000 artefak Dinasti Tang.",
+          "rel_start": 0.0,
+          "rel_end": 6.314,
+          "start": 10.21,
+          "end": 16.524
+        },
+        {
+          "id": "p1_b",
+          "beat": "b1_discovery",
+          "berkas": 1,
+          "text": "Mayoritas berupa mangkuk keramik Changsha yang disusun rapat di dalam tempayan raksasa,",
+          "rel_start": 6.775,
+          "rel_end": 10.613,
+          "start": 16.985,
+          "end": 20.823
+        },
+        {
+          "id": "p1_c",
+          "beat": "b1_discovery",
+          "berkas": 1,
+          "text": "sehingga selamat hampir utuh selama berabad-abad di dasar laut.",
+          "rel_start": 10.896,
+          "rel_end": 13.924,
+          "start": 21.106,
+          "end": 24.134
+        }
+      ]
+    },
+    {
+      "id": "b2_global",
+      "berkas": 2,
+      "tag": "ANALISIS MUATAN · JALUR SUTRA MARITIM",
+      "file": "vo_charon/b2_global.mp3",
+      "text": "Muatannya mengungkap perdagangan global yang mengejutkan: keramik Tiongkok dirancang khusus untuk pasar Timur Tengah, piring biru-putih awal memakai pigmen kobalt dari Iran, hingga piala emas segi delapan bergambar pemusik Asia Tengah.",
+      "start": 24.374,
+      "speech_dur": 10.837,
+      "end": 35.211,
+      "pause_after": 0.24,
+      "phrases": [
+        {
+          "id": "p2_a",
+          "beat": "b2_global",
+          "berkas": 2,
+          "text": "Muatannya mengungkap perdagangan global yang mengejutkan:",
+          "rel_start": 0.0,
+          "rel_end": 2.224,
+          "start": 24.374,
+          "end": 26.598
+        },
+        {
+          "id": "p2_b",
+          "beat": "b2_global",
+          "berkas": 2,
+          "text": "keramik Tiongkok dirancang khusus untuk pasar Timur Tengah,",
+          "rel_start": 2.521,
+          "rel_end": 4.995,
+          "start": 26.895,
+          "end": 29.369
+        },
+        {
+          "id": "p2_c",
+          "beat": "b2_global",
+          "berkas": 2,
+          "text": "piring biru-putih awal memakai pigmen kobalt dari Iran,",
+          "rel_start": 5.411,
+          "rel_end": 7.739,
+          "start": 29.785,
+          "end": 32.113
+        },
+        {
+          "id": "p2_d",
+          "beat": "b2_global",
+          "berkas": 2,
+          "text": "hingga piala emas segi delapan bergambar pemusik Asia Tengah.",
+          "rel_start": 8.202,
+          "rel_end": 10.837,
+          "start": 32.576,
+          "end": 35.211
+        }
+      ]
+    },
+    {
+      "id": "b3_826",
+      "berkas": 3,
+      "tag": "UJI RADIOKARBON · 826 MASEHI",
+      "file": "vo_charon/b3_826.mp3",
+      "text": "Penyelam bahkan menemukan sisa rempah bunga lawang. Uji radiokarbonnya cocok dengan tulisan tahun 826 Masehi pada salah satu mangkuk—membuktikan inilah kapsul waktu perdagangan dunia dari 1.200 tahun lalu.",
+      "start": 35.451,
+      "speech_dur": 12.667,
+      "end": 48.118,
+      "pause_after": 1.1,
+      "phrases": [
+        {
+          "id": "p3_a",
+          "beat": "b3_826",
+          "berkas": 3,
+          "text": "Penyelam bahkan menemukan sisa rempah bunga lawang.",
+          "rel_start": 0.0,
+          "rel_end": 2.386,
+          "start": 35.451,
+          "end": 37.837
+        },
+        {
+          "id": "p3_b",
+          "beat": "b3_826",
+          "berkas": 3,
+          "text": "Uji radiokarbonnya cocok dengan tulisan tahun 826 Masehi pada salah satu mangkuk—",
+          "rel_start": 2.785,
+          "rel_end": 7.677,
+          "start": 38.236,
+          "end": 43.128
+        },
+        {
+          "id": "p3_c",
+          "beat": "b3_826",
+          "berkas": 3,
+          "text": "membuktikan inilah kapsul waktu perdagangan dunia dari 1.200 tahun lalu.",
+          "rel_start": 8.08,
+          "rel_end": 12.667,
+          "start": 43.531,
+          "end": 48.118
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p0_a",
+      "beat": "b0_hook",
+      "berkas": 0,
+      "text": "Sebuah kapal yang karam 1.200 tahun lalu di perairan Belitung",
+      "rel_start": 0.0,
+      "rel_end": 3.49,
+      "start": 0.3,
+      "end": 3.79
+    },
+    {
+      "id": "p0_b",
+      "beat": "b0_hook",
+      "berkas": 0,
+      "text": "membawa puluhan ribu keramik Tiongkok—",
+      "rel_start": 3.699,
+      "rel_end": 5.54,
+      "start": 3.999,
+      "end": 5.84
+    },
+    {
+      "id": "p0_c",
+      "beat": "b0_hook",
+      "berkas": 0,
+      "text": "tapi sebagian justru dihiasi motif dan aksara Arab.",
+      "rel_start": 6.19,
+      "rel_end": 9.67,
+      "start": 6.49,
+      "end": 9.97
+    },
+    {
+      "id": "p1_a",
+      "beat": "b1_discovery",
+      "berkas": 1,
+      "text": "Ditemukan pada 1998, kapal abad ke-9 ini menyimpan lebih dari 60.000 artefak Dinasti Tang.",
+      "rel_start": 0.0,
+      "rel_end": 6.314,
+      "start": 10.21,
+      "end": 16.524
+    },
+    {
+      "id": "p1_b",
+      "beat": "b1_discovery",
+      "berkas": 1,
+      "text": "Mayoritas berupa mangkuk keramik Changsha yang disusun rapat di dalam tempayan raksasa,",
+      "rel_start": 6.775,
+      "rel_end": 10.613,
+      "start": 16.985,
+      "end": 20.823
+    },
+    {
+      "id": "p1_c",
+      "beat": "b1_discovery",
+      "berkas": 1,
+      "text": "sehingga selamat hampir utuh selama berabad-abad di dasar laut.",
+      "rel_start": 10.896,
+      "rel_end": 13.924,
+      "start": 21.106,
+      "end": 24.134
+    },
+    {
+      "id": "p2_a",
+      "beat": "b2_global",
+      "berkas": 2,
+      "text": "Muatannya mengungkap perdagangan global yang mengejutkan:",
+      "rel_start": 0.0,
+      "rel_end": 2.224,
+      "start": 24.374,
+      "end": 26.598
+    },
+    {
+      "id": "p2_b",
+      "beat": "b2_global",
+      "berkas": 2,
+      "text": "keramik Tiongkok dirancang khusus untuk pasar Timur Tengah,",
+      "rel_start": 2.521,
+      "rel_end": 4.995,
+      "start": 26.895,
+      "end": 29.369
+    },
+    {
+      "id": "p2_c",
+      "beat": "b2_global",
+      "berkas": 2,
+      "text": "piring biru-putih awal memakai pigmen kobalt dari Iran,",
+      "rel_start": 5.411,
+      "rel_end": 7.739,
+      "start": 29.785,
+      "end": 32.113
+    },
+    {
+      "id": "p2_d",
+      "beat": "b2_global",
+      "berkas": 2,
+      "text": "hingga piala emas segi delapan bergambar pemusik Asia Tengah.",
+      "rel_start": 8.202,
+      "rel_end": 10.837,
+      "start": 32.576,
+      "end": 35.211
+    },
+    {
+      "id": "p3_a",
+      "beat": "b3_826",
+      "berkas": 3,
+      "text": "Penyelam bahkan menemukan sisa rempah bunga lawang.",
+      "rel_start": 0.0,
+      "rel_end": 2.386,
+      "start": 35.451,
+      "end": 37.837
+    },
+    {
+      "id": "p3_b",
+      "beat": "b3_826",
+      "berkas": 3,
+      "text": "Uji radiokarbonnya cocok dengan tulisan tahun 826 Masehi pada salah satu mangkuk—",
+      "rel_start": 2.785,
+      "rel_end": 7.677,
+      "start": 38.236,
+      "end": 43.128
+    },
+    {
+      "id": "p3_c",
+      "beat": "b3_826",
+      "berkas": 3,
+      "text": "membuktikan inilah kapsul waktu perdagangan dunia dari 1.200 tahun lalu.",
+      "rel_start": 8.08,
+      "rel_end": 12.667,
+      "start": 43.531,
+      "end": 48.118
+    }
+  ]
+}

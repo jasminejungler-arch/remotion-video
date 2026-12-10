@@ -1,0 +1,56 @@
+{
+  "title": "Kapal Karam Belitung 826 M — Kapsul Waktu Dinasti Tang",
+  "style": "Maritime Archaeological Forensic (NatGeo)",
+  "beats": [
+    {
+      "id": "b0_hook",
+      "berkas": 0,
+      "tag": "SITUS BATU HITAM · BELITUNG · -17M",
+      "pause_after": 0.30,
+      "hook_mode": true,
+      "text": "Sebuah kapal yang karam 1.200 tahun lalu di perairan Belitung membawa puluhan ribu keramik Tiongkok—tapi sebagian justru dihiasi motif dan aksara Arab.",
+      "clauses": [
+        "Sebuah kapal yang karam 1.200 tahun lalu di perairan Belitung",
+        "membawa puluhan ribu keramik Tiongkok—",
+        "tapi sebagian justru dihiasi motif dan aksara Arab."
+      ]
+    },
+    {
+      "id": "b1_discovery",
+      "berkas": 1,
+      "tag": "PENEMUAN 1998 · 60.000 ARTEFAK TANG",
+      "pause_after": 0.32,
+      "text": "Ditemukan pada 1998, kapal abad ke-9 ini menyimpan lebih dari 60.000 artefak Dinasti Tang. Mayoritas berupa mangkuk keramik Changsha yang disusun rapat di dalam tempayan raksasa, sehingga selamat hampir utuh selama berabad-abad di dasar laut.",
+      "clauses": [
+        "Ditemukan pada 1998, kapal abad ke-9 ini menyimpan lebih dari 60.000 artefak Dinasti Tang.",
+        "Mayoritas berupa mangkuk keramik Changsha yang disusun rapat di dalam tempayan raksasa,",
+        "sehingga selamat hampir utuh selama berabad-abad di dasar laut."
+      ]
+    },
+    {
+      "id": "b2_global",
+      "berkas": 2,
+      "tag": "ANALISIS MUATAN · JALUR SUTRA MARITIM",
+      "pause_after": 0.32,
+      "text": "Muatannya mengungkap perdagangan global yang mengejutkan: keramik Tiongkok dirancang khusus untuk pasar Timur Tengah, piring biru-putih awal memakai pigmen kobalt dari Iran, hingga piala emas segi delapan bergambar pemusik Asia Tengah.",
+      "clauses": [
+        "Muatannya mengungkap perdagangan global yang mengejutkan:",
+        "keramik Tiongkok dirancang khusus untuk pasar Timur Tengah,",
+        "piring biru-putih awal memakai pigmen kobalt dari Iran,",
+        "hingga piala emas segi delapan bergambar pemusik Asia Tengah."
+      ]
+    },
+    {
+      "id": "b3_826",
+      "berkas": 3,
+      "tag": "UJI RADIOKARBON · 826 MASEHI",
+      "pause_after": 1.20,
+      "text": "Penyelam bahkan menemukan sisa rempah bunga lawang. Uji radiokarbonnya cocok dengan tulisan tahun 826 Masehi pada salah satu mangkuk—membuktikan inilah kapsul waktu perdagangan dunia dari 1.200 tahun lalu.",
+      "clauses": [
+        "Penyelam bahkan menemukan sisa rempah bunga lawang.",
+        "Uji radiokarbonnya cocok dengan tulisan tahun 826 Masehi pada salah satu mangkuk—",
+        "membuktikan inilah kapsul waktu perdagangan dunia dari 1.200 tahun lalu."
+      ]
+    }
+  ]
+}
