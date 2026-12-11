@@ -236,13 +236,13 @@ def build_netflix_prestige_midi(a: dict, midi_path: str):
         t += 0.46
         step += 1
 
-    # Deep Expressive Solo Cello Motif (Signature Netflix Historical Drama Voice)
+    # Deep Expressive Solo Cello Motif (dynamically anchored to cues.json)
     cello_mel = [
-        (0.45, 50, 2.4, 70), (3.1, 53, 2.2, 72), (6.4, 57, 3.0, 74),
-        (14.1, 50, 2.8, 70), (17.4, 53, 2.6, 72), (20.9, 55, 2.8, 74),
-        (31.5, 53, 2.4, 76), (35.8, 50, 2.6, 72),
-        (40.6, 55, 2.8, 74), (48.4, 57, 2.0, 76), (50.6, 61, 3.0, 80), (56.3, 62, 3.0, 84),
-        (60.1, 59, 3.0, 74), (67.9, 62, 2.8, 78), (73.0, 66, 5.6, 86),
+        (0.40, 50, 2.0, 70), (2.6, 53, 1.9, 72), (t_p0b + 0.1, 57, 2.8, 74),
+        (sec[1][0] + 0.2, 50, 2.4, 70), (sec[1][0] + 2.8, 53, 2.2, 72), (t_p1b + 0.2, 55, 2.6, 74),
+        (sec[2][0] + 0.15, 53, 2.2, 76), (t_p2c, 50, 2.0, 72),
+        (sec[3][0] + 0.2, 55, 2.6, 74), (t_p3b, 57, 1.4, 76), (t_p3c, 61, 2.8, 80), (t_p3d, 62, 2.2, 84),
+        (sec[4][0] + 0.2, 59, 2.8, 74), (t_p4b, 62, 2.6, 78), (t_p4d, 66, 4.4, 86),
     ]
     for t0, pit, d, v in cello_mel:
         if t0 < total - 1.0:
@@ -429,33 +429,33 @@ def generate_netflix_sfx(a: dict, rng: np.random.Generator) -> tuple[np.ndarray,
         add_stereo(L, R, norm_peak(tone + shimmer), t0, gain=gain, pan=0.0)
 
     # Chapter spotlight sweeps & deep documentary booms
-    add_sub_boom(0.32, f0=62.0, gain=0.34)
-    add_sub_boom(float(p["p0_b"]["start"]) + 3.85, f0=58.0, gain=0.34)  # 1850 stamp
+    add_sub_boom(0.28, f0=62.0, gain=0.34)
+    add_sub_boom(float(p["p0_b"]["start"]) + 3.65, f0=58.0, gain=0.34)  # 1850 stamp
     for idx, b in enumerate([1, 2, 3, 4]):
-        add_cinema_whoosh(sec[b][0] - 0.34, dur=0.72, gain=0.26, pan_dir=1.0 if idx % 2 == 0 else -1.0)
+        add_cinema_whoosh(sec[b][0] - 0.30, dur=0.68, gain=0.26, pan_dir=1.0 if idx % 2 == 0 else -1.0)
         add_sub_boom(sec[b][0], f0=60.0 if b != 2 else 55.0, gain=0.32)
 
     # Cast-iron metal letterpress block impacts
     for ts, pn in [
-        (float(p["p1_b"]["start"]) + 0.12, 0.0),
-        (float(p["p1_d"]["start"]) + 0.10, -0.14),
-        (float(p["p1_d"]["start"]) + 1.15, 0.14),
-        (float(p["p4_a"]["start"]) + 0.25, -0.10),
-        (float(p["p4_b"]["start"]) + 0.15, 0.10),
-        (float(p["p4_c"]["start"]) + 0.12, 0.0),
+        (float(p["p1_b"]["start"]) + 0.10, 0.0),
+        (float(p["p1_d"]["start"]) + 0.08, -0.14),
+        (float(p["p1_d"]["start"]) + 0.90, 0.14),
+        (float(p["p4_a"]["start"]) + 0.20, -0.10),
+        (float(p["p4_b"]["start"]) + 0.12, 0.10),
+        (float(p["p4_c"]["start"]) + 0.10, 0.0),
     ]:
         add_iron_stamp(ts, gain=0.30, pan=pn)
 
     # Ruby slashes: Earl rejects Indunesia & Logan slashes U
-    add_ruby_slash(float(p["p2_a"]["start"]) + 1.88, dur=0.44, gain=0.30, pan=-0.10)
-    add_ruby_slash(float(p["p3_c"]["start"]) + 1.36, dur=0.42, gain=0.32, pan=0.0)
+    add_ruby_slash(float(p["p2_a"]["start"]) + 1.50, dur=0.42, gain=0.30, pan=-0.10)
+    add_ruby_slash(float(p["p3_c"]["start"]) + 0.95, dur=0.40, gain=0.32, pan=0.0)
 
     # Molten Gold Ignition on "O", "lahirlah kata Indonesia" & "Sumpah Pemuda 1928"
-    add_golden_ignition(float(p["p3_c"]["start"]) + 2.06, f0=587.33, gain=0.28)  # D5
+    add_golden_ignition(float(p["p3_c"]["start"]) + 1.55, f0=587.33, gain=0.28)  # D5
     add_sub_boom(float(p["p3_d"]["start"]), f0=55.0, gain=0.38)
     add_golden_ignition(float(p["p3_d"]["start"]) + 0.05, f0=880.00, gain=0.26)  # A5
-    add_sub_boom(float(p["p4_d"]["start"]) + 1.40, f0=52.0, gain=0.40)
-    add_golden_ignition(float(p["p4_d"]["start"]) + 1.45, f0=1174.66, gain=0.26) # D6
+    add_sub_boom(float(p["p4_d"]["start"]) + 0.95, f0=52.0, gain=0.40)
+    add_golden_ignition(float(p["p4_d"]["start"]) + 1.00, f0=1174.66, gain=0.26) # D6
 
     L, R = convolution_hall_reverb(L, R, rng, rt60=2.4, wet=0.26)
     return L, R
