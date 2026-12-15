@@ -1,0 +1,314 @@
+{
+  "provider": "Google AI Studio (Gemini TTS)",
+  "model": "gemini-2.5-flash-preview-tts",
+  "voice": "Gacrux",
+  "style_name": "Gacrux Crisp Shorts Storyteller",
+  "style": "Bacakan naskah dokumenter pendek ini dengan natural, tegas, cepat-terukur, jelas, dan mengalir penuh rasa ingin tahu seperti pencerita sejarah profesional—tanpa dramatisasi, tanpa nada mendayu-dayu, dan tanpa intonasi berlebihan. Lafalkan nama, singkatan, dan angka secara natural dalam bahasa Indonesia baku: P.J. Zoetmulder dibaca Pe-Je Zutmulder, Slamet Muljana dibaca Slamet Mulyana, Nagarakretagama dibaca Nagara-kretagama, 1365 = seribu tiga ratus enam puluh lima, BPUPKI = Be-Pe-U-Pe-Ka-I, 11 Juli 1945 = sebelas Juli seribu sembilan ratus empat puluh lima, 39 suara = tiga puluh sembilan suara.",
+  "shorts_pacing": {
+    "tempo": 1.12,
+    "aligned": true
+  },
+  "total_duration": 62.65,
+  "sections": [
+    {
+      "berkas": 0,
+      "tag": "CEK FAKTA · SUMPAH PALAPA",
+      "start": 0.0,
+      "end": 9.211
+    },
+    {
+      "berkas": 1,
+      "tag": "KAMUS JAWA KUNO · AMUKTI PALAPA",
+      "start": 9.211,
+      "end": 29.126
+    },
+    {
+      "berkas": 2,
+      "tag": "AUDIT NASKAH · PARARATON VS 1365",
+      "start": 29.126,
+      "end": 45.445
+    },
+    {
+      "berkas": 3,
+      "tag": "SIDANG BPUPKI · 11 JULI 1945",
+      "start": 45.445,
+      "end": 62.647
+    }
+  ],
+  "cues": [
+    {
+      "id": "b0_hook",
+      "berkas": 0,
+      "tag": "CEK FAKTA · SUMPAH PALAPA",
+      "file": "vo_gacrux/b0_hook.mp3",
+      "text": "Banyak orang mengira Gajah Mada bersumpah tidak akan makan rempah \"palapa\"—padahal menurut ahli bahasa Jawa Kuno, \"palapa\" sama sekali bukan makanan.",
+      "start": 0.3,
+      "speech_dur": 8.671,
+      "end": 8.971,
+      "pause_after": 0.24,
+      "phrases": [
+        {
+          "id": "p0_a",
+          "beat": "b0_hook",
+          "berkas": 0,
+          "text": "Banyak orang mengira Gajah Mada bersumpah tidak akan makan rempah \"palapa\"—",
+          "rel_start": 0.0,
+          "rel_end": 4.12,
+          "start": 0.3,
+          "end": 4.42
+        },
+        {
+          "id": "p0_b",
+          "beat": "b0_hook",
+          "berkas": 0,
+          "text": "padahal menurut ahli bahasa Jawa Kuno, \"palapa\" sama sekali bukan makanan.",
+          "rel_start": 4.407,
+          "rel_end": 8.671,
+          "start": 4.707,
+          "end": 8.971
+        }
+      ]
+    },
+    {
+      "id": "b1_meaning",
+      "berkas": 1,
+      "tag": "KAMUS JAWA KUNO · AMUKTI PALAPA",
+      "file": "vo_gacrux/b1_meaning.mp3",
+      "text": "Dalam kamus Jawa Kuno karya P.J. Zoetmulder dan kajian sejarawan Slamet Muljana, \"amukti palapa\" berarti menikmati hasil jerih payah atau mengambil istirahat dari tugas negara. Artinya, Gajah Mada bersumpah tidak akan beristirahat sebelum sepuluh wilayah maritim strategis tunduk pada Majapahit.",
+      "start": 9.211,
+      "speech_dur": 19.675,
+      "end": 28.886,
+      "pause_after": 0.24,
+      "phrases": [
+        {
+          "id": "p1_a",
+          "beat": "b1_meaning",
+          "berkas": 1,
+          "text": "Dalam kamus Jawa Kuno karya P.J. Zoetmulder dan kajian sejarawan Slamet Muljana,",
+          "rel_start": 0.0,
+          "rel_end": 5.429,
+          "start": 9.211,
+          "end": 14.64
+        },
+        {
+          "id": "p1_b",
+          "beat": "b1_meaning",
+          "berkas": 1,
+          "text": "\"amukti palapa\" berarti menikmati hasil jerih payah atau mengambil istirahat dari tugas negara.",
+          "rel_start": 5.804,
+          "rel_end": 11.768,
+          "start": 15.015,
+          "end": 20.979
+        },
+        {
+          "id": "p1_c",
+          "beat": "b1_meaning",
+          "berkas": 1,
+          "text": "Artinya, Gajah Mada bersumpah tidak akan beristirahat sebelum sepuluh wilayah maritim strategis tunduk pada Majapahit.",
+          "rel_start": 12.495,
+          "rel_end": 19.675,
+          "start": 21.706,
+          "end": 28.886
+        }
+      ]
+    },
+    {
+      "id": "b2_manuscripts",
+      "berkas": 2,
+      "tag": "AUDIT NASKAH · PARARATON VS 1365",
+      "file": "vo_gacrux/b2_manuscripts.mp3",
+      "text": "Uniknya, teks Sumpah Palapa hanya muncul di kitab Pararaton yang disusun jauh setelah era keemasan Majapahit. Sementara Nagarakretagama tahun 1365—catatan sezaman Mpu Prapanca—justru tidak pernah mencantumkan kalimat sumpah itu.",
+      "start": 29.126,
+      "speech_dur": 16.079,
+      "end": 45.205,
+      "pause_after": 0.24,
+      "phrases": [
+        {
+          "id": "p2_a",
+          "beat": "b2_manuscripts",
+          "berkas": 2,
+          "text": "Uniknya, teks Sumpah Palapa hanya muncul di kitab Pararaton yang disusun jauh setelah era keemasan Majapahit.",
+          "rel_start": 0.0,
+          "rel_end": 6.81,
+          "start": 29.126,
+          "end": 35.936
+        },
+        {
+          "id": "p2_b",
+          "beat": "b2_manuscripts",
+          "berkas": 2,
+          "text": "Sementara Nagarakretagama tahun 1365—catatan sezaman Mpu Prapanca—",
+          "rel_start": 7.482,
+          "rel_end": 13.278,
+          "start": 36.608,
+          "end": 42.404
+        },
+        {
+          "id": "p2_c",
+          "beat": "b2_manuscripts",
+          "berkas": 2,
+          "text": "justru tidak pernah mencantumkan kalimat sumpah itu.",
+          "rel_start": 13.395,
+          "rel_end": 16.079,
+          "start": 42.521,
+          "end": 45.205
+        }
+      ]
+    },
+    {
+      "id": "b3_bpupki",
+      "berkas": 3,
+      "tag": "SIDANG BPUPKI · 11 JULI 1945",
+      "file": "vo_gacrux/b3_bpupki.mp3",
+      "text": "Namun kekuatan simbolnya bertahan enam abad. Pada voting BPUPKI 11 Juli 1945, konsep \"Indonesia Raya\" yang terinspirasi wilayah Majapahit bahkan sempat menang dengan 39 suara, sebelum batas Indonesia akhirnya mengikuti bekas Hindia Belanda.",
+      "start": 45.445,
+      "speech_dur": 16.052,
+      "end": 61.497,
+      "pause_after": 1.15,
+      "phrases": [
+        {
+          "id": "p3_a",
+          "beat": "b3_bpupki",
+          "berkas": 3,
+          "text": "Namun kekuatan simbolnya bertahan enam abad.",
+          "rel_start": 0.0,
+          "rel_end": 2.433,
+          "start": 45.445,
+          "end": 47.878
+        },
+        {
+          "id": "p3_b",
+          "beat": "b3_bpupki",
+          "berkas": 3,
+          "text": "Pada voting BPUPKI 11 Juli 1945, konsep \"Indonesia Raya\" yang terinspirasi wilayah Majapahit bahkan sempat menang dengan 39 suara,",
+          "rel_start": 2.851,
+          "rel_end": 12.668,
+          "start": 48.296,
+          "end": 58.113
+        },
+        {
+          "id": "p3_c",
+          "beat": "b3_bpupki",
+          "berkas": 3,
+          "text": "sebelum batas Indonesia akhirnya mengikuti bekas Hindia Belanda.",
+          "rel_start": 12.977,
+          "rel_end": 16.052,
+          "start": 58.422,
+          "end": 61.497
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p0_a",
+      "beat": "b0_hook",
+      "berkas": 0,
+      "text": "Banyak orang mengira Gajah Mada bersumpah tidak akan makan rempah \"palapa\"—",
+      "rel_start": 0.0,
+      "rel_end": 4.12,
+      "start": 0.3,
+      "end": 4.42
+    },
+    {
+      "id": "p0_b",
+      "beat": "b0_hook",
+      "berkas": 0,
+      "text": "padahal menurut ahli bahasa Jawa Kuno, \"palapa\" sama sekali bukan makanan.",
+      "rel_start": 4.407,
+      "rel_end": 8.671,
+      "start": 4.707,
+      "end": 8.971
+    },
+    {
+      "id": "p1_a",
+      "beat": "b1_meaning",
+      "berkas": 1,
+      "text": "Dalam kamus Jawa Kuno karya P.J. Zoetmulder dan kajian sejarawan Slamet Muljana,",
+      "rel_start": 0.0,
+      "rel_end": 5.429,
+      "start": 9.211,
+      "end": 14.64
+    },
+    {
+      "id": "p1_b",
+      "beat": "b1_meaning",
+      "berkas": 1,
+      "text": "\"amukti palapa\" berarti menikmati hasil jerih payah atau mengambil istirahat dari tugas negara.",
+      "rel_start": 5.804,
+      "rel_end": 11.768,
+      "start": 15.015,
+      "end": 20.979
+    },
+    {
+      "id": "p1_c",
+      "beat": "b1_meaning",
+      "berkas": 1,
+      "text": "Artinya, Gajah Mada bersumpah tidak akan beristirahat sebelum sepuluh wilayah maritim strategis tunduk pada Majapahit.",
+      "rel_start": 12.495,
+      "rel_end": 19.675,
+      "start": 21.706,
+      "end": 28.886
+    },
+    {
+      "id": "p2_a",
+      "beat": "b2_manuscripts",
+      "berkas": 2,
+      "text": "Uniknya, teks Sumpah Palapa hanya muncul di kitab Pararaton yang disusun jauh setelah era keemasan Majapahit.",
+      "rel_start": 0.0,
+      "rel_end": 6.81,
+      "start": 29.126,
+      "end": 35.936
+    },
+    {
+      "id": "p2_b",
+      "beat": "b2_manuscripts",
+      "berkas": 2,
+      "text": "Sementara Nagarakretagama tahun 1365—catatan sezaman Mpu Prapanca—",
+      "rel_start": 7.482,
+      "rel_end": 13.278,
+      "start": 36.608,
+      "end": 42.404
+    },
+    {
+      "id": "p2_c",
+      "beat": "b2_manuscripts",
+      "berkas": 2,
+      "text": "justru tidak pernah mencantumkan kalimat sumpah itu.",
+      "rel_start": 13.395,
+      "rel_end": 16.079,
+      "start": 42.521,
+      "end": 45.205
+    },
+    {
+      "id": "p3_a",
+      "beat": "b3_bpupki",
+      "berkas": 3,
+      "text": "Namun kekuatan simbolnya bertahan enam abad.",
+      "rel_start": 0.0,
+      "rel_end": 2.433,
+      "start": 45.445,
+      "end": 47.878
+    },
+    {
+      "id": "p3_b",
+      "beat": "b3_bpupki",
+      "berkas": 3,
+      "text": "Pada voting BPUPKI 11 Juli 1945, konsep \"Indonesia Raya\" yang terinspirasi wilayah Majapahit bahkan sempat menang dengan 39 suara,",
+      "rel_start": 2.851,
+      "rel_end": 12.668,
+      "start": 48.296,
+      "end": 58.113
+    },
+    {
+      "id": "p3_c",
+      "beat": "b3_bpupki",
+      "berkas": 3,
+      "text": "sebelum batas Indonesia akhirnya mengikuti bekas Hindia Belanda.",
+      "rel_start": 12.977,
+      "rel_end": 16.052,
+      "start": 58.422,
+      "end": 61.497
+    }
+  ]
+}

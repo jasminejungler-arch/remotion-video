@@ -1,0 +1,53 @@
+{
+  "title": "Gajah Mada & Mitos Sumpah Palapa (Vox / Johnny Harris Editorial)",
+  "style": "Vox / Johnny Harris (Archival Editorial & Visual Journalism)",
+  "beats": [
+    {
+      "id": "b0_hook",
+      "berkas": 0,
+      "tag": "CEK FAKTA · SUMPAH PALAPA",
+      "pause_after": 0.24,
+      "text": "Banyak orang mengira Gajah Mada bersumpah tidak akan makan rempah \"palapa\"—padahal menurut ahli bahasa Jawa Kuno, \"palapa\" sama sekali bukan makanan.",
+      "clauses": [
+        {"id": "p0_a", "text": "Banyak orang mengira Gajah Mada bersumpah tidak akan makan rempah \"palapa\"—"},
+        {"id": "p0_b", "text": "padahal menurut ahli bahasa Jawa Kuno, \"palapa\" sama sekali bukan makanan."}
+      ]
+    },
+    {
+      "id": "b1_meaning",
+      "berkas": 1,
+      "tag": "KAMUS JAWA KUNO · AMUKTI PALAPA",
+      "pause_after": 0.24,
+      "text": "Dalam kamus Jawa Kuno karya P.J. Zoetmulder dan kajian sejarawan Slamet Muljana, \"amukti palapa\" berarti menikmati hasil jerih payah atau mengambil istirahat dari tugas negara. Artinya, Gajah Mada bersumpah tidak akan beristirahat sebelum sepuluh wilayah maritim strategis tunduk pada Majapahit.",
+      "clauses": [
+        {"id": "p1_a", "text": "Dalam kamus Jawa Kuno karya P.J. Zoetmulder dan kajian sejarawan Slamet Muljana,"},
+        {"id": "p1_b", "text": "\"amukti palapa\" berarti menikmati hasil jerih payah atau mengambil istirahat dari tugas negara."},
+        {"id": "p1_c", "text": "Artinya, Gajah Mada bersumpah tidak akan beristirahat sebelum sepuluh wilayah maritim strategis tunduk pada Majapahit."}
+      ]
+    },
+    {
+      "id": "b2_manuscripts",
+      "berkas": 2,
+      "tag": "AUDIT NASKAH · PARARATON VS 1365",
+      "pause_after": 0.24,
+      "text": "Uniknya, teks Sumpah Palapa hanya muncul di kitab Pararaton yang disusun jauh setelah era keemasan Majapahit. Sementara Nagarakretagama tahun 1365—catatan sezaman Mpu Prapanca—justru tidak pernah mencantumkan kalimat sumpah itu.",
+      "clauses": [
+        {"id": "p2_a", "text": "Uniknya, teks Sumpah Palapa hanya muncul di kitab Pararaton yang disusun jauh setelah era keemasan Majapahit."},
+        {"id": "p2_b", "text": "Sementara Nagarakretagama tahun 1365—catatan sezaman Mpu Prapanca—"},
+        {"id": "p2_c", "text": "justru tidak pernah mencantumkan kalimat sumpah itu."}
+      ]
+    },
+    {
+      "id": "b3_bpupki",
+      "berkas": 3,
+      "tag": "SIDANG BPUPKI · 11 JULI 1945",
+      "pause_after": 1.15,
+      "text": "Namun kekuatan simbolnya bertahan enam abad. Pada voting BPUPKI 11 Juli 1945, konsep \"Indonesia Raya\" yang terinspirasi wilayah Majapahit bahkan sempat menang dengan 39 suara, sebelum batas Indonesia akhirnya mengikuti bekas Hindia Belanda.",
+      "clauses": [
+        {"id": "p3_a", "text": "Namun kekuatan simbolnya bertahan enam abad."},
+        {"id": "p3_b", "text": "Pada voting BPUPKI 11 Juli 1945, konsep \"Indonesia Raya\" yang terinspirasi wilayah Majapahit bahkan sempat menang dengan 39 suara,"},
+        {"id": "p3_c", "text": "sebelum batas Indonesia akhirnya mengikuti bekas Hindia Belanda."}
+      ]
+    }
+  ]
+}
