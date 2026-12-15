@@ -1,0 +1,63 @@
+{
+  "title": "Kilimanjaro: Misi Penyelamatan Arsip Iklim 11.700 Tahun (NatGeo)",
+  "style": "NatGeo (Expedition & Alpine Science)",
+  "beats": [
+    {
+      "id": "b0_hook",
+      "berkas": 0,
+      "tag": "KILIMANJARO · 5.895 M · TAHUN 2000",
+      "pause_after": 0.24,
+      "text": "Pada tahun 2000, tim ilmuwan Lonnie Thompson mendaki puncak Kilimanjaro setinggi 5.895 meter untuk satu hal: misi penyelamatan sebelum esnya hilang.",
+      "clauses": [
+        {"id": "p0_a", "text": "Pada tahun 2000, tim ilmuwan Lonnie Thompson mendaki puncak Kilimanjaro setinggi 5.895 meter"},
+        {"id": "p0_b", "text": "untuk satu hal: misi penyelamatan sebelum esnya hilang."}
+      ]
+    },
+    {
+      "id": "b1_cores",
+      "berkas": 1,
+      "tag": "6 INTI ES · ARSIP 11.700 TAHUN",
+      "pause_after": 0.24,
+      "text": "Mereka mengebor enam inti es hingga batuan dasar, membuka arsip iklim Afrika sepanjang 11.700 tahun—termasuk jejak kekeringan tiga abad sekitar 4.200 tahun lalu.",
+      "clauses": [
+        {"id": "p1_a", "text": "Mereka mengebor enam inti es hingga batuan dasar,"},
+        {"id": "p1_b", "text": "membuka arsip iklim Afrika sepanjang 11.700 tahun—"},
+        {"id": "p1_c", "text": "termasuk jejak kekeringan tiga abad sekitar 4.200 tahun lalu."}
+      ]
+    },
+    {
+      "id": "b2_sublimation",
+      "berkas": 2,
+      "tag": "FISIKA SUBLIMASI · DI BAWAH 0°C",
+      "pause_after": 0.24,
+      "text": "Padahal di ketinggian 5.800 meter, suhu udara nyaris selalu di bawah nol derajat. Studi Georg Kaser dan Douglas Hardy membuktikan esnya tidak sekadar meleleh, melainkan langsung menguap lewat sublimasi saat udara makin kering dan awan berkurang.",
+      "clauses": [
+        {"id": "p2_a", "text": "Padahal di ketinggian 5.800 meter, suhu udara nyaris selalu di bawah nol derajat."},
+        {"id": "p2_b", "text": "Studi Georg Kaser dan Douglas Hardy membuktikan esnya tidak sekadar meleleh,"},
+        {"id": "p2_c", "text": "melainkan langsung menguap lewat sublimasi saat udara makin kering dan awan berkurang."}
+      ]
+    },
+    {
+      "id": "b3_forest",
+      "berkas": 3,
+      "tag": "ZONASI AIR · 96% HUTAN AWAN",
+      "pause_after": 0.24,
+      "text": "Kehilangannya memang tidak memutus air warga, karena lebih dari 96 persen air berasal dari sabuk hutan awan di lereng bawah. Yang benar-benar musnah selamanya adalah arsip iklim ribuan tahun itu.",
+      "clauses": [
+        {"id": "p3_a", "text": "Kehilangannya memang tidak memutus air warga, karena lebih dari 96 persen air berasal dari sabuk hutan awan di lereng bawah."},
+        {"id": "p3_b", "text": "Yang benar-benar musnah selamanya adalah arsip iklim ribuan tahun itu."}
+      ]
+    },
+    {
+      "id": "b4_2040",
+      "berkas": 4,
+      "tag": "PENYUSUTAN GLETSER · 1912 — 2040-AN",
+      "pause_after": 1.15,
+      "text": "Sejak 1912, lebih dari 85 persen es Kilimanjaro telah lenyap—dan WMO memperkirakan sisanya habis pada dekade 2040-an.",
+      "clauses": [
+        {"id": "p4_a", "text": "Sejak 1912, lebih dari 85 persen es Kilimanjaro telah lenyap—"},
+        {"id": "p4_b", "text": "dan WMO memperkirakan sisanya habis pada dekade 2040-an."}
+      ]
+    }
+  ]
+}

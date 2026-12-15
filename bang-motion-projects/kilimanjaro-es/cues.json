@@ -1,0 +1,353 @@
+{
+  "provider": "Google AI Studio (Gemini TTS)",
+  "model": "gemini-2.5-flash-preview-tts",
+  "voice": "Gacrux",
+  "style_name": "Gacrux Crisp Shorts Storyteller",
+  "style": "Bacakan naskah dokumenter pendek ini dengan natural, tegas, cepat-terukur, jelas, dan mengalir penuh rasa ingin tahu seperti pencerita sejarah profesional—tanpa dramatisasi, tanpa nada mendayu-dayu, dan tanpa intonasi berlebihan. Lafalkan nama, singkatan, dan angka secara natural dalam bahasa Indonesia baku: Lonnie Thompson dibaca Loni Tomson, 5.895 = lima ribu delapan ratus sembilan puluh lima, 11.700 = sebelas ribu tujuh ratus, 4.200 = empat ribu dua ratus, 5.800 = lima ribu delapan ratus, Georg Kaser = Georg Kaser, Douglas Hardy = Daglas Hardi, 96 persen = sembilan puluh enam persen, 1912 = seribu sembilan ratus dua belas, 85 persen = delapan puluh lima persen, WMO = We-Em-O, 2040-an = dua ribu empat puluhan.",
+  "shorts_pacing": {
+    "tempo": 1.12,
+    "aligned": true
+  },
+  "total_duration": 57.87,
+  "sections": [
+    {
+      "berkas": 0,
+      "tag": "KILIMANJARO · 5.895 M · TAHUN 2000",
+      "start": 0.0,
+      "end": 11.373
+    },
+    {
+      "berkas": 1,
+      "tag": "6 INTI ES · ARSIP 11.700 TAHUN",
+      "start": 11.373,
+      "end": 22.243
+    },
+    {
+      "berkas": 2,
+      "tag": "FISIKA SUBLIMASI · DI BAWAH 0°C",
+      "start": 22.243,
+      "end": 36.996
+    },
+    {
+      "berkas": 3,
+      "tag": "ZONASI AIR · 96% HUTAN AWAN",
+      "start": 36.996,
+      "end": 47.965
+    },
+    {
+      "berkas": 4,
+      "tag": "PENYUSUTAN GLETSER · 1912 — 2040-AN",
+      "start": 47.965,
+      "end": 57.874
+    }
+  ],
+  "cues": [
+    {
+      "id": "b0_hook",
+      "berkas": 0,
+      "tag": "KILIMANJARO · 5.895 M · TAHUN 2000",
+      "file": "vo_gacrux/b0_hook.mp3",
+      "text": "Pada tahun 2000, tim ilmuwan Lonnie Thompson mendaki puncak Kilimanjaro setinggi 5.895 meter untuk satu hal: misi penyelamatan sebelum esnya hilang.",
+      "start": 0.3,
+      "speech_dur": 10.833,
+      "end": 11.133,
+      "pause_after": 0.24,
+      "phrases": [
+        {
+          "id": "p0_a",
+          "beat": "b0_hook",
+          "berkas": 0,
+          "text": "Pada tahun 2000, tim ilmuwan Lonnie Thompson mendaki puncak Kilimanjaro setinggi 5.895 meter",
+          "rel_start": 0.0,
+          "rel_end": 7.133,
+          "start": 0.3,
+          "end": 7.433
+        },
+        {
+          "id": "p0_b",
+          "beat": "b0_hook",
+          "berkas": 0,
+          "text": "untuk satu hal: misi penyelamatan sebelum esnya hilang.",
+          "rel_start": 7.371,
+          "rel_end": 10.833,
+          "start": 7.671,
+          "end": 11.133
+        }
+      ]
+    },
+    {
+      "id": "b1_cores",
+      "berkas": 1,
+      "tag": "6 INTI ES · ARSIP 11.700 TAHUN",
+      "file": "vo_gacrux/b1_cores.mp3",
+      "text": "Mereka mengebor enam inti es hingga batuan dasar, membuka arsip iklim Afrika sepanjang 11.700 tahun—termasuk jejak kekeringan tiga abad sekitar 4.200 tahun lalu.",
+      "start": 11.373,
+      "speech_dur": 10.63,
+      "end": 22.003,
+      "pause_after": 0.24,
+      "phrases": [
+        {
+          "id": "p1_a",
+          "beat": "b1_cores",
+          "berkas": 1,
+          "text": "Mereka mengebor enam inti es hingga batuan dasar,",
+          "rel_start": 0.0,
+          "rel_end": 3.215,
+          "start": 11.373,
+          "end": 14.588
+        },
+        {
+          "id": "p1_b",
+          "beat": "b1_cores",
+          "berkas": 1,
+          "text": "membuka arsip iklim Afrika sepanjang 11.700 tahun—",
+          "rel_start": 3.295,
+          "rel_end": 6.537,
+          "start": 14.668,
+          "end": 17.91
+        },
+        {
+          "id": "p1_c",
+          "beat": "b1_cores",
+          "berkas": 1,
+          "text": "termasuk jejak kekeringan tiga abad sekitar 4.200 tahun lalu.",
+          "rel_start": 6.617,
+          "rel_end": 10.63,
+          "start": 17.99,
+          "end": 22.003
+        }
+      ]
+    },
+    {
+      "id": "b2_sublimation",
+      "berkas": 2,
+      "tag": "FISIKA SUBLIMASI · DI BAWAH 0°C",
+      "file": "vo_gacrux/b2_sublimation.mp3",
+      "text": "Padahal di ketinggian 5.800 meter, suhu udara nyaris selalu di bawah nol derajat. Studi Georg Kaser dan Douglas Hardy membuktikan esnya tidak sekadar meleleh, melainkan langsung menguap lewat sublimasi saat udara makin kering dan awan berkurang.",
+      "start": 22.243,
+      "speech_dur": 14.513,
+      "end": 36.756,
+      "pause_after": 0.24,
+      "phrases": [
+        {
+          "id": "p2_a",
+          "beat": "b2_sublimation",
+          "berkas": 2,
+          "text": "Padahal di ketinggian 5.800 meter, suhu udara nyaris selalu di bawah nol derajat.",
+          "rel_start": 0.0,
+          "rel_end": 5.2,
+          "start": 22.243,
+          "end": 27.443
+        },
+        {
+          "id": "p2_b",
+          "beat": "b2_sublimation",
+          "berkas": 2,
+          "text": "Studi Georg Kaser dan Douglas Hardy membuktikan esnya tidak sekadar meleleh,",
+          "rel_start": 5.985,
+          "rel_end": 9.841,
+          "start": 28.228,
+          "end": 32.084
+        },
+        {
+          "id": "p2_c",
+          "beat": "b2_sublimation",
+          "berkas": 2,
+          "text": "melainkan langsung menguap lewat sublimasi saat udara makin kering dan awan berkurang.",
+          "rel_start": 10.085,
+          "rel_end": 14.513,
+          "start": 32.328,
+          "end": 36.756
+        }
+      ]
+    },
+    {
+      "id": "b3_forest",
+      "berkas": 3,
+      "tag": "ZONASI AIR · 96% HUTAN AWAN",
+      "file": "vo_gacrux/b3_forest.mp3",
+      "text": "Kehilangannya memang tidak memutus air warga, karena lebih dari 96 persen air berasal dari sabuk hutan awan di lereng bawah. Yang benar-benar musnah selamanya adalah arsip iklim ribuan tahun itu.",
+      "start": 36.996,
+      "speech_dur": 10.729,
+      "end": 47.725,
+      "pause_after": 0.24,
+      "phrases": [
+        {
+          "id": "p3_a",
+          "beat": "b3_forest",
+          "berkas": 3,
+          "text": "Kehilangannya memang tidak memutus air warga, karena lebih dari 96 persen air berasal dari sabuk hutan awan di lereng bawah.",
+          "rel_start": 0.0,
+          "rel_end": 6.713,
+          "start": 36.996,
+          "end": 43.709
+        },
+        {
+          "id": "p3_b",
+          "beat": "b3_forest",
+          "berkas": 3,
+          "text": "Yang benar-benar musnah selamanya adalah arsip iklim ribuan tahun itu.",
+          "rel_start": 7.292,
+          "rel_end": 10.729,
+          "start": 44.288,
+          "end": 47.725
+        }
+      ]
+    },
+    {
+      "id": "b4_2040",
+      "berkas": 4,
+      "tag": "PENYUSUTAN GLETSER · 1912 — 2040-AN",
+      "file": "vo_gacrux/b4_2040.mp3",
+      "text": "Sejak 1912, lebih dari 85 persen es Kilimanjaro telah lenyap—dan WMO memperkirakan sisanya habis pada dekade 2040-an.",
+      "start": 47.965,
+      "speech_dur": 8.759,
+      "end": 56.724,
+      "pause_after": 1.15,
+      "phrases": [
+        {
+          "id": "p4_a",
+          "beat": "b4_2040",
+          "berkas": 4,
+          "text": "Sejak 1912, lebih dari 85 persen es Kilimanjaro telah lenyap—",
+          "rel_start": 0.0,
+          "rel_end": 4.655,
+          "start": 47.965,
+          "end": 52.62
+        },
+        {
+          "id": "p4_b",
+          "beat": "b4_2040",
+          "berkas": 4,
+          "text": "dan WMO memperkirakan sisanya habis pada dekade 2040-an.",
+          "rel_start": 4.976,
+          "rel_end": 8.759,
+          "start": 52.941,
+          "end": 56.724
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "p0_a",
+      "beat": "b0_hook",
+      "berkas": 0,
+      "text": "Pada tahun 2000, tim ilmuwan Lonnie Thompson mendaki puncak Kilimanjaro setinggi 5.895 meter",
+      "rel_start": 0.0,
+      "rel_end": 7.133,
+      "start": 0.3,
+      "end": 7.433
+    },
+    {
+      "id": "p0_b",
+      "beat": "b0_hook",
+      "berkas": 0,
+      "text": "untuk satu hal: misi penyelamatan sebelum esnya hilang.",
+      "rel_start": 7.371,
+      "rel_end": 10.833,
+      "start": 7.671,
+      "end": 11.133
+    },
+    {
+      "id": "p1_a",
+      "beat": "b1_cores",
+      "berkas": 1,
+      "text": "Mereka mengebor enam inti es hingga batuan dasar,",
+      "rel_start": 0.0,
+      "rel_end": 3.215,
+      "start": 11.373,
+      "end": 14.588
+    },
+    {
+      "id": "p1_b",
+      "beat": "b1_cores",
+      "berkas": 1,
+      "text": "membuka arsip iklim Afrika sepanjang 11.700 tahun—",
+      "rel_start": 3.295,
+      "rel_end": 6.537,
+      "start": 14.668,
+      "end": 17.91
+    },
+    {
+      "id": "p1_c",
+      "beat": "b1_cores",
+      "berkas": 1,
+      "text": "termasuk jejak kekeringan tiga abad sekitar 4.200 tahun lalu.",
+      "rel_start": 6.617,
+      "rel_end": 10.63,
+      "start": 17.99,
+      "end": 22.003
+    },
+    {
+      "id": "p2_a",
+      "beat": "b2_sublimation",
+      "berkas": 2,
+      "text": "Padahal di ketinggian 5.800 meter, suhu udara nyaris selalu di bawah nol derajat.",
+      "rel_start": 0.0,
+      "rel_end": 5.2,
+      "start": 22.243,
+      "end": 27.443
+    },
+    {
+      "id": "p2_b",
+      "beat": "b2_sublimation",
+      "berkas": 2,
+      "text": "Studi Georg Kaser dan Douglas Hardy membuktikan esnya tidak sekadar meleleh,",
+      "rel_start": 5.985,
+      "rel_end": 9.841,
+      "start": 28.228,
+      "end": 32.084
+    },
+    {
+      "id": "p2_c",
+      "beat": "b2_sublimation",
+      "berkas": 2,
+      "text": "melainkan langsung menguap lewat sublimasi saat udara makin kering dan awan berkurang.",
+      "rel_start": 10.085,
+      "rel_end": 14.513,
+      "start": 32.328,
+      "end": 36.756
+    },
+    {
+      "id": "p3_a",
+      "beat": "b3_forest",
+      "berkas": 3,
+      "text": "Kehilangannya memang tidak memutus air warga, karena lebih dari 96 persen air berasal dari sabuk hutan awan di lereng bawah.",
+      "rel_start": 0.0,
+      "rel_end": 6.713,
+      "start": 36.996,
+      "end": 43.709
+    },
+    {
+      "id": "p3_b",
+      "beat": "b3_forest",
+      "berkas": 3,
+      "text": "Yang benar-benar musnah selamanya adalah arsip iklim ribuan tahun itu.",
+      "rel_start": 7.292,
+      "rel_end": 10.729,
+      "start": 44.288,
+      "end": 47.725
+    },
+    {
+      "id": "p4_a",
+      "beat": "b4_2040",
+      "berkas": 4,
+      "text": "Sejak 1912, lebih dari 85 persen es Kilimanjaro telah lenyap—",
+      "rel_start": 0.0,
+      "rel_end": 4.655,
+      "start": 47.965,
+      "end": 52.62
+    },
+    {
+      "id": "p4_b",
+      "beat": "b4_2040",
+      "berkas": 4,
+      "text": "dan WMO memperkirakan sisanya habis pada dekade 2040-an.",
+      "rel_start": 4.976,
+      "rel_end": 8.759,
+      "start": 52.941,
+      "end": 56.724
+    }
+  ]
+}
